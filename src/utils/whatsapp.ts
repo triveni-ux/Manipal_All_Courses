@@ -1,0 +1,24 @@
+export const WHATSAPP_MESSAGES: Record<string, string> = {
+  "/management/online-mba-muj": "Hi! I am interested in the Online MBA from Manipal University Jaipur. Can you share more details?",
+  "/management/online-mba-smu": "Hi! I am interested in the Online MBA from Sikkim Manipal University. Can you share more details?",
+  "/management/online-bba-muj": "Hi! I am interested in the Online BBA from Manipal University Jaipur. Can you share more details?",
+  "/it/online-mca-muj": "Hi! I am interested in the Online MCA from Manipal University Jaipur. Can you share more details?",
+  "/it/online-mca-smu": "Hi! I am interested in the Online MCA from Sikkim Manipal University. Can you share more details?",
+  "/it/online-bca-muj": "Hi! I am interested in the Online BCA from Manipal University Jaipur. Can you share more details?",
+  "/commerce/online-bcom-muj": "Hi! I am interested in the Online BCom from Manipal University Jaipur. Can you share more details?",
+  "/commerce/online-bcom-smu": "Hi! I am interested in the Online BCom from Sikkim Manipal University. Can you share more details?",
+  "/commerce/online-mcom-muj": "Hi! I am interested in the Online MCom from Manipal University Jaipur. Can you share more details?",
+  "/commerce/online-mcom-smu": "Hi! I am interested in the Online MCom from Sikkim Manipal University. Can you share more details?",
+  "/arts/online-ba-smu": "Hi! I am interested in the Online BA from Sikkim Manipal University. Can you share more details?",
+  "/arts/online-ma-english-smu": "Hi! I am interested in the Online MA in English from Sikkim Manipal University. Can you share more details?",
+  "/arts/online-ma-economics-muj": "Hi! I am interested in the Online MA in Economics from Manipal University Jaipur. Can you share more details?",
+  "/arts/online-ma-sociology-smu": "Hi! I am interested in the Online MA in Sociology from Sikkim Manipal University. Can you share more details?",
+  "/arts/online-ma-political-science-smu": "Hi! I am interested in the Online MA in Political Science from Sikkim Manipal University. Can you share more details?",
+  "/arts/online-ma-journalism-mass-communication-muj": "Hi! I am interested in the Online MA in Journalism & Mass Communication from Manipal University Jaipur. Can you share more details?",
+  "default": "Hi! I am interested in Online Manipal courses. Want to know more."
+};
+
+export function getWhatsAppURL(pathname: string) {
+  const msg = WHATSAPP_MESSAGES[pathname] || WHATSAPP_MESSAGES["default"];
+  return `https://wa.me/919986893013?text=${encodeURIComponent(msg)}`;
+}

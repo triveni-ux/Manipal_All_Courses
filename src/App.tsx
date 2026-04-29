@@ -1,0 +1,34 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { ModalProvider } from './context/ModalContext';
+import { Layout } from './components/Layout';
+import { Home } from './pages/Home';
+import { Courses } from './pages/Courses';
+import { CourseDetail } from './pages/CourseDetail';
+import { University } from './pages/University';
+import { FAQs } from './pages/FAQs';
+import { Contact } from './pages/Contact';
+
+export default function App() {
+  return (
+    <ModalProvider>
+      <Router>
+        <Routes>
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="courses" element={<Courses />} />
+            <Route path="university/:code" element={<University />} />
+            <Route path="faqs" element={<FAQs />} />
+            <Route path="contact" element={<Contact />} />
+            <Route path=":category/:slug" element={<CourseDetail />} />
+          </Route>
+        </Routes>
+      </Router>
+    </ModalProvider>
+  );
+}

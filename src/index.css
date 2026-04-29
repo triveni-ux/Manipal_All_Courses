@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer utilities {
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes slide-down {
+  0% { transform: translateY(-100%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.logo-row-1 {
+  animation: marquee-left 35s linear infinite;
+}
+
+.logo-row-2 {
+  animation: marquee-right 35s linear infinite;
+}
+
+.logo-strip-container:hover .logo-row-1,
+.logo-strip-container:hover .logo-row-2 {
+  animation-play-state: paused;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out forwards;
+}
