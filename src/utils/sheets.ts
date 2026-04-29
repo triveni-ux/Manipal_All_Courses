@@ -24,21 +24,61 @@ export async function submitLeadForm(formData: LeadFormData, context: FormContex
   const utmData = getUTMParams();
   
   const payload = {
+    // Identity
     fullName: formData.fullName,
-    name: formData.fullName, // Fallback for various sheet setups
+    name: formData.fullName,
+    "Full Name": formData.fullName,
+
+    // Contact
     email: formData.email,
     phone: formData.phone,
+    "Email Address": formData.email,
+    "Phone Number": formData.phone,
+
+    // Qualification
+    workExperience: formData.workExperience,
     work_experience: formData.workExperience,
+    "Work Experience": formData.workExperience,
+    experience: formData.workExperience,
+    
     specialization: formData.specialization || "",
-    ...context,
+    "Specialization": formData.specialization || "",
+
+    // Context
+    course: context.course_name || "General",
+    course_name: context.course_name || "General",
+    "Course Name": context.course_name || "General",
+    degree: context.course_degree || "",
+    "Degree": context.course_degree || "",
+    
+    university: context.university || context.university_code || "N/A",
+    university_code: context.university_code || "N/A",
+    "University": context.university || context.university_code || "N/A",
+
+    // Tracking
+    page_url: context.page_url || (typeof window !== 'undefined' ? window.location.href : ''),
+    pageUrl: context.page_url || (typeof window !== 'undefined' ? window.location.href : ''),
+    "Page URL": context.page_url || (typeof window !== 'undefined' ? window.location.href : ''),
+    url: context.page_url || (typeof window !== 'undefined' ? window.location.href : ''),
+    
+    form_trigger: context.form_trigger || "unknown",
     timestamp: new Date().toISOString(),
-    ...utmData
+
+    // UTMs
+    ...utmData,
+    utmSource: utmData.utm_source,
+    utmMedium: utmData.utm_medium,
+    utmCampaign: utmData.utm_campaign,
+    // Add additional UTM fallbacks if needed
+    source: utmData.utm_source,
+    medium: utmData.utm_medium,
+    campaign: utmData.utm_campaign
   };
 
   try {
-    const response = await fetch(SHEETS_ENDPOINT, {
+    await fetch(SHEETS_ENDPOINT, {
       method: "POST",
-      mode: "no-cors", // Required for Apps Script CORS
+      mode: "no-cors", 
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
