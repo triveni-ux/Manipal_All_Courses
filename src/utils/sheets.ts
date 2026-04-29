@@ -1,7 +1,7 @@
 import { getUTMParams } from './utm';
 
 // TODO: Replace with your deployed Apps Script Web App URL
-export const SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbMJuYMiFmkFfwz-A2YRFvoFB6hB1cnopNHwvvmWlrEcYdKo7bKdsa_kFvR4m1LWrKH8w/exec";
+export const SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwE5bv2Ed4sQi5Yr-zG7koEGjRO0QEXRRFwuVwCerWovo8E3Kfd8tmkBsQYxg2w6YXrMg/exec";
 
 export interface LeadFormData {
   fullName: string;
@@ -24,7 +24,8 @@ export async function submitLeadForm(formData: LeadFormData, context: FormContex
   const utmData = getUTMParams();
   
   const payload = {
-    full_name: formData.fullName,
+    fullName: formData.fullName,
+    name: formData.fullName, // Fallback for various sheet setups
     email: formData.email,
     phone: formData.phone,
     work_experience: formData.workExperience,
