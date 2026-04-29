@@ -1,7 +1,7 @@
 import { getUTMParams } from './utm';
 
 // TODO: Replace with your deployed Apps Script Web App URL
-export const SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbxUl4ZPiwtXQbCktoIR0Djpz8v1nqwGY1Ecm3bT0LGDrXwfH6QqQ0T10eiJljo8YUk/exec";
+export const SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbMJuYMiFmkFfwz-A2YRFvoFB6hB1cnopNHwvvmWlrEcYdKo7bKdsa_kFvR4m1LWrKH8w/exec";
 
 export interface LeadFormData {
   fullName: string;

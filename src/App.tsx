@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ModalProvider } from './context/ModalContext';
 import { Layout } from './components/Layout';
@@ -13,8 +13,13 @@ import { CourseDetail } from './pages/CourseDetail';
 import { University } from './pages/University';
 import { FAQs } from './pages/FAQs';
 import { Contact } from './pages/Contact';
+import { captureUTMParams } from './utils/utm';
 
 export default function App() {
+  useEffect(() => {
+    captureUTMParams();
+  }, []);
+
   return (
     <ModalProvider>
       <Router>
