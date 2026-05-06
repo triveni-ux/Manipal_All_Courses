@@ -5,7 +5,6 @@ import { CourseTabs } from '../components/home/CourseTabs';
 import { Impact } from '../components/home/Impact';
 import { Placement } from '../components/home/Placement';
 import { Features } from '../components/home/Features';
-import { HiringPartners } from '../components/home/HiringPartners';
 import { Universities } from '../components/home/Universities';
 import { FaqSection } from '../components/home/FaqSection';
 import { CtaBanner } from '../components/home/CtaBanner';
@@ -19,7 +18,6 @@ export function Home() {
       <Impact />
       <Placement />
       <Features />
-      <HiringPartners />
       <Universities />
       <FaqSection />
       <CtaBanner />

@@ -8,7 +8,7 @@ export function Universities() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-[1.5rem] md:text-[2.25rem] font-bold text-[#1A1A1A] mb-4">
-            Our Universities
+            Our University Program Partners
           </h2>
           <div className="w-24 h-1 bg-[#F26522] mx-auto rounded-full"></div>
         </div>
@@ -31,9 +31,9 @@ export function Universities() {
             </div>
             
             <div className="mt-auto pt-6 border-t border-gray-300 flex items-center justify-between">
-              <span className="text-[#666666] font-medium">9 courses available</span>
+              <span className="text-[#666666] font-medium">9 Programs Available</span>
               <Link to="/university/manipal-university-jaipur-muj" className="text-[#F26522] font-bold hover:underline flex items-center gap-1">
-                View Courses <span aria-hidden="true">→</span>
+                View Programs <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
@@ -54,9 +54,9 @@ export function Universities() {
             </div>
             
             <div className="mt-auto pt-6 border-t border-gray-300 flex items-center justify-between">
-              <span className="text-[#666666] font-medium">7 courses available</span>
+              <span className="text-[#666666] font-medium">7 Programs Available</span>
               <Link to="/university/sikkim-manipal-university-smu" className="text-[#F26522] font-bold hover:underline flex items-center gap-1">
-                View Courses <span aria-hidden="true">→</span>
+                View Programs <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>

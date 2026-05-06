@@ -55,7 +55,7 @@ export function Courses() {
         </div>
         
         <div className="max-w-7xl mx-auto relative z-10 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-6">Explore All Online Courses</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-6">Explore All Online Programs</h1>
           
           {/* Endorsement Strip */}
           <div className="bg-[#1A1A1A] text-white rounded-lg p-4 max-w-3xl mx-auto flex items-center gap-4 shadow-lg">

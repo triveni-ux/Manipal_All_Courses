@@ -1,11 +1,22 @@
 import React from 'react';
-import { GraduationCap, Briefcase, Users, MonitorPlay } from 'lucide-react';
+import { GraduationCap, BookOpen, Clock, Headphones } from 'lucide-react';
 
-const STATS = [
-  { icon: <GraduationCap size={32} />, number: '25,000+', label: 'Learners Offered Placement Assistance' },
-  { icon: <Briefcase size={32} />, number: '20,000+', label: 'Opportunities Created' },
-  { icon: <Users size={32} />, number: '500+', label: 'Hiring Partners' },
-  { icon: <MonitorPlay size={32} />, number: '1,000+', label: 'Industry-Readiness Videos & Live Sessions' },
+const RESOURCES = [
+  { 
+    icon: <BookOpen size={32} />, 
+    title: 'Online Learning Support', 
+    description: 'Access learning materials, recorded sessions, and academic resources where applicable.' 
+  },
+  { 
+    icon: <Clock size={32} />, 
+    title: 'Flexible Learning', 
+    description: 'Programs are designed to support students and working professionals through online learning formats.' 
+  },
+  { 
+    icon: <Headphones size={32} />, 
+    title: 'Student Guidance', 
+    description: 'Admission guidance and program-related assistance are available through Marvell Education.' 
+  },
 ];
 
 export function Placement() {
@@ -14,24 +25,24 @@ export function Placement() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-[1.5rem] md:text-[2.25rem] font-bold mb-4">
-            100% Placement Assistance for Career Success
+            Student Support & Learning Resources
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-            We don't just give you a degree — we help you land the job you deserve.
+            Online learning programs may include student support resources and academic assistance depending on the respective university offerings.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-          {STATS.map((stat, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+          {RESOURCES.map((item, index) => (
             <div key={index} className="bg-white rounded-xl p-8 border-l-4 border-[#F26522] shadow-lg transform hover:-translate-y-2 transition-transform duration-300">
               <div className="text-[#F26522] mb-6 bg-[#F5F5F5] w-16 h-16 rounded-full flex items-center justify-center">
-                {stat.icon}
+                {item.icon}
               </div>
-              <div className="text-[2.5rem] font-bold text-[#1A1A1A] mb-2 leading-none">
-                {stat.number}
+              <div className="text-xl font-bold text-[#1A1A1A] mb-3">
+                {item.title}
               </div>
-              <div className="text-[#666666] font-medium text-sm">
-                {stat.label}
+              <div className="text-[#666666] text-sm leading-relaxed">
+                {item.description}
               </div>
             </div>
           ))}
@@ -45,20 +56,20 @@ export function Placement() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
             <div className="flex flex-col items-center text-center">
               <div className="w-16 h-16 rounded-full bg-[#F26522] text-white flex items-center justify-center text-2xl font-bold mb-6 shadow-[0_0_20px_rgba(242,101,34,0.4)]">1</div>
-              <h3 className="text-xl font-bold mb-3">Enroll</h3>
-              <p className="text-gray-400 text-sm">Choose your program and get started in minutes</p>
+              <h3 className="text-xl font-bold mb-3">Explore Programs</h3>
+              <p className="text-gray-400 text-sm">Review available online degree programs and eligibility details.</p>
             </div>
             
             <div className="flex flex-col items-center text-center">
               <div className="w-16 h-16 rounded-full bg-[#F26522] text-white flex items-center justify-center text-2xl font-bold mb-6 shadow-[0_0_20px_rgba(242,101,34,0.4)]">2</div>
-              <h3 className="text-xl font-bold mb-3">Learn & Upskill</h3>
-              <p className="text-gray-400 text-sm">Learn from industry experts with live & recorded sessions</p>
+              <h3 className="text-xl font-bold mb-3">Online Learning</h3>
+              <p className="text-gray-400 text-sm">Access digital learning resources and program materials through university platforms.</p>
             </div>
             
             <div className="flex flex-col items-center text-center">
               <div className="w-16 h-16 rounded-full bg-[#F26522] text-white flex items-center justify-center text-2xl font-bold mb-6 shadow-[0_0_20px_rgba(242,101,34,0.4)]">3</div>
-              <h3 className="text-xl font-bold mb-3">Get Hired</h3>
-              <p className="text-gray-400 text-sm">Access 500+ hiring partners through our placement cell</p>
+              <h3 className="text-xl font-bold mb-3">Program Completion</h3>
+              <p className="text-gray-400 text-sm">Complete the program as per university guidelines and requirements.</p>
             </div>
           </div>
         </div>

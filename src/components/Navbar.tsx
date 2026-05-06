@@ -50,7 +50,7 @@ export function Navbar() {
             </div>
             <div className="relative group">
               <Link to="/courses" className="text-[#333333] hover:text-[#F26522] font-medium flex items-center gap-1">
-                Courses <span className="text-xs">▼</span>
+                Programs <span className="text-xs">▼</span>
               </Link>
               <div className="absolute top-full left-0 mt-2 w-48 bg-white shadow-lg rounded-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                 <Link to="/courses?category=Management" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#F5F5F5] hover:text-[#F26522]">Management</Link>
@@ -112,7 +112,7 @@ export function Navbar() {
                 <Link to="/university/sikkim-manipal-university-smu" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 text-sm text-[#666666] hover:text-[#F26522]">Sikkim Manipal University</Link>
               </div>
             </div>
-            <Link to="/courses" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-3 text-base font-medium text-[#333333] hover:text-[#F26522] hover:bg-gray-50 rounded-md">Courses</Link>
+            <Link to="/courses" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-3 text-base font-medium text-[#333333] hover:text-[#F26522] hover:bg-gray-50 rounded-md">Programs</Link>
             <Link to="/faqs" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-3 text-base font-medium text-[#333333] hover:text-[#F26522] hover:bg-gray-50 rounded-md">FAQs</Link>
             <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-3 text-base font-medium text-[#333333] hover:text-[#F26522] hover:bg-gray-50 rounded-md">Contact</Link>
           </div>

@@ -1,12 +1,12 @@
 import React from 'react';
 
 const STATS = [
-  { label: 'Learners Enrolled', value: '95,000+' },
-  { label: 'University Partners', value: '2 (MUJ & SMU)' },
-  { label: 'Programs Offered', value: '16+' },
-  { label: 'Student Satisfaction', value: '4.7/5' },
-  { label: 'States Reached', value: '28+' },
-  { label: 'Placement Partners', value: '500+' },
+  { value: 'Multiple', label: 'Online Degree Programs' },
+  { value: 'Recognized', label: 'University Programs' },
+  { value: 'Flexible', label: 'Online Learning Options' },
+  { value: 'Student', label: 'Support Services' },
+  { value: 'Learning', label: 'Across Multiple Disciplines' },
+  { value: 'UGC-Entitled', label: 'Programs' },
 ];
 
 export function Impact() {
@@ -15,7 +15,7 @@ export function Impact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-[1.5rem] md:text-[2.25rem] font-bold text-[#1A1A1A] mb-4">
-            Our Impact
+            Program Overview
           </h2>
           <div className="w-24 h-1 bg-[#F26522] mx-auto rounded-full"></div>
         </div>

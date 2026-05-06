@@ -14,7 +14,7 @@ export function Footer() {
               <img src={IMAGES.onlineManipalLogo} alt="Online Manipal" className="h-10 brightness-0 invert" />
             </Link>
             <p className="text-gray-400 text-sm mb-6">
-              Empowering professionals with UGC-entitled online degrees from top universities.
+              Explore UGC-entitled online degree programs from recognized universities.
             </p>
           </div>
 
@@ -23,7 +23,7 @@ export function Footer() {
             <h3 className="text-lg font-semibold mb-4 text-white">Quick Links</h3>
             <ul className="space-y-2 text-sm text-gray-400">
               <li><Link to="/" className="hover:text-[#F26522] transition-colors">Home</Link></li>
-              <li><Link to="/courses" className="hover:text-[#F26522] transition-colors">All Courses</Link></li>
+              <li><Link to="/courses" className="hover:text-[#F26522] transition-colors">All Programs</Link></li>
               <li><Link to="/faqs" className="hover:text-[#F26522] transition-colors">FAQs</Link></li>
               <li><Link to="/contact" className="hover:text-[#F26522] transition-colors">Contact</Link></li>
               <li><Link to="/#about" className="hover:text-[#F26522] transition-colors">About</Link></li>
@@ -32,7 +32,7 @@ export function Footer() {
 
           {/* Column 3 */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-white">Management Courses</h3>
+            <h3 className="text-lg font-semibold mb-4 text-white">Management Programs</h3>
             <ul className="space-y-2 text-sm text-gray-400">
               <li><Link to="/management/online-mba-muj" className="hover:text-[#F26522] transition-colors">Online MBA (MUJ)</Link></li>
               <li><Link to="/management/online-mba-smu" className="hover:text-[#F26522] transition-colors">Online MBA (SMU)</Link></li>
@@ -42,7 +42,7 @@ export function Footer() {
 
           {/* Column 4 */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-white">IT Courses</h3>
+            <h3 className="text-lg font-semibold mb-4 text-white">IT Programs</h3>
             <ul className="space-y-2 text-sm text-gray-400">
               <li><Link to="/it/online-mca-muj" className="hover:text-[#F26522] transition-colors">Online MCA (MUJ)</Link></li>
               <li><Link to="/it/online-mca-smu" className="hover:text-[#F26522] transition-colors">Online MCA (SMU)</Link></li>
@@ -63,9 +63,16 @@ export function Footer() {
         </div>
 
         <div className="border-t border-gray-800 pt-8 flex flex-col text-xs text-gray-500 gap-4">
-          <p className="max-w-4xl text-left">
-            Disclaimer: We, Marvell Technologies, act as a marketing service partner only. Manipal University hold full rights to request change or removal of any non-relevant content. Images used are for illustrative purposes and do not directly represent the respective colleges or universities.
-          </p>
+          <div className="max-w-4xl text-center space-y-4 mx-auto">
+            <p><strong>Disclaimer:</strong> Marvell Education is a brand operated by Marvell Technologies. This website is managed by Manoj Kumar P Prakash on behalf of the company.</p>
+            <p>We provide admission guidance and counselling support for select university programs and assist students during the admission process.</p>
+            <p>We do not offer degrees, conduct classes, or hold examinations. All programs, admissions, academic delivery, and certifications are managed solely by the respective universities through their official processes.</p>
+            <p>This is not an official university website.</p>
+            <p>Students are advised to verify all details and complete any payments only through the official university websites. For any clarification, please contact the respective university directly.</p>
+            <p>All university names, logos, and trademarks belong to their respective owners. Images used on this website are for illustrative purposes only.</p>
+            <p>Part of the Marvell Education Network — <a href="https://marvelleducation.com" target="_blank" rel="noopener noreferrer" className="text-[#F26522] hover:underline">Visit Main Website</a></p>
+            <p>© 2026 Marvell Education, a brand operated by Marvell Technologies. All Rights Reserved.</p>
+          </div>
           <div className="flex space-x-4 flex-shrink-0">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link to="/terms-conditions" className="hover:text-white transition-colors">Terms & Conditions</Link>

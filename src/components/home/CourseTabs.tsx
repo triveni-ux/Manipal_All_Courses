@@ -19,7 +19,7 @@ export function CourseTabs() {
             Explore Our Programs
           </h2>
           <p className="text-[#666666] max-w-2xl mx-auto">
-            Choose from a wide range of UGC-entitled online degrees designed to accelerate your career.
+            Explore UGC-entitled online degree programs offered by recognized universities through flexible online learning formats.
           </p>
         </div>
 

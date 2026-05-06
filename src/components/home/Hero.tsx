@@ -20,10 +20,13 @@ export function Hero() {
           {/* Left Column */}
           <div className="text-white">
             <h1 className="text-[2rem] md:text-[3.5rem] font-extrabold leading-tight mb-6">
-              Earn a UGC-Entitled Degree From India's Top Universities — 100% Online
+              Online Degree Programs from Recognized Universities
             </h1>
-            <p className="text-lg md:text-xl mb-8 text-white/90 max-w-xl">
-              Accredited programs from Manipal University Jaipur & Sikkim Manipal University. Study at your pace, build your future.
+            <p className="text-lg md:text-xl mb-4 text-white/90 max-w-xl">
+              Explore UGC-entitled online degree programs offered by recognized universities including Manipal University Jaipur and Sikkim Manipal University. Flexible online learning options for students and working professionals.
+            </p>
+            <p className="text-sm md:text-base mb-8 text-white/80 max-w-xl italic">
+              Marvell Education provides admission guidance and counselling support for select university programs. We do not offer degrees directly. All programs, admissions, academic delivery, and certifications are managed solely by the respective universities.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
@@ -33,32 +36,32 @@ export function Hero() {
                 }}
                 className="bg-white text-[#1A1A1A] px-8 py-3.5 rounded-lg font-bold hover:bg-gray-100 transition-colors text-center"
               >
-                Explore Courses
+                Explore Programs
               </button>
               <button 
                 onClick={() => openModal({ form_trigger: 'hero_cta', page_url: window.location.href })}
                 className="bg-transparent border-2 border-white text-white px-8 py-3.5 rounded-lg font-bold hover:bg-white/10 transition-colors text-center"
               >
-                Talk to a Counsellor
+                Get Free Counselling
               </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-white/90">
               <span className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-white"></span>
-                95,000+ Learners
+                Multiple Program Options
               </span>
               <span className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-white"></span>
-                50+ Specializations
+                UGC Entitled Programs
               </span>
               <span className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-white"></span>
-                UGC Entitled
+                NAAC Accredited Universities
               </span>
               <span className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-white"></span>
-                NAAC A+
+                Flexible Online Learning
               </span>
             </div>
           </div>

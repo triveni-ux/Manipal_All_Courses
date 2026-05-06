@@ -44,7 +44,7 @@ export function University() {
         <div className="text-center">
           <h1 className="text-4xl font-bold text-[#1A1A1A] mb-4">University Not Found</h1>
           <p className="text-[#666666] mb-8">The university code "{code}" could not be found.</p>
-          <a href="/courses" className="text-[#F26522] font-bold hover:underline">View All Courses</a>
+          <a href="/courses" className="text-[#F26522] font-bold hover:underline">View All Programs</a>
         </div>
       </div>
     );
@@ -87,7 +87,7 @@ export function University() {
         </div>
       </section>
 
-      {/* Courses Section */}
+      {/* Programs Section */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">

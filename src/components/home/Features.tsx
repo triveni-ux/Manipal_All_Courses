@@ -5,7 +5,7 @@ const FEATURES = [
   {
     icon: <Award size={28} />,
     title: "UGC-Entitled Degrees",
-    description: "Degrees recognized by UGC and valid across India for government and private jobs."
+    description: "UGC-entitled programs offered by recognized universities."
   },
   {
     icon: <CheckCircle size={28} />,
@@ -24,8 +24,8 @@ const FEATURES = [
   },
   {
     icon: <Briefcase size={28} />,
-    title: "Industry-Ready Curriculum",
-    description: "Syllabi co-designed with industry experts to ensure job-relevant skills from day one."
+    title: "Industry-Oriented Curriculum",
+    description: "Curriculum designed to support practical business and professional learning."
   },
   {
     icon: <CreditCard size={28} />,

@@ -128,7 +128,7 @@ export function CourseCard({ course }: CourseCardProps) {
           onClick={handleApplyClick}
           className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors text-center"
         >
-          Apply Now
+          Get Free Counselling
         </button>
         <Link 
           to={course.slug}
