@@ -96,7 +96,7 @@ export const COURSES: Course[] = [
     badge: 'Most Popular',
     eligibility: 'BCA / B.Sc. (IT/CS) or any Bachelor\'s with Mathematics',
     summary: 'A cutting-edge 2-year MCA that prepares you for the most in-demand tech roles. Study Python, Java, Cloud, AI, and more through live classes and hands-on labs.',
-    image: 'https://marvelleducation.com/wp-content/uploads/mca-muj-1.png',
+    image: '/images/mca-muj.svg',
     emi: '6,583',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/mca-certificate-muj.png',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MCA-MUJ.pdf.pdf'
@@ -115,7 +115,7 @@ export const COURSES: Course[] = [
     rating: 4.6,
     eligibility: 'BCA / B.Sc. (IT/CS) or Bachelor\'s with Mathematics at 10+2 level',
     summary: 'An affordable, industry-aligned MCA from a pioneering online education university. Strong focus on core CS fundamentals, software engineering, and emerging technologies.',
-    image: 'https://marvelleducation.com/wp-content/uploads/mca-smu.png',
+    image: '/images/mca-smu.svg',
     imagePosition: 'top',
     imageFit: 'contain',
     emi: '4,083',
@@ -154,7 +154,7 @@ export const COURSES: Course[] = [
     rating: 4.6,
     eligibility: '10+2 (Commerce/Science/Arts) from a recognized board',
     summary: 'A comprehensive 3-year B.Com program covering accounting, taxation, financial management, and business law — designed for students seeking a strong commerce foundation.',
-    image: 'https://marvelleducation.com/wp-content/uploads/bcom-muj.png',
+    image: '/images/bcom-muj.svg',
     emi: '2,750',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/bcom-certificate-muj.webp',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/Bcom-MUJ.pdf.pdf'
@@ -172,7 +172,7 @@ export const COURSES: Course[] = [
     rating: 4.5,
     eligibility: '10+2 from any recognized board',
     summary: 'One of the most affordable B.Com programs in India from a NAAC A+ university. Covers all core commerce subjects with flexible online learning.',
-    image: 'https://marvelleducation.com/wp-content/uploads/bcom-smu.png',
+    image: '/images/bcom-smu.svg',
     emi: '2,083',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/bcom-certificate-smu.png',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/Bcom-Smu.pdf.pdf'
@@ -208,7 +208,7 @@ export const COURSES: Course[] = [
     rating: 4.2,
     eligibility: 'B.Com or equivalent Bachelor\'s degree',
     summary: 'An affordable MCom with a strong curriculum in advanced accounting and commerce research. Ideal for those pursuing CA, CMA, or academic careers.',
-    image: 'https://marvelleducation.com/wp-content/uploads/ma-smu.png',
+    image: '/images/ma-smu.svg',
     emi: '3,125',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/mcom-certificate-smu.png',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MCom-SMU.pdf.pdf'
@@ -264,7 +264,7 @@ export const COURSES: Course[] = [
     rating: 4.2,
     eligibility: 'Bachelor\'s degree with Economics',
     summary: 'An analytically rigorous MA in Economics covering micro/macro theory, econometrics, public finance, and development economics. Ideal for civil service aspirants and policy researchers.',
-    image: 'https://marvelleducation.com/wp-content/uploads/ma-economics-muj.png',
+    image: '/images/ma-economics-muj.svg',
     emi: '3,333',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/MA-Economics-certificate-MUJ.png',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MA-in-Economics.pdf.pdf'
@@ -282,7 +282,7 @@ export const COURSES: Course[] = [
     rating: 4.5,
     eligibility: 'Bachelor\'s degree (any discipline)',
     summary: 'Explore social structures, culture, and human behavior through this in-depth MA in Sociology. Suited for careers in social work, research, public policy, and education.',
-    image: 'https://marvelleducation.com/wp-content/uploads/ma-sociology-smu.png',
+    image: '/images/ma-sociology-smu.svg',
     emi: '3,125',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/ma-sociology-certificate-smu.png',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MA-SMU.pdf.pdf'
@@ -300,7 +300,7 @@ export const COURSES: Course[] = [
     rating: 4.4,
     eligibility: 'Bachelor\'s degree (any discipline)',
     summary: 'A rigorous MA covering political theory, international relations, governance, and public policy. Ideal for UPSC aspirants, political researchers, and NGO professionals.',
-    image: 'https://marvelleducation.com/wp-content/uploads/ma-political-science-smu.png',
+    image: '/images/ma-political-science-smu.svg',
     emi: '3,125',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/ma-political-science-certifiacte-smu.png',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MA-SMU.pdf.pdf'
@@ -318,7 +318,7 @@ export const COURSES: Course[] = [
     rating: 4.2,
     eligibility: 'Bachelor\'s degree in any discipline',
     summary: 'Master storytelling, digital media, broadcast journalism, and public relations. This program prepares you for careers across media houses, PR firms, and content platforms.',
-    image: 'https://marvelleducation.com/wp-content/uploads/ma-journalism-mass-communication-muj.png',
+    image: '/images/ma-journalism-mass-communication-muj.svg',
     imagePosition: 'center 40%',
     emi: '3,333',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/MA-Economics-certificate-MUJ.png',
