@@ -40,7 +40,7 @@ export const COURSES: Course[] = [
     summary: 'India\'s most popular online MBA — 2-year UGC-entitled program with 18+ specializations, live interactive sessions, and industry mentorship. Ideal for working professionals aiming to accelerate their careers.',
     image: '/images/muj-mba.svg',
     emi: '7,292',
-    certificateImage: '/images/muj-certificate.svg',
+    certificateImage: '/images/mba-certificate-muj.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MUJ-MBA.pdf.pdf'
   },
   {
