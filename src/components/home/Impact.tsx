@@ -23,10 +23,10 @@ export function Impact() {
         <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
           {STATS.map((stat, index) => (
             <div key={index} className="text-center flex flex-col items-center justify-center p-6 border-b-2 border-transparent hover:border-[#F26522] transition-colors duration-300">
-              <div className="text-4xl md:text-5xl font-extrabold text-[#F26522] mb-3">
+              <div className="text-3xl md:text-4xl font-extrabold text-[#F26522] mb-3">
                 {stat.value}
               </div>
-              <div className="text-[#1A1A1A] font-semibold text-sm md:text-base uppercase tracking-wide">
+              <div className="text-[#1A1A1A] font-semibold text-xs md:text-sm uppercase tracking-wide">
                 {stat.label}
               </div>
             </div>
