@@ -9,7 +9,7 @@ export const IMAGES = {
   qs: "/images/QS-2.svg",
   nirf: "/images/NIRF-1.svg",
   mujBuilding: "https://marvelleducation.com/wp-content/uploads/manipal-university-jaipur-featured-2.jpg",
-  mujLogo: "https://marvelleducation.com/wp-content/uploads/MUJ-2.png.webp",
+  mujLogo: "https://upload.wikimedia.org/wikipedia/en/thumb/7/75/Manipal_University_Jaipur_logo.svg/200px-Manipal_University_Jaipur_logo.svg.png",
   onlineManipalLogo: "https://marvelleducation.com/wp-content/uploads/SMU-online-MBA-logo-2.webp",
   navbarLogo: "https://marvelleducation.com/wp-content/uploads/LOGO_29-3cI8tf-1-scaled.webp",
   certificate: "https://marvelleducation.com/wp-content/uploads/SMU1sample-certificate-1.png",
