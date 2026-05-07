@@ -77,7 +77,7 @@ export const COURSES: Course[] = [
     rating: 4.7,
     eligibility: '10+2 or equivalent from a recognized board',
     summary: 'A future-ready 3-year undergraduate business degree offering a solid foundation in management, entrepreneurship, and leadership. Perfect for fresh graduates and young professionals.',
-    image: 'https://marvelleducation.com/wp-content/uploads/bba-muj.webp',
+    image: '/images/bba-muj.svg',
     emi: '3,750',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/bba-certificate-muj.png',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/BBA-MUJ.pdf.pdf'
@@ -136,7 +136,7 @@ export const COURSES: Course[] = [
     rating: 4.8,
     eligibility: '10+2 or equivalent; Mathematics at 10+2 level preferred',
     summary: 'Build a strong foundation in computer science with this 3-year UG program. Covers programming, web development, databases, networking, and emerging technologies.',
-    image: 'https://marvelleducation.com/wp-content/uploads/ma-english-smu.jpg',
+    image: '/images/bca-muj.svg',
     emi: '3,875',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/BCA-scaled-1.png',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/BCA-brochure-1.pdf.pdf'
@@ -208,7 +208,7 @@ export const COURSES: Course[] = [
     rating: 4.2,
     eligibility: 'B.Com or equivalent Bachelor\'s degree',
     summary: 'An affordable MCom with a strong curriculum in advanced accounting and commerce research. Ideal for those pursuing CA, CMA, or academic careers.',
-    image: '/images/ma-smu.svg',
+    image: '/images/mcom-smu.svg',
     emi: '3,125',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/mcom-certificate-smu.png',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MCom-SMU.pdf.pdf'
@@ -227,7 +227,7 @@ export const COURSES: Course[] = [
     badge: 'Most Popular',
     eligibility: '10+2 or equivalent from any recognized board',
     summary: 'A flexible and affordable 3-year BA program with multiple subject combinations. Perfect for learners passionate about humanities and social sciences.',
-    image: 'https://marvelleducation.com/wp-content/uploads/ba-smu.jpg',
+    image: '/images/ba-smu.svg',
     emi: '2,083',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/ba-certificate-smu.png',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/BA-Brochure.pdf.pdf'
@@ -246,7 +246,7 @@ export const COURSES: Course[] = [
     badge: 'Most Popular',
     eligibility: 'Bachelor\'s degree with English as a major/elective subject',
     summary: 'Dive deep into English literature, linguistics, and criticism. This MA equips you for careers in education, content writing, journalism, and research.',
-    image: 'https://marvelleducation.com/wp-content/uploads/ma-english-smu.jpg',
+    image: '/images/ma-english-smu.svg',
     emi: '3,125',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/ma-english-certificate-smu.png',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MA-SMU.pdf.pdf'
