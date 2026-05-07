@@ -60,7 +60,7 @@ export const COURSES: Course[] = [
     summary: 'Affordable dual-specialization MBA from a NAAC A+ university. Get two specializations for the price of one — ideal for professionals seeking broader business expertise without breaking the bank.',
     image: '/images/smu-mba.svg',
     emi: '4,583',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/ba-certificate-smu.png',
+    certificateImage: '/images/smu-certificate.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/SMU-MBA.pdf.pdf'
   },
   {
