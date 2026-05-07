@@ -102,20 +102,16 @@ export function LeadFormModal() {
       setIsSubmitting(false);
       closeModal();
       
-      if (finalContext.form_trigger?.includes('brochure')) {
-        const course = COURSES.find(c => 
-          c.shortName === finalContext.course_name && 
-          c.universityCode === finalContext.university_code &&
-          c.degree === finalContext.course_degree
-        );
-        if (course?.brochureUrl) {
-          window.open(course.brochureUrl, '_blank');
-          showToast("🎉 Thank you! Your brochure is downloading.");
-          return;
-        }
-      }
+      const course = COURSES.find(c => 
+        c.shortName === finalContext.course_name && 
+        c.universityCode === finalContext.university_code &&
+        c.degree === finalContext.course_degree
+      );
       
-      showToast("🎉 Thank you! A counsellor will call you within 24 hours.");
+      const brochureToOpen = course?.brochureUrl || '/brochures/brochure-3.pdf';
+      
+      window.open(brochureToOpen, '_blank');
+      showToast("🎉 Thank you! Your brochure is opening in a new tab.");
     }
   };
 
