@@ -190,7 +190,7 @@ export const COURSES: Course[] = [
     rating: 4.2,
     eligibility: 'B.Com or equivalent Bachelor\'s degree',
     summary: 'Deepen your commerce expertise with advanced knowledge in financial analysis, corporate governance, and research methodology — ideal for commerce graduates and finance professionals.',
-    image: 'https://marvelleducation.com/wp-content/uploads/mcom-muj.png',
+    image: '/images/mcom-muj.svg',
     emi: '4,500',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/mcom-certificate-muj.webp',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/Mcom.pdf.pdf'
