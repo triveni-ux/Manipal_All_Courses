@@ -104,9 +104,6 @@ export function BbaMujOverview() {
     });
   };
 
-  const row1Logos = bbaMujData.hiringPartners.slice(0, 15);
-  const row2Logos = bbaMujData.hiringPartners.slice(15);
-
   return (
     <div className="mt-12 space-y-12">
       {/* Specializations Offered */}
@@ -212,40 +209,6 @@ export function BbaMujOverview() {
         </div>
       </section>
 
-      {/* Hiring Partners */}
-      <section>
-        <h3 className="text-2xl font-bold text-[#1A1A1A] mb-6">Hiring Partners</h3>
-        <div className="bg-white border border-gray-200 rounded-xl py-8 overflow-hidden logo-strip-container">
-          <div className="flex overflow-hidden whitespace-nowrap w-full relative mb-8">
-            <div className="flex gap-8 w-max logo-row-1">
-              {[...row1Logos, ...row1Logos, ...row1Logos].map((logo, idx) => (
-                <div key={idx} className="w-24 h-12 md:w-32 md:h-16 flex items-center justify-center flex-shrink-0">
-                  <img src={logo} alt="Hiring Partner" className="max-w-full max-h-full object-contain" referrerPolicy="no-referrer" />
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="flex overflow-hidden whitespace-nowrap w-full relative">
-            <div className="flex gap-8 w-max logo-row-2">
-              {[...row2Logos, ...row2Logos, ...row2Logos].map((logo, idx) => (
-                <div key={idx} className="w-24 h-12 md:w-32 md:h-16 flex items-center justify-center flex-shrink-0">
-                  <img src={logo} alt="Hiring Partner" className="max-w-full max-h-full object-contain" referrerPolicy="no-referrer" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-6 bg-[#F5F5F5] p-6 rounded-xl border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div>
-            <h4 className="font-bold text-[#1A1A1A]">Aiming for top companies?</h4>
-            <p className="text-sm text-[#666666]">Join our program and get access to exclusive placement drives and career support.</p>
-          </div>
-          <button onClick={() => handleApplyClick('placement_support')} className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-2 rounded-lg font-semibold whitespace-nowrap transition-colors">
-            Apply Now
-          </button>
-        </div>
-      </section>
     </div>
   );
 }

@@ -40,7 +40,7 @@ export const COURSES: Course[] = [
     summary: 'India\'s most popular online MBA — 2-year UGC-entitled program with 18+ specializations, live interactive sessions, and industry mentorship. Ideal for working professionals aiming to accelerate their careers.',
     image: '/images/muj-mba.svg',
     emi: '7,292',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/bba-certificate-muj.png',
+    certificateImage: '/images/muj-certificate.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MUJ-MBA.pdf.pdf'
   },
   {
@@ -79,7 +79,7 @@ export const COURSES: Course[] = [
     summary: 'A future-ready 3-year undergraduate business degree offering a solid foundation in management, entrepreneurship, and leadership. Perfect for fresh graduates and young professionals.',
     image: '/images/bba-muj.svg',
     emi: '3,750',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/bba-certificate-muj.png',
+    certificateImage: '/images/bba-certificate-muj.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/BBA-MUJ.pdf.pdf'
   },
   {
