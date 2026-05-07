@@ -1,5 +1,5 @@
 export const IMAGES = {
-  smuLogo: "https://marvelleducation.com/wp-content/uploads/sikkim-manipal-university-logo.jpg",
+  smuLogo: "/images/smu-logo.svg",
   abd: "/images/abd-desktop-mba.svg",
   ugc: "/images/UGC.svg",
   aicte: "https://marvelleducation.com/wp-content/uploads/AICTE-3-1.jpg.webp",
