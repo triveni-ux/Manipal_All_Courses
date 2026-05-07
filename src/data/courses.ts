@@ -38,7 +38,7 @@ export const COURSES: Course[] = [
     badge: 'Most Popular',
     eligibility: 'Bachelor\'s degree with min. 50% aggregate',
     summary: 'India\'s most popular online MBA — 2-year UGC-entitled program with 18+ specializations, live interactive sessions, and industry mentorship. Ideal for working professionals aiming to accelerate their careers.',
-    image: 'https://marvelleducation.com/wp-content/uploads/mba-muj.webp',
+    image: '/images/muj-mba.svg',
     emi: '7,292',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/bba-certificate-muj.png',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MUJ-MBA.pdf.pdf'
@@ -58,7 +58,7 @@ export const COURSES: Course[] = [
     badge: 'Trending',
     eligibility: 'Bachelor\'s degree with min. 45% aggregate',
     summary: 'Affordable dual-specialization MBA from a NAAC A+ university. Get two specializations for the price of one — ideal for professionals seeking broader business expertise without breaking the bank.',
-    image: 'https://marvelleducation.com/wp-content/uploads/mba-smu.webp',
+    image: '/images/smu-mba.svg',
     emi: '4,583',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/ba-certificate-smu.png',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/SMU-MBA.pdf.pdf'
