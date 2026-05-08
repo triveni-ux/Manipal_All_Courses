@@ -62,7 +62,7 @@ export function CourseDetail() {
             <div className="text-left">
               {course.id === 'bca-muj' ? (
                 <>
-                  <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">Explore the Online BCA Program</h1>
+                  <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">Online BCA Program Information</h1>
                   <p className="text-lg md:text-xl text-white/90 mb-6 w-full max-w-2xl">
                     Learn about the online BCA program offered by Manipal University Jaipur, including curriculum, eligibility, fee structure, and online learning support.
                   </p>
