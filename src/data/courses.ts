@@ -98,7 +98,7 @@ export const COURSES: Course[] = [
     summary: 'A cutting-edge 2-year MCA that prepares you for the most in-demand tech roles. Study Python, Java, Cloud, AI, and more through live classes and hands-on labs.',
     image: '/images/mca-muj.svg',
     emi: '6,583',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/mca-certificate-muj.png',
+    certificateImage: '/images/mca-certificate-muj.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MCA-MUJ.pdf.pdf'
   },
   {
@@ -119,7 +119,7 @@ export const COURSES: Course[] = [
     imagePosition: 'top',
     imageFit: 'contain',
     emi: '4,083',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/mca-certificate-smu.png',
+    certificateImage: '/images/mca_certificate_smu_new.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MCA-SMU.pdf.pdf'
   },
   {

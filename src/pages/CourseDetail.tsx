@@ -125,7 +125,7 @@ export function CourseDetail() {
                   onClick={() => handleApplyClick(course.id === 'bca-muj' ? 'request_program_info' : 'detail_page_apply_now')}
                   className="bg-white text-[#1A1A1A] px-8 py-3.5 rounded-lg font-bold hover:bg-gray-100 transition-colors shadow-lg"
                 >
-                  {course.id === 'bca-muj' ? 'Request Program Information' : 'Apply Now'}
+                  {course.id === 'bca-muj' ? 'Get Details' : 'Get Details'}
                 </button>
                 <button 
                   onClick={() => handleApplyClick('detail_page_brochure')}
@@ -445,7 +445,7 @@ export function CourseDetail() {
                         onClick={() => handleApplyClick('certificate_section')}
                         className="bg-[#F26522] hover:bg-[#D4551A] text-white px-8 py-4 rounded-lg font-bold text-lg transition-transform hover:scale-105 shadow-[0_4px_14px_rgba(242,101,34,0.4)]"
                       >
-                        Request Program Information
+                        Get Details
                       </button>
                     </div>
                   </>
@@ -478,7 +478,7 @@ export function CourseDetail() {
                         onClick={() => handleApplyClick('certificate_section')}
                         className="bg-[#F26522] hover:bg-[#D4551A] text-white px-8 py-4 rounded-lg font-bold text-lg transition-transform hover:scale-105 shadow-[0_4px_14px_rgba(242,101,34,0.4)]"
                       >
-                        Claim Your Seat Today
+                        Get Details
                       </button>
                     </div>
                   </>

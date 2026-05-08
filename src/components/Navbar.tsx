@@ -76,7 +76,7 @@ export function Navbar() {
                 onClick={handleApplyClick}
                 className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-2 rounded-lg font-semibold transition-transform hover:scale-105"
               >
-                Apply Now
+                Get Details
               </button>
             </div>
           </div>
