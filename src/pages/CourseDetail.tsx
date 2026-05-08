@@ -452,27 +452,39 @@ export function CourseDetail() {
                 ) : (
                   <>
                     <h2 className="text-3xl md:text-4xl font-extrabold mb-6">
-                      Earn a Globally Recognized Degree
+                      Earn a UGC-Entitled Online Degree
                     </h2>
+                    <p className="text-gray-300 text-lg mb-4">
+                      Upon successful completion of the program, eligible students may receive an online degree awarded by the respective university, subject to university policies and academic requirements.
+                    </p>
                     <p className="text-gray-300 text-lg mb-8">
-                      Upon successful completion of the {course.shortName} program, you will be awarded a UGC-entitled degree from {course.university}. This degree holds the same value as an on-campus degree, empowering you to pursue higher education or premium job opportunities worldwide.
+                      The program follows the applicable university and regulatory framework for online learning.
                     </p>
                     <div className="bg-white/10 p-6 rounded-xl border border-white/20 mb-8">
+                      <h3 className="text-xl font-bold mb-4 text-white">Program Features</h3>
                       <ul className="space-y-3">
                         <li className="flex items-center gap-3">
                           <CheckCircle className="text-[#F26522]" size={20} />
-                          <span>WES (World Education Services) recognized</span>
+                          <span>UGC-Entitled Online Program</span>
                         </li>
                         <li className="flex items-center gap-3">
                           <CheckCircle className="text-[#F26522]" size={20} />
-                          <span>Accepted by top employers globally</span>
+                          <span>Online Learning Format</span>
                         </li>
                         <li className="flex items-center gap-3">
                           <CheckCircle className="text-[#F26522]" size={20} />
-                          <span>Eligible for government jobs and competitive exams</span>
+                          <span>Flexible Digital Learning Support</span>
+                        </li>
+                        <li className="flex items-center gap-3">
+                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <span>Designed for Students & Learners</span>
                         </li>
                       </ul>
                     </div>
+                    <h3 className="text-xl font-bold mb-4 text-white">Get Program Information</h3>
+                    <p className="text-gray-300 text-lg mb-8">
+                      Explore program details, eligibility criteria, fee structure, and learning format through our counselling support team.
+                    </p>
                     <div className="flex flex-col items-start mb-6">
                       <button 
                         onClick={() => handleApplyClick('certificate_section')}

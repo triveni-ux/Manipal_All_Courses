@@ -13,6 +13,11 @@ import { CourseDetail } from './pages/CourseDetail';
 import { University } from './pages/University';
 import { FAQs } from './pages/FAQs';
 import { Contact } from './pages/Contact';
+import { RefundPolicy } from './pages/RefundPolicy';
+import { Disclaimer } from './pages/Disclaimer';
+import { TermsConditions } from './pages/TermsConditions';
+import { PrivacyPolicy } from './pages/PrivacyPolicy';
+import { About } from './pages/About';
 import { captureUTMParams } from './utils/utm';
 
 export default function App() {
@@ -30,6 +35,11 @@ export default function App() {
             <Route path="university/:code" element={<University />} />
             <Route path="faqs" element={<FAQs />} />
             <Route path="contact" element={<Contact />} />
+            <Route path="refund-policy" element={<RefundPolicy />} />
+            <Route path="disclaimer" element={<Disclaimer />} />
+            <Route path="terms-conditions" element={<TermsConditions />} />
+            <Route path="privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="about" element={<About />} />
             <Route path=":category/:slug" element={<CourseDetail />} />
           </Route>
         </Routes>
