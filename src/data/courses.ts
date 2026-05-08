@@ -248,7 +248,7 @@ export const COURSES: Course[] = [
     summary: 'Dive deep into English literature, linguistics, and criticism. This MA equips you for careers in education, content writing, journalism, and research.',
     image: '/images/ma-english-smu.svg',
     emi: '3,125',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/ma-english-certificate-smu.png',
+    certificateImage: '/images/ma-english-certificate-smu.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MA-SMU.pdf.pdf'
   },
   {
@@ -266,7 +266,7 @@ export const COURSES: Course[] = [
     summary: 'An analytically rigorous MA in Economics covering micro/macro theory, econometrics, public finance, and development economics. Ideal for civil service aspirants and policy researchers.',
     image: '/images/ma-economics-muj.svg',
     emi: '3,333',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/MA-Economics-certificate-MUJ.png',
+    certificateImage: '/images/ma-economics-certificate-muj.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MA-in-Economics.pdf.pdf'
   },
   {
@@ -284,7 +284,7 @@ export const COURSES: Course[] = [
     summary: 'Explore social structures, culture, and human behavior through this in-depth MA in Sociology. Suited for careers in social work, research, public policy, and education.',
     image: '/images/ma-sociology-smu.svg',
     emi: '3,125',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/ma-sociology-certificate-smu.png',
+    certificateImage: '/images/ma-sociology-certificate-smu.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MA-SMU.pdf.pdf'
   },
   {
@@ -302,7 +302,7 @@ export const COURSES: Course[] = [
     summary: 'A rigorous MA covering political theory, international relations, governance, and public policy. Ideal for UPSC aspirants, political researchers, and NGO professionals.',
     image: '/images/ma-political-science-smu.svg',
     emi: '3,125',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/ma-political-science-certifiacte-smu.png',
+    certificateImage: '/images/ma-political-science-certificate-smu.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MA-SMU.pdf.pdf'
   },
   {
