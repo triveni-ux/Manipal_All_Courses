@@ -192,7 +192,7 @@ export const COURSES: Course[] = [
     summary: 'Deepen your commerce expertise with advanced knowledge in financial analysis, corporate governance, and research methodology — ideal for commerce graduates and finance professionals.',
     image: '/images/mcom-muj.svg',
     emi: '4,500',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/mcom-certificate-muj.webp',
+    certificateImage: '/images/mcom-certificate-muj.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/Mcom.pdf.pdf'
   },
   {
@@ -210,7 +210,7 @@ export const COURSES: Course[] = [
     summary: 'An affordable MCom with a strong curriculum in advanced accounting and commerce research. Ideal for those pursuing CA, CMA, or academic careers.',
     image: '/images/mcom-smu.svg',
     emi: '3,125',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/mcom-certificate-smu.png',
+    certificateImage: '/images/mcom-certificate-smu.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MCom-SMU.pdf.pdf'
   },
   {
