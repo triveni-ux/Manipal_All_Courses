@@ -229,7 +229,7 @@ export const COURSES: Course[] = [
     summary: 'A flexible and affordable 3-year BA program with multiple subject combinations. Perfect for learners passionate about humanities and social sciences.',
     image: '/images/ba-smu.svg',
     emi: '2,083',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/ba-certificate-smu.png',
+    certificateImage: '/images/ba-certificate-smu.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/BA-Brochure.pdf.pdf'
   },
   {
@@ -302,7 +302,7 @@ export const COURSES: Course[] = [
     summary: 'A rigorous MA covering political theory, international relations, governance, and public policy. Ideal for UPSC aspirants, political researchers, and NGO professionals.',
     image: '/images/ma-political-science-smu.svg',
     emi: '3,125',
-    certificateImage: '/images/ma-political-science-certificate-smu.svg',
+    certificateImage: '/images/ma-political-science-certificate-smu-new.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MA-SMU.pdf.pdf'
   },
   {
