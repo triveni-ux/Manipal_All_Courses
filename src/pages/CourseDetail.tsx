@@ -415,7 +415,7 @@ export function CourseDetail() {
                 {course.id === 'bca-muj' ? (
                   <>
                     <h2 className="text-3xl md:text-4xl font-extrabold mb-6">
-                      Explore the Online BCA Program
+                      Online BCA Program Information
                     </h2>
                     <p className="text-gray-300 text-lg mb-8">
                       Learn about the online BCA program offered by Manipal University Jaipur, including curriculum, eligibility, fee structure, and online learning support.
