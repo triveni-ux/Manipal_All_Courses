@@ -1,6 +1,6 @@
 import React from 'react';
 import { IMAGES } from '../data/images';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { useModal } from '../context/ModalContext';
 
 export function Contact() {
@@ -29,28 +29,56 @@ export function Contact() {
         </div>
       </section>
 
-      {/* Contact Content */}
+      {/* Get in Touch Section */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             
             {/* Contact Info */}
-            <div>
-              <h2 className="text-3xl font-bold text-[#1A1A1A] mb-6">Get in Touch</h2>
-              <p className="text-[#666666] mb-10 text-lg">
-                Have questions about our online programs? Our expert counsellors are here to help you choose the right path for your career.
-              </p>
+            <div className="space-y-8">
+              <div>
+                <h2 className="text-3xl font-bold text-[#1A1A1A] mb-6">Contact Marvell Education</h2>
+                <p className="text-[#666666] mb-6 text-lg">
+                  Marvell Education provides admission guidance and counselling support for select university programs.
+                  For counselling and admission-related inquiries, users may contact us through the contact information provided on this website.
+                </p>
 
-              <div className="space-y-8">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#F26522] shadow-sm flex-shrink-0">
-                    <Phone size={24} />
-                  </div>
+                <div className="space-y-6">
                   <div>
-                    <h3 className="font-bold text-[#1A1A1A] text-lg mb-1">Call Us</h3>
-                    <p className="text-[#666666] mb-2">Mon-Sat, 9 AM to 7 PM</p>
-                    <a href="tel:+919986893013" className="text-[#F26522] font-bold text-xl hover:underline">+91 99868 93013</a>
+                    <h3 className="font-bold text-[#1A1A1A] text-xl mb-3">Support Scope</h3>
+                    <p className="text-[#666666] mb-2">We may assist with:</p>
+                    <ul className="list-disc list-inside text-[#666666] space-y-1">
+                      <li>Program information</li>
+                      <li>Eligibility guidance</li>
+                      <li>Admission-related queries</li>
+                      <li>Fee structure guidance</li>
+                      <li>Application process support</li>
+                    </ul>
                   </div>
+
+                  <div>
+                    <h3 className="font-bold text-[#1A1A1A] text-xl mb-3">University-Specific Queries</h3>
+                    <p className="text-[#666666] mb-2">For matters related to:</p>
+                    <ul className="list-disc list-inside text-[#666666] space-y-1 mb-2">
+                      <li>Academic delivery</li>
+                      <li>Examinations</li>
+                      <li>Certifications</li>
+                      <li>Degree issuance</li>
+                      <li>Official university policies</li>
+                    </ul>
+                    <p className="text-[#666666]">students should contact the respective university directly through their official websites.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 pt-6 border-t border-gray-200">
+                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#F26522] shadow-sm flex-shrink-0">
+                  <Phone size={24} />
+                </div>
+                <div>
+                  <h3 className="font-bold text-[#1A1A1A] text-lg mb-1">Call Us</h3>
+                  <p className="text-[#666666] mb-2">Mon-Sat, 9 AM to 7 PM</p>
+                  <a href="tel:+919986893013" className="text-[#F26522] font-bold text-xl hover:underline">+91 99868 93013</a>
                 </div>
               </div>
             </div>
@@ -72,6 +100,15 @@ export function Contact() {
               </button>
             </div>
 
+          </div>
+
+          {/* Business Info Section */}
+          <div className="mt-16 bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+            <h3 className="text-2xl font-bold text-[#1A1A1A] mb-4">Business Information</h3>
+            <p className="text-[#666666] mb-2">Marvell Education</p>
+            <p className="text-[#666666] mb-2">A brand operated by Marvell Technologies</p>
+            <p className="text-[#666666] mb-4">Part of the Marvell Education Network</p>
+            <p className="text-[#666666] font-semibold pt-4 border-t border-gray-100">© 2026 Marvell Education. All Rights Reserved.</p>
           </div>
         </div>
       </section>

@@ -26,7 +26,11 @@ export function Footer() {
               <li><Link to="/courses" className="hover:text-[#F26522] transition-colors">All Programs</Link></li>
               <li><Link to="/faqs" className="hover:text-[#F26522] transition-colors">FAQs</Link></li>
               <li><Link to="/contact" className="hover:text-[#F26522] transition-colors">Contact</Link></li>
-              <li><Link to="/#about" className="hover:text-[#F26522] transition-colors">About</Link></li>
+              <li><Link to="/about" className="hover:text-[#F26522] transition-colors">About Us</Link></li>
+              <li><Link to="/privacy-policy" className="hover:text-[#F26522] transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/terms-conditions" className="hover:text-[#F26522] transition-colors">Terms & Conditions</Link></li>
+              <li><Link to="/disclaimer" className="hover:text-[#F26522] transition-colors">Disclaimer</Link></li>
+              <li><Link to="/refund-policy" className="hover:text-[#F26522] transition-colors">Refund Policy</Link></li>
             </ul>
           </div>
 
@@ -74,8 +78,6 @@ export function Footer() {
             <p>© 2026 Marvell Education, a brand operated by Marvell Technologies. All Rights Reserved.</p>
           </div>
           <div className="flex space-x-4 flex-shrink-0">
-            <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link to="/terms-conditions" className="hover:text-white transition-colors">Terms & Conditions</Link>
           </div>
         </div>
       </div>
