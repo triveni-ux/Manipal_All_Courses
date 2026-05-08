@@ -156,7 +156,7 @@ export const COURSES: Course[] = [
     summary: 'A comprehensive 3-year B.Com program covering accounting, taxation, financial management, and business law — designed for students seeking a strong commerce foundation.',
     image: '/images/bcom-muj.svg',
     emi: '2,750',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/bcom-certificate-muj.webp',
+    certificateImage: '/images/bcom-certificate-muj.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/Bcom-MUJ.pdf.pdf'
   },
   {
@@ -174,7 +174,7 @@ export const COURSES: Course[] = [
     summary: 'One of the most affordable B.Com programs in India from a NAAC A+ university. Covers all core commerce subjects with flexible online learning.',
     image: '/images/bcom-smu.svg',
     emi: '2,083',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/bcom-certificate-smu.png',
+    certificateImage: '/images/bcom-certificate-smu.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/Bcom-Smu.pdf.pdf'
   },
   {
