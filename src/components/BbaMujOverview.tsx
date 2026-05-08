@@ -2,7 +2,24 @@ import React from 'react';
 import { useModal } from '../context/ModalContext';
 import { ChevronDown } from 'lucide-react';
 
+import React from 'react';
+import { useModal } from '../context/ModalContext';
+import { ChevronDown, Award, CheckCircle, Video, Briefcase, Star, Clock } from 'lucide-react';
+
 const bbaMujData = {
+  about: {
+    description: "A 3-year undergraduate business program designed to provide foundational learning in management, business concepts, entrepreneurship, and organizational studies.",
+    subDescription: "This 36-month UGC-entitled online program is designed for students and learners seeking flexible online learning options.",
+    details: "The program may include live online sessions, recorded learning resources, case-based learning activities, and digital academic support through the university learning platform."
+  },
+  highlights: [
+    "UGC-Entitled Program",
+    "NAAC A+ Accredited University",
+    "Live Online Sessions",
+    "Flexible Learning Format",
+    "Digital Learning Resources",
+    "Multiple Specialization Options"
+  ],
   syllabus: [
     {
       semester: 1,
@@ -47,7 +64,7 @@ const bbaMujData = {
       }
     }
   ],
-  electives: ["Human Resource Management", "Marketing", "Finance & Accounting", "Entrepreneurship Management & Family Business", "Data Analytics", "Retail and E-Commerce", "Digital Marketing"],
+  electives: ["Human Resource Management", "Marketing", "Finance & Accounting", "Entrepreneurship Management & Family Business", "Data Analytics", "Retail & E-Commerce", "Digital Marketing"],
   careerOptions: {
     jobProfiles: ["Business Analytics", "Sales", "Search Engine Optimization", "Technical Product Management", "Research & Development Operations", "Brand Management", "E-commerce Management", "Business Administration", "Human Resource Management", "Marketing Management", "Wealth Management", "Entrepreneur"],
     industries: ["Retail & E-commerce", "Business Consulting", "Human Resources", "Real Estate", "Hospitality and Tourism", "Marketing & Advertising", "Supply Chain & Logistics", "Banking & Financial Services"]
@@ -56,38 +73,7 @@ const bbaMujData = {
     full: "INR 1,39,500",
     semester: "INR 23,250",
     emi: "INR 3,875 /Month"
-  },
-  hiringPartners: [
-    "https://marvelleducation.com/wp-content/uploads/Accenture.png",
-    "https://marvelleducation.com/wp-content/uploads/AllStates.png",
-    "https://marvelleducation.com/wp-content/uploads/Bajaj-Alliance.png",
-    "https://marvelleducation.com/wp-content/uploads/Cardekho.png",
-    "https://marvelleducation.com/wp-content/uploads/Colive.png",
-    "https://marvelleducation.com/wp-content/uploads/DIAGEO.png",
-    "https://marvelleducation.com/wp-content/uploads/EY.png",
-    "https://marvelleducation.com/wp-content/uploads/Fincar.png",
-    "https://marvelleducation.com/wp-content/uploads/Goldman-Sachs.png",
-    "https://marvelleducation.com/wp-content/uploads/GRG-Health.png",
-    "https://marvelleducation.com/wp-content/uploads/HDFC-ERGO.png",
-    "https://marvelleducation.com/wp-content/uploads/Hexa-Health.png",
-    "https://marvelleducation.com/wp-content/uploads/HP.png",
-    "https://marvelleducation.com/wp-content/uploads/Infinity-Learn.png",
-    "https://marvelleducation.com/wp-content/uploads/Jogo.png",
-    "https://marvelleducation.com/wp-content/uploads/Lencekart.png",
-    "https://marvelleducation.com/wp-content/uploads/LTIMintree.png",
-    "https://marvelleducation.com/wp-content/uploads/Manipal-Hospitals.png",
-    "https://marvelleducation.com/wp-content/uploads/Meddi-Assist.png",
-    "https://marvelleducation.com/wp-content/uploads/Nobrocker.png",
-    "https://marvelleducation.com/wp-content/uploads/PlanetSpark.png",
-    "https://marvelleducation.com/wp-content/uploads/pregrad.png",
-    "https://marvelleducation.com/wp-content/uploads/Quess.png",
-    "https://marvelleducation.com/wp-content/uploads/rippeling.png",
-    "https://marvelleducation.com/wp-content/uploads/russeltobin.png",
-    "https://marvelleducation.com/wp-content/uploads/SBI-Securities.png",
-    "https://marvelleducation.com/wp-content/uploads/SportDunia.png",
-    "https://marvelleducation.com/wp-content/uploads/Sutherland.png",
-    "https://marvelleducation.com/wp-content/uploads/Team-Lease.png"
-  ]
+  }
 };
 
 export function BbaMujOverview() {
@@ -105,7 +91,30 @@ export function BbaMujOverview() {
   };
 
   return (
-    <div className="mt-12 space-y-12">
+    <div className="space-y-12">
+      {/* About the Program */}
+      <section>
+        <h2 className="text-2xl font-bold text-[#1A1A1A] mb-6">About the Program</h2>
+        <div className="prose max-w-none text-[#666666]">
+          <p className="mb-4">{bbaMujData.about.description}</p>
+          <p className="mb-4">{bbaMujData.about.subDescription}</p>
+          <p>{bbaMujData.about.details}</p>
+        </div>
+      </section>
+
+      {/* Key Highlights */}
+      <section>
+        <h3 className="text-xl font-bold text-[#1A1A1A] mb-6">Key Highlights</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {bbaMujData.highlights.map((highlight, idx) => (
+            <div key={idx} className="flex items-center gap-3 bg-[#F5F5F5] p-4 rounded-lg">
+              <CheckCircle className="text-[#F26522]" size={20} />
+              <span className="font-semibold text-[#1A1A1A]">{highlight}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Specializations Offered */}
       <section>
         <h3 className="text-2xl font-bold text-[#1A1A1A] mb-6">Specializations Offered</h3>
@@ -125,21 +134,20 @@ export function BbaMujOverview() {
 
         <div className="mt-6 bg-[#F5F5F5] p-6 rounded-xl border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
-            <h4 className="font-bold text-[#1A1A1A]">Not sure which specialization to choose?</h4>
-            <p className="text-sm text-[#666666]">Speak to our academic counselors to find the best fit for your career goals.</p>
+            <h4 className="font-bold text-[#1A1A1A]">Need help choosing a specialization?</h4>
+            <p className="text-sm text-[#666666]">Get admission guidance and program-related information from our counselling support team.</p>
           </div>
           <button onClick={() => handleApplyClick('specialization_counseling')} className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-2 rounded-lg font-semibold whitespace-nowrap transition-colors">
-            Get Expert Counseling
+            Get Free Counselling
           </button>
         </div>
       </section>
 
       {/* Potential Career Options */}
       <section>
-        <h3 className="text-2xl font-bold text-[#1A1A1A] mb-6">Potential Career Options</h3>
+        <h3 className="text-2xl font-bold text-[#1A1A1A] mb-6">Potential Learning Areas</h3>
         <div className="flex flex-col gap-8">
           <div>
-            <h4 className="text-lg font-bold text-[#333333] mb-4">Job Profiles</h4>
             <div className="flex flex-wrap gap-2">
               {bbaMujData.careerOptions.jobProfiles.map((job, idx) => (
                 <span key={idx} className="bg-[#F5F5F5] text-[#666666] px-3 py-1.5 rounded-full text-sm font-medium border border-gray-200">
@@ -149,7 +157,7 @@ export function BbaMujOverview() {
             </div>
           </div>
           <div>
-            <h4 className="text-lg font-bold text-[#333333] mb-4">Industries</h4>
+            <h4 className="text-lg font-bold text-[#333333] mb-4">Relevant Industry Areas</h4>
             <div className="flex flex-wrap gap-2">
               {bbaMujData.careerOptions.industries.map((ind, idx) => (
                 <span key={idx} className="bg-white text-[#666666] px-3 py-1.5 rounded-full text-sm font-medium border border-gray-200 shadow-sm">
@@ -212,6 +220,7 @@ export function BbaMujOverview() {
     </div>
   );
 }
+
 
 export function BbaMujCurriculum() {
   const { openModal } = useModal();

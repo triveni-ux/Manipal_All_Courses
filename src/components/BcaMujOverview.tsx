@@ -1,9 +1,33 @@
 import React from 'react';
 import { useModal } from '../context/ModalContext';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, CheckCircle } from 'lucide-react';
 
 const bcaMujData = {
+  about: {
+    description: "This online BCA program covers foundational topics in computer applications, programming, databases, networking, and web technologies.",
+    subDescription: "The curriculum is structured for online learning and may include academic resources, recorded lectures, and digital learning support, depending on university guidelines.",
+    details: "Students can review specialization options, eligibility criteria, fee structure, and course details before applying through the respective university processes."
+  },
+  highlights: [
+    "UGC Entitled Program",
+    "NAAC Accredited University",
+    "Online Learning Format",
+    "Recorded Learning Resources",
+    "Semester-Based Structure",
+    "Specialization Options"
+  ],
+  topics: [
+    "Programming Fundamentals",
+    "Database Concepts",
+    "Web Technologies",
+    "Networking Basics",
+    "Software Concepts",
+    "Cybersecurity Basics",
+    "Data Handling",
+    "Application Development Concepts"
+  ],
   syllabus: [
+    /* ... keeping syllabus as is ... */
     {
       semester: 1,
       subjects: ["Fundamentals of Mathematics", "Technical Communication", "C Programming", "Fundamentals of Computers & Digital Systems", "Introduction to Web Programming", "Environmental Science", "C Programming Lab", "Web Programming Lab"]
@@ -22,28 +46,14 @@ const bcaMujData = {
     },
     {
       semester: 5,
-      core: ["Mobile Application Development", "Machine Learning", "Cloud Computing & Applications", "Machine Learning Lab", "Aptitude and Technical Development"],
-      specializations: {
-        "Cloud Computing": ["Distributed Systems"],
-        "Data Science & Analytics": ["Big Data Analytics"],
-        "Cyber Security": ["Ethical Hacking"]
-      }
+      subjects: ["Mobile Application Development", "Machine Learning", "Cloud Computing & Applications", "Machine Learning Lab", "Aptitude and Technical Development"]
     },
     {
       semester: 6,
-      core: ["Wireless Communication", "Unix and Shell Programming", "Big Data", "Unix and Shell Programming Lab", "Project"],
-      specializations: {
-        "Cloud Computing": ["Cloud Storage & Data Management"],
-        "Data Science & Analytics": ["Data Visualization with Python"],
-        "Cyber Security": ["Information Systems Security"]
-      }
+      subjects: ["Wireless Communication", "Unix and Shell Programming", "Big Data", "Unix and Shell Programming Lab", "Project"]
     }
   ],
   electives: ["Cloud Computing", "Data Science & Analytics", "Cyber Security"],
-  careerOptions: {
-    jobProfiles: ["Web Development", "Software Development", "System Administration", "Mobile App Development", "Gaming", "Network Administration", "Quality Assurance", "Technical Writing", "Technical Support", "System Analysis"],
-    industries: ["E-commerce", "Human Resources", "Telecommunications", "Pharmaceuticals", "Tourism", "Database Management", "Education and Training", "Information Technology"]
-  },
   courseFee: {
     full: "INR 1,39,500",
     semester: "INR 23,250",
@@ -66,112 +76,95 @@ export function BcaMujOverview() {
   };
 
   return (
-    <div className="mt-12 space-y-12">
+    <div className="space-y-12">
+      {/* About the Program */}
+      <section>
+        <h2 className="text-2xl font-bold text-[#1A1A1A] mb-6">About the Program</h2>
+        <div className="prose max-w-none text-[#666666]">
+          <p className="mb-4">{bcaMujData.about.description}</p>
+          <p className="mb-4">{bcaMujData.about.subDescription}</p>
+          <p>{bcaMujData.about.details}</p>
+        </div>
+      </section>
+
+      {/* Key Highlights */}
+      <section>
+        <h3 className="text-xl font-bold text-[#1A1A1A] mb-6">Key Highlights</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {bcaMujData.highlights.map((highlight, idx) => (
+            <div key={idx} className="flex items-center gap-3 bg-[#F5F5F5] p-4 rounded-lg">
+              <CheckCircle className="text-[#F26522]" size={20} />
+              <span className="font-semibold text-[#1A1A1A]">{highlight}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Specializations Offered */}
       <section>
         <h3 className="text-2xl font-bold text-[#1A1A1A] mb-6">Specializations Offered</h3>
         <div className="flex flex-wrap gap-3">
           {bcaMujData.electives.map((elective, idx) => (
             <div key={idx} className="bg-white border border-gray-200 shadow-sm rounded-lg px-4 py-3 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#F5F5F5] flex items-center justify-center text-[#F26522]">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
-                  <path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/>
-                </svg>
-              </div>
               <span className="font-medium text-[#333333]">{elective}</span>
             </div>
           ))}
         </div>
 
         <div className="mt-6 bg-[#F5F5F5] p-6 rounded-xl border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div>
-            <h4 className="font-bold text-[#1A1A1A]">Not sure which specialization to choose?</h4>
-            <p className="text-sm text-[#666666]">Speak to our academic counselors to find the best fit for your career goals.</p>
-          </div>
+          <h4 className="font-bold text-[#1A1A1A]">Not sure which specialization to choose?</h4>
           <button onClick={() => handleApplyClick('specialization_counseling')} className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-2 rounded-lg font-semibold whitespace-nowrap transition-colors">
-            Get Expert Counseling
+            Get Expert Counselling
           </button>
         </div>
       </section>
 
-      {/* Potential Career Options */}
+      {/* Topics & Learning Areas */}
       <section>
-        <h3 className="text-2xl font-bold text-[#1A1A1A] mb-6">Potential Career Options</h3>
-        <div className="flex flex-col gap-8">
-          <div>
-            <h4 className="text-lg font-bold text-[#333333] mb-4">Job Profiles</h4>
-            <div className="flex flex-wrap gap-2">
-              {bcaMujData.careerOptions.jobProfiles.map((job, idx) => (
-                <span key={idx} className="bg-[#F5F5F5] text-[#666666] px-3 py-1.5 rounded-full text-sm font-medium border border-gray-200">
-                  {job}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h4 className="text-lg font-bold text-[#333333] mb-4">Industries</h4>
-            <div className="flex flex-wrap gap-2">
-              {bcaMujData.careerOptions.industries.map((ind, idx) => (
-                <span key={idx} className="bg-white text-[#666666] px-3 py-1.5 rounded-full text-sm font-medium border border-gray-200 shadow-sm">
-                  {ind}
-                </span>
-              ))}
-            </div>
-          </div>
+        <h3 className="text-2xl font-bold text-[#1A1A1A] mb-6">Topics & Learning Areas</h3>
+        <div className="flex flex-wrap gap-2">
+          {bcaMujData.topics.map((topic, idx) => (
+            <span key={idx} className="bg-[#F5F5F5] text-[#666666] px-3 py-1.5 rounded-full text-sm font-medium border border-gray-200">
+              {topic}
+            </span>
+          ))}
         </div>
       </section>
 
       {/* Course Fee */}
       <section>
         <h3 className="text-2xl font-bold text-[#1A1A1A] mb-6">Course Fee</h3>
-        <div className="bg-gradient-to-r from-[#E6E6FA] to-[#D8BFD8] rounded-2xl p-8 relative overflow-hidden">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
-            <div className="bg-white/40 backdrop-blur-sm p-6 rounded-xl">
-              <p className="text-sm text-[#333333] font-medium mb-1">Full course fee (Six semesters)</p>
-              <p className="text-3xl font-bold text-[#1A1A1A]">{bcaMujData.courseFee.full}</p>
-              <p className="text-xs text-[#666666] mt-1">Inclusive of all taxes</p>
-            </div>
-            <div className="bg-white p-6 rounded-xl shadow-sm">
-              <p className="text-sm text-[#333333] font-medium mb-1">Each semester fee</p>
-              <p className="text-2xl font-bold text-[#1A1A1A]">{bcaMujData.courseFee.semester}</p>
-              <p className="text-xs text-[#666666] mt-1">Inclusive of all taxes</p>
-            </div>
-            <div className="bg-white p-6 rounded-xl shadow-sm">
-              <p className="text-sm text-[#333333] font-medium mb-1">EMI starting at</p>
-              <p className="text-2xl font-bold text-[#1A1A1A]">{bcaMujData.courseFee.emi}</p>
-              <p className="text-xs text-[#666666] mt-1">Terms & conditions apply</p>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-[#F9F9F9] p-6 rounded-xl border border-gray-200">
+            <p className="text-sm text-[#333333] font-medium">Full course fee</p>
+            <p className="text-2xl font-bold text-[#1A1A1A]">{bcaMujData.courseFee.full}</p>
+          </div>
+          <div className="bg-[#F9F9F9] p-6 rounded-xl border border-gray-200">
+            <p className="text-sm text-[#333333] font-medium">Semester fee</p>
+            <p className="text-2xl font-bold text-[#1A1A1A]">{bcaMujData.courseFee.semester}</p>
+          </div>
+          <div className="bg-[#F9F9F9] p-6 rounded-xl border border-gray-200">
+            <p className="text-sm text-[#333333] font-medium">EMI starting at</p>
+            <p className="text-2xl font-bold text-[#1A1A1A]">{bcaMujData.courseFee.emi}</p>
           </div>
         </div>
-        
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-[#F5F5F5] p-6 rounded-xl flex items-start gap-4">
-            <div className="w-12 h-12 bg-[#FFB6C1] rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">
-              %
-            </div>
-            <div>
-              <h4 className="font-bold text-[#1A1A1A] mb-1">No-cost EMI</h4>
-              <p className="text-sm text-[#666666]">Hassle-free learning with no-cost EMIs, low interest rates, and flexible part-payment options.</p>
-            </div>
-          </div>
-          <div className="bg-[#F5F5F5] p-6 rounded-xl flex items-start gap-4">
-            <div className="w-12 h-12 bg-[#FFB6C1] rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">
-              🎓
-            </div>
-            <div>
-              <h4 className="font-bold text-[#1A1A1A] mb-1">Manipal scholarship scheme</h4>
-              <p className="text-sm text-[#666666] mb-2">Exclusive scholarships of up to 20% for various categories.</p>
-              <button onClick={() => handleApplyClick('check_eligibility')} className="text-[#F26522] font-bold text-sm hover:underline flex items-center gap-1">
-                Check your eligibility <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </div>
+        <div className="mt-4 text-sm text-[#666666]">
+          EMI options available* <br />
+          *Subject to eligibility and financing partner terms.
+        </div>
+
+        <div className="mt-8 bg-[#F5F5F5] p-6 rounded-xl">
+          <h4 className="font-bold text-[#1A1A1A] mb-2">Scholarships & Fee Information</h4>
+          <p className="text-sm text-[#666666]">
+            Eligible learners may review available scholarship or fee concession information 
+            as per university policies and applicable criteria.
+          </p>
         </div>
       </section>
     </div>
   );
 }
+
 
 export function BcaMujCurriculum() {
   const { openModal } = useModal();

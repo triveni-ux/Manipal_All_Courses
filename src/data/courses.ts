@@ -138,7 +138,7 @@ export const COURSES: Course[] = [
     summary: 'Build a strong foundation in computer science with this 3-year UG program. Covers programming, web development, databases, networking, and emerging technologies.',
     image: '/images/bca-muj.svg',
     emi: '3,875',
-    certificateImage: 'https://marvelleducation.com/wp-content/uploads/BCA-scaled-1.png',
+    certificateImage: '/images/mca-certificate-muj.svg',
     brochureUrl: 'https://marvelleducation.com/wp-content/uploads/BCA-brochure-1.pdf.pdf'
   },
   {

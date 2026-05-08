@@ -60,10 +60,27 @@ export function CourseDetail() {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="text-left">
-              <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">{course.degree}</h1>
-              <p className="text-xl text-white/90 mb-6 font-medium flex items-center justify-start gap-2">
-                {course.university} <span className="bg-white text-[#1A1A1A] text-xs font-bold px-2 py-1 rounded">NAAC A+</span>
-              </p>
+              {course.id === 'bca-muj' ? (
+                <>
+                  <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">Explore the Online BCA Program</h1>
+                  <p className="text-lg md:text-xl text-white/90 mb-6 w-full max-w-2xl">
+                    Learn about the online BCA program offered by Manipal University Jaipur, including curriculum, eligibility, fee structure, and online learning support.
+                  </p>
+                  <ul className="text-white/90 mb-8 space-y-2">
+                    <li className="flex items-center gap-2">• UGC-entitled program</li>
+                    <li className="flex items-center gap-2">• Online learning format</li>
+                    <li className="flex items-center gap-2">• Specialization options available</li>
+                    <li className="flex items-center gap-2">• Academic support resources</li>
+                  </ul>
+                </>
+              ) : (
+                <>
+                  <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">{course.degree}</h1>
+                  <p className="text-xl text-white/90 mb-6 font-medium flex items-center justify-start gap-2">
+                    {course.university} <span className="bg-white text-[#1A1A1A] text-xs font-bold px-2 py-1 rounded">NAAC A+</span>
+                  </p>
+                </>
+              )}
               
               <div className="flex flex-wrap justify-start gap-3 mb-6">
                 <span className="bg-white/20 text-white px-4 py-2 rounded-full font-semibold flex items-center gap-2">
@@ -83,7 +100,13 @@ export function CourseDetail() {
                 </span>
               </div>
 
-              {course.id === 'bca-muj' && course.emi && (
+              {course.id === 'bca-muj' && (
+                <p className="text-sm text-white/80 bg-white/10 p-4 rounded-lg mb-6 w-full max-w-2xl">
+                  Marvell Education provides counselling and admission guidance support for select university programs. We are not the official university website.
+                </p>
+              )}
+
+              {course.id !== 'bca-muj' && course.emi && (
                 <div className="mb-10 inline-block bg-gradient-to-r from-[#F26522] to-[#D4551A] text-white px-6 py-3 rounded-xl shadow-lg border border-white/20">
                   <div className="flex items-center gap-3">
                     <div className="bg-white/20 p-2 rounded-lg">
@@ -97,14 +120,12 @@ export function CourseDetail() {
                 </div>
               )}
               
-              {course.id !== 'bca-muj' && <div className="mb-10"></div>}
-
               <div className="flex flex-col sm:flex-row justify-start gap-4">
                 <button 
-                  onClick={() => handleApplyClick('detail_page_apply_now')}
+                  onClick={() => handleApplyClick(course.id === 'bca-muj' ? 'request_program_info' : 'detail_page_apply_now')}
                   className="bg-white text-[#1A1A1A] px-8 py-3.5 rounded-lg font-bold hover:bg-gray-100 transition-colors shadow-lg"
                 >
-                  Apply Now
+                  {course.id === 'bca-muj' ? 'Request Program Information' : 'Apply Now'}
                 </button>
                 <button 
                   onClick={() => handleApplyClick('detail_page_brochure')}
@@ -163,43 +184,49 @@ export function CourseDetail() {
               {/* Overview Tab */}
               {activeTab === 'Overview' && (
                 <div>
-                  <h2 className="text-2xl font-bold text-[#1A1A1A] mb-6">About the Program</h2>
-                  <div className="prose max-w-none text-[#666666] mb-10">
-                    <p className="mb-4">{course.summary}</p>
-                    <p className="mb-4">
-                      This {course.duration} UGC-entitled program is specifically designed for ambitious individuals who want to fast-track their careers without stepping away from work.
-                    </p>
-                    {specializations.length > 0 && (
-                      <p className="mb-4">
-                        With {specializations.length} specializations, students can tailor their degree to align with their career goals.
-                      </p>
-                    )}
-                    <p>
-                      The program features live, interactive classes with experienced faculty, recorded sessions for flexibility, peer-group learning, case studies, and industry projects.
-                    </p>
-                  </div>
-
-                  <h3 className="text-xl font-bold text-[#1A1A1A] mb-6">Key Highlights</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {[
-                      { icon: <Award className="text-[#F26522]" />, text: "UGC Entitled" },
-                      { icon: <CheckCircle className="text-[#F26522]" />, text: "NAAC A+ University" },
-                      { icon: <Video className="text-[#F26522]" />, text: "Live Classes" },
-                      { icon: <Briefcase className="text-[#F26522]" />, text: "Industry Mentors" },
-                      { icon: <Clock className="text-[#F26522]" />, text: "Flexible Learning" },
-                      { icon: <Star className="text-[#F26522]" />, text: "Placement Support" }
-                    ].map((highlight, idx) => (
-                      <div key={idx} className="flex items-center gap-3 bg-[#F5F5F5] p-4 rounded-lg">
-                        {highlight.icon}
-                        <span className="font-semibold text-[#1A1A1A]">{highlight.text}</span>
+                  {course.id === 'bba-muj' ? (
+                    <BbaMujOverview />
+                  ) : (
+                    <>
+                      <h2 className="text-2xl font-bold text-[#1A1A1A] mb-6">About the Program</h2>
+                      <div className="prose max-w-none text-[#666666] mb-10">
+                        <p className="mb-4">{course.summary}</p>
+                        <p className="mb-4">
+                          This {course.duration} UGC-entitled program is specifically designed for ambitious individuals who want to fast-track their careers without stepping away from work.
+                        </p>
+                        {specializations.length > 0 && (
+                          <p className="mb-4">
+                            With {specializations.length} specializations, students can tailor their degree to align with their career goals.
+                          </p>
+                        )}
+                        <p>
+                          The program features live, interactive classes with experienced faculty, recorded sessions for flexibility, peer-group learning, case studies, and industry projects.
+                        </p>
                       </div>
-                    ))}
-                  </div>
 
-                  {course.id === 'bba-muj' && <BbaMujOverview />}
-                  {course.id === 'bca-muj' && <BcaMujOverview />}
+                      <h3 className="text-xl font-bold text-[#1A1A1A] mb-6">Key Highlights</h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {[
+                          { icon: <Award className="text-[#F26522]" />, text: "UGC Entitled" },
+                          { icon: <CheckCircle className="text-[#F26522]" />, text: "NAAC A+ University" },
+                          { icon: <Video className="text-[#F26522]" />, text: "Live Classes" },
+                          { icon: <Briefcase className="text-[#F26522]" />, text: "Industry Mentors" },
+                          { icon: <Clock className="text-[#F26522]" />, text: "Flexible Learning" },
+                          { icon: <Star className="text-[#F26522]" />, text: "Placement Support" }
+                        ].map((highlight, idx) => (
+                          <div key={idx} className="flex items-center gap-3 bg-[#F5F5F5] p-4 rounded-lg">
+                            {highlight.icon}
+                            <span className="font-semibold text-[#1A1A1A]">{highlight.text}</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {course.id === 'bca-muj' && <BcaMujOverview />}
+                    </>
+                  )}
                 </div>
               )}
+
 
               {/* Curriculum Tab */}
               {activeTab === 'Curriculum' && (
@@ -385,40 +412,77 @@ export function CourseDetail() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <h2 className="text-3xl md:text-4xl font-extrabold mb-6">
-                  Earn a Globally Recognized Degree
-                </h2>
-                <p className="text-gray-300 text-lg mb-8">
-                  Upon successful completion of the {course.shortName} program, you will be awarded a UGC-entitled degree from {course.university}. This degree holds the same value as an on-campus degree, empowering you to pursue higher education or premium job opportunities worldwide.
-                </p>
-                <div className="bg-white/10 p-6 rounded-xl border border-white/20 mb-8">
-                  <ul className="space-y-3">
-                    <li className="flex items-center gap-3">
-                      <CheckCircle className="text-[#F26522]" size={20} />
-                      <span>WES (World Education Services) recognized</span>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <CheckCircle className="text-[#F26522]" size={20} />
-                      <span>Accepted by top employers globally</span>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <CheckCircle className="text-[#F26522]" size={20} />
-                      <span>Eligible for government jobs and competitive exams</span>
-                    </li>
-                  </ul>
-                </div>
-                <div className="flex flex-col items-start">
-                  <button 
-                    onClick={() => handleApplyClick('certificate_section')}
-                    className="bg-[#F26522] hover:bg-[#D4551A] text-white px-8 py-4 rounded-lg font-bold text-lg transition-transform hover:scale-105 shadow-[0_4px_14px_rgba(242,101,34,0.4)]"
-                  >
-                    Claim Your Seat Today
-                  </button>
-                  <p className="text-sm text-gray-400 mt-3 flex items-center gap-1.5">
-                    <Star size={14} className="text-yellow-400 fill-yellow-400" />
-                    Join 95,000+ successful alumni. Limited seats available for the upcoming batch.
-                  </p>
-                </div>
+                {course.id === 'bca-muj' ? (
+                  <>
+                    <h2 className="text-3xl md:text-4xl font-extrabold mb-6">
+                      Explore the Online BCA Program
+                    </h2>
+                    <p className="text-gray-300 text-lg mb-8">
+                      Learn about the online BCA program offered by Manipal University Jaipur, including curriculum, eligibility, fee structure, and online learning support.
+                    </p>
+                    <div className="bg-white/10 p-6 rounded-xl border border-white/20 mb-8">
+                      <ul className="space-y-3">
+                        <li className="flex items-center gap-3">
+                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <span>UGC-entitled program</span>
+                        </li>
+                        <li className="flex items-center gap-3">
+                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <span>Online learning format</span>
+                        </li>
+                        <li className="flex items-center gap-3">
+                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <span>Specialization options available</span>
+                        </li>
+                        <li className="flex items-center gap-3">
+                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <span>Academic support resources</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div className="flex flex-col items-start mb-6">
+                      <button 
+                        onClick={() => handleApplyClick('certificate_section')}
+                        className="bg-[#F26522] hover:bg-[#D4551A] text-white px-8 py-4 rounded-lg font-bold text-lg transition-transform hover:scale-105 shadow-[0_4px_14px_rgba(242,101,34,0.4)]"
+                      >
+                        Request Program Information
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <h2 className="text-3xl md:text-4xl font-extrabold mb-6">
+                      Earn a Globally Recognized Degree
+                    </h2>
+                    <p className="text-gray-300 text-lg mb-8">
+                      Upon successful completion of the {course.shortName} program, you will be awarded a UGC-entitled degree from {course.university}. This degree holds the same value as an on-campus degree, empowering you to pursue higher education or premium job opportunities worldwide.
+                    </p>
+                    <div className="bg-white/10 p-6 rounded-xl border border-white/20 mb-8">
+                      <ul className="space-y-3">
+                        <li className="flex items-center gap-3">
+                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <span>WES (World Education Services) recognized</span>
+                        </li>
+                        <li className="flex items-center gap-3">
+                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <span>Accepted by top employers globally</span>
+                        </li>
+                        <li className="flex items-center gap-3">
+                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <span>Eligible for government jobs and competitive exams</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div className="flex flex-col items-start mb-6">
+                      <button 
+                        onClick={() => handleApplyClick('certificate_section')}
+                        className="bg-[#F26522] hover:bg-[#D4551A] text-white px-8 py-4 rounded-lg font-bold text-lg transition-transform hover:scale-105 shadow-[0_4px_14px_rgba(242,101,34,0.4)]"
+                      >
+                        Claim Your Seat Today
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-tr from-[#F26522]/20 to-transparent rounded-xl transform rotate-3 scale-105"></div>
