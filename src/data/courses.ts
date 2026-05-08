@@ -61,7 +61,7 @@ export const COURSES: Course[] = [
     image: '/images/smu-mba.svg',
     emi: '4,583',
     certificateImage: '/images/smu-certificate.svg',
-    brochureUrl: 'https://marvelleducation.com/wp-content/uploads/SMU-MBA.pdf.pdf'
+    brochureUrl: '/brochures/smu-mba.pdf'
   },
   {
     id: 'bba-muj',
