@@ -192,7 +192,7 @@ export function BcaMujCurriculum() {
                 <ChevronDown className="transition-transform group-open:rotate-180 text-[#F26522]" size={20} />
               </summary>
               <div className="p-4 pt-0 border-t border-gray-200 mt-2">
-                {sem.subjects ? (
+                {'subjects' in sem ? (
                   <ul className="list-disc list-inside text-[#666666] space-y-2 mt-4 ml-2">
                     {sem.subjects.map((sub, i) => <li key={i}>{sub}</li>)}
                   </ul>
@@ -201,18 +201,18 @@ export function BcaMujCurriculum() {
                     <div className="mb-6">
                       <h5 className="font-bold text-[#333333] mb-2">Core Subjects</h5>
                       <ul className="list-disc list-inside text-[#666666] space-y-1">
-                        {sem.core?.map((sub, i) => <li key={i}>{sub}</li>)}
+                        {(sem as any).core?.map((sub: string, i: number) => <li key={i}>{sub}</li>)}
                       </ul>
                     </div>
                     <div>
                       <h5 className="font-bold text-[#333333] mb-2">Specialization Subjects</h5>
                       <p className="text-sm text-[#666666] mb-4 italic">Choose one specialization (Subjects shown below)</p>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {Object.entries(sem.specializations || {}).map(([spec, subjects], i) => (
+                        {Object.entries((sem as any).specializations || {}).map(([spec, subjects], i) => (
                           <div key={i} className="bg-white p-4 rounded-lg border border-gray-100 shadow-sm">
                             <h6 className="font-semibold text-[#1A1A1A] text-sm mb-2">{spec}</h6>
                             <ul className="list-disc list-inside text-[#666666] text-sm space-y-1">
-                              {subjects.map((sub, j) => <li key={j}>{sub}</li>)}
+                              {(subjects as string[]).map((sub, j) => <li key={j}>{sub}</li>)}
                             </ul>
                           </div>
                         ))}

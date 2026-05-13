@@ -29,10 +29,14 @@ export function Navbar() {
   const whatsappUrl = getWhatsAppURL(location.pathname);
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${isScrolled ? 'bg-white shadow-md py-3' : 'bg-white py-4'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center">
-          {/* Logo */}
+    <div className="fixed top-0 left-0 right-0 z-50">
+      <div className="bg-[#1A1A1A] text-gray-300 text-[10px] sm:text-xs py-1.5 px-4 text-center">
+        Independent Education Counseling & Admission Guidance Platform. Operated by Marvell Technologies. Not an official university website
+      </div>
+      <nav className={`transition-all duration-300 ${isScrolled ? 'bg-white shadow-md py-3' : 'bg-white py-4'}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center">
+            {/* Logo */}
           <Link to="/" className="flex items-center gap-2 mr-8">
             <img src="/online-manipal.svg" alt="Online Manipal" className="h-10 w-auto object-contain" />
           </Link>
@@ -118,6 +122,7 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </nav>
+      </nav>
+    </div>
   );
 }

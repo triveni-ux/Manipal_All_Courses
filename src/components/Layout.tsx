@@ -38,7 +38,7 @@ export function Layout() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3 }}
-          className="flex-grow pt-[72px]"
+          className="flex-grow pt-[100px]"
         >
           <Outlet />
         </motion.main>

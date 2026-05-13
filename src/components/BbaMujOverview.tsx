@@ -1,9 +1,5 @@
 import React from 'react';
 import { useModal } from '../context/ModalContext';
-import { ChevronDown } from 'lucide-react';
-
-import React from 'react';
-import { useModal } from '../context/ModalContext';
 import { ChevronDown, Award, CheckCircle, Video, Briefcase, Star, Clock } from 'lucide-react';
 
 const bbaMujData = {
