@@ -1,4 +1,31 @@
 {
+  "redirects": [
+    {
+      "source": "/it/online-bca-muj",
+      "destination": "https://manipal-jaipur.marvelleducation.com/",
+      "permanent": true
+    },
+    {
+      "source": "/university/sikkim-manipal-university-smu",
+      "destination": "https://manipal.marvelleducation.com/",
+      "permanent": true
+    },
+    {
+      "source": "/university/manipal-university-jaipur-muj",
+      "destination": "https://manipal-jaipur.marvelleducation.com/",
+      "permanent": true
+    },
+    {
+      "source": "/management/online-bba-muj",
+      "destination": "https://manipal-jaipur.marvelleducation.com/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "destination": "https://manipal.marvelleducation.com/$1",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
