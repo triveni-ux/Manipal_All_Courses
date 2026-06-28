@@ -21,8 +21,8 @@
       "permanent": true
     },
     {
-      "source": "/(.*)",
-      "destination": "https://manipal.marvelleducation.com/$1",
+      "source": "/:path*",
+      "destination": "https://manipal.marvelleducation.com/:path*",
       "permanent": true
     }
   ],
