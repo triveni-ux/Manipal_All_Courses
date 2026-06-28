@@ -19,6 +19,7 @@
       "source": "/management/online-bba-muj",
       "destination": "https://manipal-jaipur.marvelleducation.com/",
       "permanent": true
+    }
   ],
   "rewrites": [
     {
