@@ -11,7 +11,7 @@ export function Footer() {
           {/* Column 1 */}
           <div className="lg:col-span-1">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <img src="/online-manipal.svg" alt="Online Manipal" className="h-10 brightness-0 invert" />
+              <img src="https://marvelleducation.com/assets/images/logo.png" alt="Marvell Education" className="h-10 brightness-0 invert" />
             </Link>
             <p className="text-gray-400 text-sm mb-6">
               Explore UGC-entitled online degree programs from recognized universities.
