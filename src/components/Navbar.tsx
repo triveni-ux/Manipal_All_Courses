@@ -30,8 +30,8 @@ export function Navbar() {
 
   return (
     <div className="fixed top-0 left-0 right-0 z-50">
-      <div className="bg-[#1A1A1A] text-gray-300 text-[10px] sm:text-xs py-1.5 px-4 text-center">
-        Independent Education Counseling & Admission Guidance Platform. Operated by Marvell Technologies. Not an official university website
+      <div className="bg-[#1A1A1A] text-white font-medium text-[10px] sm:text-xs py-1.5 px-4 text-center">
+        🚨 Admissions Filling Up Fast! Limited Seats Available for the Upcoming Batch.
       </div>
       <nav className={`transition-all duration-300 ${isScrolled ? 'bg-white shadow-md py-3' : 'bg-white py-4'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
