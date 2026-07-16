@@ -68,15 +68,11 @@ export function Footer() {
 
         <div className="border-t border-gray-800 pt-8 flex flex-col text-xs text-gray-500 gap-4">
           <div className="max-w-4xl text-center space-y-4 mx-auto">
-            <p><strong>LEGAL DISCLAIMER</strong></p>
-            <p>Marvell Education is a brand operated by Marvell Technologies. This website and its operations are managed by Manoj Kumar P Prakash on behalf of Marvell Technologies.</p>
-            <p>We provide independent admission guidance and counselling support for select university programs and assist students during the admission process.</p>
-            <p>We do not offer degrees, conduct classes, or hold examinations. All programs, admissions, academic delivery, examinations, certifications, and student services are managed solely by the respective universities through their official processes.</p>
-            <p>This is not an official university website.</p>
+            <p><strong>Disclaimer:</strong> Marvell Education is a higher education services and consulting company. We provide independent admission guidance and counselling support for select university programs and assist students during the admission process. This is not an official university website.</p>
             <p>Students are advised to verify all details and complete any payments only through the official university websites. For any clarification regarding admissions, academics, certifications, or fee payments, students should directly contact the respective university through its official channels.</p>
             <p>All university names, logos, and trademarks belong to their respective owners. Images used on this website are for illustrative and informational purposes only.</p>
-            <p>Part of the Marvell Education Network — Operated by Marvell Technologies.</p>
-            <p>© 2026 Marvell Education / Marvell Technologies. All Rights Reserved.</p>
+            <p>Part of the Marvell Education Network - Operated by Marvell Technologies.</p>
+            <p>© 2026 Marvell Education. All rights reserved.</p>
           </div>
           <div className="flex space-x-4 flex-shrink-0">
           </div>
