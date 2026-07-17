@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useModal } from '../context/ModalContext';
 import { CheckCircle, Download, BookOpen, Users, Award, Headphones, ArrowRight, Check, Plus, Minus } from 'lucide-react';
 import { IMAGES } from '../data/images';
-import smuCertPlaceholder from '../assets/images/smu_certificate_placeholder_1784290152402.jpg';
 
 export function MbaSmuPage() {
   const { openModal } = useModal();
@@ -314,9 +313,13 @@ export function MbaSmuPage() {
               <div className="relative aspect-[4/3] w-full max-w-[600px] mx-auto">
                 <div className="absolute inset-0 bg-gradient-to-r from-orange-200 to-yellow-200 transform rotate-2 rounded-2xl"></div>
                 <img 
-                  src={smuCertPlaceholder} 
+                  src="https://www.onlinemanipal.com/wp-content/uploads/2024/07/SMU1.png" 
                   alt="SMU Certificate Sample" 
                   className="absolute inset-0 w-full h-full object-cover rounded-xl border border-gray-200 shadow-xl bg-white p-2"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = "https://images.unsplash.com/photo-1589330694653-efa64778e7f1?auto=format&fit=crop&q=80&w=1200&h=800";
+                  }}
                 />
                 <div className="absolute -bottom-6 -right-6 w-16 h-16 bg-[#E67E22] rounded-full flex items-center justify-center shadow-lg z-20 text-white">
                   <Award size={32} />

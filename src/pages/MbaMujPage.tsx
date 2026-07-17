@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useModal } from '../context/ModalContext';
 import { CheckCircle, Download, FileText, Briefcase, GraduationCap, ChevronDown, ChevronUp } from 'lucide-react';
 import { IMAGES } from '../data/images';
-import mujCertPlaceholder from '../assets/images/muj_certificate_placeholder_1784290208592.jpg';
 
 export function MbaMujPage() {
   const { openModal } = useModal();
@@ -315,9 +314,13 @@ export function MbaMujPage() {
           <div className="max-w-3xl mx-auto bg-[#FAFAFA] p-4 sm:p-8 rounded-2xl border border-gray-100 shadow-sm mb-10">
             <div className="relative aspect-[4/3] w-full max-w-[600px] mx-auto">
               <img 
-                src={mujCertPlaceholder} 
+                src="https://www.onlinemanipal.com/wp-content/uploads/2023/12/MUJ-MBA-Degree.jpg" 
                 alt="MBA Certificate Sample" 
                 className="absolute inset-0 w-full h-full object-cover rounded-lg border border-gray-200 shadow-sm"
+                onError={(e) => {
+                  const target = e.target as HTMLImageElement;
+                  target.src = "https://images.unsplash.com/photo-1589330694653-efa64778e7f1?auto=format&fit=crop&q=80&w=1200&h=800";
+                }}
               />
             </div>
           </div>
