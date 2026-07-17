@@ -7,6 +7,7 @@ import { Clock, IndianRupee, Star, Award, CheckCircle, Video, Briefcase, CreditC
 import { CourseCard } from '../components/CourseCard';
 import { BbaMujOverview, BbaMujCurriculum } from '../components/BbaMujOverview';
 import { BcaMujOverview, BcaMujCurriculum } from '../components/BcaMujOverview';
+import { MbaMujPage } from './MbaMujPage';
 
 export function CourseDetail() {
   const { category, slug } = useParams();
@@ -23,6 +24,24 @@ export function CourseDetail() {
   }, [course, navigate]);
 
   if (!course) return null;
+
+  if (course.id === 'mba-muj') {
+    return (
+      <div className="bg-[#FAFAFA] min-h-screen pb-24 md:pb-0">
+        {/* Breadcrumbs */}
+        <div className="bg-white border-b border-gray-200 py-3">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-[#666666]">
+            <Link to="/" className="hover:text-[#F26522]">Home</Link>
+            <span className="mx-2">›</span>
+            <Link to="/courses" className="hover:text-[#F26522]">{course.category}</Link>
+            <span className="mx-2">›</span>
+            <span className="text-[#1A1A1A] font-medium">Online {course.shortName} ({course.universityCode})</span>
+          </div>
+        </div>
+        <MbaMujPage />
+      </div>
+    );
+  }
 
   const handleApplyClick = (trigger: string) => {
     openModal({
