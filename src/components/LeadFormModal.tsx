@@ -56,7 +56,7 @@ export function LeadFormModal() {
   
   const handleNextStep = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName || !email || !phone) {
+    if (!fullName || !phone) {
       showToast("Please fill all required fields", "error");
       return;
     }
@@ -156,7 +156,7 @@ export function LeadFormModal() {
               <p className="text-[#666666] mb-6 text-sm">Fill out the form below and our expert counsellors will guide you.</p>
               
               
-              <form id="lead-capture-form" onSubmit={step === 1 ? handleNextStep : handleSubmit} className="space-y-4">
+              <form onSubmit={step === 1 ? handleNextStep : handleSubmit} className="space-y-4">
                 {step === 1 && (
                   <motion.div
                     initial={{ opacity: 0, x: -20 }}
@@ -173,18 +173,6 @@ export function LeadFormModal() {
                         onChange={e => setFullName(e.target.value)}
                         className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
                         placeholder="First & Last Name"
-                      />
-                    </div>
-                    
-                    <div>
-                      <label className="block text-sm font-medium text-[#333333] mb-1">Email Address *</label>
-                      <input 
-                        type="email" 
-                        required
-                        value={email}
-                        onChange={e => setEmail(e.target.value)}
-                        className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
-                        placeholder="name@example.com"
                       />
                     </div>
                     
@@ -222,6 +210,18 @@ export function LeadFormModal() {
                     exit={{ opacity: 0, x: 20 }}
                     className="space-y-4"
                   >
+                    <div>
+                      <label className="block text-sm font-medium text-[#333333] mb-1">Email Address *</label>
+                      <input 
+                        type="email" 
+                        required
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
+                        className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                        placeholder="name@example.com"
+                      />
+                    </div>
+                    
                     {isHomepageHero && (
                       <div>
                         <label className="block text-sm font-medium text-[#333333] mb-1">Select Course *</label>
