@@ -370,7 +370,7 @@ export function MbaSmuPage() {
                 onClick={() => handleApplyClick('smu_fee_details')}
                 className="w-full bg-[#E67E22] hover:bg-[#D35400] text-white py-4 rounded-xl font-bold text-lg transition-colors shadow-lg flex items-center justify-center gap-2"
               >
-                Check Fee & Scholarship Details <ArrowRight size={18} />
+                Get complete fee details <ArrowRight size={18} />
               </button>
               
               <p className="text-[10px] text-gray-400 text-center mt-6">

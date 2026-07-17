@@ -287,15 +287,15 @@ export function MbaMujPage() {
                 <p className="text-gray-500 text-sm mb-6">per month (EMI)</p>
                 
                 <div className="border-t border-gray-100 pt-6 mb-8">
-                  <p className="text-gray-900 font-medium">Total Course Fee: <span className="font-bold">₹1,80,000</span></p>
-                  <p className="text-gray-500 text-xs mt-1">(or ₹45,000 / semester)</p>
+                  <p className="text-gray-900 font-medium mb-2">EMI options available</p>
+                  <p className="text-gray-500 text-xs mt-1">Submit your details to receive the complete fee structure and scholarship information.</p>
                 </div>
                 
                 <button 
                   onClick={() => handleApplyClick('mba_fee_details')}
                   className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-4 rounded-xl font-bold text-lg transition-colors shadow-lg"
                 >
-                  Check Scholarship & Fee Details
+                  Get complete fee details
                 </button>
               </div>
             </div>
