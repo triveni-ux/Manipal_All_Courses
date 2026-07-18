@@ -28,11 +28,15 @@ export function Navbar() {
 
   const whatsappUrl = getWhatsAppURL(location.pathname);
 
+  const isMbaMujPage = location.pathname === '/management/online-mba-muj';
+
   return (
     <div className="fixed top-0 left-0 right-0 z-50">
-      <div className="bg-[#1A1A1A] text-white font-medium text-[10px] sm:text-xs py-1.5 px-4 text-center">
-        🚨 Admissions Filling Up Fast! Limited Seats Available for the Upcoming Batch.
-      </div>
+      {!isMbaMujPage && (
+        <div className="bg-[#1A1A1A] text-white font-medium text-[10px] sm:text-xs py-1.5 px-4 text-center">
+          🚨 Admissions Filling Up Fast! Limited Seats Available for the Upcoming Batch.
+        </div>
+      )}
       <nav className={`transition-all duration-300 ${isScrolled ? 'bg-white shadow-md py-3' : 'bg-white py-4'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center">
