@@ -55,74 +55,80 @@ export function MbaMujPage() {
   return (
     <div className="bg-[#FAFAFA] min-h-screen">
       {/* Hero Section */}
-      <section className="pt-12 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="flex flex-col lg:flex-row gap-12">
-          <div className="flex-1">
-            <div className="inline-flex items-center gap-2 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#F26522]"></span>
-              <span className="text-[#F26522] font-semibold text-sm tracking-wider uppercase">Admissions Open 2026 Batch</span>
-            </div>
-            
-            <h1 className="text-4xl lg:text-[44px] font-extrabold text-[#1A1A1A] leading-tight mb-4">
-              Online MBA Program from <br />
-              <span className="text-[#F26522]">Manipal University Jaipur</span>
-            </h1>
-            
-            <p className="text-lg text-gray-700 font-medium mb-4 max-w-2xl">
-              Build business, management, and leadership skills through flexible online learning designed for students and working professionals.
-            </p>
-            
-            <p className="text-[#F26522] font-semibold mb-6 max-w-2xl">
-              Get admission guidance for UGC-approved online degree programs offered by recognized universities.
-            </p>
-            
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-              {[
-                "UGC Entitled", "NAAC A+ Grade", "WES Recognized", "Flexible Online Learning"
-              ].map((text, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <CheckCircle className="text-green-500" size={16} />
-                  <span className="text-xs font-semibold text-gray-800">{text}</span>
+      <section 
+        className="relative bg-cover bg-center py-16 lg:py-24 text-white min-h-[500px] flex items-center"
+        style={{ 
+          backgroundImage: `linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.3) 100%), url('https://lh3.googleusercontent.com/d/1Tw3wRRz8k__Qb82uvqN9KR-In9wjNLvx=w1600')` 
+        }}
+      >
+        {/* Backdrop overlay for enhanced text readability on mobile and tablet */}
+        <div className="absolute inset-0 bg-black/50 lg:bg-black/10"></div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+          <div className="flex flex-col lg:flex-row gap-12">
+            <div className="flex-1 max-w-2xl">
+              <div className="inline-flex items-center gap-2 mb-4 bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full">
+                <span className="w-2 h-2 rounded-full bg-[#FF8C5A] animate-pulse"></span>
+                <span className="text-white font-semibold text-xs tracking-wider uppercase">Admissions Open 2026 Batch</span>
+              </div>
+              
+              <h1 className="text-4xl lg:text-[44px] font-extrabold text-white leading-tight mb-4 drop-shadow-sm">
+                Online MBA Program from <br />
+                <span className="text-[#FF8C5A]">Manipal University Jaipur</span>
+              </h1>
+              
+              <p className="text-lg text-gray-100 font-medium mb-4 max-w-2xl leading-relaxed drop-shadow-sm">
+                Build business, management, and leadership skills through flexible online learning designed for students and working professionals.
+              </p>
+              
+              <p className="text-[#FF8C5A] font-semibold mb-6 max-w-2xl text-base drop-shadow-sm">
+                Get admission guidance for UGC-approved online degree programs offered by recognized universities.
+              </p>
+              
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                {[
+                  "UGC Entitled", "NAAC A+ Grade", "WES Recognized", "Flexible Online Learning"
+                ].map((text, i) => (
+                  <div key={i} className="flex items-center gap-2 bg-black/25 backdrop-blur-sm py-1.5 px-2.5 rounded border border-white/5">
+                    <CheckCircle className="text-green-400 shrink-0" size={16} />
+                    <span className="text-xs font-semibold text-gray-100">{text}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="bg-white/95 backdrop-blur-sm border border-white/20 rounded-lg p-4 inline-flex items-center gap-4 mb-8 shadow-sm text-gray-900">
+                <div className="flex flex-col">
+                  <span className="text-[#0056D2] font-bold text-xl tracking-tighter">coursera</span>
                 </div>
-              ))}
-            </div>
-
-            <div className="bg-white border border-gray-200 rounded-lg p-4 inline-flex items-center gap-4 mb-8 shadow-sm">
-              <div className="flex flex-col">
-                <span className="text-[#0056D2] font-bold text-xl tracking-tighter">coursera</span>
+                <div className="border-l border-gray-300 pl-4">
+                  <p className="text-xs font-bold text-gray-900">Includes Free Access to Coursera</p>
+                  <p className="text-[10px] text-gray-600">Learn from top global universities & companies</p>
+                </div>
               </div>
-              <div className="border-l border-gray-200 pl-4">
-                <p className="text-xs font-bold text-gray-900">Includes Free Access to Coursera</p>
-                <p className="text-[10px] text-gray-500">Learn from top global universities & companies</p>
+
+              <div className="flex flex-wrap items-center gap-4 mb-6">
+                <button 
+                  onClick={() => handleApplyClick('mba_hero_brochure')}
+                  className="bg-[#F26522] hover:bg-[#D4551A] text-white px-8 py-3.5 rounded-md font-bold transition-colors flex items-center gap-2 shadow-lg hover:shadow-xl"
+                >
+                  Download Brochure <Download size={18} />
+                </button>
+                <button 
+                  onClick={() => handleApplyClick('mba_hero_counseling')}
+                  className="border-2 border-white text-white hover:bg-white/10 px-8 py-3 rounded-md font-bold transition-colors shadow-md"
+                >
+                  Get Free Counseling
+                </button>
+              </div>
+
+              <div className="inline-block bg-[#F26522]/90 text-white text-xs font-semibold px-4 py-2 rounded shadow-sm backdrop-blur-sm">
+                Applications closing in: 2d 7h 13m 16s
               </div>
             </div>
-
-            <div className="flex flex-wrap items-center gap-4 mb-6">
-              <button 
-                onClick={() => handleApplyClick('mba_hero_brochure')}
-                className="bg-[#F26522] hover:bg-[#D4551A] text-white px-8 py-3 rounded-md font-bold transition-colors flex items-center gap-2"
-              >
-                Download Brochure <Download size={18} />
-              </button>
-              <button 
-                onClick={() => handleApplyClick('mba_hero_counseling')}
-                className="border-2 border-[#F26522] text-[#F26522] hover:bg-[#FFF5F0] px-8 py-3 rounded-md font-bold transition-colors"
-              >
-                Get Free Counseling
-              </button>
+            
+            <div className="hidden lg:block lg:w-[400px]">
+              {/* Extra spacing to allow the right side of the background image to show clearly on desktop */}
             </div>
-
-            <div className="inline-block bg-[#FFF0E6] text-[#D4551A] text-xs font-semibold px-4 py-2 rounded mb-8">
-              Applications closing in: 2d 7h 13m 16s
-            </div>
-
-            <p className="text-[10px] text-gray-500 max-w-2xl leading-relaxed">
-              Marvell Education provides counselling and admission guidance support for select university programs. We do not offer degrees directly. All programs, admissions, academic delivery, and certifications are managed solely by the respective universities.
-            </p>
-          </div>
-          
-          <div className="hidden lg:block lg:w-[400px]">
-            {/* The screenshot had an empty right side or form in some designs, we keep it empty to match the left-aligned hero in screenshot */}
           </div>
         </div>
       </section>
@@ -284,12 +290,7 @@ export function MbaMujPage() {
               <div className="bg-white rounded-2xl p-8 text-center shadow-2xl">
                 <p className="text-gray-500 text-sm font-bold uppercase tracking-wider mb-2">STARTING AT JUST</p>
                 <h3 className="text-5xl font-extrabold text-[#F26522] mb-1">₹6,198</h3>
-                <p className="text-gray-500 text-sm mb-6">per month (EMI)</p>
-                
-                <div className="border-t border-gray-100 pt-6 mb-8">
-                  <p className="text-gray-900 font-medium mb-2">EMI options available</p>
-                  <p className="text-gray-500 text-xs mt-1">Submit your details to receive the complete fee structure and scholarship information.</p>
-                </div>
+                <p className="text-gray-500 text-sm mb-4">per month (EMI)</p>
                 
                 <button 
                   onClick={() => handleApplyClick('mba_fee_details')}
@@ -314,9 +315,9 @@ export function MbaMujPage() {
           <div className="max-w-3xl mx-auto bg-[#FAFAFA] p-4 sm:p-8 rounded-2xl border border-gray-100 shadow-sm mb-10">
             <div className="relative aspect-[4/3] w-full max-w-[600px] mx-auto">
               <img 
-                src="https://www.onlinemanipal.com/wp-content/uploads/2023/12/MUJ-MBA-Degree.jpg" 
+                src="https://lh3.googleusercontent.com/d/1qI8QwCNNNN8JbEDgMpkaORc33RcD8fNC=w1200" 
                 alt="MBA Certificate Sample" 
-                className="absolute inset-0 w-full h-full object-cover rounded-lg border border-gray-200 shadow-sm"
+                className="absolute inset-0 w-full h-full object-contain bg-white rounded-lg border border-gray-200 shadow-sm p-2"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   target.src = "https://images.unsplash.com/photo-1589330694653-efa64778e7f1?auto=format&fit=crop&q=80&w=1200&h=800";

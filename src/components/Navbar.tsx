@@ -37,8 +37,8 @@ export function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center">
             {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 mr-8">
-            <img src="https://marvelleducation.com/assets/images/logo.png" alt="Marvell Education" className="h-10 w-auto object-contain" />
+          <Link to="/" className="flex items-center gap-2 mr-4 md:mr-8">
+            <img src="https://marvelleducation.com/assets/images/logo.png" alt="Marvell Education" className="h-6 md:h-10 w-auto object-contain" />
           </Link>
 
           {/* Desktop Nav */}
