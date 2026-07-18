@@ -386,6 +386,15 @@ export function MbaMujPage() {
             <span>Swipe left/right to view support services</span>
             <span className="animate-pulse">→</span>
           </div>
+
+          <div className="mt-10">
+            <button 
+              onClick={() => handleApplyClick('mba_student_support')}
+              className="inline-flex items-center gap-2 bg-[#F26522] hover:bg-[#D4551A] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-md hover:shadow-lg text-sm cursor-pointer"
+            >
+              Learn More About Placement Support
+            </button>
+          </div>
         </div>
       </section>
 

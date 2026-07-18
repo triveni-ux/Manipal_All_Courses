@@ -53,6 +53,75 @@ export function LeadFormModal() {
   const specializations = currentCourseId ? COURSE_SPECIALIZATIONS[currentCourseId] || [] : [];
   const showSpecialization = specializations.length > 0;
 
+  const getFormCopy = (trigger: string): { title: string; subtitle: string; submitButtonText: string } => {
+    const t = (trigger || '').toLowerCase();
+    
+    if (t.includes('brochure')) {
+      return {
+        title: "Download Brochure",
+        subtitle: "Fill out the 2-step form below to download the official program brochure.",
+        submitButtonText: "Download Brochure"
+      };
+    }
+    if (t.includes('syllabus')) {
+      return {
+        title: "Download Syllabus",
+        subtitle: "Fill out the 2-step form below to download the detailed course syllabus.",
+        submitButtonText: "Download Syllabus"
+      };
+    }
+    if (t.includes('eligibility')) {
+      return {
+        title: "Check Eligibility",
+        subtitle: "Provide your details in this 2-step form to instantly check your degree eligibility.",
+        submitButtonText: "Check Eligibility"
+      };
+    }
+    if (t.includes('fee')) {
+      return {
+        title: "Get Fee Details",
+        subtitle: "Provide your details to receive the detailed fee structure and EMI options.",
+        submitButtonText: "Get Fee Details"
+      };
+    }
+    if (t.includes('guidance') || t.includes('counselling') || t.includes('counseling') || t.includes('expert')) {
+      return {
+        title: "Free Career Counselling",
+        subtitle: "Connect with our certified academic advisors for personalized guidance.",
+        submitButtonText: "Get Free Counselling"
+      };
+    }
+    if (t.includes('info')) {
+      return {
+        title: "Request Program Info",
+        subtitle: "Fill out the 2-step form to receive comprehensive course & campus details.",
+        submitButtonText: "Request Info"
+      };
+    }
+    if (t.includes('apply') || t.includes('enroll') || t.includes('register')) {
+      return {
+        title: "Apply for Admission",
+        subtitle: "Fill out the 2-step form below to start your online application process.",
+        submitButtonText: "Apply Now"
+      };
+    }
+    if (t.includes('contact')) {
+      return {
+        title: "Contact Admission Desk",
+        subtitle: "Leave your query in this 2-step form and our team will respond within 24 hours.",
+        submitButtonText: "Submit Message"
+      };
+    }
+    
+    return {
+      title: "Take the Next Step",
+      subtitle: "Fill out the 2-step form below and our expert counsellors will guide you.",
+      submitButtonText: "Get Free Counselling"
+    };
+  };
+
+  const formCopy = getFormCopy(inferredContext?.form_trigger || '');
+
   
   const handleNextStep = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -183,8 +252,8 @@ export function LeadFormModal() {
             </button>
             
             <div className="p-6">
-              <h2 className="text-2xl font-bold text-[#1A1A1A] mb-2">Take the Next Step</h2>
-              <p className="text-[#666666] mb-6 text-sm">Fill out the form below and our expert counsellors will guide you.</p>
+              <h2 className="text-2xl font-bold text-[#1A1A1A] mb-2">{formCopy.title}</h2>
+              <p className="text-[#666666] mb-6 text-sm">{formCopy.subtitle}</p>
               
               
               <form onSubmit={step === 1 ? handleNextStep : handleSubmit} className="space-y-4">
@@ -321,7 +390,7 @@ export function LeadFormModal() {
                         disabled={isSubmitting}
                         className="flex-[2] bg-[#F26522] hover:bg-[#D4551A] text-white font-semibold py-3 rounded-lg transition-colors disabled:opacity-70"
                       >
-                        {isSubmitting ? 'Submitting...' : 'Get Free Counselling'}
+                        {isSubmitting ? 'Submitting...' : formCopy.submitButtonText}
                       </button>
                     </div>
                   </motion.div>

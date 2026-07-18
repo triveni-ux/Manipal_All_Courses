@@ -41,7 +41,7 @@ export const COURSES: Course[] = [
     image: '/images/muj-mba.svg',
     emi: '7,292',
     certificateImage: '/images/mba-certificate-muj.svg',
-    brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MUJ-MBA.pdf.pdf'
+    brochureUrl: 'https://drive.google.com/file/d/1n0yXno64pPyByTgC-obPHE0iYLSnWABq/view?usp=drive_link'
   },
   {
     id: 'mba-smu',
@@ -61,7 +61,7 @@ export const COURSES: Course[] = [
     image: '/images/smu-mba.svg',
     emi: '4,583',
     certificateImage: '/images/smu-certificate.svg',
-    brochureUrl: '/brochures/smu-mba.pdf'
+    brochureUrl: 'https://drive.google.com/file/d/13xlg8zIIwQObxbV91ye-8RuqoKs5HOKA/view?usp=drive_link'
   },
   {
     id: 'bba-muj',
