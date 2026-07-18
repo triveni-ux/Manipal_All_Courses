@@ -28,7 +28,7 @@ export function Layout() {
     captureUTMParams();
   }, []);
 
-  const isMbaMujPage = location.pathname === '/management/online-mba-muj';
+  const isNoBannerPage = location.pathname === '/management/online-mba-muj' || location.pathname === '/management/online-mba-smu';
 
   return (
     <div className="min-h-screen flex flex-col font-sans text-[#333333] bg-white pb-[72px] md:pb-0">
@@ -40,7 +40,7 @@ export function Layout() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3 }}
-          className={`flex-grow ${isMbaMujPage ? 'pt-[72px]' : 'pt-[100px]'}`}
+          className={`flex-grow ${isNoBannerPage ? 'pt-[72px]' : 'pt-[100px]'}`}
         >
           <Outlet />
         </motion.main>

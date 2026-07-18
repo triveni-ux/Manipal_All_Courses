@@ -1,12 +1,51 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useModal } from '../context/ModalContext';
-import { CheckCircle, Download, BookOpen, Users, Award, Headphones, ArrowRight, Check, Plus, Minus } from 'lucide-react';
+import { CheckCircle, Download, BookOpen, Users, Award, Headphones, ArrowRight, Check, Plus, Minus, Clock } from 'lucide-react';
 import { IMAGES } from '../data/images';
 
 export function MbaSmuPage() {
   const { openModal } = useModal();
   const [openSemester, setOpenSemester] = useState<number | null>(1);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [timeLeft, setTimeLeft] = useState("2d 0h 0m 0s");
+
+  useEffect(() => {
+    const storageKey = 'smu_mba_timer_target';
+    let targetTime = localStorage.getItem(storageKey);
+    
+    const setAndSaveNewTarget = () => {
+      const newTarget = Date.now() + 2 * 24 * 60 * 60 * 1000; // 2 days from now
+      localStorage.setItem(storageKey, newTarget.toString());
+      return newTarget;
+    };
+
+    let targetNum = targetTime ? parseInt(targetTime, 10) : setAndSaveNewTarget();
+    
+    if (isNaN(targetNum) || targetNum <= Date.now()) {
+      targetNum = setAndSaveNewTarget();
+    }
+
+    const updateTimer = () => {
+      const now = Date.now();
+      let diff = targetNum - now;
+      
+      if (diff <= 0) {
+        targetNum = setAndSaveNewTarget();
+        diff = targetNum - now;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      setTimeLeft(`${days}d ${hours}h ${minutes}m ${seconds}s`);
+    };
+
+    updateTimer();
+    const interval = setInterval(updateTimer, 1000);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleApplyClick = (trigger: string) => {
     openModal({
@@ -69,90 +108,117 @@ export function MbaSmuPage() {
   return (
     <div className="bg-[#FAFAFA] min-h-screen">
       {/* Hero Section */}
-      <section className="bg-[#111827] text-white pt-16 pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <section className="bg-[#111827] text-white pt-20 pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         {/* Background Decorative Elements */}
         <div className="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-orange-500 rounded-full mix-blend-multiply filter blur-3xl opacity-15"></div>
+        <div className="absolute bottom-10 right-10 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10"></div>
 
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 relative z-10">
-          <div className="flex-1 lg:pr-10 pt-4">
-            <div className="inline-block border border-gray-600 rounded-full px-4 py-1.5 text-xs font-semibold text-[#E67E22] tracking-wider mb-6">
-              ONLINE MBA PROGRAMS
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 relative z-10 items-center">
+          <div className="flex-1 lg:pr-10">
+            <div className="inline-flex items-center gap-2 mb-4 bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full">
+              <span className="w-2 h-2 rounded-full bg-[#E67E22] animate-pulse"></span>
+              <span className="text-white font-semibold text-xs tracking-wider uppercase">Admissions Open 2026 Batch</span>
             </div>
             
-            <h1 className="text-4xl lg:text-[56px] font-bold leading-tight mb-6 font-serif">
-              Online MBA Program
+            <h1 className="text-4xl lg:text-[52px] font-bold leading-tight mb-6 font-serif">
+              Online MBA Program from <br />
+              <span className="text-[#E67E22]">Sikkim Manipal University</span>
             </h1>
             
             <p className="text-lg text-gray-300 mb-6 max-w-xl leading-relaxed">
-              Explore flexible online MBA programs designed for students and working professionals.
+              Build business, management, and leadership skills through flexible online learning designed for students and working professionals.
             </p>
             
             <p className="text-white font-medium mb-8 max-w-xl">
               Get admission guidance for UGC-approved online degree programs offered by recognized universities.
             </p>
-
-            <div className="bg-[#1F2937] p-5 rounded-lg border border-gray-700 mb-8 max-w-2xl">
-              <p className="text-[11px] text-gray-400 leading-relaxed">
-                Marvell Education provides counseling and admission guidance support for select university programs.<br/>
-                Marvell Education does not award degrees directly. Admissions, academic delivery, examinations, and certifications are managed solely by the respective universities.
-              </p>
-            </div>
             
-            <div className="flex flex-wrap items-center gap-6 text-sm">
-              <div className="flex items-center gap-2">
-                <CheckCircle className="text-[#E67E22]" size={18} />
-                <span>UGC-Entitled</span>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+              {[
+                "UGC Entitled", "NAAC A+ Grade", "Flexible Learning", "Support Services"
+              ].map((text, i) => (
+                <div key={i} className="flex items-center gap-2 bg-black/25 backdrop-blur-sm py-1.5 px-2.5 rounded border border-white/5">
+                  <CheckCircle className="text-green-400 shrink-0" size={16} />
+                  <span className="text-xs font-semibold text-gray-100">{text}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 mb-6">
+              <button 
+                onClick={() => handleApplyClick('smu_hero_brochure')}
+                className="bg-[#E67E22] hover:bg-[#D35400] text-white px-8 py-3.5 rounded-md font-bold transition-colors flex items-center gap-2 shadow-lg hover:shadow-xl cursor-pointer"
+              >
+                Download Brochure <Download size={18} />
+              </button>
+              <button 
+                onClick={() => handleApplyClick('smu_hero_counseling')}
+                className="border-2 border-white text-white hover:bg-white/10 px-8 py-3 rounded-md font-bold transition-colors shadow-md cursor-pointer"
+              >
+                Get Free Counseling
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 mt-2">
+              <div className="flex items-center gap-2 bg-black/40 border border-white/10 px-4 py-2 rounded-xl backdrop-blur-sm">
+                <Clock size={16} className="text-[#E67E22]" />
+                <span className="text-xs text-gray-200">
+                  Applications closing in: <span className="font-mono text-[#E67E22] font-bold">{timeLeft}</span>
+                </span>
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="text-[#E67E22]" size={18} />
-                <span>Flexible Online Learning</span>
+              <div className="flex items-center gap-3 bg-black/40 border border-white/10 px-4 py-2 rounded-xl backdrop-blur-sm">
+                <div className="w-16 h-2 bg-white/20 rounded-full overflow-hidden">
+                  <div className="h-full bg-[#E67E22] rounded-full" style={{ width: '88%' }}></div>
+                </div>
+                <span className="text-xs font-bold text-white">88% Seats Filled</span>
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="text-[#E67E22]" size={18} />
-                <span>Designed for Working Professionals</span>
+            </div>
+
+            {/* Prominent Limited Offer Section */}
+            <div className="mt-8 bg-gradient-to-r from-orange-500/10 to-yellow-500/10 border border-[#E67E22]/30 p-5 rounded-2xl max-w-2xl relative overflow-hidden backdrop-blur-sm">
+              <div className="absolute top-0 right-0 bg-[#E67E22] text-white text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-bl-xl">
+                Limited Offer
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 bg-[#E67E22]/20 rounded-full flex items-center justify-center shrink-0 text-[#E67E22]">
+                  <Award size={22} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-white text-sm mb-1">
+                    Enroll by next week & unlock benefits worth ₹50,000!
+                  </h4>
+                  <p className="text-xs text-gray-300 leading-relaxed">
+                    Get complimentary access to premium skill enhancement courses, professional certifications, and career mentoring sessions with industry leaders.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
           
-          <div className="lg:w-[420px] shrink-0">
-            <div className="bg-white rounded-xl overflow-hidden shadow-2xl relative">
-              {/* Offer Banner */}
-              <div className="bg-[#5C3D2E] text-white p-3 text-xs flex items-start gap-2">
-                <Award className="text-[#E67E22] shrink-0 mt-0.5" size={16} />
-                <p>
-                  <span className="font-bold text-[#E67E22]">Limited Offer:</span><br/>
-                  Enroll by next week & unlock ₹50k worth of premium skill enhancement content!
-                </p>
-              </div>
-              
-              <div className="p-8">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Get Free Counselling</h3>
-                <p className="text-sm text-gray-500 mb-6">Our counsellor will assist you with program information, eligibility, fee structure, and admission guidance.</p>
-                
-                <p className="text-[10px] text-gray-400 mb-6 leading-tight">By submitting this form, you agree to be contacted by Marvell Education regarding admission counseling and program-related updates.</p>
-
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-medium text-gray-700 mb-1">Full Name</label>
-                    <input type="text" placeholder="First & Last Name" className="w-full px-4 py-3 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#E67E22]" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-gray-700 mb-1">Mobile Number</label>
-                    <div className="flex">
-                      <div className="bg-gray-50 border border-gray-300 border-r-0 rounded-l-md px-3 py-3 text-gray-500 flex items-center text-sm">+91</div>
-                      <input type="tel" placeholder="Your 10 digit phone number" className="flex-1 px-4 py-3 border border-gray-300 rounded-r-md text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#E67E22]" />
-                    </div>
-                  </div>
-                  <button 
-                    onClick={() => handleApplyClick('smu_hero_form')}
-                    className="w-full bg-[#E67E22] hover:bg-[#D35400] text-white py-4 rounded-md font-bold transition-colors mt-2 flex items-center justify-center gap-2"
-                  >
-                    Next Step <ArrowRight size={18} />
-                  </button>
-                  <p className="text-center text-xs text-green-600 font-medium flex items-center justify-center gap-1 mt-2">
-                    🔥 150+ students enquired today
-                  </p>
+          <div className="hidden lg:flex flex-1 items-center justify-center">
+            <div className="relative w-full max-w-[440px] aspect-[4/3]">
+              <div className="absolute inset-0 bg-gradient-to-r from-orange-500 to-yellow-500 transform rotate-3 rounded-2xl opacity-60"></div>
+              <div className="absolute inset-0 bg-white p-3 rounded-2xl shadow-2xl border border-gray-100 flex flex-col justify-between">
+                <div className="text-center pt-2">
+                  <span className="text-[9px] font-bold text-gray-400 tracking-wider uppercase">Sikkim Manipal University</span>
+                  <h4 className="text-sm font-bold text-gray-900 mt-1">Master of Business Administration</h4>
+                  <p className="text-[8px] text-gray-500 mt-0.5">Online Degree Certificate</p>
+                </div>
+                <div className="relative flex-grow flex items-center justify-center my-1 overflow-hidden rounded-lg bg-gray-50 border border-gray-100">
+                  <img 
+                    src="https://www.onlinemanipal.com/wp-content/uploads/2024/07/SMU1.png" 
+                    alt="SMU Certificate Sample" 
+                    className="max-h-[140px] w-auto object-contain"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.src = "https://images.unsplash.com/photo-1589330694653-efa64778e7f1?auto=format&fit=crop&q=80&w=800";
+                    }}
+                  />
+                </div>
+                <div className="flex justify-between items-center px-4 pb-1 text-[8px] text-gray-400 border-t border-gray-100 pt-2">
+                  <span>UGC Entitled Degree</span>
+                  <span className="text-[#E67E22] font-bold">★ NAAC A+</span>
                 </div>
               </div>
             </div>

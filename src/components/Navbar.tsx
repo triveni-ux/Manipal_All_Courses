@@ -28,11 +28,11 @@ export function Navbar() {
 
   const whatsappUrl = getWhatsAppURL(location.pathname);
 
-  const isMbaMujPage = location.pathname === '/management/online-mba-muj';
+  const isNoBannerPage = location.pathname === '/management/online-mba-muj' || location.pathname === '/management/online-mba-smu';
 
   return (
     <div className="fixed top-0 left-0 right-0 z-50">
-      {!isMbaMujPage && (
+      {!isNoBannerPage && (
         <div className="bg-[#1A1A1A] text-white font-medium text-[10px] sm:text-xs py-1.5 px-4 text-center">
           🚨 Admissions Filling Up Fast! Limited Seats Available for the Upcoming Batch.
         </div>
