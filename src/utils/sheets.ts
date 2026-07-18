@@ -1,7 +1,7 @@
 import { getUTMParams } from './utm';
 
 // TODO: Replace with your deployed Apps Script Web App URL
-export const SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwE5bv2Ed4sQi5Yr-zG7koEGjRO0QEXRRFwuVwCerWovo8E3Kfd8tmkBsQYxg2w6YXrMg/exec";
+export const SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbzdMtHtHBxODvlsmuu3hhxT1sBVK-SXOBcwyoKfRBeJxOcwxQxlC60aPdot1NslsL8e/exec";
 
 export interface LeadFormData {
   fullName: string;
@@ -23,56 +23,41 @@ export interface FormContext {
 export async function submitLeadForm(formData: LeadFormData, context: FormContext) {
   const utmData = getUTMParams();
   
-  const payload = {
-    // Identity
-    fullName: formData.fullName,
-    name: formData.fullName,
-    "Full Name": formData.fullName,
+  // Format Indian standard timestamp (IST)
+  const timestamp = new Date().toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour12: true,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  });
 
-    // Contact
+  const payload = {
+    // Exact keys requested by user
+    timestamp: timestamp,
+    full_name: formData.fullName,
     email: formData.email,
     phone: formData.phone,
-    "Email Address": formData.email,
-    "Phone Number": formData.phone,
-
-    // Qualification
-    workExperience: formData.workExperience,
     work_experience: formData.workExperience,
-    "Work Experience": formData.workExperience,
-    experience: formData.workExperience,
-    
-    specialization: formData.specialization || "",
-    "Specialization": formData.specialization || "",
-
-    // Context
-    course: context.course_name || "General",
+    specialization: formData.specialization || "General / None",
     course_name: context.course_name || "General",
-    "Course Name": context.course_name || "General",
-    degree: context.course_degree || "",
-    "Degree": context.course_degree || "",
-    
-    university: context.university || context.university_code || "N/A",
+    course_degree: context.course_degree || "",
+    university: context.university || "N/A",
     university_code: context.university_code || "N/A",
-    "University": context.university || context.university_code || "N/A",
-
-    // Tracking
-    page_url: context.page_url || (typeof window !== 'undefined' ? window.location.href : ''),
-    pageUrl: context.page_url || (typeof window !== 'undefined' ? window.location.href : ''),
-    "Page URL": context.page_url || (typeof window !== 'undefined' ? window.location.href : ''),
-    url: context.page_url || (typeof window !== 'undefined' ? window.location.href : ''),
-    
     form_trigger: context.form_trigger || "unknown",
-    timestamp: new Date().toISOString(),
+    page_url: context.page_url || (typeof window !== 'undefined' ? window.location.href : ''),
+    utm_source: utmData.utm_source || "",
+    utm_medium: utmData.utm_medium || "",
+    utm_campaign: utmData.utm_campaign || "",
+    utm_term: utmData.utm_term || "",
+    utm_content: utmData.utm_content || "",
 
-    // UTMs
-    ...utmData,
-    utmSource: utmData.utm_source,
-    utmMedium: utmData.utm_medium,
-    utmCampaign: utmData.utm_campaign,
-    // Add additional UTM fallbacks if needed
-    source: utmData.utm_source,
-    medium: utmData.utm_medium,
-    campaign: utmData.utm_campaign
+    // Target Spreadsheet details
+    spreadsheet_url: "https://docs.google.com/spreadsheets/d/1SWq2KgPO9RNsbkP4RMEiQdsmhxU2-kz45NsOkv2DwiQ/edit?gid=0#gid=0",
+    spreadsheet_id: "1SWq2KgPO9RNsbkP4RMEiQdsmhxU2-kz45NsOkv2DwiQ"
   };
 
   try {

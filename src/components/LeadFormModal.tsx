@@ -54,13 +54,44 @@ export function LeadFormModal() {
   const showSpecialization = specializations.length > 0;
 
   
-  const handleNextStep = (e: React.FormEvent) => {
+  const handleNextStep = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName || !phone) {
       showToast("Please fill all required fields", "error");
       return;
     }
+    
+    // Transition to step 2 immediately for an instant, responsive feel
     setStep(2);
+
+    // Prepare context for Step 1 background submission
+    let finalContext = { ...inferredContext };
+    
+    if (isHomepageHero && selectedCourseId) {
+      const course = COURSES.find(c => c.id === selectedCourseId);
+      if (course) {
+        finalContext = {
+          ...finalContext,
+          course_name: course.shortName,
+          course_degree: course.degree,
+          university: course.university,
+          university_code: course.universityCode,
+        };
+      }
+    }
+
+    // Submit partial details in the background
+    try {
+      await submitLeadForm({
+        fullName,
+        email: "", // Not filled yet in Step 1
+        phone,
+        workExperience: "",
+        specialization: ""
+      }, finalContext);
+    } catch (err) {
+      console.error("Step 1 background submission failed:", err);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
