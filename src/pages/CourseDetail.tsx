@@ -229,6 +229,10 @@ export function CourseDetail() {
                 <div>
                   {course.id === 'bba-muj' ? (
                     <BbaMujOverview />
+                  ) : course.id === 'bca-muj' ? (
+                    <BcaMujOverview />
+                  ) : course.id === 'mca-muj' ? (
+                    <McaMujOverview />
                   ) : (
                     <>
                       <h2 className="text-2xl font-bold text-[#1A1A1A] mb-6">About the Program</h2>
@@ -263,9 +267,6 @@ export function CourseDetail() {
                           </div>
                         ))}
                       </div>
-
-                      {course.id === 'bca-muj' && <BcaMujOverview />}
-                      {course.id === 'mca-muj' && <McaMujOverview />}
                     </>
                   )}
                 </div>

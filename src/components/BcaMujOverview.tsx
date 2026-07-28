@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useModal } from '../context/ModalContext';
 import { ChevronDown, CheckCircle } from 'lucide-react';
 
@@ -46,11 +46,13 @@ const bcaMujData = {
     },
     {
       semester: 5,
-      subjects: ["Mobile Application Development", "Machine Learning", "Cloud Computing & Applications", "Machine Learning Lab", "Aptitude and Technical Development"]
+      subjects: ["Mobile Application Development", "Machine Learning", "Cloud Computing & Applications", "Machine Learning Lab", "Aptitude and Technical Development", "Distributed Systems"],
+      electives: ["Cloud Computing", "Data Science and Analytics", "Cyber Security"]
     },
     {
       semester: 6,
-      subjects: ["Wireless Communication", "Unix and Shell Programming", "Big Data", "Unix and Shell Programming Lab", "Project"]
+      subjects: ["Wireless Communication", "Unix and Shell Programming", "Big Data", "Unix and Shell Programming Lab", "Project", "Cloud Storage & Data Management"],
+      electives: ["Cloud Computing", "Data Science and Analytics", "Cyber Security"]
     }
   ],
   electives: ["Cloud Computing", "Data Science & Analytics", "Cyber Security"],
@@ -161,6 +163,59 @@ export function BcaMujOverview() {
           </p>
         </div>
       </section>
+
+      {/* Coursera Access Value Add */}
+      <section className="bg-gradient-to-r from-blue-900 to-blue-700 rounded-xl p-8 text-white relative overflow-hidden">
+        <div className="absolute top-0 right-0 p-4 opacity-20">
+          <svg width="120" height="120" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </div>
+        <div className="relative z-10">
+          <h3 className="text-2xl font-bold mb-2">Get Coursera Access At 70% Off</h3>
+          <p className="mb-6 opacity-90 max-w-2xl">Access 10,000+ courses from top global universities and companies. Enhance your degree with industry-recognized certifications.</p>
+          
+          <div className="flex flex-wrap gap-4 items-center mb-6">
+            <div className="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg font-semibold">Top Universities</div>
+            <div className="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg font-semibold">Essential Domains</div>
+            <div className="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-lg font-semibold">Skills You'll Learn</div>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+             {/* Mocking university logos with text for now to keep it simple, since we don't have actual image assets */}
+             <span className="bg-white text-blue-900 font-bold px-3 py-1.5 rounded text-sm">UCI</span>
+             <span className="bg-white text-blue-900 font-bold px-3 py-1.5 rounded text-sm">AWS</span>
+             <span className="bg-white text-blue-900 font-bold px-3 py-1.5 rounded text-sm">Sydney</span>
+             <span className="bg-white text-blue-900 font-bold px-3 py-1.5 rounded text-sm">CalArts</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Admission Process */}
+      <section>
+        <h3 className="text-2xl font-bold text-[#1A1A1A] mb-8">Admission Process</h3>
+        <div className="relative">
+          <div className="absolute top-1/2 left-0 w-full h-1 bg-gray-200 -translate-y-1/2 hidden md:block z-0"></div>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+            {[
+              { step: "1", title: "Application", desc: "Fill in your basic, education & work experience-related details and pay the application fee." },
+              { step: "2", title: "Fee payment", desc: "Pay the admission fee for the first semester/year or full program." },
+              { step: "3", title: "Document upload", desc: "Upload supporting documents & submit your application." },
+              { step: "4", title: "University approval", desc: "The university will evaluate your documents to confirm your admission." }
+            ].map((process, idx) => (
+              <div key={idx} className="flex flex-col items-center text-center">
+                <div className="w-12 h-12 rounded-full bg-[#F26522] text-white flex items-center justify-center font-bold text-xl mb-4 shadow-lg ring-4 ring-white">
+                  {process.step}
+                </div>
+                <h4 className="font-bold text-[#1A1A1A] mb-2">{process.title}</h4>
+                <p className="text-sm text-[#666666] leading-relaxed">{process.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -168,6 +223,7 @@ export function BcaMujOverview() {
 
 export function BcaMujCurriculum() {
   const { openModal } = useModal();
+  const [activeYear, setActiveYear] = useState(1);
 
   const handleApplyClick = (trigger: string = 'bca_muj_curriculum') => {
     openModal({
@@ -180,57 +236,79 @@ export function BcaMujCurriculum() {
     });
   };
 
+  const currentYearSemesters = bcaMujData.syllabus.filter(sem => 
+    Math.ceil(sem.semester / 2) === activeYear
+  );
+
   return (
     <div className="space-y-12">
       <section>
-        <h3 className="text-2xl font-bold text-[#1A1A1A] mb-6">Syllabus</h3>
-        <div className="space-y-4">
-          {bcaMujData.syllabus.map((sem, idx) => (
-            <details key={idx} className="group bg-[#F5F5F5] rounded-lg border border-gray-200 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex items-center justify-between p-4 font-semibold text-[#1A1A1A] cursor-pointer">
-                Semester {sem.semester}
-                <ChevronDown className="transition-transform group-open:rotate-180 text-[#F26522]" size={20} />
-              </summary>
-              <div className="p-4 pt-0 border-t border-gray-200 mt-2">
-                {'subjects' in sem ? (
-                  <ul className="list-disc list-inside text-[#666666] space-y-2 mt-4 ml-2">
-                    {sem.subjects.map((sub, i) => <li key={i}>{sub}</li>)}
-                  </ul>
-                ) : (
-                  <div className="mt-4 ml-2">
-                    <div className="mb-6">
-                      <h5 className="font-bold text-[#333333] mb-2">Core Subjects</h5>
-                      <ul className="list-disc list-inside text-[#666666] space-y-1">
-                        {(sem as any).core?.map((sub: string, i: number) => <li key={i}>{sub}</li>)}
-                      </ul>
-                    </div>
-                    <div>
-                      <h5 className="font-bold text-[#333333] mb-2">Specialization Subjects</h5>
-                      <p className="text-sm text-[#666666] mb-4 italic">Choose one specialization (Subjects shown below)</p>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {Object.entries((sem as any).specializations || {}).map(([spec, subjects], i) => (
-                          <div key={i} className="bg-white p-4 rounded-lg border border-gray-100 shadow-sm">
-                            <h6 className="font-semibold text-[#1A1A1A] text-sm mb-2">{spec}</h6>
-                            <ul className="list-disc list-inside text-[#666666] text-sm space-y-1">
-                              {(subjects as string[]).map((sub, j) => <li key={j}>{sub}</li>)}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+        <div className="flex items-center justify-between mb-6">
+          <h3 className="text-2xl font-bold text-[#1A1A1A]">Syllabus</h3>
+          <div className="flex gap-2">
+            {[1, 2, 3].map(year => (
+              <button
+                key={year}
+                onClick={() => setActiveYear(year)}
+                className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
+                  activeYear === year 
+                    ? 'bg-[#1A1A1A] text-white' 
+                    : 'bg-white text-[#666666] border border-gray-200 hover:bg-gray-50'
+                }`}
+              >
+                Year {year}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {currentYearSemesters.map((sem, idx) => (
+            <div key={idx} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+              <div className="bg-[#E6F3FF] px-6 py-3 border-b border-gray-100">
+                <h4 className="font-bold text-[#0056B3]">Semester {sem.semester}</h4>
+              </div>
+              <div className="p-6">
+                <h5 className="font-bold text-[#1A1A1A] mb-4 text-lg">Core Subjects</h5>
+                <ul className="space-y-3">
+                  {sem.subjects.map((sub, i) => (
+                    <li key={i} className="flex gap-3 text-[#4A4A4A]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#F26522] flex-shrink-0 mt-2"></span>
+                      <span>{sub}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {'electives' in sem && (
+                  <div className="mt-8 border-t border-gray-100 pt-6">
+                    <h5 className="font-bold text-[#1A1A1A] mb-2 text-lg">Elective/Specialization</h5>
+                    <p className="text-sm text-[#666666] mb-4 italic">Choose one specialization</p>
+                    <ul className="space-y-3">
+                      {sem.electives.map((elec, i) => (
+                        <li key={i} className="flex gap-3 text-[#4A4A4A]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#F26522] flex-shrink-0 mt-2"></span>
+                          <span>{elec}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
               </div>
-            </details>
+            </div>
           ))}
         </div>
         
-        <div className="mt-6 bg-[#F5F5F5] p-6 rounded-xl border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mt-8 bg-[#F5F5F5] p-6 rounded-xl border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
             <h4 className="font-bold text-[#1A1A1A]">Want the complete syllabus?</h4>
             <p className="text-sm text-[#666666]">Fill the form to get the detailed curriculum delivered to your inbox.</p>
           </div>
-          <button onClick={() => handleApplyClick('download_syllabus')} className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-2 rounded-lg font-semibold whitespace-nowrap transition-colors">
+          <button onClick={() => handleApplyClick('download_syllabus')} className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-2 rounded-lg font-semibold whitespace-nowrap transition-colors flex items-center gap-2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M7 10L12 15L17 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M12 15V3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
             Download Syllabus
           </button>
         </div>
