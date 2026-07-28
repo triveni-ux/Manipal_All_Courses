@@ -7,60 +7,70 @@ const mcaMujData = {
     {
       semester: 1,
       subjects: [
-        "Mathematics for Computing",
-        "Business Communication",
-        "Problem Solving using C",
-        "Operating Systems",
-        "Software Engineering"
+        "Fundamentals of Computer",
+        "Fundamental of Mathematics",
+        "Discrete Mathematics and Graph Theory",
+        "Python Programming",
+        "Programming & Problem-Solving using C",
+        "Relational Database Management System",
+        "Data Visualization",
+        "Relational Database Management - Lab",
+        "Programming & Problem-Solving using C - Lab",
+        "Python Programming - Lab"
       ]
     },
     {
       semester: 2,
       subjects: [
-        "Database Management with Structured Query Language",
-        "Data Analytics and Visualization with Python",
-        "Object Oriented Programming with Java",
-        "Data Structures and Algorithms"
+        "Computer Networks & Protocols",
+        "Object Oriented Programming using JAVA",
+        "Operating System",
+        "Data Structure and Algorithms",
+        "Computer Architecture",
+        "Object Oriented Programming using JAVA - Lab",
+        "Data Structure and Algorithms - Lab"
+      ],
+      electives: [
+        "AI & ML",
+        "AI and Data Science",
+        "Cloud Computing",
+        "Cyber Security",
+        "Comprehensive Emerging Technologies"
       ]
     },
     {
       semester: 3,
       subjects: [
-        "Software Testing and Analysis",
-        "Web Technologies",
-        "Mobile Computing",
-        "Machine Learning Methods",
-        "Research Methodology and Technical Communication"
+        "Unix & Shell Programming",
+        "Web Technology",
+        "Software Engineering & Project Management",
+        "Unix & Shell Programming - Lab",
+        "Web Technology - Lab",
+        "Categorical Data Analysis and Generalized Linear Models",
+        "Deep Learning and Text Mining"
+      ],
+      electives: [
+        "AI & ML",
+        "AI and Data Science",
+        "Cloud Computing",
+        "Cyber Security",
+        "Comprehensive Emerging Technologies"
       ]
     },
     {
       semester: 4,
-      specializations: {
-        "AI & ML": [
-          "Deep Learning Principles and Applications",
-          "Artificial Intelligence",
-          "Big Data Analytics",
-          "Computer Vision"
-        ],
-        "Cloud Computing": [
-          "Cloud Infrastructure and Services",
-          "Cloud Security",
-          "Distributed Computing",
-          "Virtualization Technologies"
-        ],
-        "Cybersecurity": [
-          "Network Security",
-          "Cryptography",
-          "Ethical Hacking",
-          "Information Security Management"
-        ],
-        "Full Stack Development": [
-          "Frontend Web Development",
-          "Backend Development",
-          "API Design and Implementation",
-          "DevOps and Deployment"
-        ]
-      }
+      subjects: [
+        "Mobile Application Development",
+        "Project Work",
+        "Applied Data Analytics"
+      ],
+      electives: [
+        "AI & ML",
+        "AI and Data Science",
+        "Cloud Computing",
+        "Cyber Security",
+        "Comprehensive Emerging Technologies"
+      ]
     }
   ]
 };
@@ -91,28 +101,22 @@ export function McaMujCurriculum() {
                 <ChevronDown className="transition-transform group-open:rotate-180 text-[#F26522]" size={20} />
               </summary>
               <div className="p-4 pt-0 border-t border-gray-200 mt-2">
-                {'subjects' in sem ? (
-                  <ul className="list-disc list-inside text-[#666666] space-y-2 mt-4 ml-2">
+                <div className="mt-4 ml-2">
+                  <h5 className="font-bold text-[#333333] mb-2">Core Subjects</h5>
+                  <ul className="list-disc list-inside text-[#666666] space-y-2">
                     {sem.subjects.map((sub, i) => <li key={i}>{sub}</li>)}
                   </ul>
-                ) : (
-                  <div className="mt-4 ml-2">
-                    <div>
-                      <h5 className="font-bold text-[#333333] mb-2">Specialization Subjects</h5>
-                      <p className="text-sm text-[#666666] mb-4 italic">Choose one specialization (Subjects shown below)</p>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {Object.entries((sem as any).specializations || {}).map(([spec, subjects], i) => (
-                          <div key={i} className="bg-white p-4 rounded-lg border border-gray-100 shadow-sm">
-                            <h6 className="font-semibold text-[#1A1A1A] text-sm mb-2">{spec}</h6>
-                            <ul className="list-disc list-inside text-[#666666] text-sm space-y-1">
-                              {(subjects as string[]).map((sub, j) => <li key={j}>{sub}</li>)}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
+
+                  {'electives' in sem && (
+                    <div className="mt-6">
+                      <h5 className="font-bold text-[#333333] mb-2">Elective/Specialization</h5>
+                      <p className="text-sm text-[#666666] mb-3 italic">Choose one specialization</p>
+                      <ul className="list-disc list-inside text-[#666666] space-y-2">
+                        {sem.electives.map((elec, i) => <li key={i}>{elec}</li>)}
+                      </ul>
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             </details>
           ))}
