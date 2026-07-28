@@ -7,6 +7,8 @@ import { Clock, IndianRupee, Star, Award, CheckCircle, Video, Briefcase, CreditC
 import { CourseCard } from '../components/CourseCard';
 import { BbaMujOverview, BbaMujCurriculum } from '../components/BbaMujOverview';
 import { BcaMujOverview, BcaMujCurriculum } from '../components/BcaMujOverview';
+import { McaMujOverview } from '../components/McaMujOverview';
+import { McaMujCurriculum } from '../components/McaMujCurriculum';
 import { MbaMujPage } from './MbaMujPage';
 import { MbaSmuPage } from './MbaSmuPage';
 
@@ -256,13 +258,14 @@ export function CourseDetail() {
                           { icon: <Star className="text-[#F26522]" />, text: "Placement Support" }
                         ].map((highlight, idx) => (
                           <div key={idx} className="flex items-center gap-3 bg-[#F5F5F5] p-4 rounded-lg">
-                            {highlight.icon}
-                            <span className="font-semibold text-[#1A1A1A]">{highlight.text}</span>
+                            <div className="flex-shrink-0">{highlight.icon}</div>
+                            <span className="font-semibold text-[#1A1A1A] flex-1 min-w-0 break-words leading-tight">{highlight.text}</span>
                           </div>
                         ))}
                       </div>
 
                       {course.id === 'bca-muj' && <BcaMujOverview />}
+                      {course.id === 'mca-muj' && <McaMujOverview />}
                     </>
                   )}
                 </div>
@@ -276,6 +279,8 @@ export function CourseDetail() {
                     <BbaMujCurriculum />
                   ) : course.id === 'bca-muj' ? (
                     <BcaMujCurriculum />
+                  ) : course.id === 'mca-muj' ? (
+                    <McaMujCurriculum />
                   ) : (
                     <>
                       <h2 className="text-2xl font-bold text-[#1A1A1A] mb-6">Curriculum</h2>

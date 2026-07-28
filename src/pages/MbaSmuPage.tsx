@@ -553,29 +553,35 @@ export function MbaSmuPage() {
             </button>
           </div>
 
-          {/* Job Profiles - Clean 2x2 Grid View for Mobile & Desktop */}
-          <div className="mb-8 bg-[#FAFAFA] p-5 sm:p-7 rounded-2xl border border-gray-200/80">
+          {/* Job Profiles - All 10 In-Demand Roles in Strict 2-Column (2x2) Grid */}
+          <div className="mb-8 bg-[#FAFAFA] p-4 sm:p-7 rounded-2xl border border-gray-200/80">
             <h3 className="text-sm sm:text-base font-bold text-gray-900 mb-4 flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#E67E22]"></span> In-Demand Job Roles
             </h3>
             
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
               {[
                 { title: "Marketing Manager", subtitle: "Brand & Growth Strategy" },
                 { title: "Supply Chain Manager", subtitle: "Logistics & Operations" },
                 { title: "Wealth Manager", subtitle: "Finance & Portfolio Lead" },
-                { title: "Talent Acquisition Lead", subtitle: "HR & People Ops" }
+                { title: "Talent Acquisition Lead", subtitle: "HR & People Ops" },
+                { title: "Database Administrator", subtitle: "IT & Data Infrastructure" },
+                { title: "Logistics Manager", subtitle: "Supply Chain & Transport" },
+                { title: "Market Research Analyst", subtitle: "Consumer Intelligence" },
+                { title: "IT Consultant", subtitle: "Enterprise Systems Strategy" },
+                { title: "Performance Marketing Lead", subtitle: "Digital Acquisition & Growth" },
+                { title: "Portfolio Manager", subtitle: "Asset & Equity Investments" }
               ].map((profile, i) => (
                 <div 
                   key={i} 
-                  className="bg-white text-gray-900 p-3.5 sm:p-4 rounded-xl flex items-center gap-3 border border-gray-200/80 shadow-sm hover:border-orange-300 hover:shadow-md transition-all"
+                  className="bg-white text-gray-900 p-2.5 sm:p-4 rounded-xl flex items-center gap-2.5 sm:gap-3 border border-gray-200/80 shadow-sm hover:border-orange-300 hover:shadow-md transition-all"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-[#E67E22]/15 text-[#E67E22] flex items-center justify-center shrink-0 border border-[#E67E22]/30">
-                    <Check size={16} strokeWidth={3} />
+                  <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-[#E67E22]/15 text-[#E67E22] flex items-center justify-center shrink-0 border border-[#E67E22]/30">
+                    <Check size={14} strokeWidth={3} className="sm:w-4 sm:h-4" />
                   </div>
-                  <div>
-                    <div className="text-xs sm:text-sm font-bold text-gray-900">{profile.title}</div>
-                    <div className="text-[10px] sm:text-xs text-gray-500 font-medium">{profile.subtitle}</div>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[11px] sm:text-sm font-bold text-gray-900 truncate leading-snug">{profile.title}</div>
+                    <div className="text-[9px] sm:text-xs text-gray-500 font-medium truncate">{profile.subtitle}</div>
                   </div>
                 </div>
               ))}
@@ -863,27 +869,27 @@ export function MbaSmuPage() {
       </section>
 
       {/* FAQs */}
-      <section className="py-20 bg-white border-t border-gray-100">
+      <section className="py-8 sm:py-16 bg-white border-t border-gray-100">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-center text-[#111827] mb-12 font-serif">Frequently Asked Questions</h2>
-          <div className="space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-bold text-center text-[#111827] mb-6 sm:mb-10 font-serif">Frequently Asked Questions</h2>
+          <div className="space-y-3">
             {faqs.map((faq, i) => (
-              <div key={i} className="border-b border-gray-200 last:border-0 pb-4">
+              <div key={i} className="border-b border-gray-200 last:border-0 pb-3">
                 <button
-                  className="w-full flex items-center justify-between py-4 text-left focus:outline-none"
+                  className="w-full flex items-center justify-between py-3 text-left focus:outline-none"
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                 >
-                  <span className="font-semibold text-base text-[#111827] flex gap-3">
+                  <span className="font-semibold text-sm sm:text-base text-[#111827] flex gap-2.5">
                     <span className="text-[#E67E22]">?</span> {faq.q}
                   </span>
                   {openFaq === i ? (
-                    <Minus className="text-gray-400 shrink-0 ml-4" size={18} />
+                    <Minus className="text-gray-400 shrink-0 ml-3" size={18} />
                   ) : (
-                    <Plus className="text-gray-400 shrink-0 ml-4" size={18} />
+                    <Plus className="text-gray-400 shrink-0 ml-3" size={18} />
                   )}
                 </button>
                 {openFaq === i && (
-                  <div className="pl-6 pr-4 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  <div className="pl-5 pr-3 pb-3 text-xs sm:text-sm text-gray-600 leading-relaxed">
                     {faq.a}
                   </div>
                 )}

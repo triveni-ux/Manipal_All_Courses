@@ -104,8 +104,8 @@ export function BbaMujOverview() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {bbaMujData.highlights.map((highlight, idx) => (
             <div key={idx} className="flex items-center gap-3 bg-[#F5F5F5] p-4 rounded-lg">
-              <CheckCircle className="text-[#F26522]" size={20} />
-              <span className="font-semibold text-[#1A1A1A]">{highlight}</span>
+              <CheckCircle className="text-[#F26522] flex-shrink-0" size={20} />
+              <span className="font-semibold text-[#1A1A1A] flex-1 min-w-0 break-words leading-tight">{highlight}</span>
             </div>
           ))}
         </div>
