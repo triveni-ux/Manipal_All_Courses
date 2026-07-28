@@ -1,12 +1,125 @@
 import React, { useState, useEffect } from 'react';
 import { useModal } from '../context/ModalContext';
-import { CheckCircle, Download, FileText, Briefcase, GraduationCap, ChevronDown, ChevronUp, Clock } from 'lucide-react';
+import { submitLeadForm } from '../utils/sheets';
+import { CheckCircle, Download, FileText, Briefcase, GraduationCap, ChevronDown, ChevronUp, Clock, Lock, ArrowRight } from 'lucide-react';
 import { IMAGES } from '../data/images';
 
 export function MbaMujPage() {
   const { openModal } = useModal();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [timeLeft, setTimeLeft] = useState("2d 0h 0m 0s");
+
+  // Roadblock state after 75s (2-Step Form)
+  const [showRoadblock, setShowRoadblock] = useState(false);
+  const [roadblockStep, setRoadblockStep] = useState(1);
+  const [roadblockForm, setRoadblockForm] = useState({ 
+    fullName: '', 
+    phone: '', 
+    email: '', 
+    workExperience: 'Fresher (0 years)',
+    specialization: 'Finance'
+  });
+  const [roadblockError, setRoadblockError] = useState('');
+  const [isRoadblockSubmitting, setIsRoadblockSubmitting] = useState(false);
+
+  // 10s Closeable Popup Timer
+  useEffect(() => {
+    const popup10sTimer = setTimeout(() => {
+      const hasSubmitted = localStorage.getItem('muj_form_submitted');
+      const popup10sShown = sessionStorage.getItem('muj_10s_popup_shown');
+      if (!hasSubmitted && !popup10sShown) {
+        sessionStorage.setItem('muj_10s_popup_shown', 'true');
+        openModal({
+          course_name: 'MBA',
+          course_degree: 'Master of Business Administration',
+          university: 'Manipal University Jaipur',
+          university_code: 'MUJ',
+          form_trigger: 'muj_auto_popup_10s',
+          page_url: window.location.href,
+        });
+      }
+    }, 10000);
+
+    return () => clearTimeout(popup10sTimer);
+  }, [openModal]);
+
+  // 75s Roadblock Timer
+  useEffect(() => {
+    const roadblockTimer = setTimeout(() => {
+      const hasSubmitted = localStorage.getItem('muj_roadblock_submitted');
+      if (!hasSubmitted) {
+        setShowRoadblock(true);
+      }
+    }, 75000);
+
+    return () => clearTimeout(roadblockTimer);
+  }, []);
+
+  const handleRoadblockNextStep = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!roadblockForm.fullName.trim() || !roadblockForm.phone.trim() || roadblockForm.phone.length < 10) {
+      setRoadblockError('Please enter a valid full name and 10-digit mobile number.');
+      return;
+    }
+
+    setRoadblockError('');
+    setRoadblockStep(2);
+
+    try {
+      await submitLeadForm({
+        fullName: roadblockForm.fullName,
+        email: '',
+        phone: roadblockForm.phone,
+        workExperience: '',
+        specialization: ''
+      }, {
+        course_name: 'MBA',
+        course_degree: 'Master of Business Administration',
+        university: 'Manipal University Jaipur',
+        university_code: 'MUJ',
+        form_trigger: 'muj_roadblock_step1',
+        page_url: window.location.href,
+      });
+    } catch (err) {
+      console.error("MUJ Roadblock Step 1 error:", err);
+    }
+  };
+
+  const handleRoadblockFinalSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!roadblockForm.email.trim()) {
+      setRoadblockError('Please enter a valid email address.');
+      return;
+    }
+
+    setIsRoadblockSubmitting(true);
+    setRoadblockError('');
+
+    try {
+      await submitLeadForm({
+        fullName: roadblockForm.fullName,
+        email: roadblockForm.email,
+        phone: roadblockForm.phone,
+        workExperience: roadblockForm.workExperience,
+        specialization: roadblockForm.specialization
+      }, {
+        course_name: 'MBA',
+        course_degree: 'Master of Business Administration',
+        university: 'Manipal University Jaipur',
+        university_code: 'MUJ',
+        form_trigger: 'muj_roadblock_popup',
+        page_url: window.location.href,
+      });
+
+      localStorage.setItem('muj_roadblock_submitted', 'true');
+      localStorage.setItem('muj_form_submitted', 'true');
+      setShowRoadblock(false);
+    } catch (err) {
+      console.error("MUJ Roadblock Final Submit error:", err);
+    } finally {
+      setIsRoadblockSubmitting(false);
+    }
+  };
 
   useEffect(() => {
     const storageKey = 'muj_mba_timer_target';
@@ -499,6 +612,134 @@ export function MbaMujPage() {
           </div>
         </div>
       </section>
+
+      {/* Roadblock CTA Modal (Triggers after 75s, 2-Step Form, Unclosable until submitted) */}
+      {showRoadblock && (
+        <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-orange-100 my-auto animate-in fade-in zoom-in-95 duration-300">
+            {/* Header Badge */}
+            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#F26522] mb-3 bg-orange-50 px-3 py-1 rounded-full w-fit border border-orange-200">
+              <Lock size={12} /> Step {roadblockStep} of 2 • Admission Desk
+            </div>
+
+            <h3 className="text-2xl font-bold text-gray-900 mb-2 font-serif">
+              Unlock Complete MUJ MBA Details
+            </h3>
+            <p className="text-xs text-gray-600 leading-relaxed mb-6">
+              Fill out the 2-step form below to download syllabus, fee structure, and check scholarship eligibility.
+            </p>
+
+            {roadblockError && (
+              <div className="mb-4 bg-red-50 text-red-600 text-xs p-3 rounded-lg border border-red-200 font-medium">
+                {roadblockError}
+              </div>
+            )}
+
+            {roadblockStep === 1 ? (
+              <form onSubmit={handleRoadblockNextStep} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Full Name *</label>
+                  <input 
+                    type="text"
+                    required
+                    placeholder="First & Last Name"
+                    value={roadblockForm.fullName}
+                    onChange={(e) => setRoadblockForm({ ...roadblockForm, fullName: e.target.value })}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Mobile Number *</label>
+                  <div className="flex">
+                    <div className="bg-gray-100 border border-gray-300 border-r-0 rounded-l-lg px-3.5 py-3 text-gray-600 text-sm flex items-center font-medium">+91</div>
+                    <input 
+                      type="tel"
+                      required
+                      maxLength={10}
+                      placeholder="10-digit phone number"
+                      value={roadblockForm.phone}
+                      onChange={(e) => setRoadblockForm({ ...roadblockForm, phone: e.target.value.replace(/\D/g, '') })}
+                      className="flex-1 px-4 py-3 border border-gray-300 rounded-r-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                    />
+                  </div>
+                </div>
+
+                <button 
+                  type="submit"
+                  className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-3.5 rounded-xl font-bold text-sm transition-colors shadow-lg flex items-center justify-center gap-2 cursor-pointer mt-2"
+                >
+                  Next Step →
+                </button>
+
+                <p className="text-[10px] text-gray-400 text-center leading-tight pt-1">
+                  🔒 100% Secure & Confidential • Official Counselor Support
+                </p>
+              </form>
+            ) : (
+              <form onSubmit={handleRoadblockFinalSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Email Address *</label>
+                  <input 
+                    type="email"
+                    required
+                    placeholder="name@example.com"
+                    value={roadblockForm.email}
+                    onChange={(e) => setRoadblockForm({ ...roadblockForm, email: e.target.value })}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Work Experience *</label>
+                  <select 
+                    value={roadblockForm.workExperience}
+                    onChange={(e) => setRoadblockForm({ ...roadblockForm, workExperience: e.target.value })}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522] bg-white"
+                  >
+                    <option value="Fresher (0 years)">Fresher (0 years)</option>
+                    <option value="Less than 1 year">Less than 1 year</option>
+                    <option value="1–2 years">1–2 years</option>
+                    <option value="2–5 years">2–5 years</option>
+                    <option value="5–10 years">5–10 years</option>
+                    <option value="10+ years">10+ years</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Preferred Specialization *</label>
+                  <select 
+                    value={roadblockForm.specialization}
+                    onChange={(e) => setRoadblockForm({ ...roadblockForm, specialization: e.target.value })}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522] bg-white"
+                  >
+                    {specializations.map(s => (
+                      <option key={s} value={s}>{s}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex gap-3 pt-2">
+                  <button 
+                    type="button"
+                    onClick={() => setRoadblockStep(1)}
+                    className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3.5 rounded-xl text-xs transition-colors"
+                  >
+                    ← Back
+                  </button>
+                  <button 
+                    type="submit"
+                    disabled={isRoadblockSubmitting}
+                    className="flex-[2] bg-[#F26522] hover:bg-[#D4551A] text-white py-3.5 rounded-xl font-bold text-sm transition-colors shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                  >
+                    {isRoadblockSubmitting ? 'Submitting...' : 'Submit & Continue →'}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

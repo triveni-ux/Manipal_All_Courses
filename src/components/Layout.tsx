@@ -86,7 +86,7 @@ export function Layout() {
           })}
           className="flex-1 bg-[#F26522] text-white py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-1"
         >
-          Get Details <span aria-hidden="true">→</span>
+          Free Counselling <span aria-hidden="true">→</span>
         </button>
       </div>
     </div>
