@@ -1,6 +1,8 @@
+import abdImage from '../assets/abd-desktop-mba.jpg';
+
 export const IMAGES = {
   smuLogo: "/images/smu-logo.svg",
-  abd: "/images/abd-desktop-mba.jpg",
+  abd: abdImage,
   ugc: "/images/UGC.svg",
   aicte: "https://marvelleducation.com/wp-content/uploads/AICTE-3-1.jpg.webp",
   naac: "/images/naac-icon.svg",
