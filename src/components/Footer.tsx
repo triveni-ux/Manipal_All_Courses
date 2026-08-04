@@ -68,7 +68,7 @@ export function Footer() {
 
         <div className="border-t border-gray-800 pt-8 flex flex-col text-xs text-gray-500 gap-4">
           <div className="max-w-4xl text-center space-y-4 mx-auto">
-            <p><strong>Disclaimer:</strong> Marvell Education is a higher education services and consulting company. We provide independent admission guidance and counselling support for select university programs and assist students during the admission process. This is not an official university website.</p>
+            <p><strong>Disclaimer:</strong> Marvell Education is a higher education services and consulting company. We provide independent admission guidance and counselling support for select university programs and assist students during the admission process. This is not an official university website. Marvell Education is an authorized channel partner of UNext Learning Private Limited, an online technology platform partner of Manipal Universities.</p>
             <p>© 2026 Marvell Education. All rights reserved.</p>
           </div>
           <div className="flex space-x-4 flex-shrink-0">
