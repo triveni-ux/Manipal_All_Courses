@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useModal } from '../context/ModalContext';
-import { submitLeadForm } from '../utils/sheets';
+import { captureLead, validateLeadData } from '../services/leadService';
 import { COURSE_SPECIALIZATIONS, COURSES } from '../data/courses';
 import { X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -14,6 +14,7 @@ export function LeadFormModal() {
   const [specialization, setSpecialization] = useState('');
   const [selectedCourseId, setSelectedCourseId] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState('');
   const [step, setStep] = useState(1);
 
   useEffect(() => {
@@ -24,6 +25,7 @@ export function LeadFormModal() {
       setWorkExperience('');
       setSpecialization('');
       setSelectedCourseId('');
+      setFormError('');
       setStep(1);
     }
   }, [isOpen]);
@@ -125,8 +127,12 @@ export function LeadFormModal() {
   
   const handleNextStep = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName || !phone) {
-      showToast("Please fill all required fields", "error");
+    setFormError('');
+
+    const validation = validateLeadData({ fullName, phone });
+    if (!validation.valid) {
+      setFormError(validation.error || "Please fill all required fields");
+      showToast(validation.error || "Please fill all required fields", "error");
       return;
     }
     
@@ -151,20 +157,37 @@ export function LeadFormModal() {
 
     // Submit partial details in the background
     try {
-      await submitLeadForm({
+      await captureLead({
         fullName,
         email: "", // Not filled yet in Step 1
         phone,
         workExperience: "",
-        specialization: ""
-      }, finalContext);
+        specialization: "",
+        courseName: finalContext.course_name,
+        courseDegree: finalContext.course_degree,
+        university: finalContext.university,
+        universityCode: finalContext.university_code,
+        formTrigger: finalContext.form_trigger ? `${finalContext.form_trigger}_step1` : "modal_step1",
+        pageUrl: finalContext.page_url,
+      });
     } catch (err) {
-      console.error("Step 1 background submission failed:", err);
+      console.error("Step 1 background submission notice:", err);
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    setFormError('');
+
+    const validation = validateLeadData({ fullName, phone, email });
+    if (!validation.valid) {
+      setFormError(validation.error || "Please enter valid details");
+      showToast(validation.error || "Please enter valid details", "error");
+      return;
+    }
+
     setIsSubmitting(true);
 
     let finalContext = { ...inferredContext };
@@ -183,47 +206,64 @@ export function LeadFormModal() {
     }
 
     try {
-      const success = await submitLeadForm({
+      const response = await captureLead({
         fullName,
         email,
         phone,
         workExperience,
-        specialization
-      }, finalContext);
+        specialization,
+        courseName: finalContext.course_name,
+        courseDegree: finalContext.course_degree,
+        university: finalContext.university,
+        universityCode: finalContext.university_code,
+        formTrigger: finalContext.form_trigger,
+        pageUrl: finalContext.page_url,
+      });
 
-      if (success && typeof window !== 'undefined') {
-        localStorage.setItem('formSubmitted', 'true');
-        (window as any).dataLayer = (window as any).dataLayer || [];
-        
-        let eventName = 'success_formsubmit';
-        if (finalContext.course_name?.toUpperCase().includes('BBA')) {
-          eventName = 'success_formsubmit_bba';
-        } else if (finalContext.course_name?.toUpperCase().includes('BCA')) {
-          eventName = 'success_formsubmit_bca';
+      if (response.success) {
+        if (typeof window !== 'undefined') {
+          localStorage.setItem('formSubmitted', 'true');
+          (window as any).dataLayer = (window as any).dataLayer || [];
+          
+          let eventName = 'success_formsubmit';
+          if (finalContext.course_name?.toUpperCase().includes('BBA')) {
+            eventName = 'success_formsubmit_bba';
+          } else if (finalContext.course_name?.toUpperCase().includes('BCA')) {
+            eventName = 'success_formsubmit_bca';
+          }
+
+          (window as any).dataLayer.push({ 
+            event: eventName,
+            form_trigger: finalContext.form_trigger,
+            course: finalContext.course_name || 'General',
+            leadId: response.leadId
+          });
         }
 
-        (window as any).dataLayer.push({ 
-          event: eventName,
-          form_trigger: finalContext.form_trigger,
-          course: finalContext.course_name || 'General'
-        });
+        closeModal();
+        
+        const course = COURSES.find(c => 
+          c.shortName === finalContext.course_name && 
+          c.universityCode === finalContext.university_code &&
+          c.degree === finalContext.course_degree
+        );
+        
+        const brochureToOpen = course?.brochureUrl || '/brochures/brochure-3.pdf';
+        
+        window.open(brochureToOpen, '_blank');
+        showToast("🎉 Thank you! Your brochure is opening in a new tab.");
+      } else {
+        const errorMsg = response.message || "Unable to submit your enquiry. Please try again.";
+        setFormError(errorMsg);
+        showToast(errorMsg, "error");
       }
     } catch (err) {
       console.error("Form submission failed:", err);
+      const errorMsg = "Unable to submit your enquiry. Please try again.";
+      setFormError(errorMsg);
+      showToast(errorMsg, "error");
     } finally {
       setIsSubmitting(false);
-      closeModal();
-      
-      const course = COURSES.find(c => 
-        c.shortName === finalContext.course_name && 
-        c.universityCode === finalContext.university_code &&
-        c.degree === finalContext.course_degree
-      );
-      
-      const brochureToOpen = course?.brochureUrl || '/brochures/brochure-3.pdf';
-      
-      window.open(brochureToOpen, '_blank');
-      showToast("🎉 Thank you! Your brochure is opening in a new tab.");
     }
   };
 
@@ -253,8 +293,13 @@ export function LeadFormModal() {
             
             <div className="p-6">
               <h2 className="text-2xl font-bold text-[#1A1A1A] mb-2">{formCopy.title}</h2>
-              <p className="text-[#666666] mb-6 text-sm">{formCopy.subtitle}</p>
+              <p className="text-[#666666] mb-4 text-sm">{formCopy.subtitle}</p>
               
+              {formError && (
+                <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg">
+                  {formError}
+                </div>
+              )}
               
               <form onSubmit={step === 1 ? handleNextStep : handleSubmit} className="space-y-4">
                 {step === 1 && (

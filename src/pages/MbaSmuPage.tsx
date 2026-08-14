@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useModal } from '../context/ModalContext';
-import { submitLeadForm } from '../utils/sheets';
+import { captureLead, validateLeadData } from '../services/leadService';
 import { 
   CheckCircle, Download, BookOpen, Users, Award, Headphones, ArrowRight, Check, Plus, Minus, Clock,
   Tv, Wallet, Monitor, Landmark, ShoppingCart, ShoppingBag, Package, Truck, Zap, ShieldCheck, Lock, Sparkles, Play, FileText, Upload, GraduationCap
@@ -115,8 +115,13 @@ export function MbaSmuPage() {
   // Roadblock 2-step form handlers
   const handleRoadblockNextStep = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!roadblockForm.fullName.trim() || !roadblockForm.phone.trim() || roadblockForm.phone.length < 10) {
-      setRoadblockError('Please enter a valid full name and 10-digit mobile number.');
+    const validation = validateLeadData({
+      fullName: roadblockForm.fullName,
+      phone: roadblockForm.phone
+    });
+
+    if (!validation.valid) {
+      setRoadblockError(validation.error || 'Please enter a valid full name and 10-digit mobile number.');
       return;
     }
 
@@ -125,29 +130,36 @@ export function MbaSmuPage() {
 
     // Partial submission in background
     try {
-      await submitLeadForm({
+      await captureLead({
         fullName: roadblockForm.fullName,
         email: '',
         phone: roadblockForm.phone,
         workExperience: '',
-        specialization: ''
-      }, {
-        course_name: 'MBA',
-        course_degree: 'Master of Business Administration',
+        specialization: '',
+        courseName: 'MBA',
+        courseDegree: 'Master of Business Administration',
         university: 'Sikkim Manipal University',
-        university_code: 'SMU',
-        form_trigger: 'smu_roadblock_step1',
-        page_url: window.location.href,
+        universityCode: 'SMU',
+        formTrigger: 'smu_roadblock_step1',
+        pageUrl: window.location.href,
       });
     } catch (err) {
-      console.error("Roadblock Step 1 background error:", err);
+      console.error("Roadblock Step 1 background notice:", err);
     }
   };
 
   const handleRoadblockFinalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!roadblockForm.email.trim()) {
-      setRoadblockError('Please enter a valid email address.');
+    if (isRoadblockSubmitting) return;
+
+    const validation = validateLeadData({
+      fullName: roadblockForm.fullName,
+      phone: roadblockForm.phone,
+      email: roadblockForm.email
+    });
+
+    if (!validation.valid) {
+      setRoadblockError(validation.error || 'Please enter a valid email address.');
       return;
     }
 
@@ -155,26 +167,42 @@ export function MbaSmuPage() {
     setRoadblockError('');
 
     try {
-      await submitLeadForm({
+      const response = await captureLead({
         fullName: roadblockForm.fullName,
         email: roadblockForm.email,
         phone: roadblockForm.phone,
         workExperience: roadblockForm.workExperience,
-        specialization: roadblockForm.specialization
-      }, {
-        course_name: 'MBA',
-        course_degree: 'Master of Business Administration',
+        specialization: roadblockForm.specialization,
+        courseName: 'MBA',
+        courseDegree: 'Master of Business Administration',
         university: 'Sikkim Manipal University',
-        university_code: 'SMU',
-        form_trigger: 'smu_roadblock_popup',
-        page_url: window.location.href,
+        universityCode: 'SMU',
+        formTrigger: 'smu_roadblock_popup',
+        pageUrl: window.location.href,
       });
 
-      localStorage.setItem('smu_roadblock_submitted', 'true');
-      localStorage.setItem('smu_form_submitted', 'true');
-      setShowRoadblock(false);
+      if (response.success) {
+        localStorage.setItem('smu_roadblock_submitted', 'true');
+        localStorage.setItem('smu_form_submitted', 'true');
+        
+        if (typeof window !== 'undefined') {
+          (window as any).dataLayer = (window as any).dataLayer || [];
+          (window as any).dataLayer.push({
+            event: 'success_formsubmit_mba_smu',
+            form_trigger: 'smu_roadblock_popup',
+            course: 'MBA',
+            university: 'SMU',
+            leadId: response.leadId
+          });
+        }
+
+        setShowRoadblock(false);
+      } else {
+        setRoadblockError(response.message || 'Unable to submit your enquiry. Please try again.');
+      }
     } catch (err) {
       console.error("Roadblock Final Submit error:", err);
+      setRoadblockError('Unable to submit your enquiry. Please try again.');
     } finally {
       setIsRoadblockSubmitting(false);
     }

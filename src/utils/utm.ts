@@ -1,21 +1,127 @@
-export const UTM_PARAMS = [
-  "utm_source", "utm_medium", "utm_campaign", "utm_content",
-  "utm_term", "placement", "utm_adgroup", "matchtype", "utm_device"
-];
-
-let utmData: Record<string, string> | null = null;
-
-export function captureUTMParams() {
-  if (utmData) return utmData; // Capture once on page load
-  
-  utmData = {};
-  const urlParams = new URLSearchParams(window.location.search);
-  UTM_PARAMS.forEach(param => {
-    utmData![param] = urlParams.get(param) || "";
-  });
-  return utmData;
+export interface UTMTrackingData {
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  utm_content: string;
+  utm_term: string;
+  placement: string;
+  utm_adgroup: string;
+  matchtype: string;
+  utm_device: string;
+  gclid: string;
+  fbclid: string;
+  landing_page_url: string;
+  referrer: string;
 }
 
-export function getUTMParams() {
-  return utmData || captureUTMParams();
+export const UTM_PARAMS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+  "placement",
+  "utm_adgroup",
+  "matchtype",
+  "utm_device",
+  "gclid",
+  "fbclid"
+];
+
+const STORAGE_KEY = "marvell_utm_tracking";
+
+let cachedTrackingData: UTMTrackingData | null = null;
+
+export function captureUTMParams(): UTMTrackingData {
+  if (typeof window === "undefined") {
+    return {
+      utm_source: "",
+      utm_medium: "",
+      utm_campaign: "",
+      utm_content: "",
+      utm_term: "",
+      placement: "",
+      utm_adgroup: "",
+      matchtype: "",
+      utm_device: "",
+      gclid: "",
+      fbclid: "",
+      landing_page_url: "",
+      referrer: ""
+    };
+  }
+
+  if (cachedTrackingData) {
+    return cachedTrackingData;
+  }
+
+  // Check if we already stored attribution in sessionStorage or localStorage from previous page in session
+  try {
+    const saved = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      cachedTrackingData = JSON.parse(saved);
+      return cachedTrackingData!;
+    }
+  } catch (e) {
+    // Ignore storage read errors
+  }
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const data: Record<string, string> = {};
+
+  UTM_PARAMS.forEach(param => {
+    data[param] = urlParams.get(param) || "";
+  });
+
+  const trackingData: UTMTrackingData = {
+    utm_source: data.utm_source || "",
+    utm_medium: data.utm_medium || "",
+    utm_campaign: data.utm_campaign || "",
+    utm_content: data.utm_content || "",
+    utm_term: data.utm_term || "",
+    placement: data.placement || "",
+    utm_adgroup: data.utm_adgroup || "",
+    matchtype: data.matchtype || "",
+    utm_device: data.utm_device || "",
+    gclid: data.gclid || "",
+    fbclid: data.fbclid || "",
+    landing_page_url: window.location.href,
+    referrer: typeof document !== "undefined" ? document.referrer || "" : ""
+  };
+
+  cachedTrackingData = trackingData;
+
+  // Persist so subsequent page navigations keep original campaign attribution
+  try {
+    const serialized = JSON.stringify(trackingData);
+    sessionStorage.setItem(STORAGE_KEY, serialized);
+    localStorage.setItem(STORAGE_KEY, serialized);
+  } catch (e) {
+    // Ignore storage write errors
+  }
+
+  return trackingData;
+}
+
+export function getUTMParams(): Record<string, string> {
+  const tracking = cachedTrackingData || captureUTMParams();
+  return {
+    utm_source: tracking.utm_source,
+    utm_medium: tracking.utm_medium,
+    utm_campaign: tracking.utm_campaign,
+    utm_content: tracking.utm_content,
+    utm_term: tracking.utm_term,
+    placement: tracking.placement,
+    utm_adgroup: tracking.utm_adgroup,
+    matchtype: tracking.matchtype,
+    utm_device: tracking.utm_device,
+    gclid: tracking.gclid,
+    fbclid: tracking.fbclid,
+    landing_page_url: tracking.landing_page_url,
+    referrer: tracking.referrer
+  };
+}
+
+export function getTrackingData(): UTMTrackingData {
+  return cachedTrackingData || captureUTMParams();
 }

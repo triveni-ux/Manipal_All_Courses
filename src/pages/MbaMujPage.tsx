@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useModal } from '../context/ModalContext';
-import { submitLeadForm } from '../utils/sheets';
+import { captureLead, validateLeadData } from '../services/leadService';
 import { CheckCircle, Download, FileText, Briefcase, GraduationCap, ChevronDown, ChevronUp, Clock, Lock, ArrowRight } from 'lucide-react';
 import { IMAGES } from '../data/images';
 
@@ -57,8 +57,13 @@ export function MbaMujPage() {
 
   const handleRoadblockNextStep = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!roadblockForm.fullName.trim() || !roadblockForm.phone.trim() || roadblockForm.phone.length < 10) {
-      setRoadblockError('Please enter a valid full name and 10-digit mobile number.');
+    const validation = validateLeadData({
+      fullName: roadblockForm.fullName,
+      phone: roadblockForm.phone
+    });
+
+    if (!validation.valid) {
+      setRoadblockError(validation.error || 'Please enter a valid full name and 10-digit mobile number.');
       return;
     }
 
@@ -66,29 +71,36 @@ export function MbaMujPage() {
     setRoadblockStep(2);
 
     try {
-      await submitLeadForm({
+      await captureLead({
         fullName: roadblockForm.fullName,
         email: '',
         phone: roadblockForm.phone,
         workExperience: '',
-        specialization: ''
-      }, {
-        course_name: 'MBA',
-        course_degree: 'Master of Business Administration',
+        specialization: '',
+        courseName: 'MBA',
+        courseDegree: 'Master of Business Administration',
         university: 'Manipal University Jaipur',
-        university_code: 'MUJ',
-        form_trigger: 'muj_roadblock_step1',
-        page_url: window.location.href,
+        universityCode: 'MUJ',
+        formTrigger: 'muj_roadblock_step1',
+        pageUrl: window.location.href,
       });
     } catch (err) {
-      console.error("MUJ Roadblock Step 1 error:", err);
+      console.error("MUJ Roadblock Step 1 background notice:", err);
     }
   };
 
   const handleRoadblockFinalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!roadblockForm.email.trim()) {
-      setRoadblockError('Please enter a valid email address.');
+    if (isRoadblockSubmitting) return;
+
+    const validation = validateLeadData({
+      fullName: roadblockForm.fullName,
+      phone: roadblockForm.phone,
+      email: roadblockForm.email
+    });
+
+    if (!validation.valid) {
+      setRoadblockError(validation.error || 'Please enter a valid email address.');
       return;
     }
 
@@ -96,26 +108,42 @@ export function MbaMujPage() {
     setRoadblockError('');
 
     try {
-      await submitLeadForm({
+      const response = await captureLead({
         fullName: roadblockForm.fullName,
         email: roadblockForm.email,
         phone: roadblockForm.phone,
         workExperience: roadblockForm.workExperience,
-        specialization: roadblockForm.specialization
-      }, {
-        course_name: 'MBA',
-        course_degree: 'Master of Business Administration',
+        specialization: roadblockForm.specialization,
+        courseName: 'MBA',
+        courseDegree: 'Master of Business Administration',
         university: 'Manipal University Jaipur',
-        university_code: 'MUJ',
-        form_trigger: 'muj_roadblock_popup',
-        page_url: window.location.href,
+        universityCode: 'MUJ',
+        formTrigger: 'muj_roadblock_popup',
+        pageUrl: window.location.href,
       });
 
-      localStorage.setItem('muj_roadblock_submitted', 'true');
-      localStorage.setItem('muj_form_submitted', 'true');
-      setShowRoadblock(false);
+      if (response.success) {
+        localStorage.setItem('muj_roadblock_submitted', 'true');
+        localStorage.setItem('muj_form_submitted', 'true');
+        
+        if (typeof window !== 'undefined') {
+          (window as any).dataLayer = (window as any).dataLayer || [];
+          (window as any).dataLayer.push({
+            event: 'success_formsubmit_mba_muj',
+            form_trigger: 'muj_roadblock_popup',
+            course: 'MBA',
+            university: 'MUJ',
+            leadId: response.leadId
+          });
+        }
+
+        setShowRoadblock(false);
+      } else {
+        setRoadblockError(response.message || 'Unable to submit your enquiry. Please try again.');
+      }
     } catch (err) {
       console.error("MUJ Roadblock Final Submit error:", err);
+      setRoadblockError('Unable to submit your enquiry. Please try again.');
     } finally {
       setIsRoadblockSubmitting(false);
     }
