@@ -44,16 +44,17 @@ export interface LeadSquaredResult {
 
 // Configurable field mappings for LeadSquared
 export const LEADSQUARED_FIELD_MAPPING = {
+  fullName: process.env.LEADSQUARED_FIELD_FULLNAME || "FullName",
   firstName: "FirstName",
   lastName: "LastName",
   email: "EmailAddress",
   phone: "Phone",
   notes: "Notes",
   leadSource: "Source",
-  // Configurable SchemaNames with fallback schema names
-  course: process.env.LEADSQUARED_FIELD_COURSE || "mx_Course",
-  specialization: process.env.LEADSQUARED_FIELD_SPECIALIZATION || "mx_Specialization",
+  // Specific SchemaNames requested
   workExperience: process.env.LEADSQUARED_FIELD_EXPERIENCE || "mx_Work_Experience",
+  specialization: process.env.LEADSQUARED_FIELD_SPECIALIZATION || "mx_Preferred_Specialization",
+  course: process.env.LEADSQUARED_FIELD_COURSE || "mx_Course",
   university: process.env.LEADSQUARED_FIELD_UNIVERSITY || "mx_University",
   formTrigger: process.env.LEADSQUARED_FIELD_TRIGGER || "mx_Form_Trigger",
   landingPageUrl: process.env.LEADSQUARED_FIELD_LANDING_URL || "mx_Landing_Page_URL",
@@ -122,6 +123,7 @@ export function buildLeadSquaredPayload(lead: ServerLeadPayload): LeadSquaredAtt
   const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : '.';
 
   const attributes: LeadSquaredAttribute[] = [
+    { Attribute: "FullName", Value: lead.fullName.trim() },
     { Attribute: LEADSQUARED_FIELD_MAPPING.firstName, Value: firstName },
     { Attribute: LEADSQUARED_FIELD_MAPPING.lastName, Value: lastName },
     { Attribute: LEADSQUARED_FIELD_MAPPING.phone, Value: lead.phone.replace(/\D/g, '') }
@@ -219,7 +221,7 @@ export function buildLeadSquaredPayload(lead: ServerLeadPayload): LeadSquaredAtt
 export async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<LeadSquaredResult> {
   const accessKey = process.env.LEADSQUARED_ACCESS_KEY?.trim();
   const secretKey = process.env.LEADSQUARED_SECRET_KEY?.trim();
-  const rawHost = process.env.LEADSQUARED_HOST?.trim() || "api.leadsquared.com";
+  const rawHost = process.env.LEADSQUARED_HOST?.trim() || "api-in21.leadsquared.com";
 
   const timestamp = new Date().toISOString();
   const maskedEmail = maskEmail(lead.email);
@@ -243,7 +245,7 @@ export async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<Le
     };
   }
 
-  // Support host auto-detection: try configured host or api.leadsquared.com, and if needed api-in21.leadsquared.com
+  // Exact endpoint structure: https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Capture?accessKey=...&secretKey=...
   const candidateHosts = [
     rawHost.replace(/^https?:\/\//, '').replace(/\/+$/, ''),
     "api-in21.leadsquared.com",
