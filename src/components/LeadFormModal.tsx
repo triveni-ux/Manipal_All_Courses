@@ -155,6 +155,32 @@ export function LeadFormModal() {
       }
     }
 
+    // Push Step 1 DataLayer Event for micro-conversion / drop-off tracking
+    if (typeof window !== 'undefined') {
+      (window as any).dataLayer = (window as any).dataLayer || [];
+      const courseUpper = (finalContext.course_name || '').toUpperCase();
+      const uniUpper = (finalContext.university_code || '').toUpperCase();
+      
+      let step1EventName = 'form_step1_submit';
+      if (courseUpper.includes('MCA')) {
+        step1EventName = uniUpper === 'SMU' ? 'form_step1_mca_smu' : (uniUpper === 'MUJ' ? 'form_step1_mca_muj' : 'form_step1_mca');
+      } else if (courseUpper.includes('BBA')) {
+        step1EventName = 'form_step1_bba';
+      } else if (courseUpper.includes('BCA')) {
+        step1EventName = 'form_step1_bca';
+      } else if (courseUpper.includes('MBA')) {
+        step1EventName = uniUpper === 'SMU' ? 'form_step1_mba_smu' : (uniUpper === 'MUJ' ? 'form_step1_mba_muj' : 'form_step1_mba');
+      }
+
+      (window as any).dataLayer.push({
+        event: step1EventName,
+        step: 1,
+        form_trigger: finalContext.form_trigger || 'unknown',
+        course: finalContext.course_name || 'General',
+        university: finalContext.university_code || finalContext.university || ''
+      });
+    }
+
     // Submit partial details in the background
     try {
       await captureLead({
@@ -226,16 +252,36 @@ export function LeadFormModal() {
           (window as any).dataLayer = (window as any).dataLayer || [];
           
           let eventName = 'success_formsubmit';
-          if (finalContext.course_name?.toUpperCase().includes('BBA')) {
+          const courseUpper = (finalContext.course_name || '').toUpperCase();
+          const uniUpper = (finalContext.university_code || '').toUpperCase();
+
+          if (courseUpper.includes('MCA')) {
+            if (uniUpper === 'SMU') {
+              eventName = 'success_formsubmit_mca_smu';
+            } else if (uniUpper === 'MUJ') {
+              eventName = 'success_formsubmit_mca_muj';
+            } else {
+              eventName = 'success_formsubmit_mca';
+            }
+          } else if (courseUpper.includes('BBA')) {
             eventName = 'success_formsubmit_bba';
-          } else if (finalContext.course_name?.toUpperCase().includes('BCA')) {
+          } else if (courseUpper.includes('BCA')) {
             eventName = 'success_formsubmit_bca';
+          } else if (courseUpper.includes('MBA')) {
+            if (uniUpper === 'SMU') {
+              eventName = 'success_formsubmit_mba_smu';
+            } else if (uniUpper === 'MUJ') {
+              eventName = 'success_formsubmit_mba_muj';
+            } else {
+              eventName = 'success_formsubmit_mba';
+            }
           }
 
           (window as any).dataLayer.push({ 
             event: eventName,
             form_trigger: finalContext.form_trigger,
             course: finalContext.course_name || 'General',
+            university: finalContext.university_code || finalContext.university || '',
             leadId: response.leadId
           });
         }

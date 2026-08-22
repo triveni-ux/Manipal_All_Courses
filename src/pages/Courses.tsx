@@ -55,17 +55,10 @@ export function Courses() {
         </div>
         
         <div className="max-w-7xl mx-auto relative z-10 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-6">Explore All Online Programs</h1>
-          
-          {/* Endorsement Strip */}
-          <div className="bg-[#1A1A1A] text-white rounded-lg p-4 max-w-3xl mx-auto flex items-center gap-4 shadow-lg">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#F26522] to-[#D4551A] flex items-center justify-center text-white font-bold text-sm border-2 border-[#F26522] flex-shrink-0 overflow-hidden">
-              <img src={IMAGES.abd} alt="AB de Villiers" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-            </div>
-            <p className="text-sm md:text-base italic text-left">
-              "Learn without limits." — AB de Villiers, Brand Ambassador
-            </p>
-          </div>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-2">Explore All Online Programs</h1>
+          <p className="text-white/90 text-base md:text-lg max-w-2xl mx-auto">
+            Discover industry-aligned, UGC-entitled degree programs designed for working professionals and modern learners.
+          </p>
         </div>
       </section>
 
