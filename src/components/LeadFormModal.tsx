@@ -58,6 +58,24 @@ export function LeadFormModal() {
   const getFormCopy = (trigger: string): { title: string; subtitle: string; submitButtonText: string } => {
     const t = (trigger || '').toLowerCase();
     
+    // Exit intent & scholarship triggers
+    if (t.includes('exit_intent') || t.includes('scholarship')) {
+      const isMba = inferredContext?.course_name?.toUpperCase().includes('MBA');
+      return {
+        title: "Exclusive Scholarship Offer",
+        subtitle: isMba 
+          ? "Unlock up to ₹25,000 scholarship + Free Coursera access from top global universities."
+          : "Unlock exclusive merit & corporate fee scholarships for your program.",
+        submitButtonText: "Claim Scholarship"
+      };
+    }
+    if (t.includes('scroll_75')) {
+      return {
+        title: "Unlock Special Fee Benefits",
+        subtitle: "Check your eligibility for early admission grants and flexible 0% interest EMI options.",
+        submitButtonText: "Check Benefits"
+      };
+    }
     if (t.includes('brochure')) {
       return {
         title: "Download Brochure",

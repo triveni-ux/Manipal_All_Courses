@@ -11,6 +11,7 @@ import { McaMujOverview } from '../components/McaMujOverview';
 import { McaMujCurriculum } from '../components/McaMujCurriculum';
 import { MbaMujPage } from './MbaMujPage';
 import { MbaSmuPage } from './MbaSmuPage';
+import { useAutoPopup } from '../hooks/useAutoPopup';
 
 export function CourseDetail() {
   const { category, slug } = useParams();
@@ -19,6 +20,9 @@ export function CourseDetail() {
   const [activeTab, setActiveTab] = useState('Overview');
 
   const course = COURSES.find(c => c.slug === `/${category}/${slug}`);
+
+  // Automatically enable Exit-Intent, 75% Scroll, and Session timer popups with scholarship offers for BBA, BCA, MCA
+  useAutoPopup(course);
 
   useEffect(() => {
     if (!course) {

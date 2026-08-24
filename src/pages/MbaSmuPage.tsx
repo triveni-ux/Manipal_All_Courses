@@ -50,6 +50,53 @@ export function MbaSmuPage() {
     return () => clearTimeout(popup10sTimer);
   }, [openModal]);
 
+  // Scroll 75% and Exit-Intent triggers
+  useEffect(() => {
+    const triggerExitOrScrollPopup = (triggerType: string) => {
+      const hasSubmitted = localStorage.getItem('smu_form_submitted') || localStorage.getItem('formSubmitted');
+      const popupShown = sessionStorage.getItem('smu_exit_or_scroll_shown');
+      if (hasSubmitted || popupShown) return;
+
+      sessionStorage.setItem('smu_exit_or_scroll_shown', 'true');
+      openModal({
+        course_name: 'MBA',
+        course_degree: 'Master of Business Administration',
+        university: 'Sikkim Manipal University',
+        university_code: 'SMU',
+        form_trigger: triggerType,
+        page_url: window.location.href,
+      });
+    };
+
+    // Exit Intent (Mouse moves towards browser top / exit)
+    const handleMouseLeave = (e: MouseEvent) => {
+      if (e.clientY <= 0) {
+        triggerExitOrScrollPopup('smu_exit_intent_scholarship');
+      }
+    };
+
+    // 75% Scroll Trigger
+    const handleScroll = () => {
+      const scrollHeight = document.documentElement.scrollHeight;
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const clientHeight = document.documentElement.clientHeight;
+      if (scrollHeight <= clientHeight) return;
+
+      const scrollPercentage = (scrollTop / (scrollHeight - clientHeight)) * 100;
+      if (scrollPercentage >= 75) {
+        triggerExitOrScrollPopup('smu_scroll_75_popup');
+      }
+    };
+
+    document.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      document.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [openModal]);
+
   // 75s Roadblock Popup Timer
   useEffect(() => {
     const roadblockTimer = setTimeout(() => {
@@ -127,6 +174,18 @@ export function MbaSmuPage() {
 
     setRoadblockError('');
     setRoadblockStep(2);
+
+    // Push Step 1 DataLayer Event for Roadblock micro-conversion
+    if (typeof window !== 'undefined') {
+      (window as any).dataLayer = (window as any).dataLayer || [];
+      (window as any).dataLayer.push({
+        event: 'form_step1_mba_smu',
+        step: 1,
+        form_trigger: 'smu_roadblock_step1',
+        course: 'MBA',
+        university: 'SMU'
+      });
+    }
 
     // Partial submission in background
     try {
