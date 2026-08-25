@@ -5,7 +5,7 @@ import { CheckCircle, Download, FileText, Briefcase, GraduationCap, ChevronDown,
 import { IMAGES } from '../data/images';
 
 export function MbaMujPage() {
-  const { openModal } = useModal();
+  const { openModal, isOpen } = useModal();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [timeLeft, setTimeLeft] = useState("2d 0h 0m 0s");
 
@@ -25,9 +25,9 @@ export function MbaMujPage() {
   // 10s Closeable Popup Timer
   useEffect(() => {
     const popup10sTimer = setTimeout(() => {
-      const hasSubmitted = localStorage.getItem('muj_form_submitted');
+      const hasSubmitted = localStorage.getItem('muj_form_submitted') || localStorage.getItem('formSubmitted');
       const popup10sShown = sessionStorage.getItem('muj_10s_popup_shown');
-      if (!hasSubmitted && !popup10sShown) {
+      if (!hasSubmitted && !popup10sShown && !showRoadblock && !isOpen) {
         sessionStorage.setItem('muj_10s_popup_shown', 'true');
         openModal({
           course_name: 'MBA',
@@ -41,35 +41,57 @@ export function MbaMujPage() {
     }, 10000);
 
     return () => clearTimeout(popup10sTimer);
-  }, [openModal]);
+  }, [openModal, showRoadblock, isOpen]);
 
-  // Scroll 75% and Exit-Intent triggers (matching SMU MBA)
+  // Independent Exit-Intent and 75% Scroll Triggers
   useEffect(() => {
-    const triggerExitOrScrollPopup = (triggerType: string) => {
+    // 1. Exit Intent (Scholarship + Coursera offer)
+    const triggerExitIntent = () => {
       const hasSubmitted = localStorage.getItem('muj_form_submitted') || localStorage.getItem('formSubmitted');
-      const popupShown = sessionStorage.getItem('muj_exit_or_scroll_shown');
-      if (hasSubmitted || popupShown) return;
+      const exitShown = sessionStorage.getItem('muj_exit_intent_shown');
+      if (hasSubmitted || exitShown || showRoadblock || isOpen) return;
 
-      sessionStorage.setItem('muj_exit_or_scroll_shown', 'true');
+      sessionStorage.setItem('muj_exit_intent_shown', 'true');
       openModal({
         course_name: 'MBA',
         course_degree: 'Master of Business Administration',
         university: 'Manipal University Jaipur',
         university_code: 'MUJ',
-        form_trigger: triggerType,
+        form_trigger: 'muj_exit_intent_scholarship',
         page_url: window.location.href,
       });
     };
 
-    // Exit Intent (Mouse moves towards browser top / exit)
     const handleMouseLeave = (e: MouseEvent) => {
-      if (e.clientY <= 0) {
-        triggerExitOrScrollPopup('muj_exit_intent_scholarship');
+      if (e.clientY <= 25) {
+        triggerExitIntent();
       }
     };
 
-    // 75% Scroll Trigger
+    const handleMouseOut = (e: MouseEvent) => {
+      if (!e.relatedTarget && (e.clientY <= 30 || e.clientY <= 0)) {
+        triggerExitIntent();
+      }
+    };
+
+    // Mobile rapid scroll up trigger
+    let lastScrollY = window.scrollY || document.documentElement.scrollTop;
+    let maxScrollY = 0;
+    const handleMobileScroll = () => {
+      const currentScrollY = window.scrollY || document.documentElement.scrollTop;
+      if (currentScrollY > maxScrollY) {
+        maxScrollY = currentScrollY;
+      }
+      if (maxScrollY > 400 && lastScrollY - currentScrollY > 150) {
+        triggerExitIntent();
+      }
+      lastScrollY = currentScrollY;
+    };
+
+    // 2. 75% Scroll Trigger
     const handleScroll = () => {
+      handleMobileScroll();
+
       const scrollHeight = document.documentElement.scrollHeight;
       const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
       const clientHeight = document.documentElement.clientHeight;
@@ -77,18 +99,32 @@ export function MbaMujPage() {
 
       const scrollPercentage = (scrollTop / (scrollHeight - clientHeight)) * 100;
       if (scrollPercentage >= 75) {
-        triggerExitOrScrollPopup('muj_scroll_75_popup');
+        const hasSubmitted = localStorage.getItem('muj_form_submitted') || localStorage.getItem('formSubmitted');
+        const scrollShown = sessionStorage.getItem('muj_scroll_75_shown');
+        if (!hasSubmitted && !scrollShown && !showRoadblock && !isOpen) {
+          sessionStorage.setItem('muj_scroll_75_shown', 'true');
+          openModal({
+            course_name: 'MBA',
+            course_degree: 'Master of Business Administration',
+            university: 'Manipal University Jaipur',
+            university_code: 'MUJ',
+            form_trigger: 'muj_scroll_75_popup',
+            page_url: window.location.href,
+          });
+        }
       }
     };
 
     document.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('mouseout', handleMouseOut);
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
       document.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('mouseout', handleMouseOut);
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [openModal]);
+  }, [openModal, showRoadblock, isOpen]);
 
   // 75s Roadblock Timer
   useEffect(() => {

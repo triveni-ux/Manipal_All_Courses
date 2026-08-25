@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useModal } from '../context/ModalContext';
 import { Course } from '../data/courses';
 
 export function useAutoPopup(currentCourse?: Course) {
   const { openModal, isOpen } = useModal();
-  const [hasTriggered, setHasTriggered] = useState(false);
+  const isOpenRef = useRef(isOpen);
+  isOpenRef.current = isOpen;
 
   useEffect(() => {
     // Check if form was already submitted
@@ -12,38 +13,56 @@ export function useAutoPopup(currentCourse?: Course) {
       return;
     }
 
-    // Check if we already triggered auto popup in this session
-    if (sessionStorage.getItem('autoPopupShown') === 'true') {
-      return;
-    }
+    const courseData = currentCourse ? {
+      course_name: currentCourse.shortName,
+      course_degree: currentCourse.degree,
+      university: currentCourse.university,
+      university_code: currentCourse.universityCode
+    } : {};
 
-    const triggerPopup = (triggerType: string) => {
-      if (hasTriggered || isOpen || localStorage.getItem('formSubmitted') === 'true') return;
-      
-      setHasTriggered(true);
-      sessionStorage.setItem('autoPopupShown', 'true');
-      
+    // 1. Exit Intent (Independent trigger with scholarship focus)
+    const triggerExitPopup = () => {
+      if (isOpenRef.current || localStorage.getItem('formSubmitted') === 'true') return;
+      if (sessionStorage.getItem('exitIntentShown') === 'true') return;
+
+      sessionStorage.setItem('exitIntentShown', 'true');
       openModal({
-        form_trigger: `auto_popup_${triggerType}`,
+        form_trigger: 'exit_intent_scholarship',
         page_url: window.location.href,
-        ...(currentCourse && {
-          course_name: currentCourse.shortName,
-          course_degree: currentCourse.degree,
-          university: currentCourse.university,
-          university_code: currentCourse.universityCode
-        })
+        ...courseData
       });
     };
 
-    // 1. Exit Intent
     const handleMouseLeave = (e: MouseEvent) => {
-      if (e.clientY <= 0) {
-        triggerPopup('exit_intent');
+      if (e.clientY <= 25) {
+        triggerExitPopup();
       }
     };
 
-    // 2. 75% Scroll
+    const handleMouseOut = (e: MouseEvent) => {
+      if (!e.relatedTarget && (e.clientY <= 30 || e.clientY <= 0)) {
+        triggerExitPopup();
+      }
+    };
+
+    // Mobile exit intent: Rapid scroll up after scrolling down
+    let lastScrollY = window.scrollY || document.documentElement.scrollTop;
+    let maxScrollY = 0;
+    const handleMobileScroll = () => {
+      const currentScrollY = window.scrollY || document.documentElement.scrollTop;
+      if (currentScrollY > maxScrollY) {
+        maxScrollY = currentScrollY;
+      }
+      if (maxScrollY > 400 && lastScrollY - currentScrollY > 150) {
+        triggerExitPopup();
+      }
+      lastScrollY = currentScrollY;
+    };
+
+    // 2. 75% Scroll Trigger
     const handleScroll = () => {
+      handleMobileScroll();
+
       const scrollHeight = document.documentElement.scrollHeight;
       const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
       const clientHeight = document.documentElement.clientHeight;
@@ -53,7 +72,14 @@ export function useAutoPopup(currentCourse?: Course) {
       const scrollPercentage = (scrollTop / (scrollHeight - clientHeight)) * 100;
       
       if (scrollPercentage >= 75) {
-        triggerPopup('scroll_75');
+        if (sessionStorage.getItem('scroll75Shown') !== 'true' && !isOpenRef.current && localStorage.getItem('formSubmitted') !== 'true') {
+          sessionStorage.setItem('scroll75Shown', 'true');
+          openModal({
+            form_trigger: 'scroll_75_popup',
+            page_url: window.location.href,
+            ...courseData
+          });
+        }
       }
     };
 
@@ -68,17 +94,27 @@ export function useAutoPopup(currentCourse?: Course) {
     const remaining = Math.max(0, 120000 - elapsed);
 
     const timer = setTimeout(() => {
-      triggerPopup('time_2min');
+      if (sessionStorage.getItem('time2minShown') !== 'true' && !isOpenRef.current && localStorage.getItem('formSubmitted') !== 'true') {
+        sessionStorage.setItem('time2minShown', 'true');
+        openModal({
+          form_trigger: 'auto_popup_time_2min',
+          page_url: window.location.href,
+          ...courseData
+        });
+      }
     }, remaining);
 
     // Event Listeners
     document.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('mouseout', handleMouseOut);
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
       document.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('mouseout', handleMouseOut);
       window.removeEventListener('scroll', handleScroll);
       clearTimeout(timer);
     };
-  }, [hasTriggered, isOpen, openModal, currentCourse]);
+  }, [openModal, currentCourse]);
 }
+
