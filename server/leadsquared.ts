@@ -42,29 +42,24 @@ export interface LeadSquaredResult {
   rawResponse?: any;
 }
 
-// Configurable field mappings for LeadSquared
+// Configurable field mappings for LeadSquared based on actual CRM metadata
 export const LEADSQUARED_FIELD_MAPPING = {
-  fullName: process.env.LEADSQUARED_FIELD_FULLNAME || "FullName",
+  searchBy: "SearchBy",
+  fullName: "FullName",
   firstName: "FirstName",
   lastName: "LastName",
   email: "EmailAddress",
   phone: "Phone",
   notes: "Notes",
   leadSource: "Source",
-  // Specific SchemaNames requested
-  workExperience: process.env.LEADSQUARED_FIELD_EXPERIENCE || "mx_Work_Experience",
-  specialization: process.env.LEADSQUARED_FIELD_SPECIALIZATION || "mx_Preferred_Specialization",
-  course: process.env.LEADSQUARED_FIELD_COURSE || "mx_Course",
-  university: process.env.LEADSQUARED_FIELD_UNIVERSITY || "mx_University",
-  formTrigger: process.env.LEADSQUARED_FIELD_TRIGGER || "mx_Form_Trigger",
-  landingPageUrl: process.env.LEADSQUARED_FIELD_LANDING_URL || "mx_Landing_Page_URL",
-  utm_source: process.env.LEADSQUARED_FIELD_UTM_SOURCE || "Source",
-  utm_medium: process.env.LEADSQUARED_FIELD_UTM_MEDIUM || "Medium",
-  utm_campaign: process.env.LEADSQUARED_FIELD_UTM_CAMPAIGN || "Campaign",
-  utm_term: process.env.LEADSQUARED_FIELD_UTM_TERM || "mx_UTM_Term",
-  utm_content: process.env.LEADSQUARED_FIELD_UTM_CONTENT || "mx_UTM_Content",
-  gclid: process.env.LEADSQUARED_FIELD_GCLID || "mx_GCLID",
-  fbclid: process.env.LEADSQUARED_FIELD_FBCLID || "mx_FBCLID"
+  utm_medium: "SourceMedium",
+  utm_campaign: "SourceCampaign",
+  utm_content: "SourceContent",
+  course: "mx_Course",
+  university: "mx_University",
+  universityName: "mx_UNIVERSITYNAME",
+  specialization: "mx_Preferred_Specialization",
+  workExperience: "mx_Work_Experience"
 };
 
 /**
@@ -116,20 +111,26 @@ export function validateServerLead(data: ServerLeadPayload): { valid: boolean; e
 
 /**
  * Builds the payload for LeadSquared Lead.Capture API
+ * Documentation: https://apidocs.leadsquared.com/capture-lead/#api
+ * Crucial: 'SearchBy: Phone' ensures that multi-stage forms (Step 1 and Step 2)
+ * and duplicate submissions update the lead rather than throwing MXDuplicateEntryException.
  */
 export function buildLeadSquaredPayload(lead: ServerLeadPayload): LeadSquaredAttribute[] {
-  const nameParts = lead.fullName.trim().split(/\s+/);
-  const firstName = nameParts[0] || lead.fullName.trim();
+  const cleanPhone = String(lead.phone || '').replace(/\D/g, '');
+  const cleanFullName = String(lead.fullName || '').trim();
+  const nameParts = cleanFullName.split(/\s+/);
+  const firstName = nameParts[0] || cleanFullName;
   const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : '.';
 
   const attributes: LeadSquaredAttribute[] = [
-    { Attribute: "FullName", Value: lead.fullName.trim() },
+    // Unique identifier search criterion (avoids duplicate exceptions and allows step 2 updates)
+    { Attribute: LEADSQUARED_FIELD_MAPPING.searchBy, Value: "Phone" },
+    { Attribute: LEADSQUARED_FIELD_MAPPING.phone, Value: cleanPhone },
     { Attribute: LEADSQUARED_FIELD_MAPPING.firstName, Value: firstName },
-    { Attribute: LEADSQUARED_FIELD_MAPPING.lastName, Value: lastName },
-    { Attribute: LEADSQUARED_FIELD_MAPPING.phone, Value: lead.phone.replace(/\D/g, '') }
+    { Attribute: LEADSQUARED_FIELD_MAPPING.lastName, Value: lastName }
   ];
 
-  if (lead.email && lead.email.trim()) {
+  if (lead.email && typeof lead.email === 'string' && lead.email.trim()) {
     attributes.push({
       Attribute: LEADSQUARED_FIELD_MAPPING.email,
       Value: lead.email.trim()
@@ -137,71 +138,55 @@ export function buildLeadSquaredPayload(lead: ServerLeadPayload): LeadSquaredAtt
   }
 
   // Lead Source
-  const sourceValue = lead.utm_source || "Website / Landing Page";
+  const sourceValue = lead.utm_source ? String(lead.utm_source).trim() : "Website / Landing Page";
   attributes.push({
     Attribute: LEADSQUARED_FIELD_MAPPING.leadSource,
     Value: sourceValue
   });
 
-  // UTM parameters if present
+  // UTM attribution parameters
   if (lead.utm_medium) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.utm_medium, Value: lead.utm_medium });
+    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.utm_medium, Value: String(lead.utm_medium).trim() });
   }
   if (lead.utm_campaign) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.utm_campaign, Value: lead.utm_campaign });
-  }
-  if (lead.utm_term) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.utm_term, Value: lead.utm_term });
+    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.utm_campaign, Value: String(lead.utm_campaign).trim() });
   }
   if (lead.utm_content) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.utm_content, Value: lead.utm_content });
+    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.utm_content, Value: String(lead.utm_content).trim() });
   }
 
-  // Click IDs
-  if (lead.gclid) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.gclid, Value: lead.gclid });
-  }
-  if (lead.fbclid) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.fbclid, Value: lead.fbclid });
-  }
-
-  // Course & Contextual fields
+  // Course & University custom fields
   if (lead.courseName) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.course, Value: lead.courseName });
+    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.course, Value: String(lead.courseName).trim() });
   }
   if (lead.university) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.university, Value: lead.university });
+    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.university, Value: String(lead.university).trim() });
+    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.universityName, Value: String(lead.university).trim() });
   }
   if (lead.specialization && lead.specialization !== "General / None") {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.specialization, Value: lead.specialization });
+    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.specialization, Value: String(lead.specialization).trim() });
   }
   if (lead.workExperience) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.workExperience, Value: lead.workExperience });
-  }
-  if (lead.formTrigger) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.formTrigger, Value: lead.formTrigger });
-  }
-  if (lead.landingPageUrl || lead.pageUrl) {
-    attributes.push({
-      Attribute: LEADSQUARED_FIELD_MAPPING.landingPageUrl,
-      Value: lead.landingPageUrl || lead.pageUrl || ""
-    });
+    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.workExperience, Value: String(lead.workExperience).trim() });
   }
 
-  // Detailed Notes compilation (ensures counselor sees all data even if custom attributes aren't registered)
+  // Detailed Notes compilation (ensures counselor sees all data with 100% fidelity)
   const notesLines = [
     `Course: ${lead.courseName || 'General'} (${lead.university || 'N/A'})`,
     lead.courseDegree ? `Degree: ${lead.courseDegree}` : null,
     lead.specialization ? `Specialization: ${lead.specialization}` : null,
     lead.workExperience ? `Work Experience: ${lead.workExperience}` : null,
     lead.formTrigger ? `Form Trigger: ${lead.formTrigger}` : null,
-    lead.landingPageUrl ? `Landing URL: ${lead.landingPageUrl}` : null,
+    lead.landingPageUrl || lead.pageUrl ? `Landing URL: ${lead.landingPageUrl || lead.pageUrl}` : null,
     lead.referrer ? `Referrer: ${lead.referrer}` : null,
     `UTM Source: ${lead.utm_source || 'direct'}`,
     `UTM Medium: ${lead.utm_medium || 'none'}`,
     `UTM Campaign: ${lead.utm_campaign || 'none'}`,
     lead.utm_term ? `UTM Term: ${lead.utm_term}` : null,
     lead.utm_content ? `UTM Content: ${lead.utm_content}` : null,
+    lead.placement ? `Placement: ${lead.placement}` : null,
+    lead.utm_adgroup ? `AdGroup: ${lead.utm_adgroup}` : null,
+    lead.utm_device ? `Device: ${lead.utm_device}` : null,
     lead.gclid ? `GCLID: ${lead.gclid}` : null,
     lead.fbclid ? `FBCLID: ${lead.fbclid}` : null,
     `Submission Timestamp: ${lead.timestamp || new Date().toISOString()}`

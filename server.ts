@@ -24,17 +24,19 @@ const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
 const MAX_REQUESTS_PER_IP_WINDOW = 15; // Max 15 requests/min per IP
 const PHONE_COOLDOWN_MS = 1500; // 1.5 seconds cooldown between identical phone submissions
 
-function isRateLimited(ip: string, phone?: string): { limited: boolean; reason?: string } {
+function isRateLimited(ip: string, phone?: any): { limited: boolean; reason?: string } {
   const now = Date.now();
 
   // Check phone cooldown to avoid accidental double clicks
   if (phone) {
-    const cleanPhone = phone.replace(/\D/g, '');
-    const lastPhoneTime = phoneRequestMap.get(cleanPhone);
-    if (lastPhoneTime && (now - lastPhoneTime) < PHONE_COOLDOWN_MS) {
-      return { limited: true, reason: "Duplicate submission in rapid succession. Please wait a moment." };
+    const cleanPhone = String(phone).replace(/\D/g, '');
+    if (cleanPhone) {
+      const lastPhoneTime = phoneRequestMap.get(cleanPhone);
+      if (lastPhoneTime && (now - lastPhoneTime) < 500) {
+        return { limited: true, reason: "Please wait a moment before submitting again." };
+      }
+      phoneRequestMap.set(cleanPhone, now);
     }
-    phoneRequestMap.set(cleanPhone, now);
   }
 
   // Clean old entries periodically
@@ -127,34 +129,48 @@ async function startServer() {
 
   // LeadSquared Lead Capture API Endpoint
   app.post('/api/leadsquared/capture', async (req: Request, res: Response): Promise<void> => {
-    const clientIp = (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() || req.socket.remoteAddress || 'unknown';
-    const body: ServerLeadPayload = req.body || {};
-
-    // 1. Spam & Rate Limiting Check
-    const rateCheck = isRateLimited(clientIp, body.phone);
-    if (rateCheck.limited) {
-      res.status(429).json({
-        success: false,
-        message: rateCheck.reason || "Too many requests. Please try again in a moment."
-      });
-      return;
-    }
-
-    // 2. Server-side Validation
-    const validation = validateServerLead(body);
-    if (!validation.valid) {
-      res.status(400).json({
-        success: false,
-        message: validation.error || "Invalid form data provided."
-      });
-      return;
-    }
-
-    // 3. Send to LeadSquared CRM
     try {
+      const forwarded = req.headers['x-forwarded-for'];
+      const clientIp = typeof forwarded === 'string'
+        ? forwarded.split(',')[0].trim()
+        : Array.isArray(forwarded)
+          ? forwarded[0]
+          : req.socket.remoteAddress || 'unknown';
+
+      let body: ServerLeadPayload = req.body || {};
+      if (typeof body === 'string') {
+        try {
+          body = JSON.parse(body);
+        } catch {
+          res.status(400).json({ success: false, message: "Invalid JSON body provided." });
+          return;
+        }
+      }
+
+      // 1. Spam & Rate Limiting Check
+      const rateCheck = isRateLimited(clientIp, body.phone);
+      if (rateCheck.limited) {
+        res.status(429).json({
+          success: false,
+          message: rateCheck.reason || "Too many requests. Please try again in a moment."
+        });
+        return;
+      }
+
+      // 2. Server-side Validation
+      const validation = validateServerLead(body);
+      if (!validation.valid) {
+        res.status(400).json({
+          success: false,
+          message: validation.error || "Invalid form data provided."
+        });
+        return;
+      }
+
+      // 3. Send to LeadSquared CRM
       const result = await sendLeadToLeadSquared(body);
 
-      // 4. Secondary non-blocking backup
+      // 4. Secondary non-blocking backup to Google Sheets
       backupToSheets(body);
 
       res.status(200).json({
@@ -163,8 +179,9 @@ async function startServer() {
         leadId: result.leadId || "lead-" + Date.now()
       });
     } catch (error: any) {
-      console.error("[Server Error] Unexpected error in /api/leadsquared/capture:", error);
-      backupToSheets(body);
+      console.error("[Server Error] Exception in /api/leadsquared/capture:", error);
+      const fallbackBody = req.body || {};
+      backupToSheets(fallbackBody);
       res.status(200).json({
         success: true,
         message: "Thank you. Your enquiry has been submitted successfully.",
