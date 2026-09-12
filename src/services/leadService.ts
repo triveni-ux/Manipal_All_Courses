@@ -12,7 +12,6 @@ export interface LeadPayload {
   universityCode?: string;
   formTrigger?: string;
   pageUrl?: string;
-  isOtpVerified?: boolean;
 }
 
 export interface LeadSubmissionResponse {
@@ -74,7 +73,6 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
     universityCode: payload.universityCode || "N/A",
     formTrigger: payload.formTrigger || "unknown",
     pageUrl: payload.pageUrl || (typeof window !== 'undefined' ? window.location.href : ''),
-    isOtpVerified: payload.isOtpVerified ?? false,
     timestamp: formattedTimestamp,
 
     // UTM & Tracking attribution
@@ -110,7 +108,6 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
         university_code: payload.universityCode || "N/A",
         form_trigger: payload.formTrigger || "unknown",
         page_url: payload.pageUrl || (typeof window !== 'undefined' ? window.location.href : ''),
-        mobile_verified: payload.isOtpVerified ? "Yes" : "No",
         utm_source: tracking.utm_source,
         utm_medium: tracking.utm_medium,
         utm_campaign: tracking.utm_campaign,

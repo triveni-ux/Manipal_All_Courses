@@ -4,7 +4,6 @@ import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
 import dotenv from 'dotenv';
 import { validateServerLead, sendLeadToLeadSquared, ServerLeadPayload } from './server/leadsquared';
-import { sendOtpToPhone, verifyOtpForPhone, isPhoneVerified } from './server/otp';
 
 dotenv.config();
 
@@ -124,41 +123,8 @@ async function startServer() {
       status: 'ok',
       service: 'Marvell Education API',
       timestamp: new Date().toISOString(),
-      crm: 'LeadSquared',
-      otpService: 'Active'
+      crm: 'LeadSquared'
     });
-  });
-
-  // Mobile OTP Send Endpoint
-  app.post('/api/otp/send', async (req: Request, res: Response): Promise<void> => {
-    try {
-      const phone = req.body?.phone;
-      if (!phone) {
-        res.status(400).json({ success: false, message: 'Phone number is required.' });
-        return;
-      }
-      const result = await sendOtpToPhone(phone);
-      res.status(result.success ? 200 : 400).json(result);
-    } catch (err: any) {
-      console.error('[OTP Send Route Error]:', err);
-      res.status(500).json({ success: false, message: 'Failed to send OTP.' });
-    }
-  });
-
-  // Mobile OTP Verify Endpoint
-  app.post('/api/otp/verify', async (req: Request, res: Response): Promise<void> => {
-    try {
-      const { phone, otp } = req.body || {};
-      if (!phone || !otp) {
-        res.status(400).json({ success: false, message: 'Phone number and OTP code are required.' });
-        return;
-      }
-      const result = await verifyOtpForPhone(phone, otp);
-      res.status(result.success ? 200 : 400).json(result);
-    } catch (err: any) {
-      console.error('[OTP Verify Route Error]:', err);
-      res.status(500).json({ success: false, message: 'Failed to verify OTP.' });
-    }
   });
 
   // LeadSquared Lead Capture API Endpoint
@@ -179,11 +145,6 @@ async function startServer() {
           res.status(400).json({ success: false, message: "Invalid JSON body provided." });
           return;
         }
-      }
-
-      // Check OTP verification status on server
-      if (body.phone && (isPhoneVerified(body.phone) || body.isOtpVerified)) {
-        body.isOtpVerified = true;
       }
 
       // 1. Spam & Rate Limiting Check

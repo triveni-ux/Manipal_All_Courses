@@ -1,20 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { useModal } from '../context/ModalContext';
 import { captureLead, validateLeadData } from '../services/leadService';
-import { CheckCircle, Download, FileText, Briefcase, GraduationCap, ChevronDown, ChevronUp, Clock, Lock, ArrowRight, ShieldCheck } from 'lucide-react';
+import { CheckCircle, Download, FileText, Briefcase, GraduationCap, ChevronDown, ChevronUp, Clock, Lock, ArrowRight } from 'lucide-react';
 import { IMAGES } from '../data/images';
-import { OtpVerification } from '../components/OtpVerification';
-import { isPhoneVerifiedLocally } from '../services/otpService';
 
 export function MbaMujPage() {
   const { openModal, isOpen } = useModal();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [timeLeft, setTimeLeft] = useState("2d 0h 0m 0s");
 
-  // Roadblock state after 75s (Form with Mobile OTP Verification)
+  // Roadblock state after 75s (2-Step Form)
   const [showRoadblock, setShowRoadblock] = useState(false);
-  const [roadblockStep, setRoadblockStep] = useState<1 | 'otp' | 2>(1);
-  const [isRoadblockPhoneVerified, setIsRoadblockPhoneVerified] = useState(false);
+  const [roadblockStep, setRoadblockStep] = useState(1);
   const [roadblockForm, setRoadblockForm] = useState({ 
     fullName: '', 
     phone: '', 
@@ -154,20 +151,8 @@ export function MbaMujPage() {
     }
 
     setRoadblockError('');
+    setRoadblockStep(2);
 
-    // If phone is already verified, proceed directly to Step 2
-    if (isPhoneVerifiedLocally(roadblockForm.phone) || isRoadblockPhoneVerified) {
-      setIsRoadblockPhoneVerified(true);
-      setRoadblockStep(2);
-      triggerRoadblockStep1Capture(true);
-      return;
-    }
-
-    // Otherwise show OTP verification screen
-    setRoadblockStep('otp');
-  };
-
-  const triggerRoadblockStep1Capture = async (otpConfirmed: boolean) => {
     // Push Step 1 DataLayer Event for Roadblock micro-conversion
     if (typeof window !== 'undefined') {
       (window as any).dataLayer = (window as any).dataLayer || [];
@@ -176,8 +161,7 @@ export function MbaMujPage() {
         step: 1,
         form_trigger: 'muj_roadblock_step1',
         course: 'MBA',
-        university: 'MUJ',
-        phone_verified: otpConfirmed
+        university: 'MUJ'
       });
     }
 
@@ -194,17 +178,10 @@ export function MbaMujPage() {
         universityCode: 'MUJ',
         formTrigger: 'muj_roadblock_step1',
         pageUrl: window.location.href,
-        isOtpVerified: otpConfirmed,
       });
     } catch (err) {
       console.error("MUJ Roadblock Step 1 background notice:", err);
     }
-  };
-
-  const handleRoadblockOtpVerified = () => {
-    setIsRoadblockPhoneVerified(true);
-    setRoadblockStep(2);
-    triggerRoadblockStep1Capture(true);
   };
 
   const handleRoadblockFinalSubmit = async (e: React.FormEvent) => {
@@ -238,7 +215,6 @@ export function MbaMujPage() {
         universityCode: 'MUJ',
         formTrigger: 'muj_roadblock_popup',
         pageUrl: window.location.href,
-        isOtpVerified: isRoadblockPhoneVerified || isPhoneVerifiedLocally(roadblockForm.phone),
       });
 
       if (response.success) {
@@ -766,14 +742,14 @@ export function MbaMujPage() {
           <div className="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-orange-100 my-auto animate-in fade-in zoom-in-95 duration-300">
             {/* Header Badge */}
             <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#F26522] mb-3 bg-orange-50 px-3 py-1 rounded-full w-fit border border-orange-200">
-              <Lock size={12} /> {roadblockStep === 'otp' ? 'Step 1.5 of 2 • Mobile Verification' : `Step ${roadblockStep} of 2 • Admission Desk`}
+              <Lock size={12} /> Step {roadblockStep} of 2 • Admission Desk
             </div>
 
             <h3 className="text-2xl font-bold text-gray-900 mb-2 font-serif">
               Unlock Complete MUJ MBA Details
             </h3>
             <p className="text-xs text-gray-600 leading-relaxed mb-6">
-              Fill out the form below to verify your enquiry, download syllabus, fee structure, and check scholarship eligibility.
+              Fill out the 2-step form below to download syllabus, fee structure, and check scholarship eligibility.
             </p>
 
             {roadblockError && (
@@ -782,7 +758,7 @@ export function MbaMujPage() {
               </div>
             )}
 
-            {roadblockStep === 1 && (
+            {roadblockStep === 1 ? (
               <form onSubmit={handleRoadblockNextStep} className="space-y-4">
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 mb-1">Full Name *</label>
@@ -806,10 +782,7 @@ export function MbaMujPage() {
                       maxLength={10}
                       placeholder="10-digit phone number"
                       value={roadblockForm.phone}
-                      onChange={(e) => {
-                        setRoadblockForm({ ...roadblockForm, phone: e.target.value.replace(/\D/g, '') });
-                        setIsRoadblockPhoneVerified(false);
-                      }}
+                      onChange={(e) => setRoadblockForm({ ...roadblockForm, phone: e.target.value.replace(/\D/g, '') })}
                       className="flex-1 px-4 py-3 border border-gray-300 rounded-r-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522]"
                     />
                   </div>
@@ -819,44 +792,15 @@ export function MbaMujPage() {
                   type="submit"
                   className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-3.5 rounded-xl font-bold text-sm transition-colors shadow-lg flex items-center justify-center gap-2 cursor-pointer mt-2"
                 >
-                  <Lock size={14} />
-                  Verify Mobile & Continue →
+                  Next Step →
                 </button>
 
                 <p className="text-[10px] text-gray-400 text-center leading-tight pt-1">
                   🔒 100% Secure & Confidential • Official Counselor Support
                 </p>
               </form>
-            )}
-
-            {roadblockStep === 'otp' && (
-              <OtpVerification
-                phone={roadblockForm.phone}
-                onVerified={handleRoadblockOtpVerified}
-                onEditPhone={() => setRoadblockStep(1)}
-                accentColor="#F26522"
-                buttonText="Verify & Unlock Details →"
-                subTitle="Enter the 4-digit code sent to your mobile number to unlock MUJ MBA details"
-              />
-            )}
-
-            {roadblockStep === 2 && (
+            ) : (
               <form onSubmit={handleRoadblockFinalSubmit} className="space-y-4">
-                {/* Verified Mobile Pill */}
-                <div className="bg-emerald-50 border border-emerald-200/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs text-emerald-800">
-                  <div className="flex items-center gap-2 font-medium">
-                    <CheckCircle size={15} className="text-emerald-600 shrink-0" />
-                    <span>Mobile Verified: <strong className="font-bold text-gray-900">+91 {roadblockForm.phone}</strong></span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setRoadblockStep(1)}
-                    className="text-[11px] text-gray-500 hover:text-gray-900 font-semibold underline underline-offset-2 cursor-pointer"
-                  >
-                    Change
-                  </button>
-                </div>
-
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 mb-1">Email Address *</label>
                   <input 
