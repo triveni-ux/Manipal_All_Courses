@@ -79,21 +79,21 @@ export function LeadFormModal() {
     if (t.includes('brochure')) {
       return {
         title: "Download Brochure",
-        subtitle: "Fill out the 2-step form below to download the official program brochure.",
+        subtitle: "Fill out the form below to download the official program brochure.",
         submitButtonText: "Download Brochure"
       };
     }
     if (t.includes('syllabus')) {
       return {
         title: "Download Syllabus",
-        subtitle: "Fill out the 2-step form below to download the detailed course syllabus.",
+        subtitle: "Fill out the form below to download the detailed course syllabus.",
         submitButtonText: "Download Syllabus"
       };
     }
     if (t.includes('eligibility')) {
       return {
         title: "Check Eligibility",
-        subtitle: "Provide your details in this 2-step form to instantly check your degree eligibility.",
+        subtitle: "Provide your details in the form to instantly check your degree eligibility.",
         submitButtonText: "Check Eligibility"
       };
     }
@@ -114,28 +114,28 @@ export function LeadFormModal() {
     if (t.includes('info')) {
       return {
         title: "Request Program Info",
-        subtitle: "Fill out the 2-step form to receive comprehensive course & campus details.",
+        subtitle: "Fill out the form below to receive comprehensive course & campus details.",
         submitButtonText: "Request Info"
       };
     }
     if (t.includes('apply') || t.includes('enroll') || t.includes('register')) {
       return {
         title: "Apply for Admission",
-        subtitle: "Fill out the 2-step form below to start your online application process.",
+        subtitle: "Fill out the form below to start your online application process.",
         submitButtonText: "Apply Now"
       };
     }
     if (t.includes('contact')) {
       return {
         title: "Contact Admission Desk",
-        subtitle: "Leave your query in this 2-step form and our team will respond within 24 hours.",
+        subtitle: "Leave your query in the form below and our team will respond within 24 hours.",
         submitButtonText: "Submit Message"
       };
     }
     
     return {
       title: "Take the Next Step",
-      subtitle: "Fill out the 2-step form below and our expert counsellors will guide you.",
+      subtitle: "Fill out the form below and our expert counsellors will guide you.",
       submitButtonText: "Get Free Counselling"
     };
   };
