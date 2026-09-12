@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useModal } from '../context/ModalContext';
 import { captureLead, validateLeadData } from '../services/leadService';
 import { COURSE_SPECIALIZATIONS, COURSES } from '../data/courses';
-import { X } from 'lucide-react';
+import { X, ShieldCheck, CheckCircle2, Lock } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { OtpVerification } from './OtpVerification';
+import { isPhoneVerifiedLocally } from '../services/otpService';
 
 export function LeadFormModal() {
   const { isOpen, closeModal, formContext, showToast } = useModal();
@@ -15,7 +17,8 @@ export function LeadFormModal() {
   const [selectedCourseId, setSelectedCourseId] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState<1 | 'otp' | 2>(1);
+  const [isPhoneVerified, setIsPhoneVerified] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
@@ -27,6 +30,7 @@ export function LeadFormModal() {
       setSelectedCourseId('');
       setFormError('');
       setStep(1);
+      setIsPhoneVerified(false);
     }
   }, [isOpen]);
 
@@ -154,10 +158,19 @@ export function LeadFormModal() {
       return;
     }
     
-    // Transition to step 2 immediately for an instant, responsive feel
-    setStep(2);
+    // If mobile is already verified locally in this session, proceed directly to Step 2
+    if (isPhoneVerifiedLocally(phone) || isPhoneVerified) {
+      setIsPhoneVerified(true);
+      setStep(2);
+      triggerStep1BackgroundCapture(true);
+      return;
+    }
 
-    // Prepare context for Step 1 background submission
+    // Otherwise, transition to OTP verification step
+    setStep('otp');
+  };
+
+  const triggerStep1BackgroundCapture = async (otpConfirmed: boolean) => {
     let finalContext = { ...inferredContext };
     
     if (isHomepageHero && selectedCourseId) {
@@ -195,7 +208,8 @@ export function LeadFormModal() {
         step: 1,
         form_trigger: finalContext.form_trigger || 'unknown',
         course: finalContext.course_name || 'General',
-        university: finalContext.university_code || finalContext.university || ''
+        university: finalContext.university_code || finalContext.university || '',
+        phone_verified: otpConfirmed
       });
     }
 
@@ -213,10 +227,17 @@ export function LeadFormModal() {
         universityCode: finalContext.university_code,
         formTrigger: finalContext.form_trigger ? `${finalContext.form_trigger}_step1` : "modal_step1",
         pageUrl: finalContext.page_url,
+        isOtpVerified: otpConfirmed,
       });
     } catch (err) {
       console.error("Step 1 background submission notice:", err);
     }
+  };
+
+  const handleOtpVerified = () => {
+    setIsPhoneVerified(true);
+    setStep(2);
+    triggerStep1BackgroundCapture(true);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -262,6 +283,7 @@ export function LeadFormModal() {
         universityCode: finalContext.university_code,
         formTrigger: finalContext.form_trigger,
         pageUrl: finalContext.page_url,
+        isOtpVerified: isPhoneVerified || isPhoneVerifiedLocally(phone),
       });
 
       if (response.success) {
@@ -388,28 +410,48 @@ export function LeadFormModal() {
                     <div>
                       <label className="block text-sm font-medium text-[#333333] mb-1">Phone Number *</label>
                       <div className="flex">
-                        <span className="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm">
+                        <span className="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm font-medium">
                           +91
                         </span>
                         <input 
                           type="tel" 
                           required
                           pattern="[0-9]{10}"
+                          maxLength={10}
                           value={phone}
-                          onChange={e => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                          onChange={e => {
+                            setPhone(e.target.value.replace(/\D/g, '').slice(0, 10));
+                            setIsPhoneVerified(false);
+                          }}
                           className="flex-1 border border-gray-300 rounded-r-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
-                          placeholder="9876543210"
+                          placeholder="10-digit mobile number"
                         />
                       </div>
                     </div>
                     
                     <button 
                       type="submit" 
-                      className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-semibold py-3 rounded-lg transition-colors mt-4"
+                      className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-semibold py-3 rounded-lg transition-colors mt-4 flex items-center justify-center gap-2 cursor-pointer shadow-md"
                     >
-                      Next Step →
+                      <Lock size={15} />
+                      Verify Mobile & Continue →
                     </button>
+
+                    <p className="text-[11px] text-gray-400 text-center leading-tight">
+                      🔒 Official Counselor Verification • Zero Spam Guarantee
+                    </p>
                   </motion.div>
+                )}
+
+                {step === 'otp' && (
+                  <OtpVerification
+                    phone={phone}
+                    onVerified={handleOtpVerified}
+                    onEditPhone={() => setStep(1)}
+                    accentColor="#F26522"
+                    buttonText="Verify & Proceed →"
+                    subTitle="Please enter the 4-digit code sent to your mobile number"
+                  />
                 )}
 
                 {step === 2 && (
@@ -419,6 +461,21 @@ export function LeadFormModal() {
                     exit={{ opacity: 0, x: 20 }}
                     className="space-y-4"
                   >
+                    {/* Mobile Verified Badge */}
+                    <div className="bg-emerald-50 border border-emerald-200/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs text-emerald-800">
+                      <div className="flex items-center gap-2 font-medium">
+                        <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                        <span>Mobile Verified: <strong className="font-bold text-gray-900">+91 {phone}</strong></span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setStep(1)}
+                        className="text-[11px] text-gray-500 hover:text-gray-900 font-semibold underline underline-offset-2 cursor-pointer"
+                      >
+                        Change
+                      </button>
+                    </div>
+
                     <div>
                       <label className="block text-sm font-medium text-[#333333] mb-1">Email Address *</label>
                       <input 

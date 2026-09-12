@@ -46,6 +46,13 @@ async function run() {
   }
 
   try {
+    if (fs.existsSync(destAssets) && fs.statSync(destAssets).size > 1000) {
+      console.log('Assets already exist locally, skipping download.');
+      if (!fs.existsSync(dest) || fs.statSync(dest).size <= 1000) {
+        fs.copyFileSync(destAssets, dest);
+      }
+      return;
+    }
     await downloadFile(url, destAssets);
     // Copy to public as well just in case
     fs.copyFileSync(destAssets, dest);

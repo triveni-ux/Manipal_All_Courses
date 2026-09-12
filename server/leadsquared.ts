@@ -27,6 +27,7 @@ export interface ServerLeadPayload {
   fbclid?: string;
   landingPageUrl?: string;
   referrer?: string;
+  isOtpVerified?: boolean;
 }
 
 export interface LeadSquaredAttribute {
@@ -189,6 +190,7 @@ export function buildLeadSquaredPayload(lead: ServerLeadPayload): LeadSquaredAtt
     lead.utm_device ? `Device: ${lead.utm_device}` : null,
     lead.gclid ? `GCLID: ${lead.gclid}` : null,
     lead.fbclid ? `FBCLID: ${lead.fbclid}` : null,
+    lead.isOtpVerified ? `Mobile Verification: VERIFIED (OTP confirmed)` : `Mobile Verification: Pending`,
     `Submission Timestamp: ${lead.timestamp || new Date().toISOString()}`
   ].filter(Boolean).join('\n');
 
