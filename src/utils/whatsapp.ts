@@ -15,6 +15,8 @@ export const WHATSAPP_MESSAGES: Record<string, string> = {
   "/arts/online-ma-sociology-smu": "Hi! I am interested in the Online MA in Sociology from Sikkim Manipal University. Can you share more details?",
   "/arts/online-ma-political-science-smu": "Hi! I am interested in the Online MA in Political Science from Sikkim Manipal University. Can you share more details?",
   "/arts/online-ma-journalism-mass-communication-muj": "Hi! I am interested in the Online MA in Journalism & Mass Communication from Manipal University Jaipur. Can you share more details?",
+  "/mba/marketing-management": "Hi, I want to know more about the MBA in Marketing Management programme.",
+  "/mba/marketing": "Hi, I want to know more about the MBA in Marketing Management programme.",
   "default": "Hi! I am interested in Online Manipal courses. Want to know more."
 };
 

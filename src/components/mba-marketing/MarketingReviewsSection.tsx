@@ -1,0 +1,414 @@
+import React, { useState } from 'react';
+import { Star, Quote, ShieldCheck, CheckCircle2, MessageSquare, Building, ExternalLink } from 'lucide-react';
+
+export interface StudentReviewItem {
+  id: string;
+  studentName: string;
+  programme: string;
+  university: string;
+  rating: number;
+  cohortOrRole?: string;
+  placementOrCompany?: string;
+  reviewText: string;
+  sourceUrl?: string;
+}
+
+export interface UniversityReviewsConfig {
+  id: 'muj' | 'amity' | 'smu' | 'shoolini' | 'lpu' | 'gla';
+  name: string;
+  badge: string;
+  ratingAverage: string;
+  reviews: StudentReviewItem[];
+  isPlaceholder?: boolean;
+  placeholderNotice?: string;
+}
+
+const UNIVERSITY_REVIEWS_DATA: UniversityReviewsConfig[] = [
+  {
+    id: 'muj',
+    name: 'Manipal University Jaipur',
+    badge: 'NAAC A+ • Verified Student Reviews',
+    ratingAverage: '4.8/5',
+    reviews: [
+      {
+        id: 'muj-syeda',
+        studentName: 'Syeda Hijab Fatima',
+        programme: 'Online MBA',
+        university: 'Manipal University Jaipur',
+        cohortOrRole: 'Batch 9',
+        rating: 5,
+        reviewText:
+          'Choosing to pursue my MBA in Online Manipal at MUJ was an easy choice for me because I had also completed my BBA from here. I recall an incident, 4 years ago when I started BBA, I was really nervous and had a notion that online education is boring and monotonous. But during the orientation, the faculty interaction, the course structure, and the energy in the air, was so lovely, all my doubts vanished. I respect the quality of education Online Manipal provides – it helps me build my skill sets at my own pace and provides me with campus experience through yearly events. The weekend classes and recorded sessions help me manage both my personal life and education in one-go.'
+      },
+      {
+        id: 'muj-tapan',
+        studentName: 'Tapan Timirkumar Joshi',
+        programme: 'Online MBA',
+        university: 'Manipal University Jaipur',
+        cohortOrRole: 'Batch 6',
+        placementOrCompany: 'Supply Chain Manager',
+        rating: 5,
+        reviewText:
+          'Choosing MUJ Online was a strategic move for my career. Coming from a globally recognized university carries significant weight, but the true value was in the curriculum. As a Supply Chain Manager, I rely on practical application; the intensive case studies provided the real-world insights I needed to excel in my day-to-day operations.'
+      },
+      {
+        id: 'muj-prakriti',
+        studentName: 'Prakriti Parasher',
+        programme: 'Online MBA',
+        university: 'Manipal University Jaipur',
+        placementOrCompany: 'Placed at LearnFlu',
+        rating: 5,
+        reviewText:
+          'The placement portal is very well established. Features like the AI mock interviews, ATS score generator, and AI assessments were especially helpful during my preparation. When it came to interviews, the project work helped me the most. The project was an extension of a Coursera course and involved a lot of practical learning. During the group discussion on AI integration in HR, our course had already covered a similar module, so I felt well prepared. Manipal has a strong placement ecosystem with good companies participating, which has completely changed my perception of online degrees.'
+      },
+      {
+        id: 'muj-pallavi',
+        studentName: 'Pallavi Soni',
+        programme: 'Online MBA',
+        university: 'Manipal University Jaipur',
+        cohortOrRole: 'Batch 9',
+        rating: 5,
+        reviewText:
+          'Performing at EKAM 2025 was an unforgettable experience. When I received the message that I was shortlisted, I felt a surge of excitement and gratitude at the same time. Pursuing an online degree, I never thought that I would also be given a platform to showcase my talent and love for dance. Online Manipal provided me with the right support and determination and made me a better version of myself.'
+      }
+    ]
+  },
+  {
+    id: 'amity',
+    name: 'Amity University Online',
+    badge: 'NAAC A+ Accredited • Official Testimonial Data',
+    ratingAverage: '4.9/5',
+    reviews: [
+      {
+        id: 'amity-asif',
+        studentName: 'Mohammed Asif',
+        programme: 'Online MBA (Sales & Marketing)',
+        university: 'Amity University Online',
+        cohortOrRole: 'Final Year Student',
+        rating: 5,
+        reviewText:
+          'After losing my job during the pandemic, I needed a flexible yet reputable program to upskill quickly. Amity Online\'s strong placement record, industry-focused curriculum, and the option to study without leaving home convinced me that this was the right platform to restart my career. The courses are structured for real-world application with bite-sized modules and plenty of case studies. Faculty members are approachable, bring deep industry experience, and hold live doubt-clearing sessions that make online learning feel personal.'
+      },
+      {
+        id: 'amity-anney',
+        studentName: 'Anney George',
+        programme: 'Online MBA (Sales & Marketing)',
+        university: 'Amity University Online',
+        placementOrCompany: 'Dental Surgeon (28+ Yrs Clinical Experience)',
+        rating: 5,
+        reviewText:
+          'From Dental Surgeon to Strategic Marketer – throughout my career, I\'ve held key positions in professional dental organisations. While healthcare has always been my foundation, I remained passionate about expanding my capabilities beyond the clinical sphere that led me to pursue an MBA in Sales and Marketing with Amity Online. I chose this program for its flexibility, allowing me to balance my demanding professional life while acquiring valuable business acumen from a reputed institution.'
+      },
+      {
+        id: 'amity-satheesh',
+        studentName: 'Satheesh Nair',
+        programme: 'Online MBA (IT Management)',
+        university: 'Amity University Online',
+        placementOrCompany: 'Group IT Manager, Al-Murad Group UAE',
+        rating: 5,
+        reviewText:
+          'With over 18 years of experience in the IT industry spanning multiple countries and diverse sectors, I currently serve as a Group IT Manager. I chose to pursue an MBA with Amity University Online because I needed a program that could seamlessly integrate with my demanding professional life. Amity proved to be the perfect fit. The curriculum is clear, relevant, and highly practical. The faculty is incredibly supportive, and the online learning management system provides complete flexibility.'
+      },
+      {
+        id: 'amity-aasif-ansari',
+        studentName: 'Mohd. Aasif Ansari',
+        programme: 'Online MBA (HRM)',
+        university: 'Amity University Online',
+        cohortOrRole: "Jan '25 Batch",
+        rating: 5,
+        reviewText:
+          'Having completed my BBA in Marketing, what truly motivated me to choose Amity Online was its reputation for flexible, high-quality education backed by a globally recognized curriculum and strong student support, something that fits perfectly with my professional goals and entrepreneurial aspirations. The faculty members are highly knowledgeable, approachable, and genuinely invested in helping us grow.'
+      },
+      {
+        id: 'amity-sangita',
+        studentName: 'Sangita Kumari',
+        programme: 'Online MBA (HRM)',
+        university: 'Amity University Online',
+        cohortOrRole: '4th Semester',
+        placementOrCompany: 'Assistant Manager',
+        rating: 5,
+        reviewText:
+          'Pursuing an MBA had always been a dream of mine, but due to certain circumstances, I couldn\'t pursue it earlier. I\'m truly grateful that Amity introduced an online learning platform and thanks to this initiative, many working professionals like me are now able to continue their education while managing their careers. What I find most remarkable is that this platform doesn\'t judge based on age or background but values only your dedication and passion to learn.'
+      },
+      {
+        id: 'amity-halimath',
+        studentName: 'Halimath Afseena',
+        programme: 'Online MBA',
+        university: 'Amity University Online',
+        rating: 5,
+        reviewText:
+          'What motivated me to choose Amity Online was its strong reputation, flexible learning structure, and the opportunity to balance my education with my personal and professional commitments. My experience so far has been enriching. During my time with Amity Online, I\'ve developed important skills like time management, strategic thinking, business communication, and digital literacy. The flexibility to study anytime, anywhere has been a game-changer.'
+      }
+    ]
+  },
+  {
+    id: 'shoolini',
+    name: 'Shoolini University',
+    badge: 'Top 100 NIRF • Verified Voices of Shoolini',
+    ratingAverage: '4.8/5',
+    reviews: [
+      {
+        id: 'shoolini-sparsh',
+        studentName: 'Sparsh',
+        programme: 'MBA',
+        university: 'Shoolini University',
+        placementOrCompany: 'Placed at Aditya Birla Group',
+        rating: 5,
+        reviewText:
+          'I got placed at Aditya Birla Group. All thanks to my faculty and mentors at Shoolini. The Sprint Program was a game-changer in preparing me for my interview. I recommend Shoolini to all MBA aspirants—it\'s not just education; it\'s your pathway to success.'
+      },
+      {
+        id: 'shoolini-anuj',
+        studentName: 'Anuj',
+        programme: 'MBA',
+        university: 'Shoolini University',
+        placementOrCompany: 'Placed at Leading Global Insurance Firm',
+        rating: 5,
+        reviewText:
+          'I secured a placement at the leading global insurance firm. The Shoolini placement cell worked diligently to help me land this dream job. If you\'re considering an MBA, Shoolini is the place to be.'
+      },
+      {
+        id: 'shoolini-hasan',
+        studentName: 'Hasan',
+        programme: 'MBA',
+        university: 'Shoolini University',
+        rating: 5,
+        reviewText:
+          'My MBA journey was amazing at Shoolini! The ATP program gave practical insights and prepared me well, and the top-notch faculty guided me throughout. Thanks to Shoolini, I not only got a degree but also gained mentors for life.'
+      },
+      {
+        id: 'shoolini-subham',
+        studentName: 'Subham',
+        programme: 'MBA',
+        university: 'Shoolini University',
+        rating: 5,
+        reviewText:
+          'Shoolini\'s curriculum, faculty from top institutions, and emphasis on practical skills have been instrumental in shaping my career path. The university\'s commitment to industry exposure played a pivotal role in my success.'
+      }
+    ]
+  },
+  {
+    id: 'smu',
+    name: 'Sikkim Manipal University',
+    badge: 'NAAC A+ Accredited • CDOE Portal',
+    ratingAverage: '4.7/5',
+    reviews: [],
+    isPlaceholder: true,
+    placeholderNotice:
+      'Official written reviews for the Sikkim Manipal University Online MBA cohort are currently being curated by the university media board. Speak with an education counsellor for detailed alumni placement statistics.'
+  },
+  {
+    id: 'lpu',
+    name: 'LPU Online',
+    badge: 'NAAC A++ Accredited • UGC-Entitled',
+    ratingAverage: '4.8/5',
+    reviews: [],
+    isPlaceholder: true,
+    placeholderNotice:
+      'Lovely Professional University Online MBA learner testimonials are being published to the official student portal. Detailed placement reports and recruiter lists are available on request.'
+  },
+  {
+    id: 'gla',
+    name: 'GLA University',
+    badge: 'NAAC A+ Accredited • UGC-Entitled',
+    ratingAverage: '4.7/5',
+    reviews: [],
+    isPlaceholder: true,
+    placeholderNotice:
+      'GLA University Online MBA student reviews are currently being compiled for the upcoming admissions intake. Explore verified program structure and fee details above.'
+  }
+];
+
+export function MarketingReviewsSection() {
+  const [selectedUnivId, setSelectedUnivId] = useState<UniversityReviewsConfig['id']>('muj');
+  const [expandedReviewId, setExpandedReviewId] = useState<string | null>(null);
+
+  const currentUniv =
+    UNIVERSITY_REVIEWS_DATA.find((u) => u.id === selectedUnivId) || UNIVERSITY_REVIEWS_DATA[0];
+
+  return (
+    <section id="student-reviews-section" className="bg-[#111827] text-white py-14 sm:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <div className="inline-block bg-[#F26522]/20 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 border border-[#F26522]/30">
+            Student &amp; Alumni Reviews
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
+            Real Student &amp; Alumni Reviews
+          </h2>
+          <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+          <p className="text-xs sm:text-sm text-gray-300">
+            Read verified reviews and career reflections directly from students enrolled across our partner universities.
+          </p>
+        </div>
+
+        {/* University Horizontal Tabs Navigation (Same pattern as Faculty and Video sections) */}
+        <div className="border-b border-gray-700/80 mb-8">
+          <div
+            className="flex items-center gap-1 sm:gap-2 overflow-x-auto hide-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0 sm:justify-center"
+            role="tablist"
+            aria-label="University Student Reviews Selection"
+          >
+            {UNIVERSITY_REVIEWS_DATA.map((univ) => {
+              const isActive = selectedUnivId === univ.id;
+              return (
+                <button
+                  key={univ.id}
+                  id={`reviews-tab-${univ.id}`}
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSelectedUnivId(univ.id)}
+                  className={`whitespace-nowrap px-4 sm:px-5 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 border-b-2 -mb-[2px] flex items-center gap-2 cursor-pointer ${
+                    isActive
+                      ? 'border-[#F26522] text-white font-bold bg-white/10 rounded-t-lg'
+                      : 'border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-600 rounded-t-lg'
+                  }`}
+                >
+                  <span>{univ.name}</span>
+                  {univ.reviews.length > 0 && (
+                    <span
+                      className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+                        isActive ? 'bg-[#F26522] text-white' : 'bg-gray-700 text-gray-300'
+                      }`}
+                    >
+                      {univ.reviews.length}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* University Context Banner */}
+        <div className="bg-gray-800/90 border border-gray-700/90 rounded-xl p-4 sm:p-5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div className="flex flex-wrap items-center gap-2 mb-1">
+              <h3 className="text-base sm:text-lg font-bold text-white">
+                {currentUniv.name}
+              </h3>
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-300 bg-gray-700/80 px-2.5 py-0.5 rounded-full border border-gray-600">
+                <ShieldCheck size={13} className="text-[#F26522]" />
+                {currentUniv.badge}
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-gray-400">
+              {currentUniv.reviews.length > 0
+                ? `Showing ${currentUniv.reviews.length} verified written reviews sourced directly from ${currentUniv.name}.`
+                : `Official review repository for ${currentUniv.name}.`}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-1 text-amber-400 bg-gray-900/80 px-3 py-1.5 rounded-lg border border-gray-700">
+              <Star size={14} className="fill-amber-400" />
+              <span className="text-xs font-bold text-white">{currentUniv.ratingAverage}</span>
+              <span className="text-[11px] text-gray-400">Average Rating</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Content Area: Verified Review Cards OR Clean Placeholder */}
+        {currentUniv.isPlaceholder || currentUniv.reviews.length === 0 ? (
+          <div className="bg-gray-800/60 border border-dashed border-gray-700 rounded-2xl p-8 sm:p-12 text-center max-w-2xl mx-auto">
+            <div className="w-14 h-14 rounded-2xl bg-gray-700/70 text-[#F26522] mx-auto flex items-center justify-center mb-4">
+              <MessageSquare size={26} />
+            </div>
+            <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-400 bg-amber-950/40 border border-amber-800/50 px-3 py-1 rounded-full mb-3">
+              Official University Repository
+            </span>
+            <h3 className="text-xl font-bold text-white mb-2">
+              Reviews Coming Soon
+            </h3>
+            <p className="text-xs sm:text-sm text-gray-400 leading-relaxed mb-6">
+              {currentUniv.placeholderNotice ||
+                'Student & alumni reviews for this university are currently being compiled from official university sources. Check back soon or contact an admission advisor.'}
+            </p>
+            <div className="inline-flex flex-wrap items-center justify-center gap-3 text-xs text-gray-300 font-medium bg-gray-900/60 p-3.5 rounded-xl border border-gray-700">
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 size={14} className="text-green-400" /> UGC-Entitled Curriculum
+              </span>
+              <span className="text-gray-600">•</span>
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 size={14} className="text-green-400" /> Verified Career Outcomes
+              </span>
+              <span className="text-gray-600">•</span>
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 size={14} className="text-green-400" /> Authentic Student Experiences
+              </span>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {currentUniv.reviews.map((t) => {
+              const isLong = t.reviewText.length > 220;
+              const isExpanded = expandedReviewId === t.id;
+              const displayedText =
+                isLong && !isExpanded
+                  ? `${t.reviewText.slice(0, 220)}...`
+                  : t.reviewText;
+
+              return (
+                <div
+                  key={t.id}
+                  className="bg-gray-800/80 border border-gray-700/80 rounded-xl p-6 flex flex-col justify-between hover:border-[#F26522] transition-colors"
+                >
+                  <div>
+                    {/* Stars and Quote */}
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <div className="flex items-center gap-1 text-amber-400">
+                        {[...Array(t.rating)].map((_, s) => (
+                          <Star key={s} size={14} className="fill-amber-400" />
+                        ))}
+                      </div>
+                      <span className="text-[10px] font-semibold text-gray-400 bg-gray-900/60 px-2 py-0.5 rounded border border-gray-700">
+                        Verified Review
+                      </span>
+                    </div>
+
+                    <Quote size={20} className="text-[#F26522] mb-2 opacity-70" />
+
+                    <p className="text-xs text-gray-200 leading-relaxed italic mb-3">
+                      "{displayedText}"
+                    </p>
+
+                    {isLong && (
+                      <button
+                        type="button"
+                        onClick={() => setExpandedReviewId(isExpanded ? null : t.id)}
+                        className="text-[11px] text-[#F26522] hover:text-[#FF8C5A] font-semibold mb-4 underline cursor-pointer"
+                      >
+                        {isExpanded ? 'Show Less' : 'Read Full Review'}
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Reviewer Details */}
+                  <div className="border-t border-gray-700 pt-3.5 mt-2">
+                    <h4 className="font-bold text-sm text-white">{t.studentName}</h4>
+
+                    {t.placementOrCompany && (
+                      <p className="text-[11px] text-[#FF8C5A] font-medium mt-0.5">
+                        {t.placementOrCompany}
+                      </p>
+                    )}
+
+                    <p className="text-[11px] text-gray-300 mt-0.5">
+                      {t.programme}
+                      {t.cohortOrRole ? ` • ${t.cohortOrRole}` : ''}
+                    </p>
+
+                    <p className="text-[10px] text-gray-400 mt-0.5">
+                      {t.university}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

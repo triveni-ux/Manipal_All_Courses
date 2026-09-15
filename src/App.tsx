@@ -18,6 +18,7 @@ import { Disclaimer } from './pages/Disclaimer';
 import { TermsConditions } from './pages/TermsConditions';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
 import { About } from './pages/About';
+import { MbaMarketingManagement } from './pages/MbaMarketingManagement';
 import { captureUTMParams } from './utils/utm';
 
 export default function App() {
@@ -40,6 +41,8 @@ export default function App() {
             <Route path="terms-conditions" element={<TermsConditions />} />
             <Route path="privacy-policy" element={<PrivacyPolicy />} />
             <Route path="about" element={<About />} />
+            <Route path="mba/marketing-management" element={<MbaMarketingManagement />} />
+            <Route path="mba/marketing" element={<MbaMarketingManagement />} />
             <Route path=":category/:slug" element={<CourseDetail />} />
           </Route>
         </Routes>

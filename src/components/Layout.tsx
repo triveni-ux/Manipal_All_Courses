@@ -28,7 +28,8 @@ export function Layout() {
     captureUTMParams();
   }, []);
 
-  const isNoBannerPage = location.pathname === '/management/online-mba-muj' || location.pathname === '/management/online-mba-smu';
+  const isMarketingPage = location.pathname.startsWith('/mba/marketing');
+  const isNoBannerPage = location.pathname === '/management/online-mba-muj' || location.pathname === '/management/online-mba-smu' || isMarketingPage;
 
   return (
     <div className="min-h-screen flex flex-col font-sans text-[#333333] bg-white pb-[72px] md:pb-0">
@@ -50,45 +51,47 @@ export function Layout() {
       <Toast />
 
       {/* Mobile Sticky CTA Bar */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-3 z-40 flex gap-3 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
-        {currentCourse ? (
+      {!isMarketingPage && (
+        <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-3 z-40 flex gap-3 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+          {currentCourse ? (
+            <button 
+              onClick={() => openModal({ 
+                form_trigger: 'sticky_bar_brochure', 
+                page_url: window.location.href,
+                course_name: currentCourse.shortName,
+                course_degree: currentCourse.degree,
+                university: currentCourse.university,
+                university_code: currentCourse.universityCode
+              })}
+              className="flex-1 bg-white border-2 border-[#F26522] text-[#F26522] py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-1"
+            >
+              <Download size={16} /> Brochure
+            </button>
+          ) : (
+            <a 
+              href="tel:+919986893013"
+              className="flex-1 bg-white border-2 border-[#F26522] text-[#F26522] py-3 rounded-lg font-bold text-sm text-center flex items-center justify-center gap-2"
+            >
+              <Phone size={16} /> Talk to Us
+            </a>
+          )}
           <button 
             onClick={() => openModal({ 
-              form_trigger: 'sticky_bar_brochure', 
+              form_trigger: 'sticky_bar', 
               page_url: window.location.href,
-              course_name: currentCourse.shortName,
-              course_degree: currentCourse.degree,
-              university: currentCourse.university,
-              university_code: currentCourse.universityCode
+              ...(currentCourse && {
+                course_name: currentCourse.shortName,
+                course_degree: currentCourse.degree,
+                university: currentCourse.university,
+                university_code: currentCourse.universityCode
+              })
             })}
-            className="flex-1 bg-white border-2 border-[#F26522] text-[#F26522] py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-1"
+            className="flex-1 bg-[#F26522] text-white py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-1"
           >
-            <Download size={16} /> Brochure
+            Free Counselling <span aria-hidden="true">→</span>
           </button>
-        ) : (
-          <a 
-            href="tel:+919986893013"
-            className="flex-1 bg-white border-2 border-[#F26522] text-[#F26522] py-3 rounded-lg font-bold text-sm text-center flex items-center justify-center gap-2"
-          >
-            <Phone size={16} /> Talk to Us
-          </a>
-        )}
-        <button 
-          onClick={() => openModal({ 
-            form_trigger: 'sticky_bar', 
-            page_url: window.location.href,
-            ...(currentCourse && {
-              course_name: currentCourse.shortName,
-              course_degree: currentCourse.degree,
-              university: currentCourse.university,
-              university_code: currentCourse.universityCode
-            })
-          })}
-          className="flex-1 bg-[#F26522] text-white py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-1"
-        >
-          Free Counselling <span aria-hidden="true">→</span>
-        </button>
-      </div>
+        </div>
+      )}
     </div>
   );
 }
