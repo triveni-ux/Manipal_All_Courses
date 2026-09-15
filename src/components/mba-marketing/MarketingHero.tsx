@@ -3,6 +3,7 @@ import { CheckCircle, Clock, Download, MessageSquare, ShieldCheck, ArrowRight, S
 import { useModal } from '../../context/ModalContext';
 import { captureLead, validateLeadData } from '../../services/leadService';
 import { getWhatsAppURL } from '../../utils/whatsapp';
+import { trackConversion } from '../../utils/conversionTracking';
 import { IMAGES } from '../../data/images';
 
 interface MarketingHeroProps {
@@ -96,6 +97,11 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
             course: 'MBA Marketing Management'
           });
         }
+        trackConversion('form_submit', {
+          course: 'Online MBA in Marketing Management',
+          university: '20+ Partner Universities',
+          form_trigger: 'marketing_mba_hero_inline_form'
+        });
       } else {
         setFormError(res.message || 'Submission failed. Please try again.');
       }
@@ -140,14 +146,14 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
                 Build expertise in brand management, consumer behaviour, marketing analytics and integrated marketing strategy with an industry-focused Online MBA designed for aspiring marketing leaders.
               </p>
 
-              {/* Key Specs Pill Row */}
+              {/* Key Specs & Trust Badges Row (Above the Fold) */}
               <div className="flex flex-wrap gap-2.5 sm:gap-3 mb-6">
                 {[
-                  "2 Years",
-                  "100% Online",
-                  "UGC-Entitled",
+                  "UGC Entitled",
+                  "NAAC A+ Partner Universities",
                   "Placement Assistance",
-                  "EMI Available*"
+                  "Easy EMI",
+                  "100% Online"
                 ].map((spec, i) => (
                   <div key={i} className="flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-white">
                     <CheckCircle size={14} className="text-[#FF8C5A] shrink-0" />

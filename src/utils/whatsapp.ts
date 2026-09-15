@@ -21,6 +21,7 @@ export const WHATSAPP_MESSAGES: Record<string, string> = {
 };
 
 export function getWhatsAppURL(pathname: string) {
-  const msg = WHATSAPP_MESSAGES[pathname] || WHATSAPP_MESSAGES["default"];
+  const normalized = pathname.endsWith('/') && pathname.length > 1 ? pathname.slice(0, -1) : pathname;
+  const msg = WHATSAPP_MESSAGES[pathname] || WHATSAPP_MESSAGES[normalized] || WHATSAPP_MESSAGES["default"];
   return `https://wa.me/919986893013?text=${encodeURIComponent(msg)}`;
 }

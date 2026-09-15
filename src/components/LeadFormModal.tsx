@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useModal } from '../context/ModalContext';
 import { captureLead, validateLeadData } from '../services/leadService';
+import { trackConversion } from '../utils/conversionTracking';
 import { COURSE_SPECIALIZATIONS, COURSES } from '../data/courses';
 import { X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -58,6 +59,15 @@ export function LeadFormModal() {
   const getFormCopy = (trigger: string): { title: string; subtitle: string; submitButtonText: string } => {
     const t = (trigger || '').toLowerCase();
     
+    // Marketing MBA specific exit intent (Appendix A: CRO Note #8)
+    if (t.includes('marketing') && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still Exploring MBA in Marketing Management Options?",
+        subtitle: "Get a free comparison of fees, specialization depth and placement support across 20+ universities.",
+        submitButtonText: "Get Programme Details"
+      };
+    }
+
     // Exit intent & scholarship triggers
     if (t.includes('exit_intent') || t.includes('scholarship')) {
       const isMba = inferredContext?.course_name?.toUpperCase().includes('MBA');
@@ -300,6 +310,13 @@ export function LeadFormModal() {
             form_trigger: finalContext.form_trigger,
             course: finalContext.course_name || 'General',
             university: finalContext.university_code || finalContext.university || '',
+            leadId: response.leadId
+          });
+
+          trackConversion('form_submit', {
+            course: finalContext.course_name || 'MBA in Marketing Management',
+            university: finalContext.university_code || finalContext.university || '20+ Partner Universities',
+            form_trigger: finalContext.form_trigger,
             leadId: response.leadId
           });
         }
