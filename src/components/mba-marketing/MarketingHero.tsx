@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { CheckCircle, Clock, Download, MessageSquare, Phone, ShieldCheck, ArrowRight, Star } from 'lucide-react';
+import { CheckCircle, Clock, Download, MessageSquare, ShieldCheck, ArrowRight, Star } from 'lucide-react';
 import { useModal } from '../../context/ModalContext';
 import { captureLead, validateLeadData } from '../../services/leadService';
 import { getWhatsAppURL } from '../../utils/whatsapp';
@@ -114,7 +114,7 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
       <section 
         className="relative bg-[#111827] text-white py-12 lg:py-16 overflow-hidden"
         style={{
-          backgroundImage: `linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(26, 26, 26, 0.92) 50%, rgba(242, 101, 34, 0.15) 100%), url('https://lh3.googleusercontent.com/d/1Tw3wRRz8k__Qb82uvqN9KR-In9wjNLvx=w1600')`,
+          backgroundImage: `linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(26, 26, 26, 0.92) 50%, rgba(242, 101, 34, 0.15) 100%), url('/images/manipal-campus.png')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
@@ -179,13 +179,6 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
                   className="bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-3.5 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2"
                 >
                   <MessageSquare size={16} /> WhatsApp Us
-                </a>
-
-                <a
-                  href="tel:+919986893013"
-                  className="bg-gray-800/90 hover:bg-gray-700 text-white px-4 py-3.5 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2 border border-gray-600"
-                >
-                  <Phone size={16} /> Call Now
                 </a>
               </div>
 
@@ -396,10 +389,13 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
                 className="group bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 p-4 sm:p-6 flex flex-col items-center justify-center min-h-[110px] sm:min-h-[124px] cursor-pointer"
               >
                 <img 
-                  src={IMAGES.amityLogo} 
+                  src={IMAGES.amityOnlineLogo || IMAGES.amityLogo} 
                   alt="Amity University Online" 
                   className="max-h-12 sm:max-h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                   loading="lazy"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = IMAGES.amityLogo;
+                  }}
                 />
               </div>
 
@@ -410,10 +406,13 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
                 className="group bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 p-4 sm:p-6 flex flex-col items-center justify-center min-h-[110px] sm:min-h-[124px] cursor-pointer"
               >
                 <img 
-                  src={IMAGES.arkaJainLogo} 
+                  src={IMAGES.arkaJainLogoNew || IMAGES.arkaJainLogo} 
                   alt="Arka Jain University" 
-                  className="max-h-10 sm:max-h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                  className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                   loading="lazy"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = IMAGES.arkaJainLogo;
+                  }}
                 />
               </div>
 
@@ -424,10 +423,13 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
                 className="group bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 p-4 sm:p-6 flex flex-col items-center justify-center min-h-[110px] sm:min-h-[124px] cursor-pointer"
               >
                 <img 
-                  src={IMAGES.lpuLogo} 
+                  src={IMAGES.lpuLogoNew || IMAGES.lpuLogo} 
                   alt="Lovely Professional University (LPU)" 
                   className="max-h-12 sm:max-h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                   loading="lazy"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = IMAGES.lpuLogo;
+                  }}
                 />
               </div>
             </div>

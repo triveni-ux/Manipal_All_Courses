@@ -333,7 +333,7 @@ export function MbaMujPage() {
       <section 
         className="relative bg-cover bg-center py-16 lg:py-24 text-white min-h-[500px] flex items-center"
         style={{ 
-          backgroundImage: `linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.3) 100%), url('https://lh3.googleusercontent.com/d/1Tw3wRRz8k__Qb82uvqN9KR-In9wjNLvx=w1600')` 
+          backgroundImage: `linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.3) 100%), url('/images/manipal-campus.png')` 
         }}
       >
         {/* Backdrop overlay for enhanced text readability on mobile and tablet */}

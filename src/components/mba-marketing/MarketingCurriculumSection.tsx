@@ -76,48 +76,58 @@ export function MarketingCurriculumSection({ onDownloadCurriculum }: MarketingCu
   const universities = [
     {
       name: "Manipal University Jaipur",
-      logo: IMAGES.mujLogo || "/images/muj_jaipur_logo.svg",
-      image: "https://marvelleducation.com/wp-content/uploads/manipal-university-jaipur-featured-2.jpg",
+      logo: "/images/online-manipal-logo.jpg",
+      fallbackLogo: "/images/muj_jaipur_logo.svg",
+      image: "/images/manipal-campus.png",
       accreditation: "NAAC A+ | UGC-Entitled",
       duration: "24 Months",
-      emi: "Flexible EMI Available",
-      batch: "Upcoming 2026 Batch"
+      emi: "Rs. 7,292/mo (Zero-Cost EMI)",
+      batch: "Upcoming 2026 Batch",
+      pdfSize: "2.8 MB"
     },
     {
       name: "Amity University Online",
-      logo: "https://admissions.marvelleducation.com/assets/images/logo.png",
-      image: "https://lh3.googleusercontent.com/d/1Tw3wRRz8k__Qb82uvqN9KR-In9wjNLvx=w1600",
+      logo: "/images/amity-online-logo.jpg",
+      fallbackLogo: "/images/amity-university-logo.svg",
+      image: "/images/amity-campus.webp",
       accreditation: "NAAC A+ | UGC-Entitled | QS Ranked",
       duration: "24 Months",
-      emi: "Easy Monthly Instalments",
-      batch: "Admissions Open"
+      emi: "Rs. 7,458/mo (Easy Instalments)",
+      batch: "Admissions Open",
+      pdfSize: "3.2 MB"
     },
     {
       name: "Arka Jain University",
-      logo: "https://admissions.marvelleducation.com/assets/images/logo.png",
-      image: "https://lh3.googleusercontent.com/d/1Tw3wRRz8k__Qb82uvqN9KR-In9wjNLvx=w1600",
+      logo: "/images/arkajain-logo.jpg",
+      fallbackLogo: "/images/arka-jain-logo.png",
+      image: "/images/arkajain-campus.webp",
       accreditation: "NAAC Accredited | UGC-Entitled",
       duration: "24 Months",
-      emi: "Affordable No-Cost EMI",
-      batch: "Upcoming Batch"
+      emi: "Rs. 4,166/mo (No-Cost EMI)",
+      batch: "Upcoming Batch",
+      pdfSize: "2.4 MB"
     },
     {
-      name: "GLA University Online",
-      logo: "https://admissions.marvelleducation.com/assets/images/logo.png",
-      image: "https://marvelleducation.com/wp-content/uploads/manipal-university-jaipur-featured-2.jpg",
-      accreditation: "NAAC A+ | UGC-Entitled",
+      name: "Lovely Professional University",
+      logo: "/images/lovely-logo.png",
+      fallbackLogo: "/images/lpu-logo.svg",
+      image: "/images/lovely-campus.webp",
+      accreditation: "NAAC A++ | UGC-Entitled | NIRF Top 30",
       duration: "24 Months",
-      emi: "Low EMI Schemes",
-      batch: "Upcoming Intake"
+      emi: "Rs. 5,833/mo (Low EMI)",
+      batch: "Upcoming Intake",
+      pdfSize: "2.6 MB"
     },
     {
       name: "Sikkim Manipal University",
-      logo: IMAGES.smuLogo || "/images/smu-logo.svg",
-      image: "https://marvelleducation.com/wp-content/uploads/manipal-university-jaipur-featured-2.jpg",
-      accreditation: "NAAC A+ | UGC-Entitled | Pioneer in Distance/Online",
+      logo: "/images/smu-logo.svg",
+      fallbackLogo: "/images/smu-logo.svg",
+      image: "/images/smu-mba.svg",
+      accreditation: "NAAC A+ | UGC-Entitled | 30+ Yrs Legacy",
       duration: "24 Months",
-      emi: "No-Cost EMI Options",
-      batch: "Registrations Active"
+      emi: "Rs. 4,583/mo (No-Cost EMI)",
+      batch: "Registrations Active",
+      pdfSize: "2.9 MB"
     }
   ];
 
@@ -260,58 +270,88 @@ export function MarketingCurriculumSection({ onDownloadCurriculum }: MarketingCu
           {universities.map((univ, i) => (
             <div 
               key={i} 
-              className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col group"
+              className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group hover:-translate-y-1"
             >
-              {/* Header Image */}
-              <div className="relative h-44 overflow-hidden bg-gray-100">
+              {/* Header Campus Image with Logo & Accreditation */}
+              <div className="relative h-48 overflow-hidden bg-slate-900">
                 <img 
                   src={univ.image} 
                   alt={univ.name} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                   referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = '/images/manipal-campus.png';
+                  }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-                <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-gray-900 text-[11px] font-bold px-2.5 py-1 rounded shadow-sm">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10"></div>
+                
+                {/* Official University Logo Badge */}
+                <div className="absolute top-3 left-3 bg-white rounded-xl px-2.5 py-1.5 shadow-md border border-gray-100 flex items-center justify-center h-10 min-w-[85px] max-w-[130px] group-hover:border-[#F26522] transition-colors z-10">
+                  <img 
+                    src={univ.logo} 
+                    alt={`${univ.name} Logo`} 
+                    className="max-h-7 max-w-[110px] w-auto object-contain"
+                    onError={(e) => {
+                      if (univ.fallbackLogo) {
+                        (e.currentTarget as HTMLImageElement).src = univ.fallbackLogo;
+                      }
+                    }}
+                  />
+                </div>
+
+                {/* Accreditation Badge */}
+                <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-gray-900 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-xs border border-gray-200/70 z-10">
                   {univ.accreditation.split('|')[0]}
                 </div>
-                <div className="absolute bottom-3 left-4 right-4">
-                  <h3 className="text-lg font-bold text-white drop-shadow-md">
+
+                {/* University Name & Degree */}
+                <div className="absolute bottom-3 left-4 right-4 z-10">
+                  <h3 className="text-lg font-bold text-white drop-shadow-sm leading-snug mb-0.5">
                     {univ.name}
                   </h3>
-                  <p className="text-xs text-orange-300 font-medium">Specialization: MBA in Marketing Management</p>
+                  <div className="flex items-center gap-1.5 text-xs text-orange-200 font-medium">
+                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#F26522]"></span>
+                    <span>MBA in Marketing Management</span>
+                  </div>
                 </div>
               </div>
 
               {/* Card Body */}
               <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-2.5 text-xs text-gray-600">
-                  <div className="flex items-center justify-between py-1 border-b border-gray-100">
+                  <div className="flex items-center justify-between py-1.5 border-b border-gray-100">
                     <span className="flex items-center gap-1.5 text-gray-500">
-                      <Calendar size={13} /> Duration:
+                      <Calendar size={13} className="text-[#F26522]" /> Duration:
                     </span>
                     <span className="font-bold text-gray-900">{univ.duration}</span>
                   </div>
 
-                  <div className="flex items-center justify-between py-1 border-b border-gray-100">
+                  <div className="flex items-center justify-between py-1.5 border-b border-gray-100">
                     <span className="flex items-center gap-1.5 text-gray-500">
-                      <CreditCard size={13} /> EMI Starts With:
+                      <CreditCard size={13} className="text-[#F26522]" /> EMI Starts With:
                     </span>
                     <span className="font-bold text-[#F26522]">{univ.emi}</span>
                   </div>
 
-                  <div className="flex items-center justify-between py-1">
+                  <div className="flex items-center justify-between py-1.5 border-b border-gray-100">
                     <span className="flex items-center gap-1.5 text-gray-500">
-                      <Building2 size={13} /> Batch Start Date:
+                      <Building2 size={13} className="text-[#F26522]" /> Batch Start Date:
                     </span>
                     <span className="font-semibold text-gray-800">{univ.batch}</span>
+                  </div>
+
+                  <div className="text-[11px] text-gray-500 bg-gray-50 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 border border-gray-100">
+                    <Check size={12} className="text-emerald-600 flex-shrink-0" />
+                    <span className="truncate">{univ.accreditation}</span>
                   </div>
                 </div>
 
                 <button
                   onClick={() => onDownloadCurriculum(univ.name)}
-                  className="w-full bg-white hover:bg-[#F26522] border-2 border-[#F26522] text-[#F26522] hover:text-white py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 group-hover:shadow-md"
+                  className="w-full bg-white hover:bg-[#F26522] border-2 border-[#F26522] text-[#F26522] hover:text-white py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 group-hover:shadow-md"
                 >
                   <Download size={14} /> Download Curriculum
+                  <span className="text-[10px] opacity-75 font-normal ml-1">({univ.pdfSize})</span>
                 </button>
               </div>
             </div>
