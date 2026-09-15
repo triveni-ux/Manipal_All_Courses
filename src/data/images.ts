@@ -2,6 +2,7 @@ import abdImage from '../assets/abd-desktop-mba.jpg';
 
 export const IMAGES = {
   smuLogo: "/images/smu-logo.svg",
+  mbaHeroBg: "/images/mba-marketing-hero-bg.jpg",
   abd: abdImage,
   ugc: "/images/UGC.svg",
   aicte: "https://marvelleducation.com/wp-content/uploads/AICTE-3-1.jpg.webp",

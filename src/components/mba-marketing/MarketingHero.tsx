@@ -114,7 +114,7 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
       <section 
         className="relative bg-[#111827] text-white py-12 lg:py-16 overflow-hidden"
         style={{
-          backgroundImage: `linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(26, 26, 26, 0.92) 50%, rgba(242, 101, 34, 0.15) 100%), url('/images/manipal-campus.png')`,
+          backgroundImage: `linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(26, 26, 26, 0.88) 50%, rgba(242, 101, 34, 0.12) 100%), url('${IMAGES.mbaHeroBg}')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
@@ -171,15 +171,6 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
                 >
                   <Download size={16} /> Download Brochure
                 </button>
-
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-3.5 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2"
-                >
-                  <MessageSquare size={16} /> WhatsApp Us
-                </a>
               </div>
 
               {/* Microcopy */}
