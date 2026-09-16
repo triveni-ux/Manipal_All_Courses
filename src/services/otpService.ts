@@ -5,7 +5,7 @@
  * Requires real Twilio verification.
  */
 
-import { getApiBaseUrl, DEFAULT_PROD_BACKEND_URL } from '../utils/apiConfig';
+import { getApiBaseUrl } from '../utils/apiConfig';
 
 export interface OtpResponse {
   success: boolean;
@@ -14,11 +14,11 @@ export interface OtpResponse {
 }
 
 /**
- * Executes a POST request to the backend OTP endpoint with automatic alternate endpoint fallback
+ * Executes a POST request to the backend OTP endpoint
  */
 async function postOtpRequest(endpoint: string, payload: any, defaultErrorMsg: string): Promise<OtpResponse> {
-  const baseUrl = getApiBaseUrl();
-  const primaryUrl = `${baseUrl}${endpoint}`;
+const baseUrl = getApiBaseUrl().replace(/\/+$/, '');
+const targetUrl = `${baseUrl}${endpoint}`;
 
   const requestOptions: RequestInit = {
     method: 'POST',
@@ -29,47 +29,36 @@ async function postOtpRequest(endpoint: string, payload: any, defaultErrorMsg: s
     body: JSON.stringify(payload)
   };
 
-  const tryFetch = async (url: string) => {
-    const response = await fetch(url, requestOptions);
+  try {
+    const response = await fetch(targetUrl, requestOptions);
     const contentType = response.headers.get('content-type') || '';
 
     if (contentType.includes('application/json')) {
       const data: OtpResponse = await response.json();
-      return { success: true, data, status: response.status };
+      return data;
     }
 
     const errorText = await response.text().catch(() => '');
-    return { success: false, status: response.status, errorText, contentType };
-  };
+    console.warn(`[OTP Service] Server returned status ${response.status} (${contentType}):`, errorText.slice(0, 150));
 
-  try {
-    const primaryResult = await tryFetch(primaryUrl);
-    if (primaryResult.success && primaryResult.data) {
-      return primaryResult.data;
-    }
-
-    // If primary returned non-JSON / 404, try alternative URL
-    const altUrl = baseUrl !== '' ? endpoint : `${DEFAULT_PROD_BACKEND_URL}${endpoint}`;
-    if (altUrl !== primaryUrl) {
-      try {
-        const altResult = await tryFetch(altUrl);
-        if (altResult.success && altResult.data) {
-          return altResult.data;
-        }
-      } catch (_) {}
-    }
-
-    if (primaryResult.status === 404) {
+    if (response.status === 404) {
       return {
         success: false,
         message: "Verification service endpoint not found (404). Please ensure backend is accessible."
       };
     }
 
-    if (primaryResult.status === 429) {
+    if (response.status === 429) {
       return {
         success: false,
         message: "Too many attempts. Please wait a moment before trying again."
+      };
+    }
+
+    if (response.status >= 500) {
+      return {
+        success: false,
+        message: "Server error during verification. Please try again in a moment."
       };
     }
 
@@ -78,20 +67,7 @@ async function postOtpRequest(endpoint: string, payload: any, defaultErrorMsg: s
       message: defaultErrorMsg
     };
   } catch (err: any) {
-    // If primary network request threw (e.g. CORS/Failed to fetch), try alternative URL
-    const altUrl = baseUrl !== '' ? endpoint : `${DEFAULT_PROD_BACKEND_URL}${endpoint}`;
-    if (altUrl !== primaryUrl) {
-      try {
-        const altResult = await tryFetch(altUrl);
-        if (altResult.success && altResult.data) {
-          return altResult.data;
-        }
-      } catch (altErr) {
-        console.warn(`[OTP Service] Alt route failed as well:`, altErr);
-      }
-    }
-
-    console.error(`[OTP Service] Network/CORS error requesting ${primaryUrl}:`, err);
+    console.error(`[OTP Service] Network/CORS error requesting ${targetUrl}:`, err);
     return {
       success: false,
       message: "Unable to connect to verification server. Please check your internet connection."
