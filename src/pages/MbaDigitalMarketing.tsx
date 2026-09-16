@@ -87,7 +87,7 @@ export function MbaDigitalMarketing() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pt-20">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       <MarketingHero onOpenLeadModal={(trigger, uni) => openModal(trigger, uni)} />
       <MarketingCurriculumSection onDownloadCurriculum={(uni) => openModal('Download Curriculum', uni)} />
       <MarketingFacultyTestimonials />

@@ -22,44 +22,44 @@ export function MarketingComparisonFaq() {
 
   const faqs = [
     {
-      q: "Is an Online MBA in Marketing Management valid in India?",
-      a: "Yes. UGC-entitled Online MBA degrees from approved universities are recognised across India for employment and further studies, on par with regular MBA degrees."
+      q: "Is an Online MBA in Digital Marketing recognised in India?",
+      a: "Yes. When pursued through a UGC-entitled university, the degree carries the same recognition as an on-campus MBA for employment and higher studies."
     },
     {
-      q: "What is the difference between MBA in Marketing and MBA in Digital Marketing?",
-      a: "MBA in Marketing covers branding, consumer behaviour, sales and marketing strategy broadly, while MBA in Digital Marketing focuses specifically on digital channels, SEO, paid media and marketing technology."
+      q: "Do I need coding or technical skills to pursue this MBA?",
+      a: "No. The programme is designed for management learners and teaches digital tools and platforms from the fundamentals upward."
     },
     {
-      q: "Can working professionals pursue this programme?",
-      a: "Yes. The programme is designed for working professionals with live evening/weekend classes and recorded sessions for flexible learning."
+      q: "What tools will I learn to use?",
+      a: "You will get exposure to SEO tools, Google Analytics-style dashboards, social media ad managers, email/marketing automation platforms and AI content tools as part of the curriculum."
     },
     {
-      q: "What is the eligibility for MBA in Marketing Management?",
-      a: "A bachelor's degree in any discipline from a recognised university, typically with a minimum of 50% aggregate marks (varies slightly by university)."
+      q: "What is the difference between this and a short-term digital marketing certificate?",
+      a: "This is a full 2-year UGC-entitled MBA degree with core management subjects plus a deep digital specialization, unlike a standalone certificate course."
     },
     {
-      q: "Is prior marketing experience required?",
-      a: "No. The programme is designed for both fresh graduates and professionals switching into marketing from another function."
+      q: "Can I freelance or run my own agency after this MBA?",
+      a: "Yes. Many graduates use the specialization to freelance, build client-based agencies or scale their own D2C and content businesses."
     },
     {
       q: "What career roles can I expect after this MBA?",
-      a: "Common roles include Brand Manager, Digital Marketing Manager, Product Marketing Manager, Sales Manager and Marketing Consultant."
+      a: "Common roles include Performance Marketing Manager, SEO/Content Manager, Digital Marketing Manager, Growth Marketing Manager and Marketing Analytics Manager."
     },
     {
-      q: "Does the programme include live projects?",
-      a: "Yes. The specialization includes case studies and a capstone project based on real marketing scenarios."
+      q: "Is the curriculum updated for AI and automation trends?",
+      a: "Yes. The specialization includes dedicated modules on marketing automation and AI-assisted marketing tools relevant to 2026 hiring requirements."
     },
     {
       q: "Is EMI available for the programme fee?",
-      a: "Yes. Most partner universities offer EMI and instalment options; some also offer scholarships for meritorious and working-professional candidates."
+      a: "Yes. Most partner universities offer EMI and instalment plans; scholarship options are available for eligible candidates."
     },
     {
-      q: "How is the programme different from an MBA at a regular campus?",
-      a: "The curriculum, credits and degree value are equivalent; the online mode adds flexibility to study alongside a job."
+      q: "How long does the programme take to complete?",
+      a: "The standard duration is 2 years (4 semesters), same as a regular MBA."
     },
     {
       q: "Which universities offer this specialization through Marvell Education?",
-      a: "You can compare and choose from Manipal University Jaipur, Sikkim Manipal University (SMU), GLA University Online, Amity University Online, Arka Jain University, Lovely Professional University (LPU) and 20+ more UGC-entitled universities."
+      a: "You can compare and choose from Manipal University Jaipur, Amity University Online, Arka Jain University, Lovely Professional University (LPU), Sikkim Manipal University and 20+ more UGC-entitled universities."
     }
   ];
 
@@ -95,7 +95,7 @@ export function MarketingComparisonFaq() {
         phone: finalForm.phone,
         workExperience: finalForm.qualification,
         specialization: finalForm.preferredSpecialization,
-        courseName: 'Online MBA in Marketing Management',
+        courseName: 'Online MBA in Digital Marketing',
         courseDegree: 'Master of Business Administration',
         university: '20+ Partner Universities',
         universityCode: 'MULTI-UNIV',
@@ -111,7 +111,7 @@ export function MarketingComparisonFaq() {
           (window as any).dataLayer.push({
             event: 'success_formsubmit_mba_marketing',
             form_trigger: 'marketing_mba_final_cta_form',
-            course: 'MBA Marketing Management'
+            course: 'MBA Digital Marketing'
           });
         }
       } else {
@@ -136,11 +136,11 @@ export function MarketingComparisonFaq() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
-              How This Specialization Compares
+              MBA in Digital Marketing vs MBA in Marketing Management
             </h2>
             <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
             <p className="text-sm sm:text-base text-gray-600">
-              This MBA in Marketing vs a General MBA or MBA in Digital Marketing
+              Detailed comparison between digital marketing specialization and alternative pathways
             </p>
           </div>
 
@@ -149,29 +149,25 @@ export function MarketingComparisonFaq() {
               <thead className="bg-[#F8F9FA]">
                 <tr>
                   <th className="px-6 py-4 font-bold text-gray-900">Factor</th>
-                  <th className="px-6 py-4 font-bold text-[#F26522] bg-orange-50/50">This Specialization (Marketing Mgmt)</th>
-                  <th className="px-6 py-4 font-bold text-gray-700">General MBA</th>
-                  <th className="px-6 py-4 font-bold text-gray-700">Alternative (MBA Digital Marketing)</th>
+                  <th className="px-6 py-4 font-bold text-[#F26522] bg-orange-50/50">This Specialization</th>
+                  <th className="px-6 py-4 font-bold text-gray-700">Alternative</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
                 <tr>
-                  <td className="px-6 py-4 font-bold text-gray-900">Curriculum Depth</td>
-                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">70-80% marketing-focused electives</td>
-                  <td className="px-6 py-4 text-gray-600">General MBA: under 20% marketing content</td>
-                  <td className="px-6 py-4 text-gray-600">MBA Digital Marketing: narrower, digital-only focus</td>
+                  <td className="px-6 py-4 font-bold text-gray-900">Curriculum Focus</td>
+                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">SEO, paid media, analytics, automation, AI marketing tools</td>
+                  <td className="px-6 py-4 text-gray-600">Broader branding, consumer behaviour and traditional marketing strategy</td>
                 </tr>
                 <tr>
-                  <td className="px-6 py-4 font-bold text-gray-900">Career Breadth</td>
-                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">Brand, product, sales, research and consulting roles</td>
-                  <td className="px-6 py-4 text-gray-600">Broader but less specialized for marketing roles</td>
-                  <td className="px-6 py-4 text-gray-600">Narrower, digital-channel roles only</td>
+                  <td className="px-6 py-4 font-bold text-gray-900">Tool Exposure</td>
+                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">Hands-on with analytics dashboards, ad platforms, SEO and automation tools</td>
+                  <td className="px-6 py-4 text-gray-600">Limited to introductory digital modules</td>
                 </tr>
                 <tr>
                   <td className="px-6 py-4 font-bold text-gray-900">Best Suited For</td>
-                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">Aspiring brand managers, marketing generalists, product marketers</td>
-                  <td className="px-6 py-4 text-gray-600">Undecided career direction</td>
-                  <td className="px-6 py-4 text-gray-600">Performance marketing and SEO-focused careers</td>
+                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">Those targeting digital, growth or performance marketing careers</td>
+                  <td className="px-6 py-4 text-gray-600">Those targeting brand management or broad marketing generalist roles</td>
                 </tr>
               </tbody>
             </table>

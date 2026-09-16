@@ -150,12 +150,12 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
             {/* Left Content Column */}
             <div className="lg:col-span-7">
               <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white leading-tight mb-4">
-                Online MBA in Marketing Management for <br className="hidden sm:inline" />
-                <span className="text-[#FF8C5A]">Career Growth &amp; Leadership Opportunities</span>
+                Online MBA in Digital Marketing for the <br className="hidden sm:inline" />
+                <span className="text-[#FF8C5A]">AI-Driven, Data-First Marketing Era</span>
               </h1>
 
               <p className="text-base sm:text-lg text-gray-200 leading-relaxed mb-6 max-w-2xl font-normal">
-                Build expertise in brand management, consumer behaviour, marketing analytics and integrated marketing strategy with an industry-focused Online MBA designed for aspiring marketing leaders.
+                Master SEO, performance marketing, marketing analytics, social media strategy and marketing automation with an industry-aligned Online MBA built for the digital economy.
               </p>
 
               {/* Key Specs & Trust Badges Row (Above the Fold) */}
@@ -531,36 +531,36 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
-                title: "UGC-Entitled & Recognized",
-                desc: "2-year UGC-entitled Online MBA, recognised across India for higher studies, private corporate leadership, and government jobs."
+                title: "2-year UGC-entitled Online MBA",
+                desc: "2-year UGC-entitled Online MBA with a dedicated Digital Marketing specialization track"
               },
               {
-                title: "Live + Recorded Learning",
-                desc: "Live interactive classes plus recorded sessions available on mobile/desktop for anytime revision and busy working schedules."
+                title: "SEO, Paid Media & Analytics",
+                desc: "Hands-on exposure to SEO, paid media, marketing analytics tools and social platforms"
               },
               {
-                title: "Specialization Electives",
-                desc: "Specialization-focused electives in Brand Management, Digital Marketing, Consumer Behaviour, and Marketing Analytics."
+                title: "Live Classes + Recordings",
+                desc: "Live classes plus recordings, so you never miss a session while working full-time"
               },
               {
-                title: "Capstone & Real Campaigns",
-                desc: "Hands-on capstone project and comprehensive case studies based on actual marketing campaigns and brand turnarounds."
+                title: "AI-Assisted Content & GenAI",
+                desc: "Curriculum updated for AI-assisted content, GenAI marketing tools and automation"
               },
               {
-                title: "Placement Assistance",
-                desc: "Dedicated career support, resume makeover, mock interview preparation, and access to partner hiring networks."
+                title: "Capstone Campaign Project",
+                desc: "Capstone project executed on a real or simulated digital campaign"
               },
               {
-                title: "Flexible No-Cost EMI",
-                desc: "Flexible EMI options with convenient no-cost instalment plans available on select partner universities."
+                title: "Placement & Interview Support",
+                desc: "Placement assistance, resume building and interview preparation support"
               },
               {
-                title: "Choice of 20+ Universities",
-                desc: "Choice of 20+ top UGC-entitled universities including Manipal University Jaipur, Amity University Online and Arka Jain University."
+                title: "Flexible EMI Options",
+                desc: "Flexible EMI options across all partner universities"
               },
               {
-                title: "Study From Anywhere",
-                desc: "100% remote online learning platform ideal for working professionals, entrepreneurs, and fresh graduates alike."
+                title: "20+ UGC Universities",
+                desc: "Choose from 20+ UGC-entitled universities including Amity University Online and Manipal University Jaipur"
               }
             ].map((highlight, index) => (
               <div 
@@ -578,44 +578,44 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
         </div>
       </section>
 
-      {/* Section 4: Why Choose an Online MBA in Marketing Management? */}
+      {/* Section 4: Why Choose an Online MBA in Digital Marketing? */}
       <section className="py-14 bg-white border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
-              Why Choose an Online MBA in Marketing Management?
+              Why Choose an Online MBA in Digital Marketing?
             </h2>
             <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
             <p className="text-sm sm:text-base text-gray-600">
-              Modern marketing demands both creative storytelling and analytical precision.
+              Modern digital marketing requires a connected approach combining analytics, strategy, and emerging tech.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               {
-                title: "Build Marketing Expertise",
-                desc: "Develop practical, job-ready knowledge of branding, digital marketing, consumer psychology and marketing strategy that goes beyond textbook theory."
+                title: "Master the Full Digital Funnel",
+                desc: "Learn SEO, performance marketing, content strategy, email and marketing automation as one connected discipline, not isolated tools."
               },
               {
-                title: "Develop Leadership Skills",
-                desc: "Learn to manage teams, campaign budgets, marketing calendars and cross-functional business growth initiatives effectively."
+                title: "Become Analytics-Fluent",
+                desc: "Build fluency in GA4, campaign dashboards and attribution models so every marketing decision is backed by data."
               },
               {
-                title: "Become Data-Driven",
-                desc: "Use marketing analytics tools, customer insight platforms and performance dashboards to make sharper, revenue-generating business decisions."
+                title: "Future-Proof Your Career With AI",
+                desc: "Work with GenAI tools for content, creative testing and campaign optimisation, a skill set employers are actively hiring for in 2026."
               },
               {
-                title: "Prepare for High-Growth Roles",
-                desc: "Open doors across marketing, sales, product, advertising, consulting and fast-growing digital-first businesses."
+                title: "Bridge Brand and Digital",
+                desc: "Combine core MBA business strategy with hands-on digital execution, positioning you for both strategic and hands-on roles."
               },
               {
-                title: "Stay Ahead of the Curve",
-                desc: "Study integrated marketing communication alongside emerging areas like performance marketing, customer retention, and marketing technology."
+                title: "Open High-Growth Career Paths",
+                desc: "Digital roles increasingly command salary premiums over traditional marketing roles as companies compete for digitally fluent managers."
               },
               {
-                title: "Learn From Industry Practitioners",
-                desc: "Faculty bring real agency, brand and corporate marketing experience into every lecture and case study module."
+                title: "Industry-Aligned Curriculum",
+                desc: "Stay ahead with an updated curriculum reflecting real-world corporate requirements and agency standards."
               }
             ].map((pillar, idx) => (
               <div key={idx} className="bg-[#FAFAFA] border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all hover:bg-white hover:border-[#F26522]">

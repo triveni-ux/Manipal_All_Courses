@@ -39,11 +39,11 @@ export function MarketingFacultyTestimonials() {
 
               <div className="space-y-4">
                 {[
-                  "Graduates who want to build a career in brand, digital or product marketing",
-                  "Working professionals in sales, communications or client servicing seeking a management qualification",
-                  "Entrepreneurs who want to market their own products or services more effectively",
-                  "Career switchers moving from operations, finance or IT into marketing functions",
-                  "Professionals aiming for leadership roles such as Marketing Manager, Brand Head or CMO"
+                  "Marketing and communications professionals who want to move into digital-first roles",
+                  "Fresh graduates who want a career built specifically around digital channels and analytics",
+                  "Entrepreneurs, freelancers and agency owners scaling their own digital marketing practice",
+                  "IT or engineering graduates transitioning into digital product or growth marketing",
+                  "Professionals aiming for roles such as Performance Marketing Manager, Growth Manager or Digital Marketing Head"
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <CheckCircle2 className="text-[#F26522] shrink-0 mt-0.5" size={18} />
