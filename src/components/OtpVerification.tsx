@@ -28,7 +28,6 @@ export function OtpVerification({
   const [isVerified, setIsVerified] = useState(false);
   const [timer, setTimer] = useState(30);
   const [canResend, setCanResend] = useState(false);
-  const [isSimulated, setIsSimulated] = useState(false);
 
   const inputRefs = [
     useRef<HTMLInputElement>(null),
@@ -77,9 +76,6 @@ export function OtpVerification({
       const res = await sendOtp(phone);
       if (res.success) {
         setSuccessMessage('OTP sent via SMS to +91 ' + phone);
-        if (res.isSimulated) {
-          setIsSimulated(true);
-        }
         setTimer(30);
         setCanResend(false);
         setTimeout(() => {
@@ -234,12 +230,6 @@ export function OtpVerification({
         <div className="mb-3 bg-red-50 text-red-700 text-xs p-2.5 rounded-lg border border-red-200 flex items-start gap-1.5 font-medium">
           <AlertCircle size={14} className="flex-shrink-0 mt-0.5 text-red-500" />
           <span>{errorMessage}</span>
-        </div>
-      )}
-
-      {isSimulated && (
-        <div className="mb-3 bg-amber-50 text-amber-800 text-[11px] p-2 rounded-lg border border-amber-200 font-medium">
-          💡 Demo Mode active: Enter <span className="font-bold">123456</span> to verify instantly.
         </div>
       )}
 

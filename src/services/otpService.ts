@@ -1,7 +1,8 @@
 /**
  * OTP Verification Client Service
- * Calls server-side API endpoints exclusively (/api/otp/send, /api/otp/verify, /api/otp/resend).
- * All Twilio credentials and communications remain strictly on the backend server.
+ * Interacts with backend API endpoints (/api/otp/send, /api/otp/verify, /api/otp/resend).
+ * All Twilio credentials remain strictly on the backend server.
+ * Requires real Twilio verification.
  */
 
 import { getApiBaseUrl } from '../utils/apiConfig';
@@ -14,23 +15,23 @@ export interface OtpResponse {
 }
 
 /**
- * Executes an API POST request to the backend server with automatic relative fallback
+ * Executes a POST request to the backend OTP endpoint with proper error handling and proxy retry
  */
-async function postApiRequest(path: string, bodyObj: any, defaultErrorMsg: string): Promise<OtpResponse> {
+async function postOtpRequest(endpoint: string, payload: any, defaultErrorMsg: string): Promise<OtpResponse> {
   const baseUrl = getApiBaseUrl();
-  const targetUrl = `${baseUrl}${path}`;
+  const targetUrl = `${baseUrl}${endpoint}`;
 
-  const requestInit: RequestInit = {
+  const requestOptions: RequestInit = {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       'Accept': 'application/json'
     },
-    body: JSON.stringify(bodyObj)
+    body: JSON.stringify(payload)
   };
 
   try {
-    const response = await fetch(targetUrl, requestInit);
+    const response = await fetch(targetUrl, requestOptions);
     const contentType = response.headers.get('content-type') || '';
 
     if (contentType.includes('application/json')) {
@@ -38,30 +39,38 @@ async function postApiRequest(path: string, bodyObj: any, defaultErrorMsg: strin
       return data;
     }
 
-    // If primary absolute target returned HTML or non-JSON and was not relative, fallback to relative path
+    // If an absolute URL was used and returned non-JSON, retry through relative Vercel rewrite proxy
     if (baseUrl !== '') {
-      console.info(`[OTP Service] Primary request to ${targetUrl} returned non-JSON. Retrying relative path ${path}`);
-      const fallbackResp = await fetch(path, requestInit);
-      const fallbackContentType = fallbackResp.headers.get('content-type') || '';
-      if (fallbackContentType.includes('application/json')) {
-        return await fallbackResp.json();
-      }
+      try {
+        const fallbackResp = await fetch(endpoint, requestOptions);
+        const fbContentType = fallbackResp.headers.get('content-type') || '';
+        if (fbContentType.includes('application/json')) {
+          return await fallbackResp.json();
+        }
+      } catch (_) {}
     }
 
-    const text = await response.text().catch(() => '');
-    console.warn(`[OTP Client] Server responded with status ${response.status} (${contentType}):`, text.slice(0, 100));
+    const errorText = await response.text().catch(() => '');
+    console.warn(`[OTP Service] Backend returned status ${response.status} (${contentType}):`, errorText.slice(0, 150));
 
     if (response.status === 404) {
       return {
         success: false,
-        message: "The verification server endpoint was not found (404). Please ensure the backend server is reachable."
+        message: "Verification server endpoint not found (404). Please ensure the backend is running."
+      };
+    }
+
+    if (response.status === 429) {
+      return {
+        success: false,
+        message: "Too many attempts. Please wait a moment before trying again."
       };
     }
 
     if (response.status >= 500) {
       return {
         success: false,
-        message: "Server error during verification. Please try again in a few moments."
+        message: "Server error during verification. Please try again in a moment."
       };
     }
 
@@ -70,31 +79,27 @@ async function postApiRequest(path: string, bodyObj: any, defaultErrorMsg: strin
       message: defaultErrorMsg
     };
   } catch (err: any) {
-    console.warn(`[OTP Service] Request error on ${targetUrl}:`, err);
-
-    // If fetch failed on remote URL, try local relative path immediately
+    // If direct cross-origin request failed due to CORS, attempt through local Vercel proxy
     if (baseUrl !== '') {
       try {
-        console.info(`[OTP Service] Attempting fallback to relative ${path}`);
-        const fallbackResp = await fetch(path, requestInit);
-        const fallbackContentType = fallbackResp.headers.get('content-type') || '';
-        if (fallbackContentType.includes('application/json')) {
+        const fallbackResp = await fetch(endpoint, requestOptions);
+        const fbContentType = fallbackResp.headers.get('content-type') || '';
+        if (fbContentType.includes('application/json')) {
           return await fallbackResp.json();
         }
-      } catch (fallbackErr) {
-        console.error(`[OTP Service] Fallback failed:`, fallbackErr);
-      }
+      } catch (_) {}
     }
 
+    console.error(`[OTP Service] Network/CORS failure requesting ${targetUrl}:`, err);
     return {
       success: false,
-      message: "Network error connecting to verification server. Please check your connection."
+      message: "Unable to connect to verification server. Please check your internet connection."
     };
   }
 }
 
 /**
- * Requests server to send OTP to the specified mobile number
+ * Sends OTP via Twilio to the specified mobile number
  */
 export async function sendOtp(phone: string): Promise<OtpResponse> {
   const cleanPhone = (phone || '').replace(/\D/g, '');
@@ -105,15 +110,15 @@ export async function sendOtp(phone: string): Promise<OtpResponse> {
     };
   }
 
-  return await postApiRequest(
+  return await postOtpRequest(
     '/api/otp/send',
     { phone: cleanPhone },
-    "Failed to send verification code. Please try again."
+    "Failed to send verification code. Please check your number and try again."
   );
 }
 
 /**
- * Requests server to verify the submitted OTP code
+ * Verifies submitted OTP code with Twilio backend
  */
 export async function verifyOtp(phone: string, otp: string): Promise<OtpResponse> {
   const cleanPhone = (phone || '').replace(/\D/g, '');
@@ -129,11 +134,11 @@ export async function verifyOtp(phone: string, otp: string): Promise<OtpResponse
   if (!cleanOtp || cleanOtp.length < 4 || cleanOtp.length > 8) {
     return {
       success: false,
-      message: "Please enter the complete verification code."
+      message: "Please enter the complete 6-digit verification code."
     };
   }
 
-  return await postApiRequest(
+  return await postOtpRequest(
     '/api/otp/verify',
     { phone: cleanPhone, otp: cleanOtp },
     "Verification failed. Please check the code and try again."
@@ -141,7 +146,7 @@ export async function verifyOtp(phone: string, otp: string): Promise<OtpResponse
 }
 
 /**
- * Requests server to resend the OTP code
+ * Resends OTP code via Twilio
  */
 export async function resendOtp(phone: string): Promise<OtpResponse> {
   const cleanPhone = (phone || '').replace(/\D/g, '');
@@ -152,7 +157,7 @@ export async function resendOtp(phone: string): Promise<OtpResponse> {
     };
   }
 
-  return await postApiRequest(
+  return await postOtpRequest(
     '/api/otp/resend',
     { phone: cleanPhone },
     "Failed to resend verification code. Please try again."

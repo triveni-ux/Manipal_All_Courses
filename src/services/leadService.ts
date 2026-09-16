@@ -134,13 +134,25 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
   try {
     const baseUrl = getApiBaseUrl();
     const primaryUrl = `${baseUrl}/api/leadsquared/capture`;
-    const response = await fetch(primaryUrl, {
+    let response = await fetch(primaryUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
       },
       body: JSON.stringify(requestBody)
+    }).catch(async (fetchErr) => {
+      if (baseUrl !== '') {
+        return await fetch('/api/leadsquared/capture', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(requestBody)
+        });
+      }
+      throw fetchErr;
     });
 
     const data = await response.json().catch(() => null);
