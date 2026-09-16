@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useModal } from '../context/ModalContext';
 import { captureLead, validateLeadData } from '../services/leadService';
 import { 
-  CheckCircle, Download, BookOpen, Users, Award, Headphones, ArrowRight, Check, Plus, Minus, Clock,
+  CheckCircle, CheckCircle2, Download, BookOpen, Users, Award, Headphones, ArrowRight, Check, Plus, Minus, Clock,
   Tv, Wallet, Monitor, Landmark, ShoppingCart, ShoppingBag, Package, Truck, Zap, ShieldCheck, Lock, Sparkles, Play, FileText, Upload, GraduationCap
 } from 'lucide-react';
+import { OtpVerification } from '../components/OtpVerification';
 
 export function MbaSmuPage() {
   const { openModal, isOpen } = useModal();
@@ -12,9 +13,10 @@ export function MbaSmuPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [timeLeft, setTimeLeft] = useState("2d 0h 0m 0s");
 
-  // Roadblock state after 75s (2-Step Form)
+  // Roadblock state after 75s (3-Step Form with OTP)
   const [showRoadblock, setShowRoadblock] = useState(false);
   const [roadblockStep, setRoadblockStep] = useState(1);
+  const [roadblockVerificationToken, setRoadblockVerificationToken] = useState('');
   const [roadblockForm, setRoadblockForm] = useState({ 
     fullName: '', 
     phone: '', 
@@ -258,6 +260,12 @@ export function MbaSmuPage() {
       return;
     }
 
+    if (!roadblockVerificationToken) {
+      setRoadblockError('Mobile number verification required. Please verify OTP.');
+      setRoadblockStep(2);
+      return;
+    }
+
     setIsRoadblockSubmitting(true);
     setRoadblockError('');
 
@@ -274,6 +282,7 @@ export function MbaSmuPage() {
         universityCode: 'SMU',
         formTrigger: 'smu_roadblock_popup',
         pageUrl: window.location.href,
+        verificationToken: roadblockVerificationToken,
       });
 
       if (response.success) {
@@ -1028,14 +1037,14 @@ export function MbaSmuPage() {
           <div className="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-orange-100 my-auto animate-in fade-in zoom-in-95 duration-300">
             {/* Header Badge */}
             <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#E67E22] mb-3 bg-orange-50 px-3 py-1 rounded-full w-fit border border-orange-200">
-              <Lock size={12} /> Step {roadblockStep} of 2 • Admission Desk
+              <Lock size={12} /> Step {roadblockStep} of 3 • Admission Desk
             </div>
 
             <h3 className="text-2xl font-bold text-gray-900 mb-2 font-serif">
               Unlock Complete SMU MBA Details
             </h3>
             <p className="text-xs text-gray-600 leading-relaxed mb-6">
-              Fill out the 2-step form below to download syllabus, fee structure, and check scholarship eligibility.
+              Fill out the form below to download syllabus, fee structure, and check scholarship eligibility.
             </p>
 
             {roadblockError && (
@@ -1044,7 +1053,7 @@ export function MbaSmuPage() {
               </div>
             )}
 
-            {roadblockStep === 1 ? (
+            {roadblockStep === 1 && (
               <form onSubmit={handleRoadblockNextStep} className="space-y-4">
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 mb-1">Full Name *</label>
@@ -1085,8 +1094,41 @@ export function MbaSmuPage() {
                   🔒 100% Secure & Confidential • Official Counselor Support
                 </p>
               </form>
-            ) : (
+            )}
+
+            {roadblockStep === 2 && (
+              <div className="space-y-4">
+                <OtpVerification
+                  phone={roadblockForm.phone}
+                  primaryColor="#E67E22"
+                  onVerified={(token) => {
+                    setRoadblockVerificationToken(token);
+                    setRoadblockStep(3);
+                  }}
+                  onCancelChangePhone={() => setRoadblockStep(1)}
+                />
+              </div>
+            )}
+
+            {roadblockStep === 3 && (
               <form onSubmit={handleRoadblockFinalSubmit} className="space-y-4">
+                <div className="flex items-center justify-between bg-green-50 border border-green-200 px-3 py-2 rounded-lg text-xs text-green-800">
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 size={15} className="text-green-600" />
+                    <span>+91 {roadblockForm.phone} (Verified)</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRoadblockVerificationToken('');
+                      setRoadblockStep(1);
+                    }}
+                    className="text-[11px] text-green-700 hover:underline cursor-pointer"
+                  >
+                    Change
+                  </button>
+                </div>
+
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 mb-1">Email Address *</label>
                   <input 
@@ -1132,7 +1174,7 @@ export function MbaSmuPage() {
                   <button 
                     type="button"
                     onClick={() => setRoadblockStep(1)}
-                    className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3.5 rounded-xl text-xs transition-colors"
+                    className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3.5 rounded-xl text-xs transition-colors cursor-pointer"
                   >
                     ← Back
                   </button>

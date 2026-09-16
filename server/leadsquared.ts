@@ -27,6 +27,7 @@ export interface ServerLeadPayload {
   fbclid?: string;
   landingPageUrl?: string;
   referrer?: string;
+  verificationToken?: string;
 }
 
 export interface LeadSquaredAttribute {

@@ -5,6 +5,7 @@ import { captureLead, validateLeadData } from '../../services/leadService';
 import { getWhatsAppURL } from '../../utils/whatsapp';
 import { trackConversion } from '../../utils/conversionTracking';
 import { IMAGES } from '../../data/images';
+import { OtpVerification } from '../OtpVerification';
 
 interface MarketingHeroProps {
   onOpenLeadModal: (trigger: string, university?: string) => void;
@@ -23,6 +24,8 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formSuccess, setFormSuccess] = useState(false);
   const [formError, setFormError] = useState('');
+  const [showOtp, setShowOtp] = useState(false);
+  const [verificationToken, setVerificationToken] = useState('');
 
   // 2-day countdown timer
   useEffect(() => {
@@ -55,8 +58,8 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
     return () => clearInterval(interval);
   }, []);
 
-  const handleHeroFormSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleHeroFormSubmit = async (e?: React.FormEvent, tokenToUse?: string) => {
+    if (e) e.preventDefault();
     if (isSubmitting) return;
 
     const validation = validateLeadData({
@@ -67,6 +70,13 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
 
     if (!validation.valid) {
       setFormError(validation.error || 'Please fill in all required fields.');
+      return;
+    }
+
+    const activeToken = tokenToUse || verificationToken;
+    if (!activeToken) {
+      setFormError('');
+      setShowOtp(true);
       return;
     }
 
@@ -85,11 +95,13 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
         university: '20+ Partner Universities',
         universityCode: 'MULTI-UNIV',
         formTrigger: 'marketing_mba_hero_inline_form',
-        pageUrl: typeof window !== 'undefined' ? window.location.href : ''
+        pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+        verificationToken: activeToken
       });
 
       if (res.success) {
         setFormSuccess(true);
+        setShowOtp(false);
         if (typeof window !== 'undefined' && (window as any).dataLayer) {
           (window as any).dataLayer.push({
             event: 'success_formsubmit_mba_marketing',
@@ -223,6 +235,18 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
                     <p className="text-xs text-green-700">
                       Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with programme details, fees and next steps.
                     </p>
+                  </div>
+                ) : showOtp ? (
+                  <div className="space-y-3">
+                    <OtpVerification
+                      phone={formState.phone}
+                      primaryColor="#F26522"
+                      onVerified={(token) => {
+                        setVerificationToken(token);
+                        handleHeroFormSubmit(undefined, token);
+                      }}
+                      onCancelChangePhone={() => setShowOtp(false)}
+                    />
                   </div>
                 ) : (
                   <form onSubmit={handleHeroFormSubmit} className="space-y-3.5">

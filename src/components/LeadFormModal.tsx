@@ -3,8 +3,9 @@ import { useModal } from '../context/ModalContext';
 import { captureLead, validateLeadData } from '../services/leadService';
 import { trackConversion } from '../utils/conversionTracking';
 import { COURSE_SPECIALIZATIONS, COURSES } from '../data/courses';
-import { X } from 'lucide-react';
+import { X, CheckCircle2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { OtpVerification } from './OtpVerification';
 
 export function LeadFormModal() {
   const { isOpen, closeModal, formContext, showToast } = useModal();
@@ -17,6 +18,7 @@ export function LeadFormModal() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
   const [step, setStep] = useState(1);
+  const [verificationToken, setVerificationToken] = useState('');
 
   useEffect(() => {
     if (isOpen) {
@@ -28,6 +30,7 @@ export function LeadFormModal() {
       setSelectedCourseId('');
       setFormError('');
       setStep(1);
+      setVerificationToken('');
     }
   }, [isOpen]);
 
@@ -164,7 +167,7 @@ export function LeadFormModal() {
       return;
     }
     
-    // Transition to step 2 immediately for an instant, responsive feel
+    // Transition to OTP verification step
     setStep(2);
 
     // Prepare context for Step 1 background submission
@@ -208,25 +211,6 @@ export function LeadFormModal() {
         university: finalContext.university_code || finalContext.university || ''
       });
     }
-
-    // Submit partial details in the background
-    try {
-      await captureLead({
-        fullName,
-        email: "", // Not filled yet in Step 1
-        phone,
-        workExperience: "",
-        specialization: "",
-        courseName: finalContext.course_name,
-        courseDegree: finalContext.course_degree,
-        university: finalContext.university,
-        universityCode: finalContext.university_code,
-        formTrigger: finalContext.form_trigger ? `${finalContext.form_trigger}_step1` : "modal_step1",
-        pageUrl: finalContext.page_url,
-      });
-    } catch (err) {
-      console.error("Step 1 background submission notice:", err);
-    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -239,6 +223,12 @@ export function LeadFormModal() {
     if (!validation.valid) {
       setFormError(validation.error || "Please enter valid details");
       showToast(validation.error || "Please enter valid details", "error");
+      return;
+    }
+
+    if (!verificationToken) {
+      setFormError("Mobile number verification required. Please verify OTP.");
+      setStep(2);
       return;
     }
 
@@ -272,6 +262,7 @@ export function LeadFormModal() {
         universityCode: finalContext.university_code,
         formTrigger: finalContext.form_trigger,
         pageUrl: finalContext.page_url,
+        verificationToken,
       });
 
       if (response.success) {
@@ -382,8 +373,8 @@ export function LeadFormModal() {
                 </div>
               )}
               
-              <form onSubmit={step === 1 ? handleNextStep : handleSubmit} className="space-y-4">
-                {step === 1 && (
+              {step === 1 && (
+                <form onSubmit={handleNextStep} className="space-y-4">
                   <motion.div
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -422,20 +413,59 @@ export function LeadFormModal() {
                     
                     <button 
                       type="submit" 
-                      className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-semibold py-3 rounded-lg transition-colors mt-4"
+                      className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-semibold py-3 rounded-lg transition-colors mt-4 cursor-pointer"
                     >
                       Next Step →
                     </button>
                   </motion.div>
-                )}
+                </form>
+              )}
 
-                {step === 2 && (
+              {step === 2 && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  className="space-y-4"
+                >
+                  <OtpVerification
+                    phone={phone}
+                    primaryColor="#F26522"
+                    onVerified={(token) => {
+                      setVerificationToken(token);
+                      setStep(3);
+                    }}
+                    onCancelChangePhone={() => setStep(1)}
+                  />
+                </motion.div>
+              )}
+
+              {step === 3 && (
+                <form onSubmit={handleSubmit} className="space-y-4">
                   <motion.div
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 20 }}
                     className="space-y-4"
                   >
+                    {/* Mobile Verified Badge */}
+                    <div className="flex items-center justify-between bg-green-50 border border-green-200 px-3 py-2 rounded-lg text-xs text-green-800">
+                      <div className="flex items-center gap-1.5 font-medium">
+                        <CheckCircle2 size={15} className="text-green-600" />
+                        <span>+91 {phone} (Verified)</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setVerificationToken('');
+                          setStep(1);
+                        }}
+                        className="text-[11px] text-green-700 hover:underline cursor-pointer"
+                      >
+                        Change
+                      </button>
+                    </div>
+
                     <div>
                       <label className="block text-sm font-medium text-[#333333] mb-1">Email Address *</label>
                       <input 
@@ -507,21 +537,21 @@ export function LeadFormModal() {
                       <button 
                         type="button" 
                         onClick={() => setStep(1)}
-                        className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 rounded-lg transition-colors"
+                        className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 rounded-lg transition-colors cursor-pointer"
                       >
                         ← Back
                       </button>
                       <button 
                         type="submit" 
                         disabled={isSubmitting}
-                        className="flex-[2] bg-[#F26522] hover:bg-[#D4551A] text-white font-semibold py-3 rounded-lg transition-colors disabled:opacity-70"
+                        className="flex-[2] bg-[#F26522] hover:bg-[#D4551A] text-white font-semibold py-3 rounded-lg transition-colors disabled:opacity-70 cursor-pointer"
                       >
                         {isSubmitting ? 'Submitting...' : formCopy.submitButtonText}
                       </button>
                     </div>
                   </motion.div>
-                )}
-              </form>
+                </form>
+              )}
 
             </div>
           </motion.div>

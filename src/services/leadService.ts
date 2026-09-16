@@ -12,6 +12,7 @@ export interface LeadPayload {
   universityCode?: string;
   formTrigger?: string;
   pageUrl?: string;
+  verificationToken?: string;
 }
 
 export interface LeadSubmissionResponse {
@@ -74,6 +75,7 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
     formTrigger: payload.formTrigger || "unknown",
     pageUrl: payload.pageUrl || (typeof window !== 'undefined' ? window.location.href : ''),
     timestamp: formattedTimestamp,
+    verificationToken: payload.verificationToken || "",
 
     // UTM & Tracking attribution
     utm_source: tracking.utm_source,

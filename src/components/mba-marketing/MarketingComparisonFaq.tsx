@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, CheckCircle, ShieldCheck, ArrowRight, MessageSq
 import { captureLead, validateLeadData } from '../../services/leadService';
 import { getWhatsAppURL } from '../../utils/whatsapp';
 import { MarketingAdmissionFeesSection } from './MarketingAdmissionFeesSection';
+import { OtpVerification } from '../OtpVerification';
 
 export function MarketingComparisonFaq() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -16,6 +17,8 @@ export function MarketingComparisonFaq() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedSuccess, setSubmittedSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [showOtp, setShowOtp] = useState(false);
+  const [verificationToken, setVerificationToken] = useState('');
 
   const faqs = [
     {
@@ -60,8 +63,8 @@ export function MarketingComparisonFaq() {
     }
   ];
 
-  const handleFinalSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleFinalSubmit = async (e?: React.FormEvent, tokenToUse?: string) => {
+    if (e) e.preventDefault();
     if (isSubmitting) return;
 
     const validation = validateLeadData({
@@ -72,6 +75,13 @@ export function MarketingComparisonFaq() {
 
     if (!validation.valid) {
       setErrorMessage(validation.error || 'Please fill in all fields correctly.');
+      return;
+    }
+
+    const activeToken = tokenToUse || verificationToken;
+    if (!activeToken) {
+      setErrorMessage('');
+      setShowOtp(true);
       return;
     }
 
@@ -90,11 +100,13 @@ export function MarketingComparisonFaq() {
         university: '20+ Partner Universities',
         universityCode: 'MULTI-UNIV',
         formTrigger: 'marketing_mba_final_cta_form',
-        pageUrl: typeof window !== 'undefined' ? window.location.href : ''
+        pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+        verificationToken: activeToken
       });
 
       if (res.success) {
         setSubmittedSuccess(true);
+        setShowOtp(false);
         if (typeof window !== 'undefined' && (window as any).dataLayer) {
           (window as any).dataLayer.push({
             event: 'success_formsubmit_mba_marketing',
@@ -283,6 +295,18 @@ export function MarketingComparisonFaq() {
                   <p className="text-xs text-green-700">
                     Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with programme details, fees and next steps.
                   </p>
+                </div>
+              ) : showOtp ? (
+                <div className="space-y-3">
+                  <OtpVerification
+                    phone={finalForm.phone}
+                    primaryColor="#F26522"
+                    onVerified={(token) => {
+                      setVerificationToken(token);
+                      handleFinalSubmit(undefined, token);
+                    }}
+                    onCancelChangePhone={() => setShowOtp(false)}
+                  />
                 </div>
               ) : (
                 <form onSubmit={handleFinalSubmit} className="space-y-3.5">

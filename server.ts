@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
 import dotenv from 'dotenv';
 import { validateServerLead, sendLeadToLeadSquared, ServerLeadPayload } from './server/leadsquared';
+import { sendTwilioOtp, verifyTwilioOtp, resendTwilioOtp, verifyVerificationToken, sanitizePhoneNumber } from './server/twilio';
 
 dotenv.config();
 
@@ -18,26 +19,13 @@ interface RateLimitRecord {
 }
 
 const ipRequestMap = new Map<string, RateLimitRecord>();
-const phoneRequestMap = new Map<string, number>();
+const crmSubmissionCooldownMap = new Map<string, number>();
 
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
-const MAX_REQUESTS_PER_IP_WINDOW = 15; // Max 15 requests/min per IP
-const PHONE_COOLDOWN_MS = 1500; // 1.5 seconds cooldown between identical phone submissions
+const MAX_REQUESTS_PER_IP_WINDOW = 30; // Max 30 requests/min per IP
 
-function isRateLimited(ip: string, phone?: any): { limited: boolean; reason?: string } {
+function checkIpRateLimit(ip: string): { limited: boolean; reason?: string } {
   const now = Date.now();
-
-  // Check phone cooldown to avoid accidental double clicks
-  if (phone) {
-    const cleanPhone = String(phone).replace(/\D/g, '');
-    if (cleanPhone) {
-      const lastPhoneTime = phoneRequestMap.get(cleanPhone);
-      if (lastPhoneTime && (now - lastPhoneTime) < 500) {
-        return { limited: true, reason: "Please wait a moment before submitting again." };
-      }
-      phoneRequestMap.set(cleanPhone, now);
-    }
-  }
 
   // Clean old entries periodically
   if (ipRequestMap.size > 2000) {
@@ -58,7 +46,7 @@ function isRateLimited(ip: string, phone?: any): { limited: boolean; reason?: st
     record.count += 1;
     record.lastRequestTime = now;
     if (record.count > MAX_REQUESTS_PER_IP_WINDOW) {
-      return { limited: true, reason: "Too many submission attempts. Please try again later." };
+      return { limited: true, reason: "Too many requests. Please wait a moment." };
     }
   } else {
     // Reset window
@@ -67,6 +55,19 @@ function isRateLimited(ip: string, phone?: any): { limited: boolean; reason?: st
     record.lastRequestTime = now;
   }
 
+  return { limited: false };
+}
+
+function checkCrmCooldown(phone: string): { limited: boolean; reason?: string } {
+  const cleanPhone = String(phone || '').replace(/\D/g, '');
+  if (!cleanPhone) return { limited: false };
+
+  const now = Date.now();
+  const lastTime = crmSubmissionCooldownMap.get(cleanPhone);
+  if (lastTime && (now - lastTime) < 1000) {
+    return { limited: true, reason: "Please wait a moment before submitting again." };
+  }
+  crmSubmissionCooldownMap.set(cleanPhone, now);
   return { limited: false };
 }
 
@@ -127,6 +128,84 @@ async function startServer() {
     });
   });
 
+  // Twilio Verify OTP Endpoints
+  // 1. Send OTP
+  app.post('/api/otp/send', async (req: Request, res: Response): Promise<void> => {
+    try {
+      const forwarded = req.headers['x-forwarded-for'];
+      const clientIp = typeof forwarded === 'string'
+        ? forwarded.split(',')[0].trim()
+        : Array.isArray(forwarded)
+          ? forwarded[0]
+          : req.socket.remoteAddress || 'unknown';
+
+      const { phone } = req.body || {};
+      if (!phone) {
+        res.status(400).json({ success: false, message: "Mobile number is required to send OTP." });
+        return;
+      }
+
+      const rateCheck = checkIpRateLimit(clientIp);
+      if (rateCheck.limited) {
+        res.status(429).json({ success: false, message: rateCheck.reason || "Too many attempts. Please wait." });
+        return;
+      }
+
+      const result = await sendTwilioOtp(phone);
+      res.status(result.success ? 200 : 400).json(result);
+    } catch (err: any) {
+      console.error("[OTP Error] Exception in /api/otp/send:", err);
+      res.status(500).json({ success: false, message: "Internal server error while sending verification code." });
+    }
+  });
+
+  // 2. Verify OTP
+  app.post('/api/otp/verify', async (req: Request, res: Response): Promise<void> => {
+    try {
+      const { phone, otp } = req.body || {};
+      if (!phone || !otp) {
+        res.status(400).json({ success: false, message: "Phone and OTP code are required for verification." });
+        return;
+      }
+
+      const result = await verifyTwilioOtp(phone, otp);
+      res.status(result.success ? 200 : 400).json(result);
+    } catch (err: any) {
+      console.error("[OTP Error] Exception in /api/otp/verify:", err);
+      res.status(500).json({ success: false, message: "Internal server error while verifying code." });
+    }
+  });
+
+  // 3. Resend OTP
+  app.post('/api/otp/resend', async (req: Request, res: Response): Promise<void> => {
+    try {
+      const forwarded = req.headers['x-forwarded-for'];
+      const clientIp = typeof forwarded === 'string'
+        ? forwarded.split(',')[0].trim()
+        : Array.isArray(forwarded)
+          ? forwarded[0]
+          : req.socket.remoteAddress || 'unknown';
+
+      const { phone } = req.body || {};
+      if (!phone) {
+        res.status(400).json({ success: false, message: "Mobile number is required to resend OTP." });
+        return;
+      }
+
+      const rateCheck = checkIpRateLimit(clientIp);
+      if (rateCheck.limited) {
+        res.status(429).json({ success: false, message: rateCheck.reason || "Please wait a moment before resending OTP." });
+        return;
+      }
+
+      const result = await resendTwilioOtp(phone);
+      res.status(result.success ? 200 : 400).json(result);
+    } catch (err: any) {
+      console.error("[OTP Error] Exception in /api/otp/resend:", err);
+      res.status(500).json({ success: false, message: "Internal server error while resending verification code." });
+    }
+  });
+
   // LeadSquared Lead Capture API Endpoint
   app.post('/api/leadsquared/capture', async (req: Request, res: Response): Promise<void> => {
     try {
@@ -148,7 +227,13 @@ async function startServer() {
       }
 
       // 1. Spam & Rate Limiting Check
-      const rateCheck = isRateLimited(clientIp, body.phone);
+      const cooldownCheck = checkCrmCooldown(body.phone);
+      if (cooldownCheck.limited) {
+        res.status(429).json({ success: false, message: cooldownCheck.reason });
+        return;
+      }
+
+      const rateCheck = checkIpRateLimit(clientIp);
       if (rateCheck.limited) {
         res.status(429).json({
           success: false,
@@ -167,10 +252,25 @@ async function startServer() {
         return;
       }
 
-      // 3. Send to LeadSquared CRM
+      // 3. Mobile OTP Verification Enforcement
+      // For all full lead submissions (with email and complete data), require a valid OTP verification token
+      const isStep1Partial = body.formTrigger?.endsWith('_step1') && !body.email;
+      if (!isStep1Partial) {
+        const sanitized = sanitizePhoneNumber(body.phone);
+        const tokenValidation = verifyVerificationToken(sanitized.raw10Digit, body.verificationToken);
+        if (!tokenValidation.valid) {
+          res.status(403).json({
+            success: false,
+            message: "Mobile number OTP verification is required. Please verify your OTP to submit."
+          });
+          return;
+        }
+      }
+
+      // 4. Send to LeadSquared CRM
       const result = await sendLeadToLeadSquared(body);
 
-      // 4. Secondary non-blocking backup to Google Sheets
+      // 5. Secondary non-blocking backup to Google Sheets
       backupToSheets(body);
 
       res.status(200).json({
