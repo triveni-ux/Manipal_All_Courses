@@ -21,7 +21,7 @@ export default async function handler(req: any, res: any) {
     );
 
     const result = await client.verify.v2
-      .services(process.env.TWILIO_VERIFY_SERVICE_SID)
+      .services(process.env.TWILIO_VERIFY_SERVICE_SID!)
       .verifications.create({
         to: phone.startsWith("+") ? phone : `+91${phone}`,
         channel: "sms"

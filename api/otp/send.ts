@@ -93,12 +93,18 @@ export default async function handler(req: any, res: any) {
         sid: data.sid
       });
     } else {
-      const errorMsg = data.message || 'Failed to send verification code. Please check your mobile number and try again.';
-      return res.status(400).json({
-        success: false,
-        message: errorMsg
-      });
-    }
+  console.error('[Twilio Send Error]', {
+    status: response.status,
+    data
+  });
+
+  return res.status(response.status || 400).json({
+    success: false,
+    message: data.message || 'Twilio rejected the OTP request.',
+    code: data.code,
+    moreInfo: data.more_info
+  });
+}
   } catch (error: any) {
     console.error('[Vercel OTP Send Error]:', error);
     return res.status(500).json({
