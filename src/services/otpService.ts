@@ -2,7 +2,7 @@
  * OTP Verification Client Service
  * Interacts with backend API endpoints (/api/otp/send, /api/otp/verify, /api/otp/resend).
  * All Twilio credentials remain strictly on the backend server.
- * Requires real Twilio verification.
+ * Requires real Twilio SMS verification only.
  */
 
 import { getApiBaseUrl } from '../utils/apiConfig';
@@ -15,7 +15,7 @@ export interface OtpResponse {
 }
 
 /**
- * Executes a POST request to the backend OTP endpoint with proper error handling and proxy retry
+ * Executes a POST request to the backend OTP endpoint with robust error handling
  */
 async function postOtpRequest(endpoint: string, payload: any, defaultErrorMsg: string): Promise<OtpResponse> {
   const baseUrl = getApiBaseUrl();
@@ -39,24 +39,13 @@ async function postOtpRequest(endpoint: string, payload: any, defaultErrorMsg: s
       return data;
     }
 
-    // If an absolute URL was used and returned non-JSON, retry through relative Vercel rewrite proxy
-    if (baseUrl !== '') {
-      try {
-        const fallbackResp = await fetch(endpoint, requestOptions);
-        const fbContentType = fallbackResp.headers.get('content-type') || '';
-        if (fbContentType.includes('application/json')) {
-          return await fallbackResp.json();
-        }
-      } catch (_) {}
-    }
-
     const errorText = await response.text().catch(() => '');
-    console.warn(`[OTP Service] Backend returned status ${response.status} (${contentType}):`, errorText.slice(0, 150));
+    console.warn(`[OTP Service] Server returned status ${response.status} (${contentType}):`, errorText.slice(0, 150));
 
     if (response.status === 404) {
       return {
         success: false,
-        message: "Verification server endpoint not found (404). Please ensure the backend is running."
+        message: "Verification server endpoint not found (404). Please verify backend proxy configuration."
       };
     }
 
@@ -79,18 +68,7 @@ async function postOtpRequest(endpoint: string, payload: any, defaultErrorMsg: s
       message: defaultErrorMsg
     };
   } catch (err: any) {
-    // If direct cross-origin request failed due to CORS, attempt through local Vercel proxy
-    if (baseUrl !== '') {
-      try {
-        const fallbackResp = await fetch(endpoint, requestOptions);
-        const fbContentType = fallbackResp.headers.get('content-type') || '';
-        if (fbContentType.includes('application/json')) {
-          return await fallbackResp.json();
-        }
-      } catch (_) {}
-    }
-
-    console.error(`[OTP Service] Network/CORS failure requesting ${targetUrl}:`, err);
+    console.error(`[OTP Service] Network error requesting ${targetUrl}:`, err);
     return {
       success: false,
       message: "Unable to connect to verification server. Please check your internet connection."
