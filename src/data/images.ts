@@ -24,6 +24,8 @@ export const IMAGES = {
   amityLogo: "/images/amity-university-logo.svg",
   arkaJainLogo: "/images/arka-jain-logo.png",
   lpuLogo: "/images/lpu-logo.svg",
+  glaLogo: "/images/gla-online-logo.webp",
+  glaOnlineLogo: "/images/gla-online-logo.webp",
   onlineManipalLogo: "https://marvelleducation.com/wp-content/uploads/SMU-online-MBA-logo-2.webp",
   navbarLogo: "https://marvelleducation.com/wp-content/uploads/LOGO_29-3cI8tf-1-scaled.webp",
   certificate: "https://marvelleducation.com/wp-content/uploads/SMU1sample-certificate-1.png",

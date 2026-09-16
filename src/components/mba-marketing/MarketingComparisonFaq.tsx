@@ -56,7 +56,7 @@ export function MarketingComparisonFaq() {
     },
     {
       q: "Which universities offer this specialization through Marvell Education?",
-      a: "You can compare and choose from Manipal University Jaipur, Amity University Online, Arka Jain University, Lovely Professional University (LPU), Sikkim Manipal University and 20+ more UGC-entitled universities."
+      a: "You can compare and choose from Manipal University Jaipur, Sikkim Manipal University (SMU), GLA University Online, Amity University Online, Arka Jain University, Lovely Professional University (LPU) and 20+ more UGC-entitled universities."
     }
   ];
 

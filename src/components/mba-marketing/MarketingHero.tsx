@@ -364,17 +364,33 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
             </div>
 
             {/* University Logo Cards Grid */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 lg:gap-5 mb-6">
               {/* Manipal University Jaipur */}
               <div 
                 id="partner-card-muj"
                 onClick={() => onOpenLeadModal('university_partner_muj', 'Manipal University Jaipur')}
-                className="group bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 p-4 sm:p-6 flex flex-col items-center justify-center min-h-[110px] sm:min-h-[124px] cursor-pointer"
+                className="group bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px] cursor-pointer"
+                title="Manipal University Jaipur"
               >
                 <img 
                   src={IMAGES.mujLogo} 
                   alt="Manipal University Jaipur" 
-                  className="max-h-12 sm:max-h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                  className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+
+              {/* Sikkim Manipal University (SMU) */}
+              <div 
+                id="partner-card-smu"
+                onClick={() => onOpenLeadModal('university_partner_smu', 'Sikkim Manipal University (SMU)')}
+                className="group bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px] cursor-pointer"
+                title="Sikkim Manipal University (SMU)"
+              >
+                <img 
+                  src={IMAGES.smuLogo} 
+                  alt="Sikkim Manipal University (SMU)" 
+                  className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                   loading="lazy"
                 />
               </div>
@@ -383,12 +399,13 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
               <div 
                 id="partner-card-amity"
                 onClick={() => onOpenLeadModal('university_partner_amity', 'Amity University Online')}
-                className="group bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 p-4 sm:p-6 flex flex-col items-center justify-center min-h-[110px] sm:min-h-[124px] cursor-pointer"
+                className="group bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px] cursor-pointer"
+                title="Amity University Online"
               >
                 <img 
                   src={IMAGES.amityOnlineLogo || IMAGES.amityLogo} 
                   alt="Amity University Online" 
-                  className="max-h-12 sm:max-h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                  className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                   loading="lazy"
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = IMAGES.amityLogo;
@@ -396,16 +413,32 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
                 />
               </div>
 
+              {/* GLA University Online */}
+              <div 
+                id="partner-card-gla"
+                onClick={() => onOpenLeadModal('university_partner_gla', 'GLA University Online')}
+                className="group bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px] cursor-pointer"
+                title="GLA University Online"
+              >
+                <img 
+                  src={IMAGES.glaOnlineLogo || IMAGES.glaLogo} 
+                  alt="GLA University Online" 
+                  className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+
               {/* Arka Jain University */}
               <div 
                 id="partner-card-arkajain"
                 onClick={() => onOpenLeadModal('university_partner_arkajain', 'Arka Jain University')}
-                className="group bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 p-4 sm:p-6 flex flex-col items-center justify-center min-h-[110px] sm:min-h-[124px] cursor-pointer"
+                className="group bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px] cursor-pointer"
+                title="Arka Jain University"
               >
                 <img 
                   src={IMAGES.arkaJainLogoNew || IMAGES.arkaJainLogo} 
                   alt="Arka Jain University" 
-                  className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                  className="max-h-10 sm:max-h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                   loading="lazy"
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = IMAGES.arkaJainLogo;
@@ -417,12 +450,13 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
               <div 
                 id="partner-card-lpu"
                 onClick={() => onOpenLeadModal('university_partner_lpu', 'Lovely Professional University (LPU)')}
-                className="group bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 p-4 sm:p-6 flex flex-col items-center justify-center min-h-[110px] sm:min-h-[124px] cursor-pointer"
+                className="group bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px] cursor-pointer"
+                title="Lovely Professional University (LPU)"
               >
                 <img 
                   src={IMAGES.lpuLogoNew || IMAGES.lpuLogo} 
                   alt="Lovely Professional University (LPU)" 
-                  className="max-h-12 sm:max-h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                  className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                   loading="lazy"
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = IMAGES.lpuLogo;
@@ -434,7 +468,7 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
             {/* Additional Universities & Trust Badges */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 pb-1 border-t border-gray-100">
               <p className="text-xs text-gray-500 font-medium text-center sm:text-left">
-                Also offering UGC-entitled Online MBA programmes with <span className="font-semibold text-gray-700">Sikkim Manipal University (SMU)</span> &amp; 20+ accredited universities.
+                Offering UGC-entitled Online MBA programmes with <span className="font-semibold text-gray-700">Manipal, SMU, GLA, Amity, LPU</span> &amp; 20+ top accredited universities.
               </p>
 
               {/* Trust Badges */}
