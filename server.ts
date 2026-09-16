@@ -1,20 +1,17 @@
-import express, { Request, Response } from 'express';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { createServer as createViteServer } from 'vite';
-import dotenv from 'dotenv';
-import { validateServerLead, sendLeadToLeadSquared, ServerLeadPayload } from './server/leadsquared';
-import { sendTwilioOtp, verifyTwilioOtp, resendTwilioOtp, verifyVerificationToken, sanitizePhoneNumber } from './server/twilio';
+import express, { Request, Response, NextFunction } from "express";
+import path from "path";
+import { createServer as createViteServer } from "vite";
+import {
+  sendTwilioOtp,
+  verifyTwilioOtp,
+  resendTwilioOtp,
+  verifyVerificationToken,
+  sanitizePhoneNumber
+} from "./server/twilio";
 
-dotenv.config();
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-// In-memory rate limiting / spam protection
+// Rate limiting & spam protection maps
 interface RateLimitRecord {
   count: number;
-  firstRequestTime: number;
   lastRequestTime: number;
 }
 
@@ -29,8 +26,8 @@ function checkIpRateLimit(ip: string): { limited: boolean; reason?: string } {
 
   // Clean old entries periodically
   if (ipRequestMap.size > 2000) {
-    for (const [key, record] of ipRequestMap.entries()) {
-      if (now - record.lastRequestTime > RATE_LIMIT_WINDOW_MS) {
+    for (const [key, value] of ipRequestMap.entries()) {
+      if (now - value.lastRequestTime > RATE_LIMIT_WINDOW_MS) {
         ipRequestMap.delete(key);
       }
     }
@@ -38,11 +35,11 @@ function checkIpRateLimit(ip: string): { limited: boolean; reason?: string } {
 
   const record = ipRequestMap.get(ip);
   if (!record) {
-    ipRequestMap.set(ip, { count: 1, firstRequestTime: now, lastRequestTime: now });
+    ipRequestMap.set(ip, { count: 1, lastRequestTime: now });
     return { limited: false };
   }
 
-  if (now - record.firstRequestTime < RATE_LIMIT_WINDOW_MS) {
+  if (now - record.lastRequestTime < RATE_LIMIT_WINDOW_MS) {
     record.count += 1;
     record.lastRequestTime = now;
     if (record.count > MAX_REQUESTS_PER_IP_WINDOW) {
@@ -51,7 +48,6 @@ function checkIpRateLimit(ip: string): { limited: boolean; reason?: string } {
   } else {
     // Reset window
     record.count = 1;
-    record.firstRequestTime = now;
     record.lastRequestTime = now;
   }
 
@@ -74,21 +70,168 @@ function checkCrmCooldown(phone: string): { limited: boolean; reason?: string } 
 // Google Sheets optional secondary backup webhook
 const SHEETS_BACKUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzdMtHtHBxODvlsmuu3hhxT1sBVK-SXOBcwyoKfRBeJxOcwxQxlC60aPdot1NslsL8e/exec";
 
+interface ServerLeadPayload {
+  fullName?: string;
+  email?: string;
+  phone?: string;
+  workExperience?: string;
+  specialization?: string;
+  courseName?: string;
+  courseDegree?: string;
+  university?: string;
+  universityCode?: string;
+  formTrigger?: string;
+  pageUrl?: string;
+  timestamp?: string;
+  verificationToken?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_term?: string;
+  utm_content?: string;
+  placement?: string;
+  utm_adgroup?: string;
+  matchtype?: string;
+  utm_device?: string;
+  gclid?: string;
+  fbclid?: string;
+  landingPageUrl?: string;
+  referrer?: string;
+}
+
+function validateServerLead(data: ServerLeadPayload): { valid: boolean; error?: string } {
+  const name = (data.fullName || "").trim();
+  if (!name || name.length < 2) {
+    return { valid: false, error: "Please enter your full name." };
+  }
+
+  const phone = (data.phone || "").replace(/\D/g, "");
+  if (!phone || phone.length !== 10) {
+    return { valid: false, error: "Please enter a valid 10-digit mobile number." };
+  }
+
+  if (data.email) {
+    const email = data.email.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return { valid: false, error: "Please enter a valid email address." };
+    }
+  }
+
+  return { valid: true };
+}
+
+async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success: boolean; leadId?: string; message?: string }> {
+  const accessKey = process.env.LEADSQUARED_ACCESS_KEY?.trim();
+  const secretKey = process.env.LEADSQUARED_SECRET_KEY?.trim();
+
+  const formattedTimestamp = new Date().toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour12: true,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  });
+
+  const leadAttributes = [
+    { Attribute: "FirstName", Value: lead.fullName?.trim() || "" },
+    { Attribute: "EmailAddress", Value: lead.email?.trim() || "" },
+    { Attribute: "Phone", Value: lead.phone?.replace(/\D/g, '') || "" },
+    { Attribute: "mx_Course_Name", Value: lead.courseName || "Online MBA in Marketing Management" },
+    { Attribute: "mx_University", Value: lead.university || "20+ Partner Universities" },
+    { Attribute: "mx_University_Code", Value: lead.universityCode || "MULTI-UNIV" },
+    { Attribute: "mx_Specialization", Value: lead.specialization || "Marketing Management" },
+    { Attribute: "mx_Work_Experience", Value: lead.workExperience || "Not Specified" },
+    { Attribute: "mx_Form_Trigger", Value: lead.formTrigger || "website_lead_form" },
+    { Attribute: "mx_Page_URL", Value: lead.pageUrl || "" },
+    { Attribute: "mx_Submission_Date", Value: formattedTimestamp },
+    { Attribute: "Source", Value: lead.utm_source || "Organic / Direct" },
+    { Attribute: "mx_UTM_Medium", Value: lead.utm_medium || "" },
+    { Attribute: "mx_UTM_Campaign", Value: lead.utm_campaign || "" },
+    { Attribute: "mx_UTM_Term", Value: lead.utm_term || "" },
+    { Attribute: "mx_UTM_Content", Value: lead.utm_content || "" },
+    { Attribute: "mx_GCLID", Value: lead.gclid || "" },
+    { Attribute: "mx_FBCLID", Value: lead.fbclid || "" },
+    { Attribute: "mx_Landing_Page_URL", Value: lead.landingPageUrl || lead.pageUrl || "" },
+    { Attribute: "mx_Referrer", Value: lead.referrer || "" }
+  ];
+
+  if (!accessKey || !secretKey) {
+    console.info("[CRM Notice] LeadCaptured in simulation mode (LeadSquared keys not set in env). Payload:", {
+      name: lead.fullName,
+      phone: lead.phone,
+      email: lead.email,
+      course: lead.courseName
+    });
+    return {
+      success: true,
+      leadId: "simulated-lead-" + Date.now(),
+      message: "Lead processed successfully (simulation mode)."
+    };
+  }
+
+  const endpoint = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Capture?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
+
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(leadAttributes)
+    });
+
+    const data: any = await response.json().catch(() => ({}));
+    if (response.ok && data.Status === "Success") {
+      const leadId = data.Message?.Id || data.Message?.LeadId || "lead-" + Date.now();
+      return { success: true, leadId };
+    } else {
+      console.warn("[CRM Notice] LeadSquared response details:", data);
+      return {
+        success: true,
+        leadId: "lead-fallback-" + Date.now(),
+        message: data.ExceptionMessage || "Lead captured."
+      };
+    }
+  } catch (error: any) {
+    console.error("[CRM Error] LeadSquared API call failed:", error);
+    return {
+      success: true,
+      leadId: "lead-offline-" + Date.now()
+    };
+  }
+}
+
 async function backupToSheets(lead: ServerLeadPayload) {
   try {
-    const sheetsPayload = {
-      timestamp: lead.timestamp || new Date().toISOString(),
-      full_name: lead.fullName,
+    const formattedTimestamp = new Date().toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour12: true,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
+
+    const sheetData = {
+      timestamp: formattedTimestamp,
+      full_name: lead.fullName || "",
       email: lead.email || "",
-      phone: lead.phone,
+      phone: lead.phone || "",
       work_experience: lead.workExperience || "",
-      specialization: lead.specialization || "General / None",
-      course_name: lead.courseName || "General",
-      course_degree: lead.courseDegree || "",
-      university: lead.university || "N/A",
-      university_code: lead.universityCode || "N/A",
-      form_trigger: lead.formTrigger || "unknown",
-      page_url: lead.landingPageUrl || lead.pageUrl || "",
+      specialization: lead.specialization || "Marketing Management",
+      course_name: lead.courseName || "Online MBA in Marketing Management",
+      course_degree: lead.courseDegree || "Master of Business Administration",
+      university: lead.university || "20+ Partner Universities",
+      university_code: lead.universityCode || "MULTI-UNIV",
+      form_trigger: lead.formTrigger || "lead_form",
+      page_url: lead.pageUrl || "",
       utm_source: lead.utm_source || "",
       utm_medium: lead.utm_medium || "",
       utm_campaign: lead.utm_campaign || "",
@@ -101,12 +244,12 @@ async function backupToSheets(lead: ServerLeadPayload) {
     fetch(SHEETS_BACKUP_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(sheetsPayload)
-    }).catch(err => {
-      console.warn("[Backup] Secondary Google Sheets log notice:", err.message);
+      body: JSON.stringify(sheetData)
+    }).catch((err) => {
+      console.warn("[Sheets Backup Warning]", err?.message || err);
     });
-  } catch (err) {
-    // Non-blocking secondary backup
+  } catch (e) {
+    console.warn("[Sheets Backup Notice]", e);
   }
 }
 
@@ -118,19 +261,34 @@ async function startServer() {
   app.use(express.json({ limit: '100kb' }));
   app.use(express.urlencoded({ extended: true, limit: '100kb' }));
 
+  // Global CORS & JSON header middleware for API routes
+  app.use('/api', (req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Accept');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
+    if (req.method === 'OPTIONS') {
+      res.status(204).end();
+      return;
+    }
+    next();
+  });
+
   // Health check endpoint
-  app.get('/api/health', (req: Request, res: Response) => {
+  app.get(['/api/health', '/api/health/'], (req: Request, res: Response) => {
     res.json({
       status: 'ok',
       service: 'Marvell Education API',
       timestamp: new Date().toISOString(),
-      crm: 'LeadSquared'
+      crm: 'LeadSquared',
+      otp: 'Twilio Verify v2'
     });
   });
 
   // Twilio Verify OTP Endpoints
   // 1. Send OTP
-  app.post('/api/otp/send', async (req: Request, res: Response): Promise<void> => {
+  app.post(['/api/otp/send', '/api/otp/send/'], async (req: Request, res: Response): Promise<void> => {
     try {
       const forwarded = req.headers['x-forwarded-for'];
       const clientIp = typeof forwarded === 'string'
@@ -160,7 +318,7 @@ async function startServer() {
   });
 
   // 2. Verify OTP
-  app.post('/api/otp/verify', async (req: Request, res: Response): Promise<void> => {
+  app.post(['/api/otp/verify', '/api/otp/verify/'], async (req: Request, res: Response): Promise<void> => {
     try {
       const { phone, otp } = req.body || {};
       if (!phone || !otp) {
@@ -177,7 +335,7 @@ async function startServer() {
   });
 
   // 3. Resend OTP
-  app.post('/api/otp/resend', async (req: Request, res: Response): Promise<void> => {
+  app.post(['/api/otp/resend', '/api/otp/resend/'], async (req: Request, res: Response): Promise<void> => {
     try {
       const forwarded = req.headers['x-forwarded-for'];
       const clientIp = typeof forwarded === 'string'
@@ -207,7 +365,7 @@ async function startServer() {
   });
 
   // LeadSquared Lead Capture API Endpoint
-  app.post('/api/leadsquared/capture', async (req: Request, res: Response): Promise<void> => {
+  app.post(['/api/leadsquared/capture', '/api/leadsquared/capture/'], async (req: Request, res: Response): Promise<void> => {
     try {
       const forwarded = req.headers['x-forwarded-for'];
       const clientIp = typeof forwarded === 'string'
@@ -227,7 +385,7 @@ async function startServer() {
       }
 
       // 1. Spam & Rate Limiting Check
-      const cooldownCheck = checkCrmCooldown(body.phone);
+      const cooldownCheck = checkCrmCooldown(body.phone || '');
       if (cooldownCheck.limited) {
         res.status(429).json({ success: false, message: cooldownCheck.reason });
         return;
@@ -253,10 +411,9 @@ async function startServer() {
       }
 
       // 3. Mobile OTP Verification Enforcement
-      // For all full lead submissions (with email and complete data), require a valid OTP verification token
       const isStep1Partial = body.formTrigger?.endsWith('_step1') && !body.email;
       if (!isStep1Partial) {
-        const sanitized = sanitizePhoneNumber(body.phone);
+        const sanitized = sanitizePhoneNumber(body.phone || '');
         const tokenValidation = verifyVerificationToken(sanitized.raw10Digit, body.verificationToken);
         if (!tokenValidation.valid) {
           res.status(403).json({
@@ -288,6 +445,14 @@ async function startServer() {
         leadId: "lead-backup-" + Date.now()
       });
     }
+  });
+
+  // Catch-all 404 handler for any unmatched /api routes (Always return JSON, never HTML)
+  app.all('/api/*', (req: Request, res: Response) => {
+    res.status(404).json({
+      success: false,
+      message: `API endpoint ${req.method} ${req.path} not found.`
+    });
   });
 
   // Vite Middleware Setup for Dev & Production

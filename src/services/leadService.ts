@@ -1,5 +1,11 @@
 import { getTrackingData } from '../utils/utm';
 
+const PROD_BACKEND_URL = "https://ais-pre-ettpovkl7tec4noj2virqk-765736395261.asia-southeast1.run.app";
+
+const API_BASE_URL = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_BASE_URL 
+  ? String(import.meta.env.VITE_API_BASE_URL).replace(/\/+$/, '') 
+  : '');
+
 export interface LeadPayload {
   fullName: string;
   email: string;
@@ -131,7 +137,8 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
   };
 
   try {
-    const response = await fetch('/api/leadsquared/capture', {
+    const primaryUrl = `${API_BASE_URL}/api/leadsquared/capture`;
+    let response = await fetch(primaryUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -139,6 +146,19 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
       },
       body: JSON.stringify(requestBody)
     });
+
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json') && PROD_BACKEND_URL && !primaryUrl.startsWith(PROD_BACKEND_URL)) {
+      console.info("[LeadService] Primary path returned non-JSON. Trying production Cloud Run backend.");
+      response = await fetch(`${PROD_BACKEND_URL}/api/leadsquared/capture`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(requestBody)
+      });
+    }
 
     const data = await response.json().catch(() => null);
 
@@ -158,7 +178,28 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
       leadId: "lead-client-" + Date.now()
     };
   } catch (error) {
-    console.warn("Backend route unavailable, using direct backup fallback:", error);
+    console.warn("Backend route unavailable, trying direct production Cloud Run before fallback:", error);
+    try {
+      if (PROD_BACKEND_URL) {
+        const prodResp = await fetch(`${PROD_BACKEND_URL}/api/leadsquared/capture`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(requestBody)
+        });
+        const prodData = await prodResp.json().catch(() => null);
+        if (prodResp.ok && prodData && prodData.success) {
+          return {
+            success: true,
+            message: prodData.message || "Thank you. Your enquiry has been submitted successfully.",
+            leadId: prodData.leadId
+          };
+        }
+      }
+    } catch (_) {}
+
     await directSheetsBackup();
     return {
       success: true,
