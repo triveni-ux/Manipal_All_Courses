@@ -4,6 +4,8 @@
  * All Twilio credentials and communications remain strictly on the backend server.
  */
 
+import { getApiBaseUrl, DEFAULT_PROD_BACKEND_URL } from '../utils/apiConfig';
+
 export interface OtpResponse {
   success: boolean;
   message: string;
@@ -11,17 +13,13 @@ export interface OtpResponse {
   isSimulated?: boolean;
 }
 
-const PROD_BACKEND_URL = "https://ais-pre-ettpovkl7tec4noj2virqk-765736395261.asia-southeast1.run.app";
-
-const API_BASE_URL = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_BASE_URL 
-  ? String(import.meta.env.VITE_API_BASE_URL).replace(/\/+$/, '') 
-  : '');
-
 /**
- * Executes an API POST request with automatic JSON parsing and production fallback
+ * Executes an API POST request to the backend server with proper JSON parsing
  */
-async function postApiWithFallback(path: string, bodyObj: any, defaultErrorMsg: string): Promise<OtpResponse> {
-  const primaryUrl = `${API_BASE_URL}${path}`;
+async function postApiRequest(path: string, bodyObj: any, defaultErrorMsg: string): Promise<OtpResponse> {
+  const baseUrl = getApiBaseUrl();
+  const targetUrl = `${baseUrl}${path}`;
+
   const requestInit: RequestInit = {
     method: 'POST',
     headers: {
@@ -32,7 +30,7 @@ async function postApiWithFallback(path: string, bodyObj: any, defaultErrorMsg: 
   };
 
   try {
-    const response = await fetch(primaryUrl, requestInit);
+    const response = await fetch(targetUrl, requestInit);
     const contentType = response.headers.get('content-type') || '';
 
     if (contentType.includes('application/json')) {
@@ -40,11 +38,10 @@ async function postApiWithFallback(path: string, bodyObj: any, defaultErrorMsg: 
       return data;
     }
 
-    // If server returned 404 or HTML (e.g. static CDN on custom domain without backend proxy),
-    // route to the live production Cloud Run backend service
-    if (PROD_BACKEND_URL && !primaryUrl.startsWith(PROD_BACKEND_URL)) {
-      console.info(`[OTP Service] Primary path ${primaryUrl} returned non-JSON. Falling back to production backend.`);
-      const fallbackResponse = await fetch(`${PROD_BACKEND_URL}${path}`, requestInit);
+    // Secondary fallback in case custom URL configuration is misrouted
+    if (!targetUrl.startsWith(DEFAULT_PROD_BACKEND_URL) && DEFAULT_PROD_BACKEND_URL) {
+      console.info(`[OTP Service] Initial request to ${targetUrl} did not return JSON. Trying fallback to ${DEFAULT_PROD_BACKEND_URL}${path}`);
+      const fallbackResponse = await fetch(`${DEFAULT_PROD_BACKEND_URL}${path}`, requestInit);
       const fallbackContentType = fallbackResponse.headers.get('content-type') || '';
       if (fallbackContentType.includes('application/json')) {
         return await fallbackResponse.json();
@@ -55,17 +52,19 @@ async function postApiWithFallback(path: string, bodyObj: any, defaultErrorMsg: 
       success: false,
       message: defaultErrorMsg
     };
-  } catch (primaryErr) {
-    console.warn(`[OTP Service] Primary fetch error on ${primaryUrl}:`, primaryErr);
-    if (PROD_BACKEND_URL && !primaryUrl.startsWith(PROD_BACKEND_URL)) {
+  } catch (err: any) {
+    console.warn(`[OTP Service] Error calling ${targetUrl}:`, err);
+
+    // If primary failed on relative path, attempt direct production backend
+    if (!targetUrl.startsWith(DEFAULT_PROD_BACKEND_URL) && DEFAULT_PROD_BACKEND_URL) {
       try {
-        const fallbackResponse = await fetch(`${PROD_BACKEND_URL}${path}`, requestInit);
+        const fallbackResponse = await fetch(`${DEFAULT_PROD_BACKEND_URL}${path}`, requestInit);
         const fallbackContentType = fallbackResponse.headers.get('content-type') || '';
         if (fallbackContentType.includes('application/json')) {
           return await fallbackResponse.json();
         }
       } catch (fallbackErr) {
-        console.error("[OTP Service] Fallback fetch error:", fallbackErr);
+        console.error("[OTP Service] Fallback request error:", fallbackErr);
       }
     }
 
@@ -88,7 +87,7 @@ export async function sendOtp(phone: string): Promise<OtpResponse> {
     };
   }
 
-  return await postApiWithFallback(
+  return await postApiRequest(
     '/api/otp/send',
     { phone: cleanPhone },
     "Failed to send verification code. Please try again."
@@ -116,7 +115,7 @@ export async function verifyOtp(phone: string, otp: string): Promise<OtpResponse
     };
   }
 
-  return await postApiWithFallback(
+  return await postApiRequest(
     '/api/otp/verify',
     { phone: cleanPhone, otp: cleanOtp },
     "Verification failed. Please check the code and try again."
@@ -135,7 +134,7 @@ export async function resendOtp(phone: string): Promise<OtpResponse> {
     };
   }
 
-  return await postApiWithFallback(
+  return await postApiRequest(
     '/api/otp/resend',
     { phone: cleanPhone },
     "Failed to resend verification code. Please try again."

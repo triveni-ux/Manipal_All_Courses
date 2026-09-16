@@ -1,10 +1,5 @@
 import { getTrackingData } from '../utils/utm';
-
-const PROD_BACKEND_URL = "https://ais-pre-ettpovkl7tec4noj2virqk-765736395261.asia-southeast1.run.app";
-
-const API_BASE_URL = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_BASE_URL 
-  ? String(import.meta.env.VITE_API_BASE_URL).replace(/\/+$/, '') 
-  : '');
+import { getApiBaseUrl, DEFAULT_PROD_BACKEND_URL } from '../utils/apiConfig';
 
 export interface LeadPayload {
   fullName: string;
@@ -137,7 +132,8 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
   };
 
   try {
-    const primaryUrl = `${API_BASE_URL}/api/leadsquared/capture`;
+    const baseUrl = getApiBaseUrl();
+    const primaryUrl = `${baseUrl}/api/leadsquared/capture`;
     let response = await fetch(primaryUrl, {
       method: 'POST',
       headers: {
@@ -148,9 +144,9 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
     });
 
     const contentType = response.headers.get('content-type') || '';
-    if (!contentType.includes('application/json') && PROD_BACKEND_URL && !primaryUrl.startsWith(PROD_BACKEND_URL)) {
+    if (!contentType.includes('application/json') && DEFAULT_PROD_BACKEND_URL && !primaryUrl.startsWith(DEFAULT_PROD_BACKEND_URL)) {
       console.info("[LeadService] Primary path returned non-JSON. Trying production Cloud Run backend.");
-      response = await fetch(`${PROD_BACKEND_URL}/api/leadsquared/capture`, {
+      response = await fetch(`${DEFAULT_PROD_BACKEND_URL}/api/leadsquared/capture`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -180,8 +176,8 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
   } catch (error) {
     console.warn("Backend route unavailable, trying direct production Cloud Run before fallback:", error);
     try {
-      if (PROD_BACKEND_URL) {
-        const prodResp = await fetch(`${PROD_BACKEND_URL}/api/leadsquared/capture`, {
+      if (DEFAULT_PROD_BACKEND_URL) {
+        const prodResp = await fetch(`${DEFAULT_PROD_BACKEND_URL}/api/leadsquared/capture`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
