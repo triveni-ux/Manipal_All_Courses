@@ -1,38 +1,24 @@
 /**
  * Global API Configuration
- * Determines the correct backend API base URL for local development,
- * preview environments, and custom domain deployments (such as admissions.marvelleducation.com).
+ * Determines the backend API base URL.
+ * Automatically uses relative paths when running inside Cloud Run (.run.app) or localhost
+ * to prevent cross-origin fetch failures between dev and shared instances.
  */
 
-export const DEFAULT_PROD_BACKEND_URL = "https://ais-pre-ettpovkl7tec4noj2virqk-765736395261.asia-southeast1.run.app";
-
 export function getApiBaseUrl(): string {
-  // 1. Explicit environment variable configuration
-  const envUrl = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_BASE_URL)
-    ? String(import.meta.env.VITE_API_BASE_URL).trim().replace(/\/+$/, '')
-    : '';
-
-  if (envUrl) {
-    return envUrl;
-  }
-
-  // 2. Runtime host detection
   if (typeof window !== 'undefined') {
     const hostname = window.location.hostname || '';
-
-    // When deployed on the static custom domain (admissions.marvelleducation.com) or static hosts,
-    // NEVER send requests to the static domain /api/otp - route directly to the production Cloud Run backend
-    if (
-      hostname.includes('marvelleducation.com') ||
-      hostname.includes('vercel.app') ||
-      hostname.includes('netlify.app') ||
-      hostname.includes('pages.dev')
-    ) {
-      return DEFAULT_PROD_BACKEND_URL;
+    // When inside AI Studio dev/preview (.run.app) or local development, always use relative path
+    if (hostname.endsWith('.run.app') || hostname === 'localhost' || hostname === '127.0.0.1') {
+      return '';
     }
+  }
 
-    // In AI Studio preview, localhost, or direct Cloud Run runtime, use relative root paths
-    return '';
+  if (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_BASE_URL) {
+    const envUrl = String(import.meta.env.VITE_API_BASE_URL).trim().replace(/\/+$/, '');
+    if (envUrl) {
+      return envUrl;
+    }
   }
 
   return '';

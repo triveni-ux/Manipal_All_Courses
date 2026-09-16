@@ -4,7 +4,7 @@
  * All Twilio credentials and communications remain strictly on the backend server.
  */
 
-import { getApiBaseUrl, DEFAULT_PROD_BACKEND_URL } from '../utils/apiConfig';
+import { getApiBaseUrl } from '../utils/apiConfig';
 
 export interface OtpResponse {
   success: boolean;
@@ -14,7 +14,7 @@ export interface OtpResponse {
 }
 
 /**
- * Executes an API POST request to the backend server with proper JSON parsing
+ * Executes an API POST request to the backend server with automatic relative fallback
  */
 async function postApiRequest(path: string, bodyObj: any, defaultErrorMsg: string): Promise<OtpResponse> {
   const baseUrl = getApiBaseUrl();
@@ -38,14 +38,31 @@ async function postApiRequest(path: string, bodyObj: any, defaultErrorMsg: strin
       return data;
     }
 
-    // Secondary fallback in case custom URL configuration is misrouted
-    if (!targetUrl.startsWith(DEFAULT_PROD_BACKEND_URL) && DEFAULT_PROD_BACKEND_URL) {
-      console.info(`[OTP Service] Initial request to ${targetUrl} did not return JSON. Trying fallback to ${DEFAULT_PROD_BACKEND_URL}${path}`);
-      const fallbackResponse = await fetch(`${DEFAULT_PROD_BACKEND_URL}${path}`, requestInit);
-      const fallbackContentType = fallbackResponse.headers.get('content-type') || '';
+    // If primary absolute target returned HTML or non-JSON and was not relative, fallback to relative path
+    if (baseUrl !== '') {
+      console.info(`[OTP Service] Primary request to ${targetUrl} returned non-JSON. Retrying relative path ${path}`);
+      const fallbackResp = await fetch(path, requestInit);
+      const fallbackContentType = fallbackResp.headers.get('content-type') || '';
       if (fallbackContentType.includes('application/json')) {
-        return await fallbackResponse.json();
+        return await fallbackResp.json();
       }
+    }
+
+    const text = await response.text().catch(() => '');
+    console.warn(`[OTP Client] Server responded with status ${response.status} (${contentType}):`, text.slice(0, 100));
+
+    if (response.status === 404) {
+      return {
+        success: false,
+        message: "The verification server endpoint was not found (404). Please ensure the backend server is reachable."
+      };
+    }
+
+    if (response.status >= 500) {
+      return {
+        success: false,
+        message: "Server error during verification. Please try again in a few moments."
+      };
     }
 
     return {
@@ -53,18 +70,19 @@ async function postApiRequest(path: string, bodyObj: any, defaultErrorMsg: strin
       message: defaultErrorMsg
     };
   } catch (err: any) {
-    console.warn(`[OTP Service] Error calling ${targetUrl}:`, err);
+    console.warn(`[OTP Service] Request error on ${targetUrl}:`, err);
 
-    // If primary failed on relative path, attempt direct production backend
-    if (!targetUrl.startsWith(DEFAULT_PROD_BACKEND_URL) && DEFAULT_PROD_BACKEND_URL) {
+    // If fetch failed on remote URL, try local relative path immediately
+    if (baseUrl !== '') {
       try {
-        const fallbackResponse = await fetch(`${DEFAULT_PROD_BACKEND_URL}${path}`, requestInit);
-        const fallbackContentType = fallbackResponse.headers.get('content-type') || '';
+        console.info(`[OTP Service] Attempting fallback to relative ${path}`);
+        const fallbackResp = await fetch(path, requestInit);
+        const fallbackContentType = fallbackResp.headers.get('content-type') || '';
         if (fallbackContentType.includes('application/json')) {
-          return await fallbackResponse.json();
+          return await fallbackResp.json();
         }
       } catch (fallbackErr) {
-        console.error("[OTP Service] Fallback request error:", fallbackErr);
+        console.error(`[OTP Service] Fallback failed:`, fallbackErr);
       }
     }
 

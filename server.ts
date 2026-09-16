@@ -257,21 +257,27 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  // JSON Body Parser with size limit for security
-  app.use(express.json({ limit: '100kb' }));
-  app.use(express.urlencoded({ extended: true, limit: '100kb' }));
-
-  // Global CORS & JSON header middleware for API routes
-  app.use('/api', (req: Request, res: Response, next: NextFunction) => {
+  // Global CORS & preflight middleware for all routes
+  app.use((req: Request, res: Response, next: NextFunction) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Accept');
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Accept, X-Requested-With, Origin');
+    res.setHeader('Access-Control-Max-Age', '86400');
 
     if (req.method === 'OPTIONS') {
       res.status(204).end();
       return;
     }
+    next();
+  });
+
+  // JSON Body Parser with size limit for security
+  app.use(express.json({ limit: '100kb' }));
+  app.use(express.urlencoded({ extended: true, limit: '100kb' }));
+
+  // Global JSON content-type header for API routes
+  app.use('/api', (req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
     next();
   });
 

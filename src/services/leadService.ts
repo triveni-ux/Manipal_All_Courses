@@ -1,5 +1,5 @@
 import { getTrackingData } from '../utils/utm';
-import { getApiBaseUrl, DEFAULT_PROD_BACKEND_URL } from '../utils/apiConfig';
+import { getApiBaseUrl } from '../utils/apiConfig';
 
 export interface LeadPayload {
   fullName: string;
@@ -134,7 +134,7 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
   try {
     const baseUrl = getApiBaseUrl();
     const primaryUrl = `${baseUrl}/api/leadsquared/capture`;
-    let response = await fetch(primaryUrl, {
+    const response = await fetch(primaryUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -142,19 +142,6 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
       },
       body: JSON.stringify(requestBody)
     });
-
-    const contentType = response.headers.get('content-type') || '';
-    if (!contentType.includes('application/json') && DEFAULT_PROD_BACKEND_URL && !primaryUrl.startsWith(DEFAULT_PROD_BACKEND_URL)) {
-      console.info("[LeadService] Primary path returned non-JSON. Trying production Cloud Run backend.");
-      response = await fetch(`${DEFAULT_PROD_BACKEND_URL}/api/leadsquared/capture`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(requestBody)
-      });
-    }
 
     const data = await response.json().catch(() => null);
 
@@ -174,28 +161,7 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
       leadId: "lead-client-" + Date.now()
     };
   } catch (error) {
-    console.warn("Backend route unavailable, trying direct production Cloud Run before fallback:", error);
-    try {
-      if (DEFAULT_PROD_BACKEND_URL) {
-        const prodResp = await fetch(`${DEFAULT_PROD_BACKEND_URL}/api/leadsquared/capture`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(requestBody)
-        });
-        const prodData = await prodResp.json().catch(() => null);
-        if (prodResp.ok && prodData && prodData.success) {
-          return {
-            success: true,
-            message: prodData.message || "Thank you. Your enquiry has been submitted successfully.",
-            leadId: prodData.leadId
-          };
-        }
-      }
-    } catch (_) {}
-
+    console.warn("Backend route unavailable, using direct backup fallback:", error);
     await directSheetsBackup();
     return {
       success: true,
