@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Proxy /api/ requests to Cloud Run backend if mod_proxy is available
+  <IfModule mod_proxy.c>
+    RewriteRule ^api/(.*)$ https://ais-pre-ettpovkl7tec4noj2virqk-765736395261.asia-southeast1.run.app/api/$1 [P,L]
+  </IfModule>
+
+  # SPA fallback for static routes
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [QSA,L]
+</IfModule>
