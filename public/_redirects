@@ -1,3 +1,2 @@
-# Cloudflare Pages / Netlify proxy rules
-/api/* https://ais-pre-ettpovkl7tec4noj2virqk-765736395261.asia-southeast1.run.app/api/:splat 200
+# Cloudflare Pages / Netlify fallback
 /* /index.html 200
