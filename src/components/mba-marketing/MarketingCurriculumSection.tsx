@@ -42,7 +42,7 @@ export function MarketingCurriculumSection({ onDownloadCurriculum }: MarketingCu
         "Sales & Distribution Management",
         "Business Research Methods",
         "Financial Management",
-        "Human Resource Management"
+        "Introduction to Digital Marketing"
       ]
     },
     {
@@ -50,11 +50,11 @@ export function MarketingCurriculumSection({ onDownloadCurriculum }: MarketingCu
       title: "Semester 3 (Specialization): Brand & Digital Strategy",
       isSpecialization: true,
       subjects: [
-        "Brand Management",
-        "Integrated Marketing Communication",
-        "Digital Marketing",
-        "Marketing Analytics",
-        "Retail Marketing",
+        "Search Engine Optimization & SEM",
+        "Social Media Marketing",
+        "Content Marketing Strategy",
+        "Web & Marketing Analytics",
+        "E-commerce Management",
         "Strategic Management"
       ]
     },
@@ -63,10 +63,10 @@ export function MarketingCurriculumSection({ onDownloadCurriculum }: MarketingCu
       title: "Semester 4 (Specialization): Global Markets & Capstone",
       isSpecialization: true,
       subjects: [
-        "International Marketing",
-        "Services Marketing",
-        "Product & Pricing Strategy",
-        "Marketing Capstone Project",
+        "Marketing Automation & Email Marketing",
+        "Performance Marketing & Paid Media",
+        "Digital Marketing Capstone Project",
+        "AI Tools for Marketing",
         "Elective I (Applied Domain)",
         "Elective II (Industry Case Study)"
       ]

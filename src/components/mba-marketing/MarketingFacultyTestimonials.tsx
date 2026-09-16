@@ -3,7 +3,6 @@ import { Award, Users, CheckCircle2, Briefcase, GraduationCap, Building } from '
 import { IMAGES } from '../../data/images';
 import { MarketingFacultySection } from './MarketingFacultySection';
 import { MarketingVideoTestimonialsSection } from './MarketingVideoTestimonialsSection';
-import { MarketingReviewsSection } from './MarketingReviewsSection';
 
 export function MarketingFacultyTestimonials() {
   const hiringCompanies = [
@@ -165,9 +164,6 @@ export function MarketingFacultyTestimonials() {
           * This is an illustrative list of companies known to hire for this specialization in India, based on published industry sources.
         </p>
       </section>
-
-      {/* Section 16: Student & Alumni Reviews (University Tabs) */}
-      <MarketingReviewsSection />
     </div>
   );
 }

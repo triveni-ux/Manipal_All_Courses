@@ -19,6 +19,7 @@ import { TermsConditions } from './pages/TermsConditions';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
 import { About } from './pages/About';
 import { MbaMarketingManagement } from './pages/MbaMarketingManagement';
+import { MbaDigitalMarketing } from './pages/MbaDigitalMarketing';
 import { captureUTMParams } from './utils/utm';
 
 export default function App() {
@@ -43,6 +44,7 @@ export default function App() {
             <Route path="about" element={<About />} />
             <Route path="mba/marketing-management" element={<MbaMarketingManagement />} />
             <Route path="mba/marketing" element={<MbaMarketingManagement />} />
+            <Route path="mba/digital-marketing" element={<MbaDigitalMarketing />} />
             <Route path=":category/:slug" element={<CourseDetail />} />
           </Route>
         </Routes>
