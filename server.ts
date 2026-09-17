@@ -83,6 +83,8 @@ interface ServerLeadPayload {
   universityCode?: string;
   formTrigger?: string;
   pageUrl?: string;
+  conversionReferrerUrl?: string;
+  sourceReferrerUrl?: string;
   timestamp?: string;
   verificationToken?: string;
   utm_source?: string;
@@ -148,6 +150,8 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
     { Attribute: "mx_Work_Experience", Value: lead.workExperience || "Not Specified" },
     { Attribute: "mx_Form_Trigger", Value: lead.formTrigger || "website_lead_form" },
     { Attribute: "mx_Page_URL", Value: lead.pageUrl || "" },
+    { Attribute: "ConversionReferrerURL", Value: lead.conversionReferrerUrl || lead.pageUrl || "" },
+    { Attribute: "SourceReferrerURL", Value: lead.sourceReferrerUrl || lead.referrer || "" },
     { Attribute: "mx_Submission_Date", Value: formattedTimestamp },
     { Attribute: "Source", Value: lead.utm_source || "Organic / Direct" },
     { Attribute: "mx_UTM_Medium", Value: lead.utm_medium || "" },

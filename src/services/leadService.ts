@@ -13,6 +13,8 @@ export interface LeadPayload {
   universityCode?: string;
   formTrigger?: string;
   pageUrl?: string;
+  conversionReferrerUrl?: string;
+  sourceReferrerUrl?: string;
   verificationToken?: string;
 }
 
@@ -63,6 +65,7 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
     second: '2-digit'
   });
 
+  const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
   const requestBody = {
     fullName: payload.fullName.trim(),
     email: (payload.email || "").trim(),
@@ -74,7 +77,9 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
     university: payload.university || "N/A",
     universityCode: payload.universityCode || "N/A",
     formTrigger: payload.formTrigger || "unknown",
-    pageUrl: payload.pageUrl || (typeof window !== 'undefined' ? window.location.href : ''),
+    pageUrl: payload.pageUrl || currentUrl,
+    conversionReferrerUrl: payload.conversionReferrerUrl || currentUrl,
+    sourceReferrerUrl: payload.sourceReferrerUrl || tracking.referrer || (typeof document !== 'undefined' ? document.referrer : ''),
     timestamp: formattedTimestamp,
     verificationToken: payload.verificationToken || "",
 

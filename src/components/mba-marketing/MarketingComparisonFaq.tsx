@@ -12,7 +12,7 @@ export function MarketingComparisonFaq() {
     phone: '',
     email: '',
     qualification: "Bachelor's Degree",
-    preferredSpecialization: 'MBA in Marketing Management'
+    preferredSpecialization: 'MBA in Digital Marketing'
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedSuccess, setSubmittedSuccess] = useState(false);
@@ -227,7 +227,7 @@ export function MarketingComparisonFaq() {
                 Admissions Closing Soon
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-4 leading-tight">
-                Get Complete MBA in Marketing Management Programme Information
+                Get Complete MBA in Digital Marketing Programme Information
               </h2>
               <p className="text-sm text-gray-300 mb-6">
                 Connect with our senior education advisors to get clear guidance on:
