@@ -131,8 +131,143 @@ export function MbaFinance() {
         highlightText="Careers in Banking, Investment and Corporate Leadership"
         subtitle="Build expertise in financial management, investment analysis, corporate finance and risk management with an industry-focused Online MBA designed for finance and banking careers."
         specs={["2 Years", "100% Online", "UGC-Entitled", "Placement Assistance", "EMI Available*"]}
+        highlightsTitle="Key Programme Highlights"
+        highlightsSubtitle="Everything you need to build expertise in financial management, investment banking, and corporate leadership."
+        highlights={[
+          {
+            title: "2-year UGC-entitled Online MBA",
+            desc: "2-year UGC-entitled Online MBA with a dedicated Finance specialization track"
+          },
+          {
+            title: "Financial Modelling & Banking",
+            desc: "Curriculum covering financial modelling, investment banking, corporate finance and FinTech"
+          },
+          {
+            title: "Live Classes + Recordings",
+            desc: "Live interactive classes with recorded sessions for flexible revision"
+          },
+          {
+            title: "Real-World Case Studies",
+            desc: "Case studies drawn from real financial markets, banking and investment scenarios"
+          },
+          {
+            title: "Capstone Investment Project",
+            desc: "Capstone project focused on financial analysis or investment strategy"
+          },
+          {
+            title: "Dedicated Placement Support",
+            desc: "Dedicated placement assistance for banking, BFSI and corporate finance roles"
+          },
+          {
+            title: "Flexible EMI Options",
+            desc: "Flexible EMI and instalment options across partner universities"
+          },
+          {
+            title: "20+ UGC Universities",
+            desc: "Choice of 20+ UGC-entitled universities including Manipal University Jaipur, Amity University Online and LPU"
+          }
+        ]}
+        whyChooseTitle="Why Choose an Online MBA in Finance?"
+        whyChooseSubtitle="Finance is one of the most sought-after and high-paying professional specializations in the global economy."
+        whyChoose={[
+          {
+            title: "Build Deep Financial Expertise",
+            desc: "Gain command over financial statements, valuation, budgeting and capital structure decisions used across every industry."
+          },
+          {
+            title: "Open Doors to Banking and Investment",
+            desc: "Prepare for roles in investment banking, corporate finance, equity research and portfolio management."
+          },
+          {
+            title: "Understand Risk and Compliance",
+            desc: "Learn risk management, financial regulation and governance frameworks that are core to senior finance roles."
+          },
+          {
+            title: "Get FinTech-Ready",
+            desc: "Study emerging areas like digital payments, financial technology platforms and data-driven investment decision-making."
+          },
+          {
+            title: "Build a Path to Leadership",
+            desc: "Finance is one of the clearest routes to senior leadership roles such as CFO, Finance Director and VP Finance."
+          },
+          {
+            title: "Industry-Aligned Curriculum",
+            desc: "Stay ahead with an updated curriculum reflecting real-world financial requirements and corporate standards."
+          }
+        ]}
       />
-      <MarketingCurriculumSection onDownloadCurriculum={handleOpenLeadModal} />
+      <MarketingCurriculumSection 
+        onDownloadCurriculum={handleOpenLeadModal}
+        careerTitle="Career Opportunities: What Can You Do After an Online MBA in Finance?"
+        careerSubtitle="Graduates can access high-impact corporate finance, investment banking, asset management, and banking leadership paths across India and internationally."
+        careerRoles={[
+          { path: "Financial Analysis", role: "Financial Analyst", salary: "Rs. 6 - 14 LPA" },
+          { path: "Investment Banking", role: "Investment Banking Analyst", salary: "Rs. 10 - 25 LPA" },
+          { path: "Corporate Finance", role: "Corporate Finance Manager", salary: "Rs. 12 - 22 LPA" },
+          { path: "Risk Management", role: "Risk Manager", salary: "Rs. 8 - 18 LPA" },
+          { path: "Banking", role: "Relationship Manager / Credit Manager", salary: "Rs. 6 - 13 LPA" },
+          { path: "Financial Planning", role: "Financial Planning & Analysis (FP&A) Manager", salary: "Rs. 9 - 18 LPA" },
+          { path: "Consulting", role: "Financial Consultant", salary: "Rs. 8 - 16 LPA" },
+          { path: "Leadership", role: "Finance Manager / Controller", salary: "Rs. 12 - 25 LPA" }
+        ]}
+        salaryDisclaimer="* Salary ranges are indicative, compiled from published industry salary benchmarking sources for MBA Finance graduates in India, and vary significantly by employer type (BFSI, corporate, consulting), city and experience."
+        curriculumTitle="Comprehensive Semester-Wise Curriculum"
+        curriculumSubtitle="Semester-wise structure designed by industry experts (indicative; may vary slightly by university)."
+        semesterData={[
+          {
+            sem: 1,
+            title: "Semester 1: Foundation of Management & Business",
+            subjects: [
+              "Principles of Management",
+              "Managerial Economics",
+              "Accounting for Managers",
+              "Business Communication",
+              "Organisational Behaviour",
+              "Financial Management I"
+            ]
+          },
+          {
+            sem: 2,
+            title: "Semester 2: Advanced Core & Research Methods",
+            subjects: [
+              "Financial Management II",
+              "Corporate Finance",
+              "Cost & Management Accounting",
+              "Business Research Methods",
+              "Marketing Management",
+              "Human Resource Management"
+            ]
+          },
+          {
+            sem: 3,
+            title: "Semester 3 (Specialization): Investment & Markets",
+            isSpecialization: true,
+            subjects: [
+              "Investment Analysis & Portfolio Management",
+              "Financial Markets & Institutions",
+              "Risk Management",
+              "Financial Modelling",
+              "International Finance",
+              "Strategic Management"
+            ]
+          },
+          {
+            sem: 4,
+            title: "Semester 4 (Specialization): Banking, FinTech & Capstone",
+            isSpecialization: true,
+            subjects: [
+              "Banking & Financial Services",
+              "FinTech & Digital Finance",
+              "Mergers & Acquisitions",
+              "Finance Capstone Project",
+              "Elective I (Applied Finance)",
+              "Elective II (Corporate Valuation)"
+            ]
+          }
+        ]}
+        downloadTitle="Download Curriculum by University"
+        downloadSubtitle="Compare the Online MBA in Finance across our partner universities and download the detailed, semester-wise curriculum PDF for each. Every card below is a self-contained lead-capture unit for the page."
+      />
       <MarketingFacultyTestimonials />
       <MarketingComparisonFaq />
 

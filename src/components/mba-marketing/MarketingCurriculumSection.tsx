@@ -4,12 +4,38 @@ import { IMAGES } from '../../data/images';
 
 interface MarketingCurriculumProps {
   onDownloadCurriculum: (universityName: string) => void;
+  careerTitle?: string;
+  careerSubtitle?: string;
+  careerRoles?: Array<{ path: string; role: string; salary: string }>;
+  salaryDisclaimer?: string;
+  curriculumTitle?: string;
+  curriculumSubtitle?: string;
+  semesterData?: Array<{
+    sem: number;
+    title: string;
+    isSpecialization?: boolean;
+    subjects: string[];
+  }>;
+  downloadTitle?: string;
+  downloadSubtitle?: string;
+  universities?: Array<{
+    name: string;
+    logo: string;
+    fallbackLogo?: string;
+    image: string;
+    accreditation: string;
+    duration: string;
+    emi: string;
+    batch: string;
+    pdfSize: string;
+  }>;
 }
 
-export function MarketingCurriculumSection({ onDownloadCurriculum }: MarketingCurriculumProps) {
-  const [activeSemester, setActiveSemester] = useState(1);
-
-  const careerRoles = [
+export function MarketingCurriculumSection({ 
+  onDownloadCurriculum,
+  careerTitle = "Career Opportunities: What Can You Do After an Online MBA in Marketing?",
+  careerSubtitle = "Graduates can access high-impact corporate, digital agency, FMCG, and tech leadership paths across India and internationally.",
+  careerRoles = [
     { path: "Brand Management", role: "Brand Manager", salary: "Rs. 6 - 15 LPA" },
     { path: "Digital Marketing", role: "Digital Marketing Manager", salary: "Rs. 6 - 14 LPA" },
     { path: "Product Marketing", role: "Product Marketing Manager", salary: "Rs. 8 - 18 LPA" },
@@ -18,9 +44,11 @@ export function MarketingCurriculumSection({ onDownloadCurriculum }: MarketingCu
     { path: "Consulting", role: "Marketing Consultant", salary: "Rs. 7 - 16 LPA" },
     { path: "Product Management", role: "Product Manager", salary: "Rs. 9 - 20 LPA" },
     { path: "Advertising & PR", role: "Public Relations Manager", salary: "Rs. 5 - 11 LPA" }
-  ];
-
-  const semesterData = [
+  ],
+  salaryDisclaimer = "* Salary ranges are indicative, compiled from published industry salary benchmarking sources for MBA Marketing graduates in India, and vary by city, employer and experience.",
+  curriculumTitle = "Comprehensive Semester-Wise Curriculum",
+  curriculumSubtitle = "Semester-wise structure designed by industry experts (indicative; may vary slightly by university).",
+  semesterData = [
     {
       sem: 1,
       title: "Semester 1: Foundation of Management & Business",
@@ -71,9 +99,10 @@ export function MarketingCurriculumSection({ onDownloadCurriculum }: MarketingCu
         "Elective II (Industry Case Study)"
       ]
     }
-  ];
-
-  const universities = [
+  ],
+  downloadTitle = "Download Curriculum by University",
+  downloadSubtitle = "Compare the Online MBA in Marketing Management across our partner universities and download the detailed, semester-wise curriculum PDF for each.",
+  universities = [
     {
       name: "Manipal University Jaipur",
       logo: "/images/online-manipal-logo.jpg",
@@ -129,7 +158,9 @@ export function MarketingCurriculumSection({ onDownloadCurriculum }: MarketingCu
       batch: "Registrations Active",
       pdfSize: "2.9 MB"
     }
-  ];
+  ]
+}: MarketingCurriculumProps) {
+  const [activeSemester, setActiveSemester] = useState(1);
 
   return (
     <div className="space-y-16 py-12">
@@ -137,11 +168,11 @@ export function MarketingCurriculumSection({ onDownloadCurriculum }: MarketingCu
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
-            Career Opportunities: What Can You Do After an Online MBA in Marketing?
+            {careerTitle}
           </h2>
           <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
           <p className="text-sm sm:text-base text-gray-600">
-            Graduates can access high-impact corporate, digital agency, FMCG, and tech leadership paths across India and internationally.
+            {careerSubtitle}
           </p>
         </div>
 
@@ -169,7 +200,7 @@ export function MarketingCurriculumSection({ onDownloadCurriculum }: MarketingCu
         </div>
 
         <p className="mt-4 text-xs text-gray-500 italic text-center">
-          * Salary ranges are indicative, compiled from published industry salary benchmarking sources for MBA Marketing graduates in India, and vary by city, employer and experience.
+          {salaryDisclaimer}
         </p>
       </section>
 
@@ -181,11 +212,11 @@ export function MarketingCurriculumSection({ onDownloadCurriculum }: MarketingCu
               Industry-Aligned Syllabus
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
-              Comprehensive Semester-Wise Curriculum
+              {curriculumTitle}
             </h2>
             <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
             <p className="text-sm sm:text-base text-gray-600">
-              Semester-wise structure designed by industry experts (indicative; may vary slightly by university).
+              {curriculumSubtitle}
             </p>
           </div>
 
@@ -258,11 +289,11 @@ export function MarketingCurriculumSection({ onDownloadCurriculum }: MarketingCu
             Compare &amp; Download
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
-            Download Curriculum by University
+            {downloadTitle}
           </h2>
           <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
           <p className="text-sm sm:text-base text-gray-600">
-            Compare the Online MBA in Marketing Management across our partner universities and download the detailed, semester-wise curriculum PDF for each.
+            {downloadSubtitle}
           </p>
         </div>
 
@@ -311,7 +342,7 @@ export function MarketingCurriculumSection({ onDownloadCurriculum }: MarketingCu
                   </h3>
                   <div className="flex items-center gap-1.5 text-xs text-orange-200 font-medium">
                     <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#F26522]"></span>
-                    <span>MBA in Marketing Management</span>
+                    <span>MBA in Finance</span>
                   </div>
                 </div>
               </div>

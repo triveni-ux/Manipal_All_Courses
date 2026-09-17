@@ -4,17 +4,43 @@ import { IMAGES } from '../../data/images';
 import { MarketingFacultySection } from './MarketingFacultySection';
 import { MarketingVideoTestimonialsSection } from './MarketingVideoTestimonialsSection';
 
-export function MarketingFacultyTestimonials() {
-  const hiringCompanies = [
-    "Hindustan Unilever (HUL)",
-    "Procter & Gamble",
-    "ITC Limited",
-    "Google",
-    "Amazon",
+interface MarketingFacultyTestimonialsProps {
+  whoShouldChooseItems?: string[];
+  learningExperienceItems?: string[];
+  hiringCompanies?: string[];
+  hiringTitle?: string;
+  hiringSubtitle?: string;
+}
+
+export function MarketingFacultyTestimonials({
+  whoShouldChooseItems = [
+    "Commerce and finance graduates aiming for banking, investment or corporate finance careers",
+    "Working professionals in accounting or finance functions seeking career progression",
+    "Engineers and professionals from other backgrounds seeking a career pivot into finance",
+    "Entrepreneurs who want stronger command over business finance and capital decisions",
+    "Professionals aiming for roles such as Financial Analyst, Finance Manager or CFO in the long term"
+  ],
+  learningExperienceItems = [
+    "Live interactive classes conducted by industry-experienced faculty",
+    "Recorded sessions available for revision, anytime and anywhere",
+    "Real-world case studies and a specialization-focused capstone project",
+    "Access to a Learning Management System (LMS) with study material, assignments and assessments",
+    "Mentorship and doubt-resolution support throughout the programme",
+    "Peer learning through discussion forums and group projects"
+  ],
+  hiringCompanies = [
+    "HDFC Bank",
+    "ICICI Bank",
     "Deloitte",
-    "Tech Mahindra",
-    "Spencer's Retail"
-  ];
+    "KPMG",
+    "EY",
+    "Axis Bank",
+    "Kotak Mahindra Bank",
+    "Bajaj Finserv"
+  ],
+  hiringTitle = "Top Hiring Companies for Finance Roles",
+  hiringSubtitle = "Organisations actively hiring for finance roles in India include:"
+}: MarketingFacultyTestimonialsProps) {
 
   return (
     <div className="space-y-16 py-12">
@@ -38,13 +64,7 @@ export function MarketingFacultyTestimonials() {
               </p>
 
               <div className="space-y-4">
-                {[
-                  "Marketing and communications professionals who want to move into digital-first roles",
-                  "Fresh graduates who want a career built specifically around digital channels and analytics",
-                  "Entrepreneurs, freelancers and agency owners scaling their own digital marketing practice",
-                  "IT or engineering graduates transitioning into digital product or growth marketing",
-                  "Professionals aiming for roles such as Performance Marketing Manager, Growth Manager or Digital Marketing Head"
-                ].map((item, i) => (
+                {whoShouldChooseItems.map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <CheckCircle2 className="text-[#F26522] shrink-0 mt-0.5" size={18} />
                     <p className="text-xs sm:text-sm text-gray-700 font-medium leading-relaxed">{item}</p>
@@ -66,14 +86,7 @@ export function MarketingFacultyTestimonials() {
               </p>
 
               <div className="space-y-4">
-                {[
-                  "Live interactive classes conducted by industry-experienced faculty",
-                  "Recorded sessions available for revision, anytime and anywhere",
-                  "Real-world case studies and a specialization-focused capstone project",
-                  "Access to a Learning Management System (LMS) with study material, assignments and assessments",
-                  "Mentorship and doubt-resolution support throughout the programme",
-                  "Peer learning through discussion forums and group projects"
-                ].map((item, i) => (
+                {learningExperienceItems.map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <div className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                       ✓

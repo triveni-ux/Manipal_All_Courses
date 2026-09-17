@@ -13,6 +13,12 @@ interface MarketingHeroProps {
   subtitle?: string;
   highlightText?: string;
   specs?: string[];
+  highlightsTitle?: string;
+  highlightsSubtitle?: string;
+  highlights?: Array<{ title: string; desc: string }>;
+  whyChooseTitle?: string;
+  whyChooseSubtitle?: string;
+  whyChoose?: Array<{ title: string; desc: string }>;
 }
 
 export function MarketingHero({ 
@@ -20,7 +26,71 @@ export function MarketingHero({
   title = "Online MBA in Digital Marketing for the", 
   highlightText = "AI-Driven, Data-First Marketing Era",
   subtitle = "Master SEO, performance marketing, marketing analytics, social media strategy and marketing automation with an industry-aligned Online MBA built for the digital economy.",
-  specs = ["UGC Entitled", "NAAC A+ Partner Universities", "Placement Assistance", "Easy EMI", "100% Online"]
+  specs = ["UGC Entitled", "NAAC A+ Partner Universities", "Placement Assistance", "Easy EMI", "100% Online"],
+  highlightsTitle = "Key Programme Highlights",
+  highlightsSubtitle = "Everything you need to advance into modern marketing, branding, and strategic business leadership.",
+  highlights = [
+    {
+      title: "2-year UGC-entitled Online MBA",
+      desc: "2-year UGC-entitled Online MBA with a dedicated Digital Marketing specialization track"
+    },
+    {
+      title: "SEO, Paid Media & Analytics",
+      desc: "Hands-on exposure to SEO, paid media, marketing analytics tools and social platforms"
+    },
+    {
+      title: "Live Classes + Recordings",
+      desc: "Live classes plus recordings, so you never miss a session while working full-time"
+    },
+    {
+      title: "AI-Assisted Content & GenAI",
+      desc: "Curriculum updated for AI-assisted content, GenAI marketing tools and automation"
+    },
+    {
+      title: "Capstone Campaign Project",
+      desc: "Capstone project executed on a real or simulated digital campaign"
+    },
+    {
+      title: "Placement & Interview Support",
+      desc: "Placement assistance, resume building and interview preparation support"
+    },
+    {
+      title: "Flexible EMI Options",
+      desc: "Flexible EMI options across all partner universities"
+    },
+    {
+      title: "20+ UGC Universities",
+      desc: "Choose from 20+ UGC-entitled universities including Amity University Online and Manipal University Jaipur"
+    }
+  ],
+  whyChooseTitle = "Why Choose an Online MBA in Digital Marketing?",
+  whyChooseSubtitle = "Modern digital marketing requires a connected approach combining analytics, strategy, and emerging tech.",
+  whyChoose = [
+    {
+      title: "Master the Full Digital Funnel",
+      desc: "Learn SEO, performance marketing, content strategy, email and marketing automation as one connected discipline, not isolated tools."
+    },
+    {
+      title: "Become Analytics-Fluent",
+      desc: "Build fluency in GA4, campaign dashboards and attribution models so every marketing decision is backed by data."
+    },
+    {
+      title: "Future-Proof Your Career With AI",
+      desc: "Work with GenAI tools for content, creative testing and campaign optimisation, a skill set employers are actively hiring for in 2026."
+    },
+    {
+      title: "Bridge Brand and Digital",
+      desc: "Combine core MBA business strategy with hands-on digital execution, positioning you for both strategic and hands-on roles."
+    },
+    {
+      title: "Open High-Growth Career Paths",
+      desc: "Digital roles increasingly command salary premiums over traditional marketing roles as companies compete for digitally fluent managers."
+    },
+    {
+      title: "Industry-Aligned Curriculum",
+      desc: "Stay ahead with an updated curriculum reflecting real-world corporate requirements and agency standards."
+    }
+  ]
 }: MarketingHeroProps) {
   const { openModal } = useModal();
   const [timeLeft, setTimeLeft] = useState("2d 14h 22m 10s");
@@ -524,49 +594,16 @@ export function MarketingHero({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
-              Key Programme Highlights
+              {highlightsTitle}
             </h2>
             <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
             <p className="text-sm sm:text-base text-gray-600">
-              Everything you need to advance into modern marketing, branding, and strategic business leadership.
+              {highlightsSubtitle}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              {
-                title: "2-year UGC-entitled Online MBA",
-                desc: "2-year UGC-entitled Online MBA with a dedicated Digital Marketing specialization track"
-              },
-              {
-                title: "SEO, Paid Media & Analytics",
-                desc: "Hands-on exposure to SEO, paid media, marketing analytics tools and social platforms"
-              },
-              {
-                title: "Live Classes + Recordings",
-                desc: "Live classes plus recordings, so you never miss a session while working full-time"
-              },
-              {
-                title: "AI-Assisted Content & GenAI",
-                desc: "Curriculum updated for AI-assisted content, GenAI marketing tools and automation"
-              },
-              {
-                title: "Capstone Campaign Project",
-                desc: "Capstone project executed on a real or simulated digital campaign"
-              },
-              {
-                title: "Placement & Interview Support",
-                desc: "Placement assistance, resume building and interview preparation support"
-              },
-              {
-                title: "Flexible EMI Options",
-                desc: "Flexible EMI options across all partner universities"
-              },
-              {
-                title: "20+ UGC Universities",
-                desc: "Choose from 20+ UGC-entitled universities including Amity University Online and Manipal University Jaipur"
-              }
-            ].map((highlight, index) => (
+            {highlights.map((highlight, index) => (
               <div 
                 key={index}
                 className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition-all hover:border-[#F26522]/50 group"
@@ -582,46 +619,21 @@ export function MarketingHero({
         </div>
       </section>
 
-      {/* Section 4: Why Choose an Online MBA in Digital Marketing? */}
+      {/* Section 4: Why Choose an Online MBA */}
       <section className="py-14 bg-white border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
-              Why Choose an Online MBA in Digital Marketing?
+              {whyChooseTitle}
             </h2>
             <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
             <p className="text-sm sm:text-base text-gray-600">
-              Modern digital marketing requires a connected approach combining analytics, strategy, and emerging tech.
+              {whyChooseSubtitle}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                title: "Master the Full Digital Funnel",
-                desc: "Learn SEO, performance marketing, content strategy, email and marketing automation as one connected discipline, not isolated tools."
-              },
-              {
-                title: "Become Analytics-Fluent",
-                desc: "Build fluency in GA4, campaign dashboards and attribution models so every marketing decision is backed by data."
-              },
-              {
-                title: "Future-Proof Your Career With AI",
-                desc: "Work with GenAI tools for content, creative testing and campaign optimisation, a skill set employers are actively hiring for in 2026."
-              },
-              {
-                title: "Bridge Brand and Digital",
-                desc: "Combine core MBA business strategy with hands-on digital execution, positioning you for both strategic and hands-on roles."
-              },
-              {
-                title: "Open High-Growth Career Paths",
-                desc: "Digital roles increasingly command salary premiums over traditional marketing roles as companies compete for digitally fluent managers."
-              },
-              {
-                title: "Industry-Aligned Curriculum",
-                desc: "Stay ahead with an updated curriculum reflecting real-world corporate requirements and agency standards."
-              }
-            ].map((pillar, idx) => (
+            {whyChoose.map((pillar, idx) => (
               <div key={idx} className="bg-[#FAFAFA] border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all hover:bg-white hover:border-[#F26522]">
                 <div className="w-10 h-10 rounded-full bg-[#F26522]/15 text-[#F26522] flex items-center justify-center font-extrabold text-sm mb-4">
                   {idx + 1}

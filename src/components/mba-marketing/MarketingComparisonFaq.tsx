@@ -12,7 +12,7 @@ export function MarketingComparisonFaq() {
     phone: '',
     email: '',
     qualification: "Bachelor's Degree",
-    preferredSpecialization: 'MBA in Digital Marketing'
+    preferredSpecialization: 'MBA in Finance'
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedSuccess, setSubmittedSuccess] = useState(false);
@@ -22,43 +22,43 @@ export function MarketingComparisonFaq() {
 
   const faqs = [
     {
-      q: "Is an Online MBA in Digital Marketing recognised in India?",
-      a: "Yes. When pursued through a UGC-entitled university, the degree carries the same recognition as an on-campus MBA for employment and higher studies."
+      q: "Q1. Is an Online MBA in Finance valid for banking sector jobs in India?",
+      a: "Yes. UGC-entitled Online MBA degrees from approved universities are recognised by banks, NBFCs and financial institutions for recruitment."
     },
     {
-      q: "Do I need coding or technical skills to pursue this MBA?",
-      a: "No. The programme is designed for management learners and teaches digital tools and platforms from the fundamentals upward."
+      q: "Q2. Do I need a commerce background to pursue MBA in Finance?",
+      a: "No. The programme is open to graduates from any discipline; the curriculum builds financial fundamentals from the ground up."
     },
     {
-      q: "What tools will I learn to use?",
-      a: "You will get exposure to SEO tools, Google Analytics-style dashboards, social media ad managers, email/marketing automation platforms and AI content tools as part of the curriculum."
+      q: "Q3. What is the difference between MBA Finance and a CFA or CA qualification?",
+      a: "MBA Finance provides broader management and strategic training alongside finance depth, while CFA and CA are specialised, exam-based professional certifications. Many professionals pursue both for complementary career benefits."
     },
     {
-      q: "What is the difference between this and a short-term digital marketing certificate?",
-      a: "This is a full 2-year UGC-entitled MBA degree with core management subjects plus a deep digital specialization, unlike a standalone certificate course."
+      q: "Q4. What career roles can I expect after this MBA?",
+      a: "Common roles include Financial Analyst, Investment Banking Analyst, Corporate Finance Manager, Risk Manager and FP&A Manager."
     },
     {
-      q: "Can I freelance or run my own agency after this MBA?",
-      a: "Yes. Many graduates use the specialization to freelance, build client-based agencies or scale their own D2C and content businesses."
+      q: "Q5. Can working professionals in finance pursue this online?",
+      a: "Yes. Live evening/weekend classes and recorded sessions make it suitable for working finance and accounting professionals."
     },
     {
-      q: "What career roles can I expect after this MBA?",
-      a: "Common roles include Performance Marketing Manager, SEO/Content Manager, Digital Marketing Manager, Growth Marketing Manager and Marketing Analytics Manager."
+      q: "Q6. Does the curriculum cover FinTech and digital finance?",
+      a: "Yes. The specialization includes a dedicated module on FinTech and digital finance to keep the curriculum aligned with industry trends."
     },
     {
-      q: "Is the curriculum updated for AI and automation trends?",
-      a: "Yes. The specialization includes dedicated modules on marketing automation and AI-assisted marketing tools relevant to 2026 hiring requirements."
+      q: "Q7. What is the eligibility criteria?",
+      a: "A bachelor's degree in any discipline from a recognised university, typically with a minimum of 50% aggregate marks (varies by university)."
     },
     {
-      q: "Is EMI available for the programme fee?",
-      a: "Yes. Most partner universities offer EMI and instalment plans; scholarship options are available for eligible candidates."
+      q: "Q8. Is EMI available for the programme fee?",
+      a: "Yes. Most partner universities offer EMI and instalment options, along with scholarships for eligible candidates."
     },
     {
-      q: "How long does the programme take to complete?",
-      a: "The standard duration is 2 years (4 semesters), same as a regular MBA."
+      q: "Q9. How long does the programme take?",
+      a: "The standard duration is 2 years (4 semesters), on par with a regular MBA."
     },
     {
-      q: "Which universities offer this specialization through Marvell Education?",
+      q: "Q10. Which universities offer this specialization through Marvell Education?",
       a: "You can compare and choose from Manipal University Jaipur, Amity University Online, Arka Jain University, Lovely Professional University (LPU), Sikkim Manipal University and 20+ more UGC-entitled universities."
     }
   ];
@@ -136,11 +136,11 @@ export function MarketingComparisonFaq() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
-              MBA in Digital Marketing vs MBA in Marketing Management
+              MBA in Finance vs General MBA
             </h2>
             <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
             <p className="text-sm sm:text-base text-gray-600">
-              Detailed comparison between digital marketing specialization and alternative pathways
+              Detailed comparison between the finance specialization and alternative general MBA pathways
             </p>
           </div>
 
@@ -155,19 +155,19 @@ export function MarketingComparisonFaq() {
               </thead>
               <tbody className="divide-y divide-gray-100">
                 <tr>
-                  <td className="px-6 py-4 font-bold text-gray-900">Curriculum Focus</td>
-                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">SEO, paid media, analytics, automation, AI marketing tools</td>
-                  <td className="px-6 py-4 text-gray-600">Broader branding, consumer behaviour and traditional marketing strategy</td>
+                  <td className="px-6 py-4 font-bold text-gray-900">Curriculum Depth in Finance</td>
+                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">70-80% finance-focused subjects including modelling and investment analysis</td>
+                  <td className="px-6 py-4 text-gray-600">General MBA: broad exposure, under 20% finance-specific content</td>
                 </tr>
                 <tr>
-                  <td className="px-6 py-4 font-bold text-gray-900">Tool Exposure</td>
-                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">Hands-on with analytics dashboards, ad platforms, SEO and automation tools</td>
-                  <td className="px-6 py-4 text-gray-600">Limited to introductory digital modules</td>
+                  <td className="px-6 py-4 font-bold text-gray-900">Career Specificity</td>
+                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">Directly targets banking, investment and corporate finance roles</td>
+                  <td className="px-6 py-4 text-gray-600">Suited for those still exploring functional direction</td>
                 </tr>
                 <tr>
                   <td className="px-6 py-4 font-bold text-gray-900">Best Suited For</td>
-                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">Those targeting digital, growth or performance marketing careers</td>
-                  <td className="px-6 py-4 text-gray-600">Those targeting brand management or broad marketing generalist roles</td>
+                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">Aspiring financial analysts, investment bankers and finance managers</td>
+                  <td className="px-6 py-4 text-gray-600">Candidates undecided on specialization</td>
                 </tr>
               </tbody>
             </table>
@@ -227,7 +227,7 @@ export function MarketingComparisonFaq() {
                 Admissions Closing Soon
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-4 leading-tight">
-                Get Complete MBA in Digital Marketing Programme Information
+                Get Complete MBA in Finance Programme Information
               </h2>
               <p className="text-sm text-gray-300 mb-6">
                 Connect with our senior education advisors to get clear guidance on:
