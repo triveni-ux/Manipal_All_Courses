@@ -155,8 +155,8 @@ export function MbaFinance() {
             desc: "Capstone project focused on financial analysis or investment strategy"
           },
           {
-            title: "Dedicated Placement Support",
-            desc: "Dedicated placement assistance for banking, BFSI and corporate finance roles"
+            title: "Placement / Career Support",
+            desc: "Placement assistance and career counselling throughout and after the programme. Resume building and interview preparation support. Access to recruiter and employer networks maintained by partner universities. Career guidance sessions to help you choose the right specialization and career path"
           },
           {
             title: "Flexible EMI Options",
