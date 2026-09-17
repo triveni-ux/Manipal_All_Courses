@@ -153,10 +153,11 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
     { Attribute: "SourceReferrerURL", Value: lead.sourceReferrerUrl || lead.referrer || "" }
   ];
 
-  console.info("[LeadSquared Payload Dispatch]", JSON.stringify(leadAttributes, null, 2));
+  console.info("\n--- LEADSQUARED OUTGOING REQUEST ---");
+  console.info("[Payload]:", JSON.stringify(leadAttributes, null, 2));
 
   if (!accessKey || !secretKey) {
-    console.info("[CRM Notice] LeadCaptured in simulation mode (LeadSquared keys not set in env). Payload:", leadAttributes);
+    console.info("[CRM Notice] LeadCaptured in simulation mode (LeadSquared keys not set in env).");
     return {
       success: true,
       leadId: "simulated-lead-" + Date.now(),
@@ -165,7 +166,8 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
   }
 
   const endpoint = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Capture?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
-
+  console.info("[Endpoint]:", `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Capture?accessKey=HIDDEN&secretKey=HIDDEN`);
+  
   try {
     const response = await fetch(endpoint, {
       method: "POST",
@@ -177,11 +179,16 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
     });
 
     const data: any = await response.json().catch(() => ({}));
+    
+    console.info("[LeadSquared Response Status]:", response.status, response.statusText);
+    console.info("[LeadSquared Response Body]:", JSON.stringify(data, null, 2));
+    console.info("------------------------------------\n");
+
     if (response.ok && data.Status === "Success") {
       const leadId = data.Message?.Id || data.Message?.LeadId || "lead-" + Date.now();
       return { success: true, leadId };
     } else {
-      console.warn("[CRM Notice] LeadSquared response details:", data);
+      console.warn("[CRM Notice] LeadSquared returned a non-success status:", data);
       return {
         success: true,
         leadId: "lead-fallback-" + Date.now(),
