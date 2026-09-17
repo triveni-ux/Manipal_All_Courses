@@ -128,49 +128,35 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
   const accessKey = process.env.LEADSQUARED_ACCESS_KEY?.trim();
   const secretKey = process.env.LEADSQUARED_SECRET_KEY?.trim();
 
-  const formattedTimestamp = new Date().toLocaleString("en-IN", {
-    timeZone: "Asia/Kolkata",
-    hour12: true,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit'
-  });
+  const fullNameParts = (lead.fullName || "").trim().split(/\s+/);
+  const firstName = fullNameParts[0] || "";
+  const lastName = fullNameParts.slice(1).join(" ") || "";
 
   const leadAttributes = [
-    { Attribute: "FirstName", Value: lead.fullName?.trim() || "" },
+    { Attribute: "FirstName", Value: firstName },
+    { Attribute: "LastName", Value: lastName },
     { Attribute: "EmailAddress", Value: lead.email?.trim() || "" },
     { Attribute: "Phone", Value: lead.phone?.replace(/\D/g, '') || "" },
-    { Attribute: "mx_Course_Name", Value: lead.courseName || "Online MBA in Marketing Management" },
-    { Attribute: "mx_University", Value: lead.university || "20+ Partner Universities" },
-    { Attribute: "mx_University_Code", Value: lead.universityCode || "MULTI-UNIV" },
-    { Attribute: "mx_Specialization", Value: lead.specialization || "Marketing Management" },
-    { Attribute: "mx_Work_Experience", Value: lead.workExperience || "Not Specified" },
-    { Attribute: "mx_Form_Trigger", Value: lead.formTrigger || "website_lead_form" },
-    { Attribute: "mx_Page_URL", Value: lead.pageUrl || "" },
-    { Attribute: "ConversionReferrerURL", Value: lead.conversionReferrerUrl || lead.pageUrl || "" },
-    { Attribute: "SourceReferrerURL", Value: lead.sourceReferrerUrl || lead.referrer || "" },
-    { Attribute: "mx_Submission_Date", Value: formattedTimestamp },
-    { Attribute: "Source", Value: lead.utm_source || "Organic / Direct" },
+    { Attribute: "Source", Value: lead.utm_source || "Google" },
+    { Attribute: "mx_Course", Value: lead.courseName || lead.specialization || "Sample Course" },
+    { Attribute: "mx_UTM_Source", Value: lead.utm_source || "" },
     { Attribute: "mx_UTM_Medium", Value: lead.utm_medium || "" },
     { Attribute: "mx_UTM_Campaign", Value: lead.utm_campaign || "" },
-    { Attribute: "mx_UTM_Term", Value: lead.utm_term || "" },
+    { Attribute: "mx_UTM_AdGroup", Value: lead.utm_adgroup || lead.placement || "" },
     { Attribute: "mx_UTM_Content", Value: lead.utm_content || "" },
+    { Attribute: "mx_UTM_MatchType", Value: lead.matchtype || "" },
+    { Attribute: "mx_UTM_Device", Value: lead.utm_device || "" },
+    { Attribute: "mx_UTM_Term", Value: lead.utm_term || "" },
     { Attribute: "mx_GCLID", Value: lead.gclid || "" },
-    { Attribute: "mx_FBCLID", Value: lead.fbclid || "" },
-    { Attribute: "mx_Landing_Page_URL", Value: lead.landingPageUrl || lead.pageUrl || "" },
-    { Attribute: "mx_Referrer", Value: lead.referrer || "" }
+    { Attribute: "mx_Page_URL", Value: lead.pageUrl || "" },
+    { Attribute: "ConversionReferrerURL", Value: lead.conversionReferrerUrl || lead.pageUrl || "" },
+    { Attribute: "SourceReferrerURL", Value: lead.sourceReferrerUrl || lead.referrer || "" }
   ];
 
+  console.info("[LeadSquared Payload Dispatch]", JSON.stringify(leadAttributes, null, 2));
+
   if (!accessKey || !secretKey) {
-    console.info("[CRM Notice] LeadCaptured in simulation mode (LeadSquared keys not set in env). Payload:", {
-      name: lead.fullName,
-      phone: lead.phone,
-      email: lead.email,
-      course: lead.courseName
-    });
+    console.info("[CRM Notice] LeadCaptured in simulation mode (LeadSquared keys not set in env). Payload:", leadAttributes);
     return {
       success: true,
       leadId: "simulated-lead-" + Date.now(),
