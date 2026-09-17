@@ -148,9 +148,7 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
     { Attribute: "mx_UTM_Device", Value: lead.utm_device || "" },
     { Attribute: "mx_UTM_Term", Value: lead.utm_term || "" },
     { Attribute: "mx_GCLID", Value: lead.gclid || "" },
-    { Attribute: "mx_Page_URL", Value: lead.pageUrl || "" },
-    { Attribute: "ConversionReferrerURL", Value: lead.conversionReferrerUrl || lead.pageUrl || "" },
-    { Attribute: "SourceReferrerURL", Value: lead.sourceReferrerUrl || lead.referrer || "" }
+    { Attribute: "mx_Page_URL", Value: lead.pageUrl || "" }
   ];
 
   console.info("\n--- LEADSQUARED OUTGOING REQUEST ---");
@@ -186,8 +184,68 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
 
     if (response.ok && data.Status === "Success") {
       const leadId = data.Message?.Id || data.Message?.LeadId || "lead-" + Date.now();
+      console.info(`[LeadSquared] SUCCESS: Lead CREATED/CAPTURED with ID ${leadId}`);
       return { success: true, leadId };
     } else {
+      const isDuplicate = 
+        data.ExceptionType === "MXDuplicateEntityException" || 
+        data.ExceptionType === "MXDuplicateEntryException" ||
+        (data.ExceptionMessage && data.ExceptionMessage.toLowerCase().includes("already exists"));
+
+      if (isDuplicate) {
+        console.info("[LeadSquared] Duplicate phone detected. Attempting to search and UPDATE existing lead...");
+        const cleanPhone = lead.phone?.replace(/\D/g, '') || "";
+        const searchEndpoint = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Leads.Get?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
+        
+        const searchByPhone = async (phoneVal: string) => {
+          try {
+            const res = await fetch(searchEndpoint, {
+              method: 'POST',
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ Parameter: { LookupName: "Phone", LookupValue: phoneVal } })
+            });
+            if (!res.ok) return null;
+            const sData = await res.json();
+            if (Array.isArray(sData) && sData.length > 0) return sData[0].ProspectID;
+          } catch (e) {
+            console.error("[CRM Error] Search by phone failed:", e);
+          }
+          return null;
+        };
+
+        let prospectId = await searchByPhone(cleanPhone);
+        if (!prospectId && cleanPhone.length === 10) {
+          prospectId = await searchByPhone(`+91-${cleanPhone}`);
+        }
+        if (!prospectId && cleanPhone.length > 10) {
+          prospectId = await searchByPhone(`+${cleanPhone}`);
+        }
+
+        if (prospectId) {
+          console.info(`[LeadSquared] Found existing lead (ID: ${prospectId}). Applying updates...`);
+          const updateEndpoint = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Update?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}&leadId=${prospectId}`;
+          
+          const updateResponse = await fetch(updateEndpoint, {
+            method: 'POST',
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(leadAttributes)
+          });
+          
+          const updateData: any = await updateResponse.json().catch(() => ({}));
+          console.info("[LeadSquared Update Response]:", updateResponse.status, JSON.stringify(updateData));
+
+          if (updateResponse.ok && updateData.Status === "Success") {
+            console.info(`[LeadSquared] SUCCESS: Existing lead UPDATED with ID ${prospectId}`);
+            return { success: true, leadId: prospectId };
+          } else {
+            console.warn("[CRM Error] Failed to update existing lead:", updateData);
+            return { success: true, leadId: prospectId, message: "Lead update attempted." };
+          }
+        } else {
+          console.warn("[CRM Error] Could not locate duplicate lead by phone.");
+        }
+      }
+
       console.warn("[CRM Notice] LeadSquared returned a non-success status:", data);
       return {
         success: true,
