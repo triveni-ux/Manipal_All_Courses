@@ -125,7 +125,13 @@ export function MbaFinance() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <MarketingHero onOpenLeadModal={handleOpenLeadModal} />
+      <MarketingHero 
+        onOpenLeadModal={handleOpenLeadModal}
+        title="Online MBA in Finance for"
+        highlightText="Careers in Banking, Investment and Corporate Leadership"
+        subtitle="Build expertise in financial management, investment analysis, corporate finance and risk management with an industry-focused Online MBA designed for finance and banking careers."
+        specs={["2 Years", "100% Online", "UGC-Entitled", "Placement Assistance", "EMI Available*"]}
+      />
       <MarketingCurriculumSection onDownloadCurriculum={handleOpenLeadModal} />
       <MarketingFacultyTestimonials />
       <MarketingComparisonFaq />

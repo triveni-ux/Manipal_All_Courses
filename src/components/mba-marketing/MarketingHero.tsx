@@ -9,9 +9,19 @@ import { OtpVerification } from '../OtpVerification';
 
 interface MarketingHeroProps {
   onOpenLeadModal: (trigger: string, university?: string) => void;
+  title?: string;
+  subtitle?: string;
+  highlightText?: string;
+  specs?: string[];
 }
 
-export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
+export function MarketingHero({ 
+  onOpenLeadModal, 
+  title = "Online MBA in Digital Marketing for the", 
+  highlightText = "AI-Driven, Data-First Marketing Era",
+  subtitle = "Master SEO, performance marketing, marketing analytics, social media strategy and marketing automation with an industry-aligned Online MBA built for the digital economy.",
+  specs = ["UGC Entitled", "NAAC A+ Partner Universities", "Placement Assistance", "Easy EMI", "100% Online"]
+}: MarketingHeroProps) {
   const { openModal } = useModal();
   const [timeLeft, setTimeLeft] = useState("2d 14h 22m 10s");
   const [formState, setFormState] = useState({
@@ -150,23 +160,17 @@ export function MarketingHero({ onOpenLeadModal }: MarketingHeroProps) {
             {/* Left Content Column */}
             <div className="lg:col-span-7">
               <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white leading-tight mb-4">
-                Online MBA in Digital Marketing for the <br className="hidden sm:inline" />
-                <span className="text-[#FF8C5A]">AI-Driven, Data-First Marketing Era</span>
+                {title} <br className="hidden sm:inline" />
+                <span className="text-[#FF8C5A]">{highlightText}</span>
               </h1>
 
               <p className="text-base sm:text-lg text-gray-200 leading-relaxed mb-6 max-w-2xl font-normal">
-                Master SEO, performance marketing, marketing analytics, social media strategy and marketing automation with an industry-aligned Online MBA built for the digital economy.
+                {subtitle}
               </p>
 
               {/* Key Specs & Trust Badges Row (Above the Fold) */}
               <div className="flex flex-wrap gap-2.5 sm:gap-3 mb-6">
-                {[
-                  "UGC Entitled",
-                  "NAAC A+ Partner Universities",
-                  "Placement Assistance",
-                  "Easy EMI",
-                  "100% Online"
-                ].map((spec, i) => (
+                {specs.map((spec, i) => (
                   <div key={i} className="flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-white">
                     <CheckCircle size={14} className="text-[#FF8C5A] shrink-0" />
                     <span>{spec}</span>
