@@ -51,6 +51,45 @@ export function captureUTMParams(): UTMTrackingData {
     };
   }
 
+  const urlParams = new URLSearchParams(window.location.search);
+  const data: Record<string, string> = {};
+
+  UTM_PARAMS.forEach(param => {
+    data[param] = urlParams.get(param) || "";
+  });
+
+  const hasUrlUtms = Object.values(data).some(val => val.trim() !== "");
+
+  if (hasUrlUtms) {
+    const trackingData: UTMTrackingData = {
+      utm_source: data.utm_source || "",
+      utm_medium: data.utm_medium || "",
+      utm_campaign: data.utm_campaign || "",
+      utm_content: data.utm_content || "",
+      utm_term: data.utm_term || "",
+      placement: data.placement || "",
+      utm_adgroup: data.utm_adgroup || "",
+      matchtype: data.matchtype || "",
+      utm_device: data.utm_device || "",
+      gclid: data.gclid || "",
+      fbclid: data.fbclid || "",
+      landing_page_url: window.location.href,
+      referrer: typeof document !== "undefined" ? document.referrer || "" : ""
+    };
+
+    cachedTrackingData = trackingData;
+
+    try {
+      const serialized = JSON.stringify(trackingData);
+      sessionStorage.setItem(STORAGE_KEY, serialized);
+      localStorage.setItem(STORAGE_KEY, serialized);
+    } catch (e) {
+      // Ignore storage errors
+    }
+
+    return trackingData;
+  }
+
   if (cachedTrackingData) {
     return cachedTrackingData;
   }
@@ -59,19 +98,16 @@ export function captureUTMParams(): UTMTrackingData {
   try {
     const saved = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
     if (saved) {
-      cachedTrackingData = JSON.parse(saved);
-      return cachedTrackingData!;
+      const parsed = JSON.parse(saved);
+      const hasSavedUtms = UTM_PARAMS.some(param => parsed[param] && parsed[param].trim() !== "");
+      if (hasSavedUtms) {
+        cachedTrackingData = parsed;
+        return parsed;
+      }
     }
   } catch (e) {
     // Ignore storage read errors
   }
-
-  const urlParams = new URLSearchParams(window.location.search);
-  const data: Record<string, string> = {};
-
-  UTM_PARAMS.forEach(param => {
-    data[param] = urlParams.get(param) || "";
-  });
 
   const trackingData: UTMTrackingData = {
     utm_source: data.utm_source || "",
