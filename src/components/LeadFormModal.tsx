@@ -80,6 +80,15 @@ export function LeadFormModal() {
       };
     }
 
+    // Data Science MBA specific exit intent (Appendix A: CRO Note #8)
+    if ((t.includes('data_science') || t.includes('datascience')) && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still Exploring MBA in Data Science Options?",
+        subtitle: "Get a free comparison of fees, specialization depth and placement support across 20+ universities.",
+        submitButtonText: "Get Programme Details"
+      };
+    }
+
     // Operations MBA specific exit intent
     if (t.includes('operations') && (t.includes('exit_intent') || t.includes('leave'))) {
       return {

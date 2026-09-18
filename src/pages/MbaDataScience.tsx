@@ -7,7 +7,7 @@ import { MarketingFacultyTestimonials } from '../components/mba-marketing/Market
 import { MarketingComparisonFaq } from '../components/mba-marketing/MarketingComparisonFaq';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
-import { ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard, ShieldCheck, Sparkles, BookOpen, Percent } from 'lucide-react';
+import { MessageSquare, Phone, ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard, ShieldCheck, Sparkles, BookOpen, Percent } from 'lucide-react';
 
 export function MbaDataScience() {
   const { openModal, isOpen } = useModal();
@@ -16,10 +16,10 @@ export function MbaDataScience() {
   // SEO Title & Description, Canonical URL, OpenGraph, + JSON-LD Schema
   useEffect(() => {
     const prevTitle = document.title;
-    const metaTitle = "Online MBA in Data Science & Analytics | Compare Top Universities - Marvell";
+    const metaTitle = "Online MBA in Data Science | Compare Top Universities - Marvell";
     document.title = metaTitle;
 
-    const newDesc = "Compare UGC-entitled Online MBA in Data Science & Business Analytics from 20+ top universities. Learn Python, ML, SQL, Tableau & AI. Check fees, EMI & eligibility.";
+    const newDesc = "Compare UGC-entitled Online MBA in Data Science programmes from 20+ top universities. Check fees, eligibility, career scope and EMI. Get free counselling.";
     let metaDesc = document.querySelector('meta[name="description"]');
     const prevDesc = metaDesc ? metaDesc.getAttribute('content') : '';
     if (metaDesc) {
@@ -70,14 +70,14 @@ export function MbaDataScience() {
     const courseSchema = {
       "@context": "https://schema.org",
       "@type": "Course",
-      "name": "Online MBA in Data Science & Business Analytics",
-      "description": "2-Year UGC-entitled Online MBA in Data Science & Business Analytics combining predictive modelling, machine learning, Python, SQL, Tableau, and strategic business decision-making across accredited partner universities.",
+      "name": "Online MBA in Data Science",
+      "description": "Compare UGC-entitled Online MBA in Data Science programmes from 20+ top universities. Check fees, eligibility, career scope and EMI. Get free counselling.",
       "provider": {
         "@type": "Organization",
         "name": "Marvell Education",
         "sameAs": "https://admissions.marvelleducation.com"
       },
-      "educationalCredentialAwarded": "Master of Business Administration (Data Science & Business Analytics)",
+      "educationalCredentialAwarded": "Master of Business Administration (Data Science)",
       "timeRequired": "P2Y"
     };
 
@@ -87,82 +87,82 @@ export function MbaDataScience() {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is an Online MBA in Data Science recognized by corporate employers and tech companies?",
+          "name": "Q1. Is an Online MBA in Data Science valid in India?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. UGC-DEB entitled Online MBA degrees from accredited partner universities carry equal legal recognition to full-time on-campus MBAs and are widely respected by IT, consulting, analytics, and MNC employers."
+            "text": "Yes. UGC-entitled Online MBA degrees from approved universities are recognised across India for employment and further studies, on par with regular MBA degrees."
           }
         },
         {
           "@type": "Question",
-          "name": "Do I need coding experience or a CS background to pursue MBA in Data Science?",
+          "name": "Q2. Do I need a coding or engineering background to pursue this MBA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. While technical exposure is helpful, the programme starts with foundational modules in Python, statistics, and business data analysis before progressing to advanced machine learning and AI applications."
+            "text": "No. The programme is designed for management learners and builds data science fundamentals such as SQL, statistics and visualization from the ground up. Prior technical exposure is an advantage but not mandatory."
           }
         },
         {
           "@type": "Question",
-          "name": "What career roles can I pursue after completing this MBA?",
+          "name": "Q3. What is the difference between MBA in Data Science and a standalone Data Science certification?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Graduates step into roles such as Data Science Manager, Business Analytics Lead, Senior Data Analyst, AI Product Manager, Analytics Consultant, and Business Intelligence Director."
+            "text": "MBA in Data Science is a full 2-year UGC-entitled degree combining management education with data science depth, while a certification is a shorter, technical-only credential without an MBA's credit value or career mobility."
           }
         },
         {
           "@type": "Question",
-          "name": "Which tools and software languages are covered in the curriculum?",
+          "name": "Q4. What career roles can I expect after this MBA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The programme covers Python, R, SQL, Tableau, PowerBI, Hadoop/Spark concepts, Excel for Business Modeling, and Generative AI tools for business workflows."
+            "text": "Common roles include Business Analyst, Data Analyst, Data Scientist, Analytics Consultant and Business Intelligence Manager."
           }
         },
         {
           "@type": "Question",
-          "name": "How are practical projects and hands-on case studies conducted online?",
+          "name": "Q5. Does the curriculum cover machine learning and AI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Students work on real-world industry datasets, cloud-based coding labs, virtual capstone projects, and business analytics simulations guided by industry experts."
+            "text": "Yes. The specialization includes dedicated modules on Machine Learning Fundamentals, Predictive Analytics and AI for Business Decision-Making."
           }
         },
         {
           "@type": "Question",
-          "name": "What is the eligibility criteria for enrollment?",
+          "name": "Q6. Can working professionals pursue this programme?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A bachelor's degree in any discipline (B.E./B.Tech, B.Sc, B.Com, BCA, BBA, B.A.) from a recognized university with a minimum aggregate of 50% marks (varies by university)."
+            "text": "Yes. The programme is designed for working professionals with live evening/weekend classes and recorded sessions for flexible learning."
           }
         },
         {
           "@type": "Question",
-          "name": "Are live classes required or can I watch recorded lectures?",
+          "name": "Q7. What is the eligibility for MBA in Data Science?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Classes offer flexible learning with live interactive weekend/evening sessions plus 24/7 access to recorded lectures, assignments, and study materials on the LMS."
+            "text": "A bachelor's degree in any discipline from a recognised university, typically with a minimum of 50% aggregate marks (varies slightly by university)."
           }
         },
         {
           "@type": "Question",
-          "name": "Is easy 0% EMI available for paying programme fees?",
+          "name": "Q8. Which industries hire MBA Data Science graduates?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Partner universities offer flexible semester instalment plans and 0% interest EMI options with zero processing overhead for eligible candidates."
+            "text": "Finance, e-commerce, IT, consulting, healthcare, manufacturing and banking are among the top-hiring industries for this specialization."
           }
         },
         {
           "@type": "Question",
-          "name": "How long does the programme take to complete?",
+          "name": "Q9. Is EMI available for the programme fee?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The duration is 2 years divided across 4 academic semesters."
+            "text": "Yes. Most partner universities offer EMI and instalment options; some also offer scholarships for meritorious and working-professional candidates."
           }
         },
         {
           "@type": "Question",
-          "name": "Which universities offer this specialization through Marvell Education?",
+          "name": "Q10. Which universities offer this specialization through Marvell Education?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can compare and choose from Manipal University Jaipur, Amity University Online, Sikkim Manipal University, Lovely Professional University (LPU), Arka Jain University, and 20+ top UGC-entitled institutions."
+            "text": "You can compare and choose from Manipal University Jaipur, Amity University Online, Arka Jain University, Lovely Professional University (LPU), Sikkim Manipal University and 20+ more UGC-entitled universities."
           }
         }
       ]
@@ -228,7 +228,7 @@ export function MbaDataScience() {
         title="Online MBA in Data Science"
         highlightText="for Leadership Roles at the Intersection of Business and Analytics"
         subtitle="Build expertise in data-driven decision-making, business analytics, machine learning fundamentals and data visualization with an industry-focused Online MBA designed for the AI and analytics economy."
-        specs={["2 Years", "100% Online", "UGC-Entitled", "Placement Assistance", "EMI Available*"]}
+        specs={["UGC Entitled", "NAAC A+ Partner Universities", "Placement Assistance", "Easy EMI"]}
         highlightsTitle="Key Highlights"
         highlightsSubtitle="Industry-curated Data Science & Business Analytics specialization track designed for tech professionals, analysts, and future data leaders."
         defaultSpecialization="MBA in Data Science & Business Analytics"
@@ -807,14 +807,30 @@ export function MbaDataScience() {
       />
       
       {/* Mobile Sticky CTA Footer */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-2.5 z-40 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-2 z-40 flex items-center gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
         <button
           onClick={() => handleOpenLeadModal('mobile_sticky_get_details')}
-          className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-3 px-4 rounded-lg font-bold text-sm flex items-center justify-center gap-1.5 shadow-sm"
+          className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm"
         >
           <span>Get Details</span>
-          <ArrowRight size={16} />
+          <ArrowRight size={14} />
         </button>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackConversion('whatsapp_click')}
+          className="flex-1 bg-[#25D366] text-white py-2.5 px-2 rounded-lg font-bold text-xs text-center flex items-center justify-center gap-1 shadow-sm"
+        >
+          <MessageSquare size={14} /> WhatsApp
+        </a>
+        <a
+          href="tel:+919986893013"
+          onClick={() => trackConversion('call_click')}
+          className="flex-1 bg-gray-800 text-white py-2.5 px-2 rounded-lg font-bold text-xs text-center flex items-center justify-center gap-1 shadow-sm font-sans"
+        >
+          <Phone size={14} /> Call
+        </a>
       </div>
     </div>
   );

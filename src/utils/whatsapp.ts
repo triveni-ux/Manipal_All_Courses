@@ -23,10 +23,10 @@ export const WHATSAPP_MESSAGES: Record<string, string> = {
   "/mba/operations": "Hi, I want to know more about the MBA in Operations Management programme.",
   "/mba/operations/": "Hi, I want to know more about the MBA in Operations Management programme.",
   "/mba/operations-management": "Hi, I want to know more about the MBA in Operations Management programme.",
-  "/mba/data-science": "Hi, I want to know more about the MBA in Data Science & Business Analytics programme.",
-  "/mba/data-science/": "Hi, I want to know more about the MBA in Data Science & Business Analytics programme.",
-  "/mba/data-science-analytics": "Hi, I want to know more about the MBA in Data Science & Business Analytics programme.",
-  "/mba/business-analytics": "Hi, I want to know more about the MBA in Data Science & Business Analytics programme.",
+  "/mba/data-science": "Hi, I want to know more about the MBA in Data Science programme.",
+  "/mba/data-science/": "Hi, I want to know more about the MBA in Data Science programme.",
+  "/mba/data-science-analytics": "Hi, I want to know more about the MBA in Data Science programme.",
+  "/mba/business-analytics": "Hi, I want to know more about the MBA in Data Science programme.",
   "default": "Hi! I am interested in Online Manipal courses. Want to know more."
 };
 
