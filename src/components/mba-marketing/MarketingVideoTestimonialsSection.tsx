@@ -157,11 +157,15 @@ const UNIVERSITY_VIDEO_TESTIMONIALS: UniversityVideoConfig[] = [
 export interface MarketingVideoTestimonialsProps {
   genericVideos?: VideoTestimonialItem[];
   videoPlaceholderNotice?: string;
+  videoTitle?: string;
+  videoSubtitle?: string;
 }
 
 export function MarketingVideoTestimonialsSection({
   genericVideos,
-  videoPlaceholderNotice
+  videoPlaceholderNotice,
+  videoTitle,
+  videoSubtitle
 }: MarketingVideoTestimonialsProps = {}) {
   const [selectedUnivId, setSelectedUnivId] = useState<UniversityVideoConfig['id']>('muj');
   const [activeModalVideo, setActiveModalVideo] = useState<VideoTestimonialItem | null>(null);
@@ -181,11 +185,11 @@ export function MarketingVideoTestimonialsSection({
           Verified Student Stories
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-3">
-          Video Testimonials: Hear Directly From Our Learners
+          {videoTitle || "Video Testimonials"}
         </h2>
         <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
         <p className="text-sm sm:text-base text-gray-600">
-          Hear directly from students about their experience with the programme:
+          {videoSubtitle || "Hear directly from students about their experience with the programme:"}
         </p>
       </div>
 
@@ -317,6 +321,12 @@ export function MarketingVideoTestimonialsSection({
                     </span>
                   )}
 
+                  {item.duration && (
+                    <span className="absolute bottom-2.5 right-2.5 bg-black/85 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded border border-white/20 flex items-center gap-1 shadow-sm">
+                      <span className="text-[#F26522]">▶</span> {item.duration}
+                    </span>
+                  )}
+
                   <span className="absolute top-2.5 right-2.5 bg-[#0B1B48]/85 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
                     {item.isShort ? 'Short Story' : 'Student Story'}
                   </span>
@@ -333,11 +343,11 @@ export function MarketingVideoTestimonialsSection({
                     </span>
                   </div>
 
-                  <p className="text-xs text-gray-500 font-medium mb-2.5">
+                  <p className="text-xs text-gray-500 font-medium mb-2">
                     {item.university}
                   </p>
 
-                  <p className="text-xs text-gray-600 leading-relaxed line-clamp-3">
+                  <p className="text-xs text-gray-700 font-semibold leading-relaxed line-clamp-3">
                     {item.context}
                   </p>
                 </div>
@@ -354,6 +364,12 @@ export function MarketingVideoTestimonialsSection({
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {videoPlaceholderNotice && (
+        <div className="mt-8 bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm p-4 rounded-lg text-center max-w-4xl mx-auto">
+          <span className="font-bold">Note:</span> {videoPlaceholderNotice}
         </div>
       )}
 

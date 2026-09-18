@@ -11,6 +11,8 @@ interface MarketingFacultyTestimonialsProps {
   hiringTitle?: string;
   hiringSubtitle?: string;
   hiringDisclaimer?: string;
+  placementTitle?: string;
+  placementSubtitle?: string;
   placementPillars?: Array<{ title: string; desc: string }>;
   facultyTitle?: string;
   facultySubtitle?: string;
@@ -18,6 +20,8 @@ interface MarketingFacultyTestimonialsProps {
   facultyPlaceholderNotice?: string;
   genericVideos?: VideoTestimonialItem[];
   videoPlaceholderNotice?: string;
+  videoTitle?: string;
+  videoSubtitle?: string;
 }
 
 export function MarketingFacultyTestimonials({
@@ -49,6 +53,8 @@ export function MarketingFacultyTestimonials({
   hiringTitle = "Top Hiring Companies for Finance Roles",
   hiringSubtitle = "Organisations actively hiring for finance roles in India include:",
   hiringDisclaimer = "* This is an illustrative list of companies known to hire for this specialization in India, based on published industry sources.",
+  placementTitle,
+  placementSubtitle,
   placementPillars = [
     {
       title: "Placement Assistance",
@@ -72,7 +78,9 @@ export function MarketingFacultyTestimonials({
   genericFacultyList,
   facultyPlaceholderNotice,
   genericVideos,
-  videoPlaceholderNotice
+  videoPlaceholderNotice,
+  videoTitle,
+  videoSubtitle
 }: MarketingFacultyTestimonialsProps) {
   return (
     <div className="space-y-16 py-12">
@@ -175,6 +183,8 @@ export function MarketingFacultyTestimonials({
       <MarketingVideoTestimonialsSection 
         genericVideos={genericVideos}
         videoPlaceholderNotice={videoPlaceholderNotice}
+        videoTitle={videoTitle}
+        videoSubtitle={videoSubtitle}
       />
 
       {/* Section 14: Placement & Career Support */}
@@ -185,11 +195,11 @@ export function MarketingFacultyTestimonials({
               Career Advancement
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
-              Comprehensive Placement &amp; Career Support
+              {placementTitle || "Placement / Career Support"}
             </h2>
             <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
             <p className="text-sm sm:text-base text-gray-600">
-              End-to-end guidance to bridge your academic learning with top hiring managers.
+              {placementSubtitle || "End-to-end guidance to bridge your academic learning with top hiring managers."}
             </p>
           </div>
 

@@ -28,7 +28,7 @@ export function Layout() {
     captureUTMParams();
   }, []);
 
-  const isMarketingPage = location.pathname.startsWith('/mba/marketing');
+  const isMarketingPage = location.pathname.startsWith('/mba/');
   const isNoBannerPage = location.pathname === '/management/online-mba-muj' || location.pathname === '/management/online-mba-smu' || isMarketingPage;
 
   return (

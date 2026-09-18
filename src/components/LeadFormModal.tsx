@@ -80,6 +80,15 @@ export function LeadFormModal() {
       };
     }
 
+    // Operations MBA specific exit intent
+    if (t.includes('operations') && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still Exploring MBA in Operations Management Options?",
+        subtitle: "Get a free comparison of fees, specialization depth and placement support across 20+ universities.",
+        submitButtonText: "Get Programme Details"
+      };
+    }
+
     // Exit intent & scholarship triggers
     if (t.includes('exit_intent') || t.includes('scholarship')) {
       const isMba = inferredContext?.course_name?.toUpperCase().includes('MBA');
@@ -105,11 +114,12 @@ export function LeadFormModal() {
         submitButtonText: "Download Brochure"
       };
     }
-    if (t.includes('syllabus')) {
+    if (t.includes('curriculum') || t.includes('syllabus')) {
+      const univName = inferredContext?.university && inferredContext.university !== '20+ Partner Universities' ? inferredContext.university : '';
       return {
-        title: "Download Syllabus",
-        subtitle: "Fill out the form below to download the detailed course syllabus.",
-        submitButtonText: "Download Syllabus"
+        title: univName ? `Download ${univName} Curriculum` : "Download Curriculum",
+        subtitle: "Provide your details below to receive the detailed semester-wise curriculum PDF.",
+        submitButtonText: "Download Curriculum PDF"
       };
     }
     if (t.includes('eligibility')) {
@@ -332,7 +342,7 @@ export function LeadFormModal() {
         const brochureToOpen = course?.brochureUrl || '/brochures/brochure-3.pdf';
         
         window.open(brochureToOpen, '_blank');
-        showToast("🎉 Thank you! Your brochure is opening in a new tab.");
+        showToast("Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with programme details, fees and next steps.");
       } else {
         const errorMsg = response.message || "Unable to submit your enquiry. Please try again.";
         setFormError(errorMsg);

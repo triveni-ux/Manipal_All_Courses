@@ -26,23 +26,25 @@ export interface MarketingAdmissionFeesSectionProps {
   admissionSteps?: Array<{
     step: string;
     title: string;
-    subtitle: string;
+    subtitle?: string;
     description: string;
-    icon: any;
-    badge: string;
+    icon?: any;
+    badge?: string;
   }>;
   feeHighlights?: Array<{
     title: string;
-    tag: string;
+    tag?: string;
     description: string;
-    icon: any;
+    icon?: any;
   }>;
+  feePlaceholderNotice?: string;
 }
 
 export function MarketingAdmissionFeesSection({
   admissionEligibility,
   admissionSteps: customAdmissionSteps,
-  feeHighlights: customFeeHighlights
+  feeHighlights: customFeeHighlights,
+  feePlaceholderNotice
 }: MarketingAdmissionFeesSectionProps = {}) {
   const [activeStep, setActiveStep] = useState<number>(0);
   const whatsappUrl = getWhatsAppURL('/mba/marketing-management');
@@ -247,18 +249,20 @@ export function MarketingAdmissionFeesSection({
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-2">
                               <h5 className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-[#F26522] transition-colors flex items-center gap-1.5">
-                                <Icon size={14} className={isCurrent ? 'text-[#F26522]' : 'text-gray-500'} />
+                                {Icon && <Icon size={14} className={isCurrent ? 'text-[#F26522]' : 'text-gray-500'} />}
                                 {item.title}
                               </h5>
-                              <span
-                                className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                                  isCurrent
-                                    ? 'bg-[#F26522]/15 text-[#F26522]'
-                                    : 'bg-gray-200/80 text-gray-600'
-                                }`}
-                              >
-                                {item.subtitle}
-                              </span>
+                              {item.subtitle && (
+                                <span
+                                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                                    isCurrent
+                                      ? 'bg-[#F26522]/15 text-[#F26522]'
+                                      : 'bg-gray-200/80 text-gray-600'
+                                  }`}
+                                >
+                                  {item.subtitle}
+                                </span>
+                              )}
                             </div>
                             <p className="text-xs text-gray-600 leading-relaxed mt-1">
                               {item.description}
@@ -349,9 +353,11 @@ export function MarketingAdmissionFeesSection({
                             <h5 className="text-xs sm:text-sm font-bold text-gray-900">
                               {f.title}
                             </h5>
-                            <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                              {f.tag}
-                            </span>
+                            {f.tag && (
+                              <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                                {f.tag}
+                              </span>
+                            )}
                           </div>
                           <p className="text-xs text-gray-600 leading-relaxed">
                             {f.description}
@@ -362,6 +368,12 @@ export function MarketingAdmissionFeesSection({
                   );
                 })}
               </div>
+
+              {feePlaceholderNotice && (
+                <div className="bg-amber-50 border border-amber-200 text-amber-800 text-xs p-3.5 rounded-xl mb-6 text-center leading-relaxed">
+                  <span className="font-bold">Notice:</span> {feePlaceholderNotice}
+                </div>
+              )}
             </div>
 
             {/* Bottom High-Converting WhatsApp & Enquiry Box */}

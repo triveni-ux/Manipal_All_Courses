@@ -18,6 +18,7 @@ interface MarketingCurriculumProps {
   }>;
   downloadTitle?: string;
   downloadSubtitle?: string;
+  specializationName?: string;
   universities?: Array<{
     name: string;
     logo: string;
@@ -28,11 +29,13 @@ interface MarketingCurriculumProps {
     emi: string;
     batch: string;
     pdfSize: string;
+    specialization?: string;
   }>;
 }
 
 export function MarketingCurriculumSection({ 
   onDownloadCurriculum,
+  specializationName,
   careerTitle = "Career Opportunities: What Can You Do After an Online MBA in Marketing?",
   careerSubtitle = "Graduates can access high-impact corporate, digital agency, FMCG, and tech leadership paths across India and internationally.",
   careerRoles = [
@@ -342,7 +345,7 @@ export function MarketingCurriculumSection({
                   </h3>
                   <div className="flex items-center gap-1.5 text-xs text-orange-200 font-medium">
                     <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#F26522]"></span>
-                    <span>MBA in Finance</span>
+                    <span>{univ.specialization || specializationName || "MBA in Finance"}</span>
                   </div>
                 </div>
               </div>
@@ -382,7 +385,9 @@ export function MarketingCurriculumSection({
                   className="w-full bg-white hover:bg-[#F26522] border-2 border-[#F26522] text-[#F26522] hover:text-white py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 group-hover:shadow-md"
                 >
                   <Download size={14} /> Download Curriculum
-                  <span className="text-[10px] opacity-75 font-normal ml-1">({univ.pdfSize})</span>
+                  {univ.pdfSize && !univ.pdfSize.includes("Download") && (
+                    <span className="text-[10px] opacity-75 font-normal ml-1">({univ.pdfSize})</span>
+                  )}
                 </button>
               </div>
             </div>

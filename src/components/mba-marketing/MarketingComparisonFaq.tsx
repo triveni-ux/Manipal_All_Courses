@@ -14,17 +14,18 @@ export interface MarketingComparisonFaqProps {
   admissionSteps?: Array<{
     step: string;
     title: string;
-    subtitle: string;
+    subtitle?: string;
     description: string;
-    icon: any;
-    badge: string;
+    icon?: any;
+    badge?: string;
   }>;
   feeHighlights?: Array<{
     title: string;
-    tag: string;
+    tag?: string;
     description: string;
-    icon: any;
+    icon?: any;
   }>;
+  feePlaceholderNotice?: string;
   comparisonTitle?: string;
   comparisonSubtitle?: string;
   comparisonColumns?: {
@@ -42,6 +43,8 @@ export interface MarketingComparisonFaqProps {
     a: string;
   }>;
   ctaTitle?: string;
+  ctaSubtitle?: string;
+  ctaButtonText?: string;
   defaultSpecialization?: string;
 }
 
@@ -49,6 +52,7 @@ export function MarketingComparisonFaq({
   admissionEligibility,
   admissionSteps,
   feeHighlights,
+  feePlaceholderNotice,
   comparisonTitle = "MBA in Finance vs General MBA",
   comparisonSubtitle = "Detailed comparison between the finance specialization and alternative general MBA pathways",
   comparisonColumns = { col1: "Factor", col2: "This Specialization", col3: "Alternative" },
@@ -58,7 +62,10 @@ export function MarketingComparisonFaq({
     { factor: "Best Suited For", thisSpec: "Aspiring financial analysts, investment bankers and finance managers", alt: "Candidates undecided on specialization" }
   ],
   faqsData,
-  ctaTitle = "Get Complete MBA in Finance Programme Information", defaultSpecialization = "MBA in Finance"
+  ctaTitle = "Get Complete MBA in Finance Programme Information",
+  ctaSubtitle = "Get details about:",
+  ctaButtonText = "Get MBA Details",
+  defaultSpecialization = "MBA in Finance"
 }: MarketingComparisonFaqProps = {}) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [finalForm, setFinalForm] = useState({
@@ -194,6 +201,7 @@ export function MarketingComparisonFaq({
         admissionEligibility={admissionEligibility}
         admissionSteps={admissionSteps}
         feeHighlights={feeHighlights}
+        feePlaceholderNotice={feePlaceholderNotice}
       />
 
       {/* Section 17: Comparison Section */}
@@ -287,18 +295,18 @@ export function MarketingComparisonFaq({
                 {ctaTitle}
               </h2>
               <p className="text-sm text-gray-300 mb-6">
-                Connect with our senior education advisors to get clear guidance on:
+                {ctaSubtitle || "Get details about:"}
               </p>
 
               <div className="grid grid-cols-2 gap-3 mb-6 text-xs sm:text-sm text-gray-200">
                 <div className="flex items-center gap-2">
-                  <CheckCircle size={16} className="text-[#FF8C5A]" /> Eligibility Criteria
+                  <CheckCircle size={16} className="text-[#FF8C5A]" /> Eligibility
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle size={16} className="text-[#FF8C5A]" /> Fees &amp; EMI Schemes
+                  <CheckCircle size={16} className="text-[#FF8C5A]" /> Fees &amp; EMI
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle size={16} className="text-[#FF8C5A]" /> Detailed Curriculum
+                  <CheckCircle size={16} className="text-[#FF8C5A]" /> Curriculum
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle size={16} className="text-[#FF8C5A]" /> Career Opportunities
@@ -448,7 +456,7 @@ export function MarketingComparisonFaq({
                     disabled={isSubmitting}
                     className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-3 rounded-lg font-bold text-sm transition-colors shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-2 disabled:opacity-75"
                   >
-                    {isSubmitting ? 'Submitting...' : 'Get Details'} <ArrowRight size={16} />
+                    {isSubmitting ? 'Submitting...' : ctaButtonText} <ArrowRight size={16} />
                   </button>
 
                   <p className="text-[11px] text-gray-500 text-center leading-tight">

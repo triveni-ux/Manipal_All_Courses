@@ -426,6 +426,7 @@ export function MarketingHero({
                               onChange={(e) => setFormState({ ...formState, specialization: e.target.value })}
                               className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none bg-white"
                             >
+                              <option value="MBA in Operations Management">MBA in Operations Management</option>
                               <option value="MBA in Healthcare Management">MBA in Healthcare Management</option>
                               <option value="MBA in HR">MBA in HR</option>
                               <option value="MBA in Finance">MBA in Finance</option>
@@ -524,20 +525,6 @@ export function MarketingHero({
                 />
               </div>
 
-              {/* Sikkim Manipal University (SMU) */}
-              <div 
-                id="partner-card-smu"
-                className="bg-white rounded-xl border border-gray-200 shadow-sm p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px]"
-                title="Sikkim Manipal University (SMU)"
-              >
-                <img 
-                  src={IMAGES.smuLogo} 
-                  alt="Sikkim Manipal University (SMU)" 
-                  className="max-h-11 sm:max-h-13 w-auto object-contain"
-                  loading="lazy"
-                />
-              </div>
-
               {/* Amity University Online */}
               <div 
                 id="partner-card-amity"
@@ -552,20 +539,6 @@ export function MarketingHero({
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = IMAGES.amityLogo;
                   }}
-                />
-              </div>
-
-              {/* GLA University Online */}
-              <div 
-                id="partner-card-gla"
-                className="bg-white rounded-xl border border-gray-200 shadow-sm p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px]"
-                title="GLA University Online"
-              >
-                <img 
-                  src={IMAGES.glaOnlineLogo || IMAGES.glaLogo} 
-                  alt="GLA University Online" 
-                  className="max-h-11 sm:max-h-13 w-auto object-contain"
-                  loading="lazy"
                 />
               </div>
 
@@ -602,12 +575,40 @@ export function MarketingHero({
                   }}
                 />
               </div>
+
+              {/* Sikkim Manipal University (SMU) */}
+              <div 
+                id="partner-card-smu"
+                className="bg-white rounded-xl border border-gray-200 shadow-sm p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px]"
+                title="Sikkim Manipal University (SMU)"
+              >
+                <img 
+                  src={IMAGES.smuLogo} 
+                  alt="Sikkim Manipal University (SMU)" 
+                  className="max-h-11 sm:max-h-13 w-auto object-contain"
+                  loading="lazy"
+                />
+              </div>
+
+              {/* GLA University Online */}
+              <div 
+                id="partner-card-gla"
+                className="bg-white rounded-xl border border-gray-200 shadow-sm p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px]"
+                title="GLA University Online"
+              >
+                <img 
+                  src={IMAGES.glaOnlineLogo || IMAGES.glaLogo} 
+                  alt="GLA University Online" 
+                  className="max-h-11 sm:max-h-13 w-auto object-contain"
+                  loading="lazy"
+                />
+              </div>
             </div>
 
             {/* Additional Universities & Trust Badges */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 pb-1 border-t border-gray-100">
               <p className="text-xs text-gray-500 font-medium text-center sm:text-left">
-                Offering UGC-entitled Online MBA programmes with <span className="font-semibold text-gray-700">Manipal, SMU, GLA, Amity, LPU</span> &amp; 20+ top accredited universities.
+                Offering UGC-entitled Online MBA programmes with <span className="font-semibold text-gray-700">Manipal, Amity, Arka Jain, LPU, SMU</span> &amp; 20+ top accredited universities.
               </p>
 
               {/* Trust Badges */}

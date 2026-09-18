@@ -222,11 +222,17 @@ const UNIVERSITY_REVIEWS_DATA: UniversityReviewsConfig[] = [
 export interface MarketingReviewsSectionProps {
   genericReviews?: StudentReviewItem[];
   reviewsPlaceholderNotice?: string;
+  reviewsTitle?: string;
+  reviewsSubtitle?: string;
+  stats?: Array<{ label: string; value: string }>;
 }
 
 export function MarketingReviewsSection({
   genericReviews,
-  reviewsPlaceholderNotice
+  reviewsPlaceholderNotice,
+  reviewsTitle,
+  reviewsSubtitle,
+  stats
 }: MarketingReviewsSectionProps = {}) {
   const [selectedUnivId, setSelectedUnivId] = useState<UniversityReviewsConfig['id']>('muj');
   const [expandedReviewId, setExpandedReviewId] = useState<string | null>(null);
@@ -237,22 +243,47 @@ export function MarketingReviewsSection({
   const displayReviews = genericReviews || currentUniv.reviews;
   const isGenericMode = !!genericReviews;
 
+  const displayStats = stats || [
+    { value: '20,000+', label: 'Active Students Guided' },
+    { value: '4.8/5', label: 'Average Learner Rating' },
+    { value: '20+', label: 'Partner Universities' }
+  ];
+
   return (
     <section id="student-reviews-section" className="bg-[#111827] text-white py-14 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+        <div className="text-center max-w-3xl mx-auto mb-8">
           <div className="inline-block bg-[#F26522]/20 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 border border-[#F26522]/30">
-            Student &amp; Alumni Reviews
+            Student &amp; Alumni Proof
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
-            Real Student &amp; Alumni Reviews
+            {reviewsTitle || "Real Student & Alumni Reviews"}
           </h2>
           <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
           <p className="text-xs sm:text-sm text-gray-300">
-            Read verified reviews and career reflections directly from students enrolled across our partner universities.
+            {reviewsSubtitle || "Read verified reviews and career reflections directly from students enrolled across our partner universities."}
           </p>
         </div>
+
+        {/* Key Credibility Stats: Display alongside */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-8">
+          {displayStats.map((st, i) => (
+            <div key={i} className="bg-gray-800/80 border border-gray-700/80 p-4 rounded-xl text-center shadow-xs">
+              <div className="text-xl sm:text-2xl font-extrabold text-[#F26522] flex items-center justify-center gap-1.5">
+                {st.value.includes('/5') && <Star size={18} className="fill-amber-400 text-amber-400 shrink-0" />}
+                <span className={st.value.includes('/5') ? 'text-amber-400' : 'text-[#F26522]'}>{st.value}</span>
+              </div>
+              <div className="text-xs text-gray-300 font-medium mt-1">{st.label}</div>
+            </div>
+          ))}
+        </div>
+
+        {reviewsPlaceholderNotice && (
+          <div className="bg-amber-950/40 border border-amber-800/50 text-amber-200 text-xs sm:text-sm p-4 rounded-xl text-center max-w-4xl mx-auto mb-8 leading-relaxed">
+            <span className="font-bold text-amber-400">Note:</span> {reviewsPlaceholderNotice}
+          </div>
+        )}
 
         {/* University Horizontal Tabs Navigation (Same pattern as Faculty and Video sections) */}
         {!isGenericMode && (

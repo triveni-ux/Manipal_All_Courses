@@ -28,7 +28,7 @@ export function Navbar() {
 
   const whatsappUrl = getWhatsAppURL(location.pathname);
 
-  const isNoBannerPage = location.pathname === '/management/online-mba-muj' || location.pathname === '/management/online-mba-smu';
+  const isNoBannerPage = location.pathname === '/management/online-mba-muj' || location.pathname === '/management/online-mba-smu' || location.pathname.startsWith('/mba/');
 
   return (
     <div className="fixed top-0 left-0 right-0 z-50">
