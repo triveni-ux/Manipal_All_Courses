@@ -124,7 +124,7 @@ export function MbaFinance() {
   const whatsappUrl = getWhatsAppURL('/mba/finance');
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="bg-[#FAFAFA] min-h-screen text-[#333333] relative pb-20 md:pb-8">
       <MarketingHero 
         onOpenLeadModal={handleOpenLeadModal}
         title="Online MBA in Finance for"

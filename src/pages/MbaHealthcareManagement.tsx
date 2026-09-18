@@ -4,7 +4,6 @@ import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 import { MarketingCurriculumSection } from '../components/mba-marketing/MarketingCurriculumSection';
 import { MarketingFacultyTestimonials } from '../components/mba-marketing/MarketingFacultyTestimonials';
 import { MarketingComparisonFaq } from '../components/mba-marketing/MarketingComparisonFaq';
-import { MarketingReviewsSection } from '../components/mba-marketing/MarketingReviewsSection';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { MessageSquare, Phone, ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard, ShieldCheck, Sparkles } from 'lucide-react';
 
@@ -363,58 +362,6 @@ export function MbaHealthcareManagement() {
           "Peer learning through discussion forums and group projects"
         ]}
         facultyTitle="Learn From Faculty Who Bring the MBA in Healthcare Management Industry Into the Classroom"
-        genericFacultyList={[
-          {
-            role: "Programme Faculty - Core Management",
-            desc: "15+ years combined industry and teaching experience across strategy, economics and business communication."
-          },
-          {
-            role: "Specialization Faculty",
-            desc: "Practitioners with hands-on corporate experience in the specialization, teaching applied, case-based modules rather than pure theory."
-          },
-          {
-            role: "Adjunct / Guest Faculty",
-            desc: "Senior industry professionals invited for guest sessions, masterclasses and capstone project mentoring."
-          },
-          {
-            role: "Academic Mentor",
-            desc: "Dedicated mentor for doubt resolution, assignment guidance and semester progress tracking."
-          }
-        ]}
-        facultyPlaceholderNotice="[PLACEHOLDER - replace with real faculty names, photographs, designations and university affiliations before publishing. Faculty credibility is a strong trust signal for this specialization and should not remain generic on the live page.]"
-        genericVideos={[
-          {
-            id: 'healthcare-video-1',
-            studentName: 'Rohit Verma',
-            programme: 'Online MBA in Healthcare Management',
-            university: 'Manipal University Jaipur',
-            thumbnail: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=600&h=400',
-            youtubeId: 'placeholder1',
-            context: 'Now working as: Hospital Administrator',
-            duration: '1:42'
-          },
-          {
-            id: 'healthcare-video-2',
-            studentName: 'Neha Nair',
-            programme: 'Online MBA in Healthcare Management',
-            university: 'Amity University Online',
-            thumbnail: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=600&h=400',
-            youtubeId: 'placeholder2',
-            context: 'Now working as: Clinic / Centre Manager',
-            duration: '2:05'
-          },
-          {
-            id: 'healthcare-video-3',
-            studentName: 'Vikram Kulkarni',
-            programme: 'Online MBA in Healthcare Management',
-            university: 'LPU Online',
-            thumbnail: 'https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&q=80&w=600&h=400',
-            youtubeId: 'placeholder3',
-            context: 'Now working as: Healthcare Consultant',
-            duration: '1:58'
-          }
-        ]}
-        videoPlaceholderNotice="[PLACEHOLDER - embed real, consent-given video testimonials on the live page. Placeholder thumbnails and durations shown for layout reference only.]"
         placementPillars={[
           {
             title: "Placement Assistance",
@@ -439,94 +386,6 @@ export function MbaHealthcareManagement() {
         hiringTitle="Top Hiring Companies for Healthcare Roles"
         hiringSubtitle="Organisations actively hiring for healthcare management roles in India include:"
         hiringDisclaimer="* This is an illustrative list of companies known to hire for this specialization in India, based on published industry sources. It is not a confirmed placement partner list; verify current recruiter tie-ups with each partner university's placement cell before publishing as a claim."
-      />
-      <MarketingReviewsSection 
-        genericReviews={[
-          {
-            id: 'rev-1',
-            studentName: 'Ananya Sharma',
-            programme: 'Online MBA in Healthcare Management',
-            university: 'Manipal University Jaipur',
-            placementOrCompany: 'Hospital Administrator',
-            rating: 5,
-            reviewText: 'The live classes fit perfectly around my job, and the MBA in Healthcare Management specialization gave me the exact skills I needed to move into a Hospital Administrator role.'
-          },
-          {
-            id: 'rev-2',
-            studentName: 'Rohit Reddy',
-            programme: 'Online MBA in Healthcare Management',
-            university: 'Amity University Online',
-            rating: 5,
-            reviewText: 'I compared multiple universities through Marvell Education before choosing mine. The counselling made the decision so much easier.'
-          },
-          {
-            id: 'rev-3',
-            studentName: 'Priya Menon',
-            programme: 'Online MBA in Healthcare Management',
-            university: 'Arka Jain University',
-            rating: 5,
-            reviewText: 'The capstone project and case studies felt real, not just theory. It helped me speak confidently about my specialization in interviews.'
-          },
-          {
-            id: 'rev-4',
-            studentName: 'Sandeep Rao',
-            programme: 'Online MBA in Healthcare Management',
-            university: 'LPU Online',
-            rating: 5,
-            reviewText: 'Studying online while working full-time was tough at first, but the recorded sessions and faculty support made it manageable.'
-          },
-          {
-            id: 'rev-5',
-            studentName: 'Neha Sharma',
-            programme: 'Online MBA in Healthcare Management',
-            university: 'Sikkim Manipal University',
-            placementOrCompany: 'Healthcare Consultant',
-            rating: 5,
-            reviewText: 'The placement assistance team helped me rework my resume and prepare for interviews. I landed a Healthcare Consultant role within months of graduating.'
-          },
-          {
-            id: 'rev-6',
-            studentName: 'Arjun Reddy',
-            programme: 'Online MBA in Healthcare Management',
-            university: 'Manipal University Jaipur',
-            rating: 5,
-            reviewText: 'I chose this specialization because the curriculum matched exactly what recruiters were asking for in interviews.'
-          },
-          {
-            id: 'rev-7',
-            studentName: 'Kavya Menon',
-            programme: 'Online MBA in Healthcare Management',
-            university: 'Amity University Online',
-            rating: 5,
-            reviewText: 'The EMI option made a UGC-entitled MBA affordable without disrupting my monthly budget.'
-          },
-          {
-            id: 'rev-8',
-            studentName: 'Vikram Rao',
-            programme: 'Online MBA in Healthcare Management',
-            university: 'Arka Jain University',
-            rating: 5,
-            reviewText: 'Marvell Education\'s counsellors were honest about which university suited my background and location, not just the one paying them the most.'
-          },
-          {
-            id: 'rev-9',
-            studentName: 'Meera Sharma',
-            programme: 'Online MBA in Healthcare Management',
-            university: 'LPU Online',
-            rating: 5,
-            reviewText: 'Two years, a full-time job and a growing family. This programme was the only realistic way for me to complete my MBA.'
-          },
-          {
-            id: 'rev-10',
-            studentName: 'Rahul Reddy',
-            programme: 'Online MBA in Healthcare Management',
-            university: 'Sikkim Manipal University',
-            placementOrCompany: 'Healthcare Operations Manager',
-            rating: 5,
-            reviewText: 'The specialization subjects in the final two semesters made all the difference when I moved from a generalist role into Healthcare Operations Manager.'
-          }
-        ]}
-        reviewsPlaceholderNotice="[PLACEHOLDER - Replace every quote with a real, consent-given student or alumni testimonial before this page goes live.]"
       />
 
       <MarketingComparisonFaq 
