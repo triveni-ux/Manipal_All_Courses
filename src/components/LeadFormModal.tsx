@@ -70,6 +70,15 @@ export function LeadFormModal() {
         submitButtonText: "Get Programme Details"
       };
     }
+    
+    // Healthcare MBA specific exit intent (Appendix A: CRO Note #8)
+    if (t.includes('healthcare') && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still Exploring MBA in Healthcare Management Options?",
+        subtitle: "Get a free comparison of fees, specialization depth and placement support across 20+ universities.",
+        submitButtonText: "Get MBA Details"
+      };
+    }
 
     // Exit intent & scholarship triggers
     if (t.includes('exit_intent') || t.includes('scholarship')) {

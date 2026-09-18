@@ -20,6 +20,11 @@ interface MarketingHeroProps {
   whyChooseTitle?: string;
   whyChooseSubtitle?: string;
   whyChoose?: Array<{ title: string; desc: string }>;
+  formTitle?: string;
+  formSubtitle?: string;
+  formButtonText?: string;
+  defaultSpecialization?: string;
+  showSpecializationField?: boolean;
 }
 
 export function MarketingHero({ 
@@ -92,7 +97,7 @@ export function MarketingHero({
       desc: "Stay ahead with an updated curriculum reflecting real-world corporate requirements and agency standards."
     }
   ]
-}: MarketingHeroProps) {
+, formTitle = "Get Programme & Fee Details", formSubtitle = "Compare 20+ universities offering Online MBA in Marketing Management.", formButtonText = "Get Programme Details", defaultSpecialization = "MBA in Digital Marketing", showSpecializationField = false }: MarketingHeroProps) {
   const { openModal } = useModal();
   const [timeLeft, setTimeLeft] = useState("2d 14h 22m 10s");
   const [formState, setFormState] = useState({
@@ -100,7 +105,8 @@ export function MarketingHero({
     phone: '',
     email: '',
     highestQualification: "Bachelor's Degree",
-    experience: "0-2 Years"
+    experience: "0-2 Years",
+    specialization: defaultSpecialization
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formSuccess, setFormSuccess] = useState(false);
@@ -169,9 +175,9 @@ export function MarketingHero({
         fullName: formState.fullName,
         email: formState.email,
         phone: formState.phone,
-        workExperience: formState.experience,
-        specialization: 'MBA in Marketing Management',
-        courseName: 'Online MBA in Marketing Management',
+        workExperience: showSpecializationField ? formState.highestQualification : formState.experience,
+        specialization: formState.specialization,
+        courseName: defaultSpecialization,
         courseDegree: 'Master of Business Administration',
         university: '20+ Partner Universities',
         universityCode: 'MULTI-UNIV',
@@ -187,7 +193,7 @@ export function MarketingHero({
           (window as any).dataLayer.push({
             event: 'success_formsubmit_mba_marketing',
             form_trigger: 'marketing_mba_hero_inline_form',
-            course: 'MBA Marketing Management'
+            course: defaultSpecialization
           });
         }
         trackConversion('form_submit', {
@@ -271,6 +277,7 @@ export function MarketingHero({
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackConversion('whatsapp_click')}
                     className="bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/50 text-white px-5 py-3.5 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2"
                   >
                     <MessageSquare size={16} /> WhatsApp Us
@@ -278,6 +285,7 @@ export function MarketingHero({
 
                   <a
                     href="tel:+919986893013"
+                    onClick={() => trackConversion('call_click')}
                     className="bg-gray-800/50 hover:bg-gray-800/70 border border-gray-600/50 text-white px-5 py-3.5 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2"
                   >
                     <Phone size={16} /> Call Now
@@ -314,10 +322,10 @@ export function MarketingHero({
                 </div>
 
                 <h3 className="text-xl font-bold text-[#1A1A1A] mb-1">
-                  Get Programme &amp; Fee Details
+                  {formTitle}
                 </h3>
                 <p className="text-xs text-gray-600 mb-5">
-                  Compare 20+ universities offering Online MBA in Marketing Management.
+                  {formSubtitle}
                 </p>
 
                 {formSuccess ? (
@@ -410,17 +418,36 @@ export function MarketingHero({
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-gray-700 mb-1">Experience</label>
-                        <select
-                          value={formState.experience}
-                          onChange={(e) => setFormState({ ...formState, experience: e.target.value })}
-                          className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none bg-white"
-                        >
-                          <option value="Fresher (0 Years)">Fresher (0 Years)</option>
-                          <option value="1-3 Years">1-3 Years</option>
-                          <option value="3-5 Years">3-5 Years</option>
-                          <option value="5+ Years">5+ Years</option>
-                        </select>
+                        {showSpecializationField ? (
+                          <>
+                            <label className="block text-xs font-semibold text-gray-700 mb-1">Preferred Specialization</label>
+                            <select
+                              value={formState.specialization}
+                              onChange={(e) => setFormState({ ...formState, specialization: e.target.value })}
+                              className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none bg-white"
+                            >
+                              <option value="MBA in Healthcare Management">MBA in Healthcare Management</option>
+                              <option value="MBA in HR">MBA in HR</option>
+                              <option value="MBA in Finance">MBA in Finance</option>
+                              <option value="MBA in Marketing">MBA in Marketing</option>
+                              <option value="General MBA">General MBA</option>
+                            </select>
+                          </>
+                        ) : (
+                          <>
+                            <label className="block text-xs font-semibold text-gray-700 mb-1">Experience</label>
+                            <select
+                              value={formState.experience}
+                              onChange={(e) => setFormState({ ...formState, experience: e.target.value })}
+                              className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none bg-white"
+                            >
+                              <option value="Fresher (0 Years)">Fresher (0 Years)</option>
+                              <option value="1-3 Years">1-3 Years</option>
+                              <option value="3-5 Years">3-5 Years</option>
+                              <option value="5+ Years">5+ Years</option>
+                            </select>
+                          </>
+                        )}
                       </div>
                     </div>
 
@@ -429,7 +456,7 @@ export function MarketingHero({
                       disabled={isSubmitting}
                       className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-3 rounded-lg font-bold text-sm transition-colors shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-2 disabled:opacity-75"
                     >
-                      {isSubmitting ? 'Submitting...' : 'Get Programme Details'} <ArrowRight size={16} />
+                      {isSubmitting ? 'Submitting...' : formButtonText} <ArrowRight size={16} />
                     </button>
 
                     <p className="text-[11px] text-gray-500 text-center leading-tight">

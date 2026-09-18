@@ -10,6 +10,8 @@ interface MarketingFacultyTestimonialsProps {
   hiringCompanies?: string[];
   hiringTitle?: string;
   hiringSubtitle?: string;
+  hiringDisclaimer?: string;
+  placementPillars?: Array<{ title: string; desc: string }>;
   facultyTitle?: string;
   facultySubtitle?: string;
   genericFacultyList?: Array<{ role: string; desc: string }>;
@@ -46,6 +48,25 @@ export function MarketingFacultyTestimonials({
   ],
   hiringTitle = "Top Hiring Companies for Finance Roles",
   hiringSubtitle = "Organisations actively hiring for finance roles in India include:",
+  hiringDisclaimer = "* This is an illustrative list of companies known to hire for this specialization in India, based on published industry sources.",
+  placementPillars = [
+    {
+      title: "Placement Assistance",
+      desc: "Placement assistance and career counselling throughout and after the programme."
+    },
+    {
+      title: "Resume & Interview Prep",
+      desc: "Professional resume building, LinkedIn optimization, and mock interview preparation support."
+    },
+    {
+      title: "Recruiter Networks",
+      desc: "Access to recruiter and employer networks actively maintained by partner universities."
+    },
+    {
+      title: "Career Mentorship",
+      desc: "Personalized career guidance sessions to help you choose the right specialization and growth trajectory."
+    }
+  ],
   facultyTitle,
   facultySubtitle,
   genericFacultyList,
@@ -173,24 +194,7 @@ export function MarketingFacultyTestimonials({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                title: "Placement Assistance",
-                desc: "Placement assistance and career counselling throughout and after the programme."
-              },
-              {
-                title: "Resume & Interview Prep",
-                desc: "Professional resume building, LinkedIn optimization, and mock interview preparation support."
-              },
-              {
-                title: "Recruiter Networks",
-                desc: "Access to recruiter and employer networks actively maintained by partner universities."
-              },
-              {
-                title: "Career Mentorship",
-                desc: "Personalized career guidance sessions to help you choose the right specialization and growth trajectory."
-              }
-            ].map((pillar, i) => (
+            {placementPillars.map((pillar, i) => (
               <div key={i} className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:border-[#F26522] transition-colors">
                 <div className="w-10 h-10 rounded-full bg-orange-100 text-[#F26522] flex items-center justify-center font-bold text-sm mb-3">
                   0{i + 1}
@@ -207,11 +211,11 @@ export function MarketingFacultyTestimonials({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
-            Top Hiring Companies for Marketing Roles
+            {hiringTitle}
           </h2>
           <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
           <p className="text-sm text-gray-600">
-            Organisations actively hiring for marketing management roles in India include:
+            {hiringSubtitle}
           </p>
         </div>
 
@@ -225,9 +229,8 @@ export function MarketingFacultyTestimonials({
             </div>
           ))}
         </div>
-
         <p className="text-xs text-gray-500 italic text-center max-w-2xl mx-auto">
-          * This is an illustrative list of companies known to hire for this specialization in India, based on published industry sources.
+          {hiringDisclaimer}
         </p>
       </section>
     </div>

@@ -31,11 +31,18 @@ export interface MarketingAdmissionFeesSectionProps {
     icon: any;
     badge: string;
   }>;
+  feeHighlights?: Array<{
+    title: string;
+    tag: string;
+    description: string;
+    icon: any;
+  }>;
 }
 
 export function MarketingAdmissionFeesSection({
   admissionEligibility,
-  admissionSteps: customAdmissionSteps
+  admissionSteps: customAdmissionSteps,
+  feeHighlights: customFeeHighlights
 }: MarketingAdmissionFeesSectionProps = {}) {
   const [activeStep, setActiveStep] = useState<number>(0);
   const whatsappUrl = getWhatsAppURL('/mba/marketing-management');
@@ -85,7 +92,7 @@ export function MarketingAdmissionFeesSection({
 
   const admissionSteps = customAdmissionSteps || defaultAdmissionSteps;
 
-  const feeHighlights = [
+  const defaultFeeHighlights = [
     {
       title: 'Tailored Fee Quotes',
       tag: 'University-Wise Pricing',
@@ -111,6 +118,8 @@ export function MarketingAdmissionFeesSection({
       icon: Sparkles
     }
   ];
+
+  const feeHighlights = customFeeHighlights || defaultFeeHighlights;
 
   return (
     <section id="admission-fees-section" className="relative py-12 sm:py-16 bg-[#F8FAFC]">

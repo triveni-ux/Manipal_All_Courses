@@ -219,12 +219,23 @@ const UNIVERSITY_REVIEWS_DATA: UniversityReviewsConfig[] = [
   }
 ];
 
-export function MarketingReviewsSection() {
+export interface MarketingReviewsSectionProps {
+  genericReviews?: StudentReviewItem[];
+  reviewsPlaceholderNotice?: string;
+}
+
+export function MarketingReviewsSection({
+  genericReviews,
+  reviewsPlaceholderNotice
+}: MarketingReviewsSectionProps = {}) {
   const [selectedUnivId, setSelectedUnivId] = useState<UniversityReviewsConfig['id']>('muj');
   const [expandedReviewId, setExpandedReviewId] = useState<string | null>(null);
 
   const currentUniv =
     UNIVERSITY_REVIEWS_DATA.find((u) => u.id === selectedUnivId) || UNIVERSITY_REVIEWS_DATA[0];
+
+  const displayReviews = genericReviews || currentUniv.reviews;
+  const isGenericMode = !!genericReviews;
 
   return (
     <section id="student-reviews-section" className="bg-[#111827] text-white py-14 sm:py-16">
@@ -244,49 +255,52 @@ export function MarketingReviewsSection() {
         </div>
 
         {/* University Horizontal Tabs Navigation (Same pattern as Faculty and Video sections) */}
-        <div className="border-b border-gray-700/80 mb-8">
-          <div
-            className="flex items-center gap-1 sm:gap-2 overflow-x-auto hide-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0 sm:justify-center"
-            role="tablist"
-            aria-label="University Student Reviews Selection"
-          >
-            {UNIVERSITY_REVIEWS_DATA.map((univ) => {
-              const isActive = selectedUnivId === univ.id;
-              return (
-                <button
-                  key={univ.id}
-                  id={`reviews-tab-${univ.id}`}
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setSelectedUnivId(univ.id)}
-                  className={`whitespace-nowrap px-4 sm:px-5 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 border-b-2 -mb-[2px] flex items-center gap-2 cursor-pointer ${
-                    isActive
-                      ? 'border-[#F26522] text-white font-bold bg-white/10 rounded-t-lg'
-                      : 'border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-600 rounded-t-lg'
-                  }`}
-                >
-                  <span>{univ.name}</span>
-                  {univ.reviews.length > 0 && (
-                    <span
-                      className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                        isActive ? 'bg-[#F26522] text-white' : 'bg-gray-700 text-gray-300'
-                      }`}
-                    >
-                      {univ.reviews.length}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+        {!isGenericMode && (
+          <div className="border-b border-gray-700/80 mb-8">
+            <div
+              className="flex items-center gap-1 sm:gap-2 overflow-x-auto hide-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0 sm:justify-center"
+              role="tablist"
+              aria-label="University Student Reviews Selection"
+            >
+              {UNIVERSITY_REVIEWS_DATA.map((univ) => {
+                const isActive = selectedUnivId === univ.id;
+                return (
+                  <button
+                    key={univ.id}
+                    id={`reviews-tab-${univ.id}`}
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setSelectedUnivId(univ.id)}
+                    className={`whitespace-nowrap px-4 sm:px-5 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 border-b-2 -mb-[2px] flex items-center gap-2 cursor-pointer ${
+                      isActive
+                        ? 'border-[#F26522] text-white font-bold bg-white/10 rounded-t-lg'
+                        : 'border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-600 rounded-t-lg'
+                    }`}
+                  >
+                    <span>{univ.name}</span>
+                    {univ.reviews.length > 0 && (
+                      <span
+                        className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+                          isActive ? 'bg-[#F26522] text-white' : 'bg-gray-700 text-gray-300'
+                        }`}
+                      >
+                        {univ.reviews.length}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* University Context Banner */}
-        <div className="bg-gray-800/90 border border-gray-700/90 rounded-xl p-4 sm:p-5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="flex flex-wrap items-center gap-2 mb-1">
-              <h3 className="text-base sm:text-lg font-bold text-white">
-                {currentUniv.name}
+        {!isGenericMode && (
+          <div className="bg-gray-800/90 border border-gray-700/90 rounded-xl p-4 sm:p-5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="flex flex-wrap items-center gap-2 mb-1">
+                <h3 className="text-base sm:text-lg font-bold text-white">
+                  {currentUniv.name}
               </h3>
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-300 bg-gray-700/80 px-2.5 py-0.5 rounded-full border border-gray-600">
                 <ShieldCheck size={13} className="text-[#F26522]" />
@@ -299,7 +313,6 @@ export function MarketingReviewsSection() {
                 : `Official review repository for ${currentUniv.name}.`}
             </p>
           </div>
-
           <div className="flex items-center gap-3 shrink-0">
             <div className="flex items-center gap-1 text-amber-400 bg-gray-900/80 px-3 py-1.5 rounded-lg border border-gray-700">
               <Star size={14} className="fill-amber-400" />
@@ -308,9 +321,10 @@ export function MarketingReviewsSection() {
             </div>
           </div>
         </div>
+        )}
 
         {/* Content Area: Verified Review Cards OR Clean Placeholder */}
-        {currentUniv.isPlaceholder || currentUniv.reviews.length === 0 ? (
+        {(!isGenericMode && currentUniv.isPlaceholder) || displayReviews.length === 0 ? (
           <div className="bg-gray-800/60 border border-dashed border-gray-700 rounded-2xl p-8 sm:p-12 text-center max-w-2xl mx-auto">
             <div className="w-14 h-14 rounded-2xl bg-gray-700/70 text-[#F26522] mx-auto flex items-center justify-center mb-4">
               <MessageSquare size={26} />
@@ -322,7 +336,7 @@ export function MarketingReviewsSection() {
               Reviews Coming Soon
             </h3>
             <p className="text-xs sm:text-sm text-gray-400 leading-relaxed mb-6">
-              {currentUniv.placeholderNotice ||
+              {reviewsPlaceholderNotice || currentUniv.placeholderNotice ||
                 'Student & alumni reviews for this university are currently being compiled from official university sources. Check back soon or contact an admission advisor.'}
             </p>
             <div className="inline-flex flex-wrap items-center justify-center gap-3 text-xs text-gray-300 font-medium bg-gray-900/60 p-3.5 rounded-xl border border-gray-700">
@@ -341,7 +355,7 @@ export function MarketingReviewsSection() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {currentUniv.reviews.map((t) => {
+            {displayReviews.map((t) => {
               const isLong = t.reviewText.length > 220;
               const isExpanded = expandedReviewId === t.id;
               const displayedText =

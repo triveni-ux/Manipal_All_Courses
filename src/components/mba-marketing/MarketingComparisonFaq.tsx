@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, CheckCircle, ShieldCheck, ArrowRight, MessageSquare, Phone, HelpCircle } from 'lucide-react';
 import { captureLead, validateLeadData } from '../../services/leadService';
 import { getWhatsAppURL } from '../../utils/whatsapp';
+import { trackConversion } from '../../utils/conversionTracking';
 import { MarketingAdmissionFeesSection } from './MarketingAdmissionFeesSection';
 import { OtpVerification } from '../OtpVerification';
 
@@ -18,11 +19,46 @@ export interface MarketingComparisonFaqProps {
     icon: any;
     badge: string;
   }>;
+  feeHighlights?: Array<{
+    title: string;
+    tag: string;
+    description: string;
+    icon: any;
+  }>;
+  comparisonTitle?: string;
+  comparisonSubtitle?: string;
+  comparisonColumns?: {
+    col1: string;
+    col2: string;
+    col3: string;
+  };
+  comparisonRows?: Array<{
+    factor: string;
+    thisSpec: string;
+    alt: string;
+  }>;
+  faqsData?: Array<{
+    q: string;
+    a: string;
+  }>;
+  ctaTitle?: string;
+  defaultSpecialization?: string;
 }
 
 export function MarketingComparisonFaq({
   admissionEligibility,
-  admissionSteps
+  admissionSteps,
+  feeHighlights,
+  comparisonTitle = "MBA in Finance vs General MBA",
+  comparisonSubtitle = "Detailed comparison between the finance specialization and alternative general MBA pathways",
+  comparisonColumns = { col1: "Factor", col2: "This Specialization", col3: "Alternative" },
+  comparisonRows = [
+    { factor: "Curriculum Depth in Finance", thisSpec: "70-80% finance-focused subjects including modelling and investment analysis", alt: "General MBA: broad exposure, under 20% finance-specific content" },
+    { factor: "Career Specificity", thisSpec: "Directly targets banking, investment and corporate finance roles", alt: "Suited for those still exploring functional direction" },
+    { factor: "Best Suited For", thisSpec: "Aspiring financial analysts, investment bankers and finance managers", alt: "Candidates undecided on specialization" }
+  ],
+  faqsData,
+  ctaTitle = "Get Complete MBA in Finance Programme Information", defaultSpecialization = "MBA in Finance"
 }: MarketingComparisonFaqProps = {}) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [finalForm, setFinalForm] = useState({
@@ -30,7 +66,7 @@ export function MarketingComparisonFaq({
     phone: '',
     email: '',
     qualification: "Bachelor's Degree",
-    preferredSpecialization: 'MBA in Finance'
+    preferredSpecialization: defaultSpecialization
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedSuccess, setSubmittedSuccess] = useState(false);
@@ -38,7 +74,7 @@ export function MarketingComparisonFaq({
   const [showOtp, setShowOtp] = useState(false);
   const [verificationToken, setVerificationToken] = useState('');
 
-  const faqs = [
+  const defaultFaqs = [
     {
       q: "Q1. Is an Online MBA in Finance valid for banking sector jobs in India?",
       a: "Yes. UGC-entitled Online MBA degrees from approved universities are recognised by banks, NBFCs and financial institutions for recruitment."
@@ -81,6 +117,8 @@ export function MarketingComparisonFaq({
     }
   ];
 
+  const displayFaqs = faqsData || defaultFaqs;
+
   const handleFinalSubmit = async (e?: React.FormEvent, tokenToUse?: string) => {
     if (e) e.preventDefault();
     if (isSubmitting) return;
@@ -113,7 +151,7 @@ export function MarketingComparisonFaq({
         phone: finalForm.phone,
         workExperience: finalForm.qualification,
         specialization: finalForm.preferredSpecialization,
-        courseName: 'Online MBA in Digital Marketing',
+        courseName: defaultSpecialization,
         courseDegree: 'Master of Business Administration',
         university: '20+ Partner Universities',
         universityCode: 'MULTI-UNIV',
@@ -126,10 +164,15 @@ export function MarketingComparisonFaq({
         setSubmittedSuccess(true);
         setShowOtp(false);
         if (typeof window !== 'undefined' && (window as any).dataLayer) {
+          trackConversion('form_submit', {
+            event_category: 'lead',
+            event_label: 'marketing_mba_final_cta_form',
+            course: defaultSpecialization
+          });
           (window as any).dataLayer.push({
             event: 'success_formsubmit_mba_marketing',
             form_trigger: 'marketing_mba_final_cta_form',
-            course: 'MBA Digital Marketing'
+            course: defaultSpecialization
           });
         }
       } else {
@@ -150,6 +193,7 @@ export function MarketingComparisonFaq({
       <MarketingAdmissionFeesSection 
         admissionEligibility={admissionEligibility}
         admissionSteps={admissionSteps}
+        feeHighlights={feeHighlights}
       />
 
       {/* Section 17: Comparison Section */}
@@ -157,11 +201,11 @@ export function MarketingComparisonFaq({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
-              MBA in Finance vs General MBA
+              {comparisonTitle}
             </h2>
             <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
             <p className="text-sm sm:text-base text-gray-600">
-              Detailed comparison between the finance specialization and alternative general MBA pathways
+              {comparisonSubtitle}
             </p>
           </div>
 
@@ -169,27 +213,19 @@ export function MarketingComparisonFaq({
             <table className="min-w-full divide-y divide-gray-200 text-left text-xs sm:text-sm">
               <thead className="bg-[#F8F9FA]">
                 <tr>
-                  <th className="px-6 py-4 font-bold text-gray-900">Factor</th>
-                  <th className="px-6 py-4 font-bold text-[#F26522] bg-orange-50/50">This Specialization</th>
-                  <th className="px-6 py-4 font-bold text-gray-700">Alternative</th>
+                  <th className="px-6 py-4 font-bold text-gray-900">{comparisonColumns.col1}</th>
+                  <th className="px-6 py-4 font-bold text-[#F26522] bg-orange-50/50">{comparisonColumns.col2}</th>
+                  <th className="px-6 py-4 font-bold text-gray-700">{comparisonColumns.col3}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
-                <tr>
-                  <td className="px-6 py-4 font-bold text-gray-900">Curriculum Depth in Finance</td>
-                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">70-80% finance-focused subjects including modelling and investment analysis</td>
-                  <td className="px-6 py-4 text-gray-600">General MBA: broad exposure, under 20% finance-specific content</td>
-                </tr>
-                <tr>
-                  <td className="px-6 py-4 font-bold text-gray-900">Career Specificity</td>
-                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">Directly targets banking, investment and corporate finance roles</td>
-                  <td className="px-6 py-4 text-gray-600">Suited for those still exploring functional direction</td>
-                </tr>
-                <tr>
-                  <td className="px-6 py-4 font-bold text-gray-900">Best Suited For</td>
-                  <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">Aspiring financial analysts, investment bankers and finance managers</td>
-                  <td className="px-6 py-4 text-gray-600">Candidates undecided on specialization</td>
-                </tr>
+                {comparisonRows.map((row, idx) => (
+                  <tr key={idx}>
+                    <td className="px-6 py-4 font-bold text-gray-900">{row.factor}</td>
+                    <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">{row.thisSpec}</td>
+                    <td className="px-6 py-4 text-gray-600">{row.alt}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -212,7 +248,7 @@ export function MarketingComparisonFaq({
         </div>
 
         <div className="space-y-3">
-          {faqs.map((faq, index) => (
+          {displayFaqs.map((faq, index) => (
             <div 
               key={index}
               className="bg-white border border-gray-200 rounded-xl overflow-hidden transition-all"
@@ -248,7 +284,7 @@ export function MarketingComparisonFaq({
                 Admissions Closing Soon
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-4 leading-tight">
-                Get Complete MBA in Finance Programme Information
+                {ctaTitle}
               </h2>
               <p className="text-sm text-gray-300 mb-6">
                 Connect with our senior education advisors to get clear guidance on:
@@ -276,17 +312,27 @@ export function MarketingComparisonFaq({
               </div>
 
               {/* Mobile Alternative Quick CTA Row */}
-              <div className="pt-4 border-t border-gray-700 flex flex-wrap gap-3">
+              <div className="pt-4 border-t border-gray-700 flex flex-wrap gap-3 lg:hidden">
+                <button
+                  onClick={() => {
+                    document.getElementById('cta-form-section')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="bg-[#F26522] hover:bg-[#E05A1A] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5"
+                >
+                  <ArrowRight size={15} /> Get Details
+                </button>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackConversion('whatsapp_click')}
                   className="bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5"
                 >
                   <MessageSquare size={15} /> WhatsApp Us
                 </a>
                 <a
                   href="tel:+919986893013"
+                  onClick={() => trackConversion('call_click')}
                   className="bg-white/10 hover:bg-white/20 text-white border border-white/30 px-4 py-2.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5"
                 >
                   <Phone size={15} /> Call Now
@@ -295,7 +341,7 @@ export function MarketingComparisonFaq({
             </div>
 
             {/* Right 5-Field Lead Capture Form */}
-            <div className="lg:col-span-6 bg-white text-gray-900 rounded-2xl p-6 sm:p-8 shadow-xl">
+            <div id="cta-form-section" className="lg:col-span-6 bg-white text-gray-900 rounded-2xl p-6 sm:p-8 shadow-xl">
               <h3 className="text-xl font-bold text-[#1A1A1A] mb-1">
                 Get MBA Details
               </h3>

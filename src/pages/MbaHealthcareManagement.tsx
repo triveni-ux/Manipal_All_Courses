@@ -4,8 +4,9 @@ import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 import { MarketingCurriculumSection } from '../components/mba-marketing/MarketingCurriculumSection';
 import { MarketingFacultyTestimonials } from '../components/mba-marketing/MarketingFacultyTestimonials';
 import { MarketingComparisonFaq } from '../components/mba-marketing/MarketingComparisonFaq';
+import { MarketingReviewsSection } from '../components/mba-marketing/MarketingReviewsSection';
 import { getWhatsAppURL } from '../utils/whatsapp';
-import { MessageSquare, Phone, ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard } from 'lucide-react';
+import { MessageSquare, Phone, ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard, ShieldCheck, Sparkles } from 'lucide-react';
 
 export function MbaHealthcareManagement() {
   const { openModal, isOpen } = useModal();
@@ -18,11 +19,11 @@ export function MbaHealthcareManagement() {
     let metaDesc = document.querySelector('meta[name="description"]');
     const prevDesc = metaDesc ? metaDesc.getAttribute('content') : '';
     if (metaDesc) {
-      metaDesc.setAttribute('content', 'Compare UGC-entitled Online MBA in Healthcare Management programmes from 20+ top universities. Check fees, eligibility, career scope and EMI.');
+      metaDesc.setAttribute('content', 'Compare UGC-entitled Online MBA in Healthcare Management programmes from 20+ top universities. Check fees, eligibility, career scope and EMI. Get free counselling.');
     } else {
       metaDesc = document.createElement('meta');
       metaDesc.setAttribute('name', 'description');
-      metaDesc.setAttribute('content', 'Compare UGC-entitled Online MBA in Healthcare Management programmes from 20+ top universities. Check fees, eligibility, career scope and EMI.');
+      metaDesc.setAttribute('content', 'Compare UGC-entitled Online MBA in Healthcare Management programmes from 20+ top universities. Check fees, eligibility, career scope and EMI. Get free counselling.');
       document.head.appendChild(metaDesc);
     }
 
@@ -46,26 +47,50 @@ export function MbaHealthcareManagement() {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is an Online MBA in Healthcare Management valid in India?",
+          "name": "Is an Online MBA in Healthcare Management valid for hospital jobs in India?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. UGC-entitled Online MBA degrees from approved universities are recognised across India for employment in hospitals and healthcare organizations."
+            "text": "Yes. UGC-entitled Online MBA degrees from approved universities are recognised by hospitals, healthcare chains and government health organisations."
           }
         },
         {
           "@type": "Question",
-          "name": "Can doctors and nurses pursue this programme?",
+          "name": "Do I need a medical background to pursue this MBA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Absolutely. It is highly recommended for clinical professionals looking to transition into administrative and leadership roles within healthcare."
+            "text": "No. The programme welcomes graduates from science, commerce, arts and engineering backgrounds, as well as doctors, nurses and paramedics."
           }
         },
         {
           "@type": "Question",
-          "name": "What is the eligibility for MBA in Healthcare Management?",
+          "name": "Is this the same as an MHA (Master of Hospital Administration)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A bachelor's degree in any discipline (BBA, B.Sc, MBBS, BDS, Nursing, etc.) from a recognised university, typically with a minimum of 50% aggregate marks."
+            "text": "No. MBA Healthcare Management is a general management degree with a healthcare specialization, offering broader applicability, while MHA is entirely healthcare-focused."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What career roles can I expect after this MBA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Common roles include Hospital Administrator, Healthcare Operations Manager, Healthcare Consultant, Health Insurance Manager and Healthcare Quality Manager."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can working healthcare professionals pursue this online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Live evening/weekend classes and recorded sessions make it suitable for working doctors, nurses and healthcare administrators."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is EMI available for the programme fee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Most partner universities offer EMI and instalment options, along with scholarships for eligible candidates."
           }
         }
       ]
@@ -130,7 +155,7 @@ export function MbaHealthcareManagement() {
         subtitle="Build expertise in hospital administration, healthcare operations, health policy and patient services management with an industry-focused Online MBA for the healthcare economy."
         specs={["2 Years", "100% Online", "UGC-Entitled", "Placement Assistance", "EMI Available*"]}
         highlightsTitle="Key Programme Highlights"
-        highlightsSubtitle="Everything you need to build expertise in healthcare leadership, hospital operations, and digital health."
+        highlightsSubtitle="Everything you need to build expertise in healthcare leadership, hospital operations, and digital health." defaultSpecialization="MBA in Healthcare Management" formTitle="Get Programme & Fee Details" formSubtitle="Compare 20+ universities offering Online MBA in Healthcare Management."
         highlights={[
           {
             title: "2-year UGC-entitled Online MBA",
@@ -390,12 +415,151 @@ export function MbaHealthcareManagement() {
           }
         ]}
         videoPlaceholderNotice="[PLACEHOLDER - embed real, consent-given video testimonials on the live page. Placeholder thumbnails and durations shown for layout reference only.]"
+        placementPillars={[
+          {
+            title: "Placement Assistance",
+            desc: "Placement assistance and career counselling throughout and after the programme"
+          },
+          {
+            title: "Resume & Interview Prep",
+            desc: "Resume building and interview preparation support"
+          },
+          {
+            title: "Recruiter Networks",
+            desc: "Access to recruiter and employer networks maintained by partner universities"
+          },
+          {
+            title: "Career Mentorship",
+            desc: "Career guidance sessions to help you choose the right specialization and career path"
+          }
+        ]}
+        hiringCompanies={[
+          "Apollo Hospitals", "Fortis Healthcare", "Max Healthcare", "Medanta", "Manipal Hospitals", "Cipla", "Practo", "Star Health Insurance"
+        ]}
+        hiringTitle="Top Hiring Companies for Healthcare Roles"
+        hiringSubtitle="Organisations actively hiring for healthcare management roles in India include:"
+        hiringDisclaimer="* This is an illustrative list of companies known to hire for this specialization in India, based on published industry sources. It is not a confirmed placement partner list; verify current recruiter tie-ups with each partner university's placement cell before publishing as a claim."
       />
+      <MarketingReviewsSection 
+        genericReviews={[
+          {
+            id: 'rev-1',
+            studentName: 'Ananya Sharma',
+            programme: 'Online MBA in Healthcare Management',
+            university: 'Manipal University Jaipur',
+            placementOrCompany: 'Hospital Administrator',
+            rating: 5,
+            reviewText: 'The live classes fit perfectly around my job, and the MBA in Healthcare Management specialization gave me the exact skills I needed to move into a Hospital Administrator role.'
+          },
+          {
+            id: 'rev-2',
+            studentName: 'Rohit Reddy',
+            programme: 'Online MBA in Healthcare Management',
+            university: 'Amity University Online',
+            rating: 5,
+            reviewText: 'I compared multiple universities through Marvell Education before choosing mine. The counselling made the decision so much easier.'
+          },
+          {
+            id: 'rev-3',
+            studentName: 'Priya Menon',
+            programme: 'Online MBA in Healthcare Management',
+            university: 'Arka Jain University',
+            rating: 5,
+            reviewText: 'The capstone project and case studies felt real, not just theory. It helped me speak confidently about my specialization in interviews.'
+          },
+          {
+            id: 'rev-4',
+            studentName: 'Sandeep Rao',
+            programme: 'Online MBA in Healthcare Management',
+            university: 'LPU Online',
+            rating: 5,
+            reviewText: 'Studying online while working full-time was tough at first, but the recorded sessions and faculty support made it manageable.'
+          },
+          {
+            id: 'rev-5',
+            studentName: 'Neha Sharma',
+            programme: 'Online MBA in Healthcare Management',
+            university: 'Sikkim Manipal University',
+            placementOrCompany: 'Healthcare Consultant',
+            rating: 5,
+            reviewText: 'The placement assistance team helped me rework my resume and prepare for interviews. I landed a Healthcare Consultant role within months of graduating.'
+          },
+          {
+            id: 'rev-6',
+            studentName: 'Arjun Reddy',
+            programme: 'Online MBA in Healthcare Management',
+            university: 'Manipal University Jaipur',
+            rating: 5,
+            reviewText: 'I chose this specialization because the curriculum matched exactly what recruiters were asking for in interviews.'
+          },
+          {
+            id: 'rev-7',
+            studentName: 'Kavya Menon',
+            programme: 'Online MBA in Healthcare Management',
+            university: 'Amity University Online',
+            rating: 5,
+            reviewText: 'The EMI option made a UGC-entitled MBA affordable without disrupting my monthly budget.'
+          },
+          {
+            id: 'rev-8',
+            studentName: 'Vikram Rao',
+            programme: 'Online MBA in Healthcare Management',
+            university: 'Arka Jain University',
+            rating: 5,
+            reviewText: 'Marvell Education\'s counsellors were honest about which university suited my background and location, not just the one paying them the most.'
+          },
+          {
+            id: 'rev-9',
+            studentName: 'Meera Sharma',
+            programme: 'Online MBA in Healthcare Management',
+            university: 'LPU Online',
+            rating: 5,
+            reviewText: 'Two years, a full-time job and a growing family. This programme was the only realistic way for me to complete my MBA.'
+          },
+          {
+            id: 'rev-10',
+            studentName: 'Rahul Reddy',
+            programme: 'Online MBA in Healthcare Management',
+            university: 'Sikkim Manipal University',
+            placementOrCompany: 'Healthcare Operations Manager',
+            rating: 5,
+            reviewText: 'The specialization subjects in the final two semesters made all the difference when I moved from a generalist role into Healthcare Operations Manager.'
+          }
+        ]}
+        reviewsPlaceholderNotice="[PLACEHOLDER - Replace every quote with a real, consent-given student or alumni testimonial before this page goes live.]"
+      />
+
       <MarketingComparisonFaq 
         admissionEligibility={{
           title: "Bachelor's Degree in Any Discipline",
           description: "A bachelor's degree in any discipline from a recognised university, typically with a minimum of 50% aggregate marks (may vary slightly by university)."
         }}
+        feeHighlights={[
+          {
+            title: 'University-Specific Fee Structure',
+            tag: 'Get an Exact Quote',
+            description: 'Total programme fee varies by university; get an exact quote based on your chosen university and specialization.',
+            icon: FileText
+          },
+          {
+            title: 'Minimal Token Booking',
+            tag: 'Low Application Fee',
+            description: 'Low application fee to begin the admission process.',
+            icon: ShieldCheck
+          },
+          {
+            title: 'No-Cost Monthly EMI',
+            tag: 'Select Universities',
+            description: 'No-cost EMI and instalment options available on select universities.',
+            icon: CreditCard
+          },
+          {
+            title: 'Merit & Special Scholarships',
+            tag: 'University-Specific',
+            description: 'Scholarships available for meritorious candidates and working professionals (university-specific). [CLIENT TO PROVIDE: current fee slabs and scholarship percentages]',
+            icon: Sparkles
+          }
+        ]}
         admissionSteps={[
           {
             step: 'Step 1',
@@ -438,6 +602,31 @@ export function MbaHealthcareManagement() {
             badge: 'Step 5'
           }
         ]}
+        comparisonTitle="MBA in Healthcare Management vs MHA (Master of Hospital Administration)"
+        comparisonSubtitle="Detailed comparison between the healthcare management specialization and MHA"
+        comparisonColumns={{
+          col1: "Factor",
+          col2: "This Specialization",
+          col3: "Alternative"
+        }}
+        comparisonRows={[
+          { factor: "Scope", thisSpec: "Broader management degree with a healthcare-focused specialization", alt: "MHA: entirely healthcare-focused, narrower general management exposure" },
+          { factor: "Career Flexibility", thisSpec: "Applicable to healthcare and general management roles", alt: "Primarily healthcare-sector roles" },
+          { factor: "Best Suited For", thisSpec: "Those who want healthcare depth with cross-industry flexibility", alt: "Those committed exclusively to a healthcare administration career" }
+        ]}
+        faqsData={[
+          { q: "Is an Online MBA in Healthcare Management valid for hospital jobs in India?", a: "Yes. UGC-entitled Online MBA degrees from approved universities are recognised by hospitals, healthcare chains and government health organisations." },
+          { q: "Do I need a medical background to pursue this MBA?", a: "No. The programme welcomes graduates from science, commerce, arts and engineering backgrounds, as well as doctors, nurses and paramedics." },
+          { q: "Is this the same as an MHA (Master of Hospital Administration)?", a: "No. MBA Healthcare Management is a general management degree with a healthcare specialization, offering broader applicability, while MHA is entirely healthcare-focused." },
+          { q: "What career roles can I expect after this MBA?", a: "Common roles include Hospital Administrator, Healthcare Operations Manager, Healthcare Consultant, Health Insurance Manager and Healthcare Quality Manager." },
+          { q: "Does the programme include a hospital or healthcare project?", a: "Yes. The specialization includes a capstone project based on a real or simulated healthcare management scenario." },
+          { q: "Can working healthcare professionals pursue this online?", a: "Yes. Live evening/weekend classes and recorded sessions make it suitable for working doctors, nurses and healthcare administrators." },
+          { q: "What is the eligibility criteria?", a: "A bachelor's degree in any discipline from a recognised university, typically with a minimum of 50% aggregate marks (varies by university)." },
+          { q: "Is EMI available for the programme fee?", a: "Yes. Most partner universities offer EMI and instalment options, along with scholarships for eligible candidates." },
+          { q: "How long does the programme take?", a: "The standard duration is 2 years (4 semesters), on par with a regular MBA." },
+          { q: "Which universities offer this specialization through Marvell Education?", a: "You can compare and choose from Manipal University Jaipur, Amity University Online, Arka Jain University, Lovely Professional University (LPU), Sikkim Manipal University and 20+ more UGC-entitled universities." }
+        ]}
+        ctaTitle="Get Complete MBA in Healthcare Management Programme Information" defaultSpecialization="MBA in Healthcare Management"
       />
       
       {/* Mobile Sticky CTA Footer */}
