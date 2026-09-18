@@ -319,7 +319,12 @@ function FacultyAvatar({ src, alt, name }: { src?: string; alt: string; name: st
   );
 }
 
-export function MarketingFacultySection() {
+interface MarketingFacultySectionProps {
+  title?: string;
+  subtitle?: string;
+}
+
+export function MarketingFacultySection({ title, subtitle }: MarketingFacultySectionProps = {}) {
   const [selectedUnivId, setSelectedUnivId] = useState<UniversityFacultyConfig['id']>('muj');
 
   const currentUniv = FACULTY_DATA.find((u) => u.id === selectedUnivId) || FACULTY_DATA[0];
@@ -332,11 +337,11 @@ export function MarketingFacultySection() {
           Academic Leadership
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-3">
-          Learn From Faculty Who Bring the MBA in Marketing Industry Into the Classroom
+          {title || "Learn From Faculty Who Bring the MBA Industry Into the Classroom"}
         </h2>
         <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
         <p className="text-sm sm:text-base text-gray-600">
-          Guidance from PhD academicians, brand consultants, and industry practitioners across partner universities.
+          {subtitle || "Guidance from PhD academicians, brand consultants, and industry practitioners across partner universities."}
         </p>
       </div>
 

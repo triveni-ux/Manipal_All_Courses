@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { CheckCircle, Clock, Download, MessageSquare, ShieldCheck, ArrowRight, Star, Phone } from 'lucide-react';
+import { CheckCircle, Clock, Download, ShieldCheck, ArrowRight, Star } from 'lucide-react';
 import { useModal } from '../../context/ModalContext';
 import { captureLead, validateLeadData } from '../../services/leadService';
-import { getWhatsAppURL } from '../../utils/whatsapp';
 import { trackConversion } from '../../utils/conversionTracking';
 import { IMAGES } from '../../data/images';
 import { OtpVerification } from '../OtpVerification';
@@ -211,9 +209,6 @@ export function MarketingHero({
     }
   };
 
-  const location = useLocation();
-  const whatsappUrl = getWhatsAppURL(location.pathname);
-
   return (
     <div>
       {/* Hero Banner Section */}
@@ -265,32 +260,12 @@ export function MarketingHero({
                   Get Programme Details <ArrowRight size={18} />
                 </button>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    onClick={() => onOpenLeadModal('marketing_hero_brochure')}
-                    className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-5 py-3.5 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2"
-                  >
-                    <Download size={16} /> Download Brochure
-                  </button>
-
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackConversion('whatsapp_click')}
-                    className="bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/50 text-white px-5 py-3.5 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2"
-                  >
-                    <MessageSquare size={16} /> WhatsApp Us
-                  </a>
-
-                  <a
-                    href="tel:+919986893013"
-                    onClick={() => trackConversion('call_click')}
-                    className="bg-gray-800/50 hover:bg-gray-800/70 border border-gray-600/50 text-white px-5 py-3.5 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2"
-                  >
-                    <Phone size={16} /> Call Now
-                  </a>
-                </div>
+                <button
+                  onClick={() => onOpenLeadModal('marketing_hero_brochure')}
+                  className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-6 py-3.5 rounded-lg font-semibold text-base transition-colors flex items-center gap-2"
+                >
+                  <Download size={18} /> Download Brochure
+                </button>
               </div>
 
               {/* Microcopy */}

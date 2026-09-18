@@ -23,6 +23,7 @@ import { MbaDigitalMarketing } from './pages/MbaDigitalMarketing';
 import { MbaFinance } from './pages/MbaFinance';
 import { MbaHealthcareManagement } from './pages/MbaHealthcareManagement';
 import { MbaOperations } from './pages/MbaOperations';
+import { MbaDataScience } from './pages/MbaDataScience';
 import { captureUTMParams } from './utils/utm';
 
 export default function App() {
@@ -59,6 +60,12 @@ export default function App() {
             <Route path="mba/operations/" element={<MbaOperations />} />
             <Route path="mba/operations-management" element={<MbaOperations />} />
             <Route path="mba/operations-management/" element={<MbaOperations />} />
+            <Route path="mba/data-science" element={<MbaDataScience />} />
+            <Route path="mba/data-science/" element={<MbaDataScience />} />
+            <Route path="mba/data-science-analytics" element={<MbaDataScience />} />
+            <Route path="mba/data-science-analytics/" element={<MbaDataScience />} />
+            <Route path="mba/business-analytics" element={<MbaDataScience />} />
+            <Route path="mba/business-analytics/" element={<MbaDataScience />} />
             <Route path=":category/:slug" element={<CourseDetail />} />
           </Route>
         </Routes>

@@ -123,7 +123,7 @@ export function MarketingFacultyTestimonials({
           )}
         </section>
       ) : (
-        <MarketingFacultySection />
+        <MarketingFacultySection title={facultyTitle} subtitle={facultySubtitle} />
       )}
 
       {/* Section 9 & 10: Who Should Choose & Learning Experience */}
