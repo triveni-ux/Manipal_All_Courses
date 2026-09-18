@@ -154,13 +154,24 @@ const UNIVERSITY_VIDEO_TESTIMONIALS: UniversityVideoConfig[] = [
   }
 ];
 
-export function MarketingVideoTestimonialsSection() {
+export interface MarketingVideoTestimonialsProps {
+  genericVideos?: VideoTestimonialItem[];
+  videoPlaceholderNotice?: string;
+}
+
+export function MarketingVideoTestimonialsSection({
+  genericVideos,
+  videoPlaceholderNotice
+}: MarketingVideoTestimonialsProps = {}) {
   const [selectedUnivId, setSelectedUnivId] = useState<UniversityVideoConfig['id']>('muj');
   const [activeModalVideo, setActiveModalVideo] = useState<VideoTestimonialItem | null>(null);
 
   const currentUniv =
     UNIVERSITY_VIDEO_TESTIMONIALS.find((u) => u.id === selectedUnivId) ||
     UNIVERSITY_VIDEO_TESTIMONIALS[0];
+
+  const displayVideos = genericVideos || currentUniv.videos;
+  const isGenericMode = !!genericVideos;
 
   return (
     <section id="video-testimonials-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -174,77 +185,80 @@ export function MarketingVideoTestimonialsSection() {
         </h2>
         <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
         <p className="text-sm sm:text-base text-gray-600">
-          Watch real students share their experience balancing professional commitments, weekend classes, and career advancement.
+          Hear directly from students about their experience with the programme:
         </p>
       </div>
 
-      {/* University Horizontal Tabs Navigation (Same design & interaction pattern as Faculty section) */}
-      <div className="border-b border-gray-200 mb-8">
-        <div
-          className="flex items-center gap-1 sm:gap-2 overflow-x-auto hide-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0 sm:justify-center"
-          role="tablist"
-          aria-label="University Video Testimonials Selection"
-        >
-          {UNIVERSITY_VIDEO_TESTIMONIALS.map((univ) => {
-            const isActive = selectedUnivId === univ.id;
-            return (
-              <button
-                key={univ.id}
-                id={`video-tab-${univ.id}`}
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setSelectedUnivId(univ.id)}
-                className={`whitespace-nowrap px-4 sm:px-5 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 border-b-2 -mb-[2px] flex items-center gap-2 cursor-pointer ${
-                  isActive
-                    ? 'border-[#F26522] text-[#0B1B48] font-bold bg-orange-50/50 rounded-t-lg shadow-xs'
-                    : 'border-transparent text-gray-500 hover:text-[#0B1B48] hover:border-gray-300 rounded-t-lg'
-                }`}
-              >
-                <span>{univ.name}</span>
-                {univ.videos.length > 0 && (
-                  <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                      isActive ? 'bg-[#F26522] text-white' : 'bg-gray-100 text-gray-600'
-                    }`}
-                  >
-                    {univ.videos.length}
-                  </span>
-                )}
-              </button>
-            );
-          })}
+      {/* University Horizontal Tabs Navigation */}
+      {!isGenericMode && (
+        <div className="border-b border-gray-200 mb-8">
+          <div
+            className="flex items-center gap-1 sm:gap-2 overflow-x-auto hide-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0 sm:justify-center"
+            role="tablist"
+            aria-label="University Video Testimonials Selection"
+          >
+            {UNIVERSITY_VIDEO_TESTIMONIALS.map((univ) => {
+              const isActive = selectedUnivId === univ.id;
+              return (
+                <button
+                  key={univ.id}
+                  id={`video-tab-${univ.id}`}
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSelectedUnivId(univ.id)}
+                  className={`whitespace-nowrap px-4 sm:px-5 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 border-b-2 -mb-[2px] flex items-center gap-2 cursor-pointer ${
+                    isActive
+                      ? 'border-[#F26522] text-[#0B1B48] font-bold bg-orange-50/50 rounded-t-lg shadow-xs'
+                      : 'border-transparent text-gray-500 hover:text-[#0B1B48] hover:border-gray-300 rounded-t-lg'
+                  }`}
+                >
+                  <span>{univ.name}</span>
+                  {univ.videos.length > 0 && (
+                    <span
+                      className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+                        isActive ? 'bg-[#F26522] text-white' : 'bg-gray-100 text-gray-600'
+                      }`}
+                    >
+                      {univ.videos.length}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Active University Context Banner */}
-      <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 mb-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <div className="flex flex-wrap items-center gap-2 mb-1">
-            <h3 className="text-base sm:text-lg font-bold text-[#0B1B48]">
-              {currentUniv.name}
-            </h3>
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600 bg-gray-100 px-2.5 py-0.5 rounded-full border border-gray-200">
-              <ShieldCheck size={13} className="text-[#F26522]" />
-              {currentUniv.badge}
+      {!isGenericMode && (
+        <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 mb-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div className="flex flex-wrap items-center gap-2 mb-1">
+              <h3 className="text-base sm:text-lg font-bold text-[#0B1B48]">
+                {currentUniv.name}
+              </h3>
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600 bg-gray-100 px-2.5 py-0.5 rounded-full border border-gray-200">
+                <ShieldCheck size={13} className="text-[#F26522]" />
+                {currentUniv.badge}
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-gray-600">
+              {currentUniv.videos.length > 0
+                ? `Real, unfiltered video feedback from enrolled Online MBA candidates.`
+                : `Official learner video repository for ${currentUniv.name}.`}
+            </p>
+          </div>
+          <div className="shrink-0">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-200">
+              <Video size={14} />
+              {currentUniv.videos.length > 0 ? `${currentUniv.videos.length} Verified Videos` : 'In Production'}
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-gray-600">
-            {currentUniv.videos.length > 0
-              ? `Real, unfiltered video feedback from enrolled Online MBA candidates.`
-              : `Official learner video repository for ${currentUniv.name}.`}
-          </p>
         </div>
-
-        <div className="shrink-0">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-200">
-            <Video size={14} />
-            {currentUniv.videos.length > 0 ? `${currentUniv.videos.length} Verified Videos` : 'In Production'}
-          </span>
-        </div>
-      </div>
+      )}
 
       {/* Content Area: Verified Video Cards or Clean Coming Soon Placeholder */}
-      {currentUniv.isPlaceholder || currentUniv.videos.length === 0 ? (
+      {(!isGenericMode && currentUniv.isPlaceholder) || displayVideos.length === 0 ? (
         <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-xs">
           <div className="w-14 h-14 rounded-2xl bg-orange-50 text-[#F26522] mx-auto flex items-center justify-center mb-4">
             <Video size={28} />
@@ -256,7 +270,7 @@ export function MarketingVideoTestimonialsSection() {
             Video Testimonials Coming Soon
           </h3>
           <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6">
-            {currentUniv.placeholderNotice ||
+            {videoPlaceholderNotice || currentUniv.placeholderNotice ||
               'Official student video testimonials for this university are currently being compiled. Check back soon for updated learner stories.'}
           </p>
           <div className="inline-flex flex-wrap items-center justify-center gap-3 text-xs text-gray-600 font-medium bg-gray-50 p-3.5 rounded-xl border border-gray-200">
@@ -275,7 +289,7 @@ export function MarketingVideoTestimonialsSection() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {currentUniv.videos.map((item) => (
+          {displayVideos.map((item) => (
             <div
               key={item.id}
               className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-md hover:border-[#F26522]/60 transition-all duration-200 flex flex-col justify-between group cursor-pointer"

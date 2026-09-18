@@ -5,7 +5,25 @@ import { getWhatsAppURL } from '../../utils/whatsapp';
 import { MarketingAdmissionFeesSection } from './MarketingAdmissionFeesSection';
 import { OtpVerification } from '../OtpVerification';
 
-export function MarketingComparisonFaq() {
+export interface MarketingComparisonFaqProps {
+  admissionEligibility?: {
+    title: string;
+    description: string;
+  };
+  admissionSteps?: Array<{
+    step: string;
+    title: string;
+    subtitle: string;
+    description: string;
+    icon: any;
+    badge: string;
+  }>;
+}
+
+export function MarketingComparisonFaq({
+  admissionEligibility,
+  admissionSteps
+}: MarketingComparisonFaqProps = {}) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [finalForm, setFinalForm] = useState({
     fullName: '',
@@ -129,7 +147,10 @@ export function MarketingComparisonFaq() {
   return (
     <div className="space-y-16 py-12">
       {/* Section 12 & 13: Admission & Fees */}
-      <MarketingAdmissionFeesSection />
+      <MarketingAdmissionFeesSection 
+        admissionEligibility={admissionEligibility}
+        admissionSteps={admissionSteps}
+      />
 
       {/* Section 17: Comparison Section */}
       <section className="bg-[#FAFAFA] py-14 border-y border-gray-200">

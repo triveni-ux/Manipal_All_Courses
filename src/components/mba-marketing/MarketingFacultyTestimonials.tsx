@@ -2,7 +2,7 @@ import React from 'react';
 import { Award, Users, CheckCircle2, Briefcase, GraduationCap, Building } from 'lucide-react';
 import { IMAGES } from '../../data/images';
 import { MarketingFacultySection } from './MarketingFacultySection';
-import { MarketingVideoTestimonialsSection } from './MarketingVideoTestimonialsSection';
+import { MarketingVideoTestimonialsSection, VideoTestimonialItem } from './MarketingVideoTestimonialsSection';
 
 interface MarketingFacultyTestimonialsProps {
   whoShouldChooseItems?: string[];
@@ -10,6 +10,12 @@ interface MarketingFacultyTestimonialsProps {
   hiringCompanies?: string[];
   hiringTitle?: string;
   hiringSubtitle?: string;
+  facultyTitle?: string;
+  facultySubtitle?: string;
+  genericFacultyList?: Array<{ role: string; desc: string }>;
+  facultyPlaceholderNotice?: string;
+  genericVideos?: VideoTestimonialItem[];
+  videoPlaceholderNotice?: string;
 }
 
 export function MarketingFacultyTestimonials({
@@ -39,13 +45,57 @@ export function MarketingFacultyTestimonials({
     "Bajaj Finserv"
   ],
   hiringTitle = "Top Hiring Companies for Finance Roles",
-  hiringSubtitle = "Organisations actively hiring for finance roles in India include:"
+  hiringSubtitle = "Organisations actively hiring for finance roles in India include:",
+  facultyTitle,
+  facultySubtitle,
+  genericFacultyList,
+  facultyPlaceholderNotice,
+  genericVideos,
+  videoPlaceholderNotice
 }: MarketingFacultyTestimonialsProps) {
-
   return (
     <div className="space-y-16 py-12">
-      {/* Section 8: Faculty (University Tabs) */}
-      <MarketingFacultySection />
+      {/* Section 8: Faculty */}
+      {genericFacultyList ? (
+        <section id="faculty-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+            <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+              Academic Leadership
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-3">
+              {facultyTitle || "Learn From Faculty Who Bring the Industry Into the Classroom"}
+            </h2>
+            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+            {facultySubtitle && (
+              <p className="text-sm sm:text-base text-gray-600">
+                {facultySubtitle}
+              </p>
+            )}
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            {genericFacultyList.map((faculty, idx) => (
+              <div key={idx} className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm flex items-start gap-4">
+                <div className="bg-blue-50 p-3 rounded-full shrink-0">
+                  <Award className="text-blue-600" size={24} />
+                </div>
+                <div>
+                  <h4 className="text-lg font-bold text-[#1A1A1A] mb-1">{faculty.role}</h4>
+                  <p className="text-sm text-gray-600 leading-relaxed">{faculty.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {facultyPlaceholderNotice && (
+            <div className="bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm p-4 rounded-lg text-center max-w-4xl mx-auto">
+              <span className="font-bold">Note:</span> {facultyPlaceholderNotice}
+            </div>
+          )}
+        </section>
+      ) : (
+        <MarketingFacultySection />
+      )}
 
       {/* Section 9 & 10: Who Should Choose & Learning Experience */}
       <section className="bg-[#FAFAFA] py-14 border-y border-gray-200">
@@ -101,7 +151,10 @@ export function MarketingFacultyTestimonials({
       </section>
 
       {/* Section 11: Video Testimonials */}
-      <MarketingVideoTestimonialsSection />
+      <MarketingVideoTestimonialsSection 
+        genericVideos={genericVideos}
+        videoPlaceholderNotice={videoPlaceholderNotice}
+      />
 
       {/* Section 14: Placement & Career Support */}
       <section className="bg-[#FAFAFA] py-14 border-y border-gray-200">

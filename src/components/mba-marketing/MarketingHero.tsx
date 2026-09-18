@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { CheckCircle, Clock, Download, MessageSquare, ShieldCheck, ArrowRight, Star } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { CheckCircle, Clock, Download, MessageSquare, ShieldCheck, ArrowRight, Star, Phone } from 'lucide-react';
 import { useModal } from '../../context/ModalContext';
 import { captureLead, validateLeadData } from '../../services/leadService';
 import { getWhatsAppURL } from '../../utils/whatsapp';
@@ -204,7 +205,8 @@ export function MarketingHero({
     }
   };
 
-  const whatsappUrl = getWhatsAppURL('/mba/marketing-management');
+  const location = useLocation();
+  const whatsappUrl = getWhatsAppURL(location.pathname);
 
   return (
     <div>
@@ -257,12 +259,30 @@ export function MarketingHero({
                   Get Programme Details <ArrowRight size={18} />
                 </button>
 
-                <button
-                  onClick={() => onOpenLeadModal('marketing_hero_brochure')}
-                  className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-5 py-3.5 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2"
-                >
-                  <Download size={16} /> Download Brochure
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    onClick={() => onOpenLeadModal('marketing_hero_brochure')}
+                    className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-5 py-3.5 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2"
+                  >
+                    <Download size={16} /> Download Brochure
+                  </button>
+
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/50 text-white px-5 py-3.5 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2"
+                  >
+                    <MessageSquare size={16} /> WhatsApp Us
+                  </a>
+
+                  <a
+                    href="tel:+919986893013"
+                    className="bg-gray-800/50 hover:bg-gray-800/70 border border-gray-600/50 text-white px-5 py-3.5 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2"
+                  >
+                    <Phone size={16} /> Call Now
+                  </a>
+                </div>
               </div>
 
               {/* Microcopy */}
@@ -566,16 +586,16 @@ export function MarketingHero({
               {/* Trust Badges */}
               <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-semibold text-gray-600">
                 <span className="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full border border-green-200">
-                  <CheckCircle size={13} /> UGC Entitled
+                  <CheckCircle size={13} /> UGC Entitled Programme
                 </span>
                 <span className="inline-flex items-center gap-1 bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full border border-blue-200">
-                  <CheckCircle size={13} /> NAAC A+ Accredited
+                  <CheckCircle size={13} /> NAAC A+ Accredited Partner Universities
                 </span>
                 <span className="inline-flex items-center gap-1 bg-purple-50 text-purple-700 px-2.5 py-1 rounded-full border border-purple-200">
                   <CheckCircle size={13} /> Placement Assistance
                 </span>
                 <span className="inline-flex items-center gap-1 bg-orange-50 text-orange-700 px-2.5 py-1 rounded-full border border-orange-200">
-                  <CheckCircle size={13} /> No-Cost EMI
+                  <CheckCircle size={13} /> Easy EMI
                 </span>
               </div>
             </div>

@@ -18,11 +18,29 @@ import {
 } from 'lucide-react';
 import { getWhatsAppURL } from '../../utils/whatsapp';
 
-export function MarketingAdmissionFeesSection() {
+export interface MarketingAdmissionFeesSectionProps {
+  admissionEligibility?: {
+    title: string;
+    description: string;
+  };
+  admissionSteps?: Array<{
+    step: string;
+    title: string;
+    subtitle: string;
+    description: string;
+    icon: any;
+    badge: string;
+  }>;
+}
+
+export function MarketingAdmissionFeesSection({
+  admissionEligibility,
+  admissionSteps: customAdmissionSteps
+}: MarketingAdmissionFeesSectionProps = {}) {
   const [activeStep, setActiveStep] = useState<number>(0);
   const whatsappUrl = getWhatsAppURL('/mba/marketing-management');
 
-  const admissionSteps = [
+  const defaultAdmissionSteps = [
     {
       step: '01',
       title: 'Choose University',
@@ -64,6 +82,8 @@ export function MarketingAdmissionFeesSection() {
       badge: 'Step 5'
     }
   ];
+
+  const admissionSteps = customAdmissionSteps || defaultAdmissionSteps;
 
   const feeHighlights = [
     {
@@ -156,10 +176,12 @@ export function MarketingAdmissionFeesSection() {
                       <span className="text-[10px] text-gray-500 font-medium">UGC Guidelines</span>
                     </div>
                     <p className="text-xs sm:text-sm font-bold text-gray-900 leading-snug mb-2">
-                      Bachelor’s Degree in Any Discipline
+                      {admissionEligibility ? admissionEligibility.title : "Bachelor’s Degree in Any Discipline"}
                     </p>
                     <p className="text-xs text-gray-600 leading-relaxed mb-3">
-                      Candidates must hold a recognized 3-year or 4-year undergraduate degree with a minimum of <strong className="text-gray-900 font-semibold">50% aggregate marks</strong> (45% for reserved categories). Final year graduation appearing students can also apply provisionally.
+                      {admissionEligibility ? admissionEligibility.description : 
+                        "Candidates must hold a recognized 3-year or 4-year undergraduate degree with a minimum of 50% aggregate marks (45% for reserved categories). Final year graduation appearing students can also apply provisionally."
+                      }
                     </p>
                     {/* Quick Badges */}
                     <div className="flex flex-wrap gap-2 pt-1 border-t border-amber-200/50">
