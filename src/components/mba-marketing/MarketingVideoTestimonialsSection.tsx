@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Play, X, ShieldCheck, CheckCircle2, Video, Sparkles } from 'lucide-react';
+import { Play, X, ShieldCheck, CheckCircle2, Video, Sparkles, ArrowRight } from 'lucide-react';
+import { useModal } from '../../context/ModalContext';
 
 export interface VideoTestimonialItem {
   id: string;
@@ -170,6 +171,7 @@ export function MarketingVideoTestimonialsSection({
   const [selectedUnivId, setSelectedUnivId] = useState<UniversityVideoConfig['id']>('muj');
   const [activeModalVideo, setActiveModalVideo] = useState<VideoTestimonialItem | null>(null);
 
+  const { openModal } = useModal();
   const currentUniv =
     UNIVERSITY_VIDEO_TESTIMONIALS.find((u) => u.id === selectedUnivId) ||
     UNIVERSITY_VIDEO_TESTIMONIALS[0];
@@ -180,7 +182,7 @@ export function MarketingVideoTestimonialsSection({
   return (
     <section id="video-testimonials-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+      <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
         <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
           Verified Student Stories
         </div>
@@ -193,11 +195,31 @@ export function MarketingVideoTestimonialsSection({
         </p>
       </div>
 
-      {/* University Horizontal Tabs Navigation */}
+      {/* Intrusive University Discovery Card (Requirement 3) */}
       {!isGenericMode && (
-        <div className="border-b border-gray-200 mb-8">
+        <div className="bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-orange-500/10 border-2 border-[#F26522] rounded-2xl p-4 sm:p-5 mb-7 shadow-sm">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-3">
+            <div className="flex items-center gap-2 text-center sm:text-left">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F26522] text-white font-bold text-xs shadow-xs">
+                ▶
+              </span>
+              <div>
+                <h3 className="text-sm sm:text-base font-extrabold text-[#0B1B48]">
+                  Explore Video Testimonials by Partner University
+                </h3>
+                <p className="text-xs text-gray-600">
+                  Select a university below to watch unfiltered student reviews and verified alumni journeys.
+                </p>
+              </div>
+            </div>
+            <span className="text-[11px] font-bold text-[#F26522] bg-white border border-[#F26522]/40 px-3 py-1 rounded-full shadow-xs whitespace-nowrap">
+              6 Partner Universities Available
+            </span>
+          </div>
+
+          {/* Prominent University Buttons */}
           <div
-            className="flex items-center gap-1 sm:gap-2 overflow-x-auto hide-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0 sm:justify-center"
+            className="flex items-center gap-2 overflow-x-auto hide-scrollbar scroll-smooth py-1 -mx-2 px-2 sm:mx-0 sm:px-0"
             role="tablist"
             aria-label="University Video Testimonials Selection"
           >
@@ -210,17 +232,17 @@ export function MarketingVideoTestimonialsSection({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setSelectedUnivId(univ.id)}
-                  className={`whitespace-nowrap px-4 sm:px-5 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 border-b-2 -mb-[2px] flex items-center gap-2 cursor-pointer ${
+                  className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-xs ${
                     isActive
-                      ? 'border-[#F26522] text-[#0B1B48] font-bold bg-orange-50/50 rounded-t-lg shadow-xs'
-                      : 'border-transparent text-gray-500 hover:text-[#0B1B48] hover:border-gray-300 rounded-t-lg'
+                      ? 'bg-[#F26522] text-white shadow-md ring-2 ring-[#F26522] ring-offset-1 scale-[1.02]'
+                      : 'bg-white text-gray-700 border border-gray-300 hover:border-[#F26522] hover:text-[#F26522] hover:bg-orange-50/50'
                   }`}
                 >
                   <span>{univ.name}</span>
                   {univ.videos.length > 0 && (
                     <span
                       className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                        isActive ? 'bg-[#F26522] text-white' : 'bg-gray-100 text-gray-600'
+                        isActive ? 'bg-white text-[#F26522]' : 'bg-gray-100 text-gray-600'
                       }`}
                     >
                       {univ.videos.length}
@@ -235,7 +257,7 @@ export function MarketingVideoTestimonialsSection({
 
       {/* Active University Context Banner */}
       {!isGenericMode && (
-        <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 mb-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 mb-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1">
               <h3 className="text-base sm:text-lg font-bold text-[#0B1B48]">
@@ -261,7 +283,15 @@ export function MarketingVideoTestimonialsSection({
         </div>
       )}
 
-      {/* Content Area: Verified Video Cards or Clean Coming Soon Placeholder */}
+      {/* Mobile Swipe Guidance Notice (Requirement 3) */}
+      {!isGenericMode && !currentUniv.isPlaceholder && displayVideos.length > 1 && (
+        <div className="sm:hidden flex items-center justify-between text-[11px] text-gray-500 font-medium px-1 mb-3">
+          <span>👈 Swipe horizontally to watch more videos 👉</span>
+          <span className="font-bold text-[#F26522]">{displayVideos.length} Testimonials</span>
+        </div>
+      )}
+
+      {/* Content Area: Horizontally scrollable on mobile, responsive grid on desktop (Requirement 3) */}
       {(!isGenericMode && currentUniv.isPlaceholder) || displayVideos.length === 0 ? (
         <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-xs">
           <div className="w-14 h-14 rounded-2xl bg-orange-50 text-[#F26522] mx-auto flex items-center justify-center mb-4">
@@ -292,11 +322,12 @@ export function MarketingVideoTestimonialsSection({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        /* Video cards: horizontally scrollable on mobile (flex) & responsive grid on sm+ */
+        <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible pb-4 sm:pb-0 snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
           {displayVideos.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-md hover:border-[#F26522]/60 transition-all duration-200 flex flex-col justify-between group cursor-pointer"
+              className="min-w-[290px] w-[84vw] max-w-[340px] sm:min-w-0 sm:w-auto shrink-0 snap-start bg-white rounded-xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-md hover:border-[#F26522]/60 transition-all duration-200 flex flex-col justify-between group cursor-pointer"
               onClick={() => setActiveModalVideo(item)}
             >
               <div>
@@ -366,6 +397,20 @@ export function MarketingVideoTestimonialsSection({
           ))}
         </div>
       )}
+
+      {/* Relevant CTA with Microtext after Video Testimonials (Requirement 4) */}
+      <div className="mt-8 text-center">
+        <button
+          onClick={() => openModal('video_alumni_counselor')}
+          className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+        >
+          <span>Speak with Enrolled Students &amp; Alumni Advisors</span>
+          <ArrowRight size={16} />
+        </button>
+        <p className="text-[11px] text-gray-500 font-medium mt-2">
+          ⚡ 100% Free Consultation • Connect with enrolled scholars • Unbiased guidance
+        </p>
+      </div>
 
       {videoPlaceholderNotice && (
         <div className="mt-8 bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm p-4 rounded-lg text-center max-w-4xl mx-auto">

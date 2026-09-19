@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, CheckCircle, ShieldCheck, ArrowRight, MessageSq
 import { captureLead, validateLeadData } from '../../services/leadService';
 import { getWhatsAppURL } from '../../utils/whatsapp';
 import { trackConversion } from '../../utils/conversionTracking';
+import { useModal } from '../../context/ModalContext';
 import { MarketingAdmissionFeesSection } from './MarketingAdmissionFeesSection';
 import { OtpVerification } from '../OtpVerification';
 
@@ -67,6 +68,7 @@ export function MarketingComparisonFaq({
   ctaButtonText = "Get MBA Details",
   defaultSpecialization = "MBA in Finance"
 }: MarketingComparisonFaqProps = {}) {
+  const { openModal } = useModal();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [finalForm, setFinalForm] = useState({
     fullName: '',
@@ -237,6 +239,20 @@ export function MarketingComparisonFaq({
               </tbody>
             </table>
           </div>
+
+          {/* CTA with Microtext after Comparison Table */}
+          <div className="mt-8 text-center">
+            <button
+              onClick={() => openModal('compare_universities_consultation')}
+              className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+            >
+              <span>Compare Top Partner Universities &amp; Fees</span>
+              <ArrowRight size={16} />
+            </button>
+            <p className="text-[11px] text-gray-500 font-medium mt-2">
+              ⚡ 1-on-1 Academic Counseling • Detailed Fee Comparison Chart • 100% Free Guidance
+            </p>
+          </div>
         </div>
       </section>
 
@@ -258,7 +274,7 @@ export function MarketingComparisonFaq({
         <div className="space-y-3">
           {displayFaqs.map((faq, index) => (
             <div 
-              key={index}
+              key={index} 
               className="bg-white border border-gray-200 rounded-xl overflow-hidden transition-all"
             >
               <button
@@ -279,6 +295,20 @@ export function MarketingComparisonFaq({
               )}
             </div>
           ))}
+        </div>
+
+        {/* CTA with Microtext after FAQs */}
+        <div className="mt-8 text-center">
+          <button
+            onClick={() => openModal('faq_admission_query')}
+            className="bg-[#F26522] hover:bg-[#d9531e] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+          >
+            <span>Still Have Questions? Talk to an MBA Advisor</span>
+            <ArrowRight size={16} />
+          </button>
+          <p className="text-[11px] text-gray-500 font-medium mt-2">
+            ⚡ 15-Minute Instant Callback • No Obligation • Verified Course &amp; University Details
+          </p>
         </div>
       </section>
 

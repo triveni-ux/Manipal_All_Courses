@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Award, GraduationCap, CheckCircle2, Building, ShieldCheck, UserCheck } from 'lucide-react';
+import { Award, GraduationCap, CheckCircle2, Building, ShieldCheck, UserCheck, ArrowRight, ChevronRight, Sparkles } from 'lucide-react';
+import { useModal } from '../../context/ModalContext';
 
 interface FacultyMember {
   name: string;
@@ -326,13 +327,14 @@ interface MarketingFacultySectionProps {
 
 export function MarketingFacultySection({ title, subtitle }: MarketingFacultySectionProps = {}) {
   const [selectedUnivId, setSelectedUnivId] = useState<UniversityFacultyConfig['id']>('muj');
+  const { openModal } = useModal();
 
   const currentUniv = FACULTY_DATA.find((u) => u.id === selectedUnivId) || FACULTY_DATA[0];
 
   return (
     <section id="faculty-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+      <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
         <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
           Academic Leadership
         </div>
@@ -345,10 +347,30 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
         </p>
       </div>
 
-      {/* University Horizontal Tabs Navigation */}
-      <div className="border-b border-gray-200 mb-8">
+      {/* Intrusive University Discovery Card (Requirement 2) */}
+      <div className="bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-orange-500/10 border-2 border-[#F26522] rounded-2xl p-4 sm:p-5 mb-7 shadow-sm">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-3">
+          <div className="flex items-center gap-2 text-center sm:text-left">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F26522] text-white font-bold text-xs shadow-xs">
+              ★
+            </span>
+            <div>
+              <h3 className="text-sm sm:text-base font-extrabold text-[#0B1B48]">
+                Explore Faculty by Partner University
+              </h3>
+              <p className="text-xs text-gray-600">
+                Select a university below to view verified professors, doctoral scholars &amp; corporate practitioners.
+              </p>
+            </div>
+          </div>
+          <span className="text-[11px] font-bold text-[#F26522] bg-white border border-[#F26522]/40 px-3 py-1 rounded-full shadow-xs whitespace-nowrap">
+            6 Partner Universities Available
+          </span>
+        </div>
+
+        {/* Prominent University Buttons */}
         <div 
-          className="flex items-center gap-1 sm:gap-2 overflow-x-auto hide-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0 sm:justify-center"
+          className="flex items-center gap-2 overflow-x-auto hide-scrollbar scroll-smooth py-1 -mx-2 px-2 sm:mx-0 sm:px-0"
           role="tablist"
           aria-label="University Faculty Selection"
         >
@@ -361,17 +383,17 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setSelectedUnivId(univ.id)}
-                className={`whitespace-nowrap px-4 sm:px-5 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 border-b-2 -mb-[2px] flex items-center gap-2 cursor-pointer ${
+                className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-xs ${
                   isActive
-                    ? 'border-[#F26522] text-[#0B1B48] font-bold bg-orange-50/50 rounded-t-lg shadow-xs'
-                    : 'border-transparent text-gray-500 hover:text-[#0B1B48] hover:border-gray-300 rounded-t-lg'
+                    ? 'bg-[#F26522] text-white shadow-md ring-2 ring-[#F26522] ring-offset-1 scale-[1.02]'
+                    : 'bg-white text-gray-700 border border-gray-300 hover:border-[#F26522] hover:text-[#F26522] hover:bg-orange-50/50'
                 }`}
               >
                 <span>{univ.name}</span>
                 {univ.faculty.length > 0 && (
                   <span
                     className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                      isActive ? 'bg-[#F26522] text-white' : 'bg-gray-100 text-gray-600'
+                      isActive ? 'bg-white text-[#F26522]' : 'bg-gray-100 text-gray-600'
                     }`}
                   >
                     {univ.faculty.length}
@@ -384,7 +406,7 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
       </div>
 
       {/* Active University Context Banner */}
-      <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 mb-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 mb-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-1">
             <h3 className="text-base sm:text-lg font-bold text-[#0B1B48]">
@@ -400,15 +422,23 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
           </p>
         </div>
 
-        <div className="shrink-0">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-green-700 bg-green-50 px-3 py-1.5 rounded-lg border border-green-200">
+        <div className="shrink-0 flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
             <CheckCircle2 size={14} />
             Verified Faculty Roster
           </span>
         </div>
       </div>
 
-      {/* Content Area */}
+      {/* Mobile Swipe Guidance Notice (Requirement 2) */}
+      {!currentUniv.isPlaceholder && currentUniv.faculty.length > 1 && (
+        <div className="sm:hidden flex items-center justify-between text-[11px] text-gray-500 font-medium px-1 mb-3">
+          <span>👈 Swipe horizontally to view more profiles 👉</span>
+          <span className="font-bold text-[#F26522]">{currentUniv.faculty.length} Professors</span>
+        </div>
+      )}
+
+      {/* Content Area: Horizontally Scrollable on Mobile (Requirement 2) */}
       {currentUniv.isPlaceholder ? (
         /* Clean Coming Soon Placeholder for universities without individual profiles published */
         <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-xs">
@@ -439,12 +469,12 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
           </div>
         </div>
       ) : (
-        /* Verified Faculty Cards Grid */
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        /* Verified Faculty Cards: Horizontally scrollable on mobile (flex) & responsive grid on sm+ */
+        <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible pb-4 sm:pb-0 snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
           {currentUniv.faculty.map((member, index) => (
             <div
               key={`${currentUniv.id}-faculty-${index}`}
-              className="group bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-md hover:border-[#F26522]/60 transition-all duration-200 overflow-hidden flex flex-col justify-between"
+              className="min-w-[285px] w-[82vw] max-w-[320px] sm:min-w-0 sm:w-auto shrink-0 snap-start group bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-md hover:border-[#F26522]/60 transition-all duration-200 overflow-hidden flex flex-col justify-between"
             >
               <div>
                 <FacultyAvatar
@@ -498,6 +528,20 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
         <div className="text-xs text-gray-500 whitespace-nowrap">
           Live Interactive Masterclasses &amp; Doubt Sessions
         </div>
+      </div>
+
+      {/* Relevant CTA with Microtext after Faculty Section (Requirement 4) */}
+      <div className="mt-8 text-center">
+        <button
+          onClick={() => openModal('faculty_counselor_guidance')}
+          className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+        >
+          <span>Connect with Academic Advisors &amp; Faculty Mentors</span>
+          <ArrowRight size={16} />
+        </button>
+        <p className="text-[11px] text-gray-500 font-medium mt-2">
+          ⚡ 100% Free 1-on-1 Academic Counseling • Curriculum &amp; Faculty Guidance • No Spam
+        </p>
       </div>
     </section>
   );

@@ -371,7 +371,7 @@ export function MbaOperations() {
         universities={[
           {
             name: "Manipal University Jaipur",
-            logo: "/images/online-manipal-logo.jpg",
+            logo: "/images/muj_jaipur_logo.svg",
             fallbackLogo: "/images/muj_jaipur_logo.svg",
             image: "/images/manipal-campus.png",
             specialization: "MBA in Operations Management",

@@ -98,19 +98,6 @@ export function MarketingHero({
 , formTitle = "Get Programme & Fee Details", formSubtitle = "Compare 20+ universities offering Online MBA in Marketing Management.", formButtonText = "Get Programme Details", defaultSpecialization = "MBA in Digital Marketing", showSpecializationField = false }: MarketingHeroProps) {
   const { openModal } = useModal();
   const [timeLeft, setTimeLeft] = useState("2d 14h 22m 10s");
-  const [formState, setFormState] = useState({
-    fullName: '',
-    phone: '',
-    email: '',
-    highestQualification: "Bachelor's Degree",
-    experience: "0-2 Years",
-    specialization: defaultSpecialization
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formSuccess, setFormSuccess] = useState(false);
-  const [formError, setFormError] = useState('');
-  const [showOtp, setShowOtp] = useState(false);
-  const [verificationToken, setVerificationToken] = useState('');
 
   // 2-day countdown timer
   useEffect(() => {
@@ -143,72 +130,6 @@ export function MarketingHero({
     return () => clearInterval(interval);
   }, []);
 
-  const handleHeroFormSubmit = async (e?: React.FormEvent, tokenToUse?: string) => {
-    if (e) e.preventDefault();
-    if (isSubmitting) return;
-
-    const validation = validateLeadData({
-      fullName: formState.fullName,
-      phone: formState.phone,
-      email: formState.email
-    });
-
-    if (!validation.valid) {
-      setFormError(validation.error || 'Please fill in all required fields.');
-      return;
-    }
-
-    const activeToken = tokenToUse || verificationToken;
-    if (!activeToken) {
-      setFormError('');
-      setShowOtp(true);
-      return;
-    }
-
-    setIsSubmitting(true);
-    setFormError('');
-
-    try {
-      const res = await captureLead({
-        fullName: formState.fullName,
-        email: formState.email,
-        phone: formState.phone,
-        workExperience: showSpecializationField ? formState.highestQualification : formState.experience,
-        specialization: formState.specialization,
-        courseName: defaultSpecialization,
-        courseDegree: 'Master of Business Administration',
-        university: '20+ Partner Universities',
-        universityCode: 'MULTI-UNIV',
-        formTrigger: 'marketing_mba_hero_inline_form',
-        pageUrl: typeof window !== 'undefined' ? window.location.href : '',
-        verificationToken: activeToken
-      });
-
-      if (res.success) {
-        setFormSuccess(true);
-        setShowOtp(false);
-        if (typeof window !== 'undefined' && (window as any).dataLayer) {
-          (window as any).dataLayer.push({
-            event: 'success_formsubmit_mba_marketing',
-            form_trigger: 'marketing_mba_hero_inline_form',
-            course: defaultSpecialization
-          });
-        }
-        trackConversion('form_submit', {
-          course: 'Online MBA in Marketing Management',
-          university: '20+ Partner Universities',
-          form_trigger: 'marketing_mba_hero_inline_form'
-        });
-      } else {
-        setFormError(res.message || 'Submission failed. Please try again.');
-      }
-    } catch (err) {
-      setFormError('An error occurred. Please try again or connect via WhatsApp.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
     <div>
       {/* Hero Banner Section */}
@@ -229,217 +150,63 @@ export function MarketingHero({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Left Content Column */}
-            <div className="lg:col-span-7">
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white leading-tight mb-4">
-                {title} <br className="hidden sm:inline" />
-                <span className="text-[#FF8C5A]">{highlightText}</span>
-              </h1>
+          <div className="max-w-4xl">
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white leading-tight mb-4">
+              {title} <br className="hidden sm:inline" />
+              <span className="text-[#FF8C5A]">{highlightText}</span>
+            </h1>
 
-              <p className="text-base sm:text-lg text-gray-200 leading-relaxed mb-6 max-w-2xl font-normal">
-                {subtitle}
-              </p>
+            <p className="text-base sm:text-lg text-gray-200 leading-relaxed mb-6 max-w-2xl font-normal">
+              {subtitle}
+            </p>
 
-              {/* Key Specs & Trust Badges Row (Above the Fold) */}
-              <div className="flex flex-wrap gap-2.5 sm:gap-3 mb-6">
+            {/* Key Specs & Trust Highlights (Informational Strip - Non-Button Appearance) */}
+            <div className="py-2.5 px-3.5 sm:px-4 bg-black/35 backdrop-blur-sm border-l-4 border-[#FF8C5A] rounded-r-xl max-w-2xl mb-6 shadow-inner">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-[13px] font-medium text-gray-200">
                 {specs.map((spec, i) => (
-                  <div key={i} className="flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-white">
+                  <span key={i} className="inline-flex items-center gap-1.5 text-gray-200">
                     <CheckCircle size={14} className="text-[#FF8C5A] shrink-0" />
-                    <span>{spec}</span>
-                  </div>
+                    <span className="font-semibold text-white tracking-wide">{spec}</span>
+                    {i < specs.length - 1 && <span className="hidden sm:inline text-white/30 ml-2.5">•</span>}
+                  </span>
                 ))}
               </div>
+            </div>
 
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3.5 mb-4">
+            {/* Action Buttons with High-CTR Microtext */}
+            <div className="mb-6">
+              <div className="flex flex-wrap items-center gap-3.5 mb-2">
                 <button
                   onClick={() => onOpenLeadModal('marketing_hero_primary_cta')}
-                  className="bg-[#F26522] hover:bg-[#D4551A] text-white px-7 py-3.5 rounded-lg font-bold text-base transition-all shadow-lg hover:shadow-xl flex items-center gap-2 hover:-translate-y-0.5"
+                  className="bg-[#F26522] hover:bg-[#D4551A] text-white px-7 py-3.5 rounded-lg font-bold text-base transition-all shadow-lg hover:shadow-xl flex items-center gap-2 hover:-translate-y-0.5 cursor-pointer"
                 >
                   Get Programme Details <ArrowRight size={18} />
                 </button>
 
                 <button
                   onClick={() => onOpenLeadModal('marketing_hero_brochure')}
-                  className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-6 py-3.5 rounded-lg font-semibold text-base transition-colors flex items-center gap-2"
+                  className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-6 py-3.5 rounded-lg font-semibold text-base transition-colors flex items-center gap-2 cursor-pointer"
                 >
                   <Download size={18} /> Download Brochure
                 </button>
               </div>
-
-              {/* Microcopy */}
-              <p className="text-xs text-gray-300 flex items-center gap-1.5 mb-6">
-                <ShieldCheck size={14} className="text-green-400 shrink-0" />
-                Our admission counsellor will contact you with programme details, fees, eligibility and admission guidance.
+              <p className="text-xs text-gray-300 flex items-center gap-1.5">
+                <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
+                Free personalized eligibility check &amp; fee structure • 100% unbiased university guidance • No spam
               </p>
-
-              {/* Urgency Counter Strip */}
-              <div className="inline-flex flex-wrap items-center gap-4 bg-black/40 border border-white/10 px-4 py-2.5 rounded-xl backdrop-blur-sm">
-                <div className="flex items-center gap-2 text-xs text-gray-200">
-                  <Clock size={16} className="text-[#FF8C5A]" />
-                  <span>Next Batch Intake Closing In: <span className="font-mono text-[#FF8C5A] font-bold">{timeLeft}</span></span>
-                </div>
-                <div className="hidden sm:flex items-center gap-2 text-xs text-gray-300 border-l border-white/20 pl-3">
-                  <div className="w-16 h-2 bg-white/20 rounded-full overflow-hidden">
-                    <div className="h-full bg-[#FF8C5A] rounded-full" style={{ width: '92%' }}></div>
-                  </div>
-                  <span className="font-bold text-white">92% Seats Reserved</span>
-                </div>
-              </div>
             </div>
 
-            {/* Right Lead Capture Form Card */}
-            <div className="lg:col-span-5">
-              <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-2xl border border-gray-100 text-gray-900 relative">
-                <div className="absolute -top-3 right-6 bg-[#F26522] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
-                  Free Counselling
+            {/* Urgency Counter Strip */}
+            <div className="inline-flex flex-wrap items-center gap-4 bg-black/40 border border-white/10 px-4 py-2.5 rounded-xl backdrop-blur-sm">
+              <div className="flex items-center gap-2 text-xs text-gray-200">
+                <Clock size={16} className="text-[#FF8C5A]" />
+                <span>Next Batch Intake Closing In: <span className="font-mono text-[#FF8C5A] font-bold">{timeLeft}</span></span>
+              </div>
+              <div className="hidden sm:flex items-center gap-2 text-xs text-gray-300 border-l border-white/20 pl-3">
+                <div className="w-16 h-2 bg-white/20 rounded-full overflow-hidden">
+                  <div className="h-full bg-[#FF8C5A] rounded-full" style={{ width: '92%' }}></div>
                 </div>
-
-                <h3 className="text-xl font-bold text-[#1A1A1A] mb-1">
-                  {formTitle}
-                </h3>
-                <p className="text-xs text-gray-600 mb-5">
-                  {formSubtitle}
-                </p>
-
-                {formSuccess ? (
-                  <div className="bg-green-50 border border-green-200 rounded-xl p-6 text-center">
-                    <div className="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3">
-                      <CheckCircle size={24} />
-                    </div>
-                    <h4 className="text-base font-bold text-green-900 mb-1">Enquiry Submitted!</h4>
-                    <p className="text-xs text-green-700">
-                      Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with programme details, fees and next steps.
-                    </p>
-                  </div>
-                ) : showOtp ? (
-                  <div className="space-y-3">
-                    <OtpVerification
-                      phone={formState.phone}
-                      primaryColor="#F26522"
-                      onVerified={(token) => {
-                        setVerificationToken(token);
-                        handleHeroFormSubmit(undefined, token);
-                      }}
-                      onCancelChangePhone={() => setShowOtp(false)}
-                    />
-                  </div>
-                ) : (
-                  <form onSubmit={handleHeroFormSubmit} className="space-y-3.5">
-                    {formError && (
-                      <div className="text-xs text-red-600 bg-red-50 p-2.5 rounded-md border border-red-200">
-                        {formError}
-                      </div>
-                    )}
-
-                    <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">Full Name *</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="e.g. Rahul Sharma"
-                        value={formState.fullName}
-                        onChange={(e) => setFormState({ ...formState, fullName: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] focus:border-transparent outline-none transition-all"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-xs font-semibold text-gray-700 mb-1">Mobile Number *</label>
-                        <div className="flex">
-                          <span className="inline-flex items-center px-2.5 rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 text-gray-600 text-xs font-medium">
-                            +91
-                          </span>
-                          <input
-                            type="tel"
-                            required
-                            maxLength={10}
-                            placeholder="10-digit number"
-                            value={formState.phone}
-                            onChange={(e) => setFormState({ ...formState, phone: e.target.value.replace(/\D/g, '') })}
-                            className="w-full px-3 py-2.5 border border-gray-300 rounded-r-lg text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] focus:border-transparent outline-none transition-all"
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-semibold text-gray-700 mb-1">Email Address *</label>
-                        <input
-                          type="email"
-                          required
-                          placeholder="rahul@example.com"
-                          value={formState.email}
-                          onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                          className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] focus:border-transparent outline-none transition-all"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-xs font-semibold text-gray-700 mb-1">Highest Qualification</label>
-                        <select
-                          value={formState.highestQualification}
-                          onChange={(e) => setFormState({ ...formState, highestQualification: e.target.value })}
-                          className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none bg-white"
-                        >
-                          <option value="Bachelor's Degree">Bachelor's Degree</option>
-                          <option value="Final Year Student">Final Year Student</option>
-                          <option value="Master's Degree">Master's Degree</option>
-                          <option value="Diploma / Other">Diploma / Other</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        {showSpecializationField ? (
-                          <>
-                            <label className="block text-xs font-semibold text-gray-700 mb-1">Preferred Specialization</label>
-                            <select
-                              value={formState.specialization}
-                              onChange={(e) => setFormState({ ...formState, specialization: e.target.value })}
-                              className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none bg-white"
-                            >
-                              <option value="MBA in Operations Management">MBA in Operations Management</option>
-                              <option value="MBA in Healthcare Management">MBA in Healthcare Management</option>
-                              <option value="MBA in HR">MBA in HR</option>
-                              <option value="MBA in Finance">MBA in Finance</option>
-                              <option value="MBA in Marketing">MBA in Marketing</option>
-                              <option value="General MBA">General MBA</option>
-                            </select>
-                          </>
-                        ) : (
-                          <>
-                            <label className="block text-xs font-semibold text-gray-700 mb-1">Experience</label>
-                            <select
-                              value={formState.experience}
-                              onChange={(e) => setFormState({ ...formState, experience: e.target.value })}
-                              className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none bg-white"
-                            >
-                              <option value="Fresher (0 Years)">Fresher (0 Years)</option>
-                              <option value="1-3 Years">1-3 Years</option>
-                              <option value="3-5 Years">3-5 Years</option>
-                              <option value="5+ Years">5+ Years</option>
-                            </select>
-                          </>
-                        )}
-                      </div>
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-3 rounded-lg font-bold text-sm transition-colors shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-2 disabled:opacity-75"
-                    >
-                      {isSubmitting ? 'Submitting...' : formButtonText} <ArrowRight size={16} />
-                    </button>
-
-                    <p className="text-[11px] text-gray-500 text-center leading-tight">
-                      By clicking submit, you agree to receive guidance calls/WhatsApp regarding admission options. No spam guaranteed.
-                    </p>
-                  </form>
-                )}
+                <span className="font-bold text-white">92% Seats Reserved</span>
               </div>
             </div>
           </div>
@@ -484,127 +251,189 @@ export function MarketingHero({
               </p>
             </div>
 
-            {/* University Logo Cards Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 lg:gap-5 mb-6">
-              {/* Manipal University Jaipur */}
-              <div 
-                id="partner-card-muj"
-                className="bg-white rounded-xl border border-gray-200 shadow-sm p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px]"
-                title="Manipal University Jaipur"
-              >
-                <img 
-                  src={IMAGES.mujLogo} 
-                  alt="Manipal University Jaipur" 
-                  className="max-h-11 sm:max-h-13 w-auto object-contain"
-                  loading="lazy"
-                />
-              </div>
+            {/* University Logo Cards - Arranged in a Single Row */}
+            <div className="overflow-x-auto no-scrollbar py-2 mb-6">
+              <div className="grid grid-cols-6 gap-2.5 sm:gap-3 lg:gap-4 min-w-[660px] sm:min-w-0">
+                {/* Manipal University Jaipur */}
+                <div 
+                  id="partner-card-muj"
+                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                  title="Manipal University Jaipur"
+                >
+                  <img 
+                    src={IMAGES.mujLogo} 
+                    alt="Manipal University Jaipur" 
+                    className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    loading="lazy"
+                  />
+                </div>
 
-              {/* Amity University Online */}
-              <div 
-                id="partner-card-amity"
-                className="bg-white rounded-xl border border-gray-200 shadow-sm p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px]"
-                title="Amity University Online"
-              >
-                <img 
-                  src={IMAGES.amityOnlineLogo || IMAGES.amityLogo} 
-                  alt="Amity University Online" 
-                  className="max-h-11 sm:max-h-13 w-auto object-contain"
-                  loading="lazy"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = IMAGES.amityLogo;
-                  }}
-                />
-              </div>
+                {/* Amity University Online */}
+                <div 
+                  id="partner-card-amity"
+                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                  title="Amity University Online"
+                >
+                  <img 
+                    src={IMAGES.amityLogo} 
+                    alt="Amity University Online" 
+                    className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    loading="lazy"
+                  />
+                </div>
 
-              {/* Arka Jain University */}
-              <div 
-                id="partner-card-arkajain"
-                className="bg-white rounded-xl border border-gray-200 shadow-sm p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px]"
-                title="Arka Jain University"
-              >
-                <img 
-                  src={IMAGES.arkaJainLogoNew || IMAGES.arkaJainLogo} 
-                  alt="Arka Jain University" 
-                  className="max-h-10 sm:max-h-12 w-auto object-contain"
-                  loading="lazy"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = IMAGES.arkaJainLogo;
-                  }}
-                />
-              </div>
+                {/* Arka Jain University */}
+                <div 
+                  id="partner-card-arkajain"
+                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                  title="Arka Jain University"
+                >
+                  <img 
+                    src={IMAGES.arkaJainLogo} 
+                    alt="Arka Jain University" 
+                    className="max-h-9 sm:max-h-11 w-auto object-contain"
+                    loading="lazy"
+                  />
+                </div>
 
-              {/* Lovely Professional University (LPU) */}
-              <div 
-                id="partner-card-lpu"
-                className="bg-white rounded-xl border border-gray-200 shadow-sm p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px]"
-                title="Lovely Professional University (LPU)"
-              >
-                <img 
-                  src={IMAGES.lpuLogoNew || IMAGES.lpuLogo} 
-                  alt="Lovely Professional University (LPU)" 
-                  className="max-h-11 sm:max-h-13 w-auto object-contain"
-                  loading="lazy"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = IMAGES.lpuLogo;
-                  }}
-                />
-              </div>
+                {/* Lovely Professional University (LPU) */}
+                <div 
+                  id="partner-card-lpu"
+                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                  title="Lovely Professional University (LPU)"
+                >
+                  <img 
+                    src={IMAGES.lpuLogo} 
+                    alt="Lovely Professional University (LPU)" 
+                    className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    loading="lazy"
+                  />
+                </div>
 
-              {/* Sikkim Manipal University (SMU) */}
-              <div 
-                id="partner-card-smu"
-                className="bg-white rounded-xl border border-gray-200 shadow-sm p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px]"
-                title="Sikkim Manipal University (SMU)"
-              >
-                <img 
-                  src={IMAGES.smuLogo} 
-                  alt="Sikkim Manipal University (SMU)" 
-                  className="max-h-11 sm:max-h-13 w-auto object-contain"
-                  loading="lazy"
-                />
-              </div>
+                {/* Sikkim Manipal University (SMU) */}
+                <div 
+                  id="partner-card-smu"
+                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                  title="Sikkim Manipal University (SMU)"
+                >
+                  <img 
+                    src={IMAGES.smuLogo} 
+                    alt="Sikkim Manipal University (SMU)" 
+                    className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    loading="lazy"
+                  />
+                </div>
 
-              {/* GLA University Online */}
-              <div 
-                id="partner-card-gla"
-                className="bg-white rounded-xl border border-gray-200 shadow-sm p-3 sm:p-4 flex flex-col items-center justify-center min-h-[105px] sm:min-h-[120px]"
-                title="GLA University Online"
-              >
-                <img 
-                  src={IMAGES.glaOnlineLogo || IMAGES.glaLogo} 
-                  alt="GLA University Online" 
-                  className="max-h-11 sm:max-h-13 w-auto object-contain"
-                  loading="lazy"
-                />
+                {/* GLA University Online */}
+                <div 
+                  id="partner-card-gla"
+                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                  title="GLA University Online"
+                >
+                  <img 
+                    src={IMAGES.glaOnlineLogo} 
+                    alt="GLA University Online" 
+                    className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    loading="lazy"
+                  />
+                </div>
               </div>
             </div>
 
-            {/* Additional Universities & Trust Badges */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 pb-1 border-t border-gray-100">
-              <p className="text-xs text-gray-500 font-medium text-center sm:text-left">
-                Offering UGC-entitled Online MBA programmes with <span className="font-semibold text-gray-700">Manipal, Amity, Arka Jain, LPU, SMU</span> &amp; 20+ top accredited universities.
+            {/* University Partners Note */}
+            <div className="text-center pb-4">
+              <p className="text-xs text-gray-500 font-medium">
+                Offering UGC-entitled Online MBA programmes with <span className="font-semibold text-gray-700">Manipal, Amity, Arka Jain, LPU, SMU, GLA</span> &amp; 20+ top accredited universities.
               </p>
+            </div>
 
-              {/* Trust Badges */}
-              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-semibold text-gray-600">
-                <span className="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full border border-green-200">
-                  <CheckCircle size={13} /> UGC Entitled Programme
+            {/* Accreditations & Recognitions - Horizontal Auto-Scrolling Marquee */}
+            <div className="pt-6 pb-2">
+              <div className="text-center mb-6">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+                  Accreditations &amp; Approvals
                 </span>
-                <span className="inline-flex items-center gap-1 bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full border border-blue-200">
-                  <CheckCircle size={13} /> NAAC A+ Accredited Partner Universities
-                </span>
-                <span className="inline-flex items-center gap-1 bg-purple-50 text-purple-700 px-2.5 py-1 rounded-full border border-purple-200">
-                  <CheckCircle size={13} /> Placement Assistance
-                </span>
-                <span className="inline-flex items-center gap-1 bg-orange-50 text-orange-700 px-2.5 py-1 rounded-full border border-orange-200">
-                  <CheckCircle size={13} /> Easy EMI
-                </span>
+                <h4 className="text-lg sm:text-xl font-extrabold text-[#0B1B48]">
+                  Recognised &amp; Accredited by Premier Regulatory &amp; Global Bodies
+                </h4>
+              </div>
+
+              {/* Horizontal Auto-Scrolling Accreditation Marquee */}
+              <div className="logo-strip-container overflow-hidden max-w-5xl mx-auto py-2">
+                <div className="flex gap-4 sm:gap-6 logo-row-1 w-max py-2">
+                  {[
+                    { title: "UGC Entitled", logo: IMAGES.ugc, desc: "University Grants Commission - DEB Entitled" },
+                    { title: "NAAC A+ / A++", logo: IMAGES.naac, desc: "National Assessment and Accreditation Council" },
+                    { title: "NIRF Top 100", logo: IMAGES.nirf, desc: "National Institutional Ranking Framework" },
+                    { title: "AICTE Approved", logo: IMAGES.aicte, desc: "All India Council for Technical Education" },
+                    { title: "NBA Accredited", logo: IMAGES.nba, desc: "National Board of Accreditation" },
+                    { title: "WES Recognized", logo: IMAGES.wes, desc: "World Education Services" },
+                    { title: "QS Ranked", logo: IMAGES.qs, desc: "QS World University Rankings" },
+                    { title: "UGC Entitled", logo: IMAGES.ugc, desc: "University Grants Commission - DEB Entitled" },
+                    { title: "NAAC A+ / A++", logo: IMAGES.naac, desc: "National Assessment and Accreditation Council" },
+                    { title: "NIRF Top 100", logo: IMAGES.nirf, desc: "National Institutional Ranking Framework" },
+                    { title: "AICTE Approved", logo: IMAGES.aicte, desc: "All India Council for Technical Education" },
+                    { title: "NBA Accredited", logo: IMAGES.nba, desc: "National Board of Accreditation" },
+                    { title: "WES Recognized", logo: IMAGES.wes, desc: "World Education Services" },
+                    { title: "QS Ranked", logo: IMAGES.qs, desc: "QS World University Rankings" },
+                    { title: "UGC Entitled", logo: IMAGES.ugc, desc: "University Grants Commission - DEB Entitled" },
+                    { title: "NAAC A+ / A++", logo: IMAGES.naac, desc: "National Assessment and Accreditation Council" },
+                    { title: "NIRF Top 100", logo: IMAGES.nirf, desc: "National Institutional Ranking Framework" },
+                    { title: "AICTE Approved", logo: IMAGES.aicte, desc: "All India Council for Technical Education" },
+                    { title: "NBA Accredited", logo: IMAGES.nba, desc: "National Board of Accreditation" },
+                    { title: "WES Recognized", logo: IMAGES.wes, desc: "World Education Services" },
+                    { title: "QS Ranked", logo: IMAGES.qs, desc: "QS World University Rankings" },
+                    { title: "UGC Entitled", logo: IMAGES.ugc, desc: "University Grants Commission - DEB Entitled" },
+                    { title: "NAAC A+ / A++", logo: IMAGES.naac, desc: "National Assessment and Accreditation Council" },
+                    { title: "NIRF Top 100", logo: IMAGES.nirf, desc: "National Institutional Ranking Framework" },
+                    { title: "AICTE Approved", logo: IMAGES.aicte, desc: "All India Council for Technical Education" },
+                    { title: "NBA Accredited", logo: IMAGES.nba, desc: "National Board of Accreditation" },
+                    { title: "WES Recognized", logo: IMAGES.wes, desc: "World Education Services" },
+                    { title: "QS Ranked", logo: IMAGES.qs, desc: "QS World University Rankings" },
+                  ].map((item, idx) => (
+                    <div
+                      key={`accred-${idx}`}
+                      className="bg-white border border-gray-200 rounded-xl px-4 py-2.5 h-16 min-w-[150px] sm:min-w-[170px] shrink-0 flex items-center justify-center gap-3 shadow-xs hover:border-[#F26522] transition-colors"
+                      title={item.desc}
+                    >
+                      <img
+                        src={item.logo}
+                        alt={item.title}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="max-h-8 sm:max-h-9 max-w-[48px] w-auto object-contain"
+                      />
+                      <span className="text-xs font-bold text-[#0B1B48] whitespace-nowrap">{item.title}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Liner below the row */}
+              <div className="w-full h-px bg-gray-200 mt-6 sm:mt-8 mb-6"></div>
+            </div>
+
+              {/* Relevant CTA with Microtext after Accreditation Section (Requirement 4) */}
+              <div className="bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 border border-orange-200 rounded-2xl p-6 sm:p-8 text-center max-w-4xl mx-auto shadow-xs">
+                <h4 className="text-lg sm:text-xl font-bold text-[#0B1B48] mb-2">
+                  Want to Compare Eligibility &amp; Accreditation Across Partner Universities?
+                </h4>
+                <p className="text-xs sm:text-sm text-gray-600 mb-4 max-w-2xl mx-auto">
+                  Our admission counselors help you evaluate UGC approvals, NAAC grades, and tuition fee structures for your preferred MBA specialization.
+                </p>
+                <button
+                  onClick={() => onOpenLeadModal('compare_accreditations_cta')}
+                  className="bg-[#F26522] hover:bg-[#D4551A] text-white px-7 py-3 rounded-lg font-bold text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+                >
+                  Check Eligibility &amp; Compare Fees <ArrowRight size={16} />
+                </button>
+                <p className="text-[11px] text-gray-500 font-medium mt-2">
+                  ⚡ Instant 2-minute eligibility check • No commitment • 100% unbiased university guidance
+                </p>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
       {/* Section 3: Key Highlights */}
       <section className="py-14 bg-[#FAFAFA]">
@@ -633,6 +462,19 @@ export function MarketingHero({
               </div>
             ))}
           </div>
+
+          {/* Relevant CTA with Microtext after Highlights (Requirement 4) */}
+          <div className="mt-10 text-center">
+            <button
+              onClick={() => onOpenLeadModal('highlights_advisor_cta')}
+              className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3.5 rounded-lg font-bold text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+            >
+              Talk to an Academic Advisor <ArrowRight size={16} />
+            </button>
+            <p className="text-xs text-gray-500 font-medium mt-2">
+              📞 Free 1-on-1 expert consultation • 20,000+ working professionals guided • Zero spam
+            </p>
+          </div>
         </div>
       </section>
 
@@ -659,6 +501,19 @@ export function MarketingHero({
                 <p className="text-sm text-gray-600 leading-relaxed">{pillar.desc}</p>
               </div>
             ))}
+          </div>
+
+          {/* Relevant CTA with Microtext after Why Choose (Requirement 4) */}
+          <div className="mt-10 text-center">
+            <button
+              onClick={() => onOpenLeadModal('why_choose_cta')}
+              className="bg-[#F26522] hover:bg-[#D4551A] text-white px-7 py-3.5 rounded-lg font-bold text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+            >
+              Get Free Career Guidance &amp; Curriculum <ArrowRight size={16} />
+            </button>
+            <p className="text-xs text-gray-500 font-medium mt-2">
+              ✓ Direct access to admission counselors • Instant brochure download on WhatsApp
+            </p>
           </div>
         </div>
       </section>

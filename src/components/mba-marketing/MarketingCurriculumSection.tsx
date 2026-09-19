@@ -108,7 +108,7 @@ export function MarketingCurriculumSection({
   universities = [
     {
       name: "Manipal University Jaipur",
-      logo: "/images/online-manipal-logo.jpg",
+      logo: "/images/muj_jaipur_logo.svg",
       fallbackLogo: "/images/muj_jaipur_logo.svg",
       image: "/images/manipal-campus.png",
       accreditation: "NAAC A+ | UGC-Entitled",
@@ -119,7 +119,7 @@ export function MarketingCurriculumSection({
     },
     {
       name: "Amity University Online",
-      logo: "/images/amity-online-logo.jpg",
+      logo: "/images/amity-university-logo.svg",
       fallbackLogo: "/images/amity-university-logo.svg",
       image: "/images/amity-campus.webp",
       accreditation: "NAAC A+ | UGC-Entitled | QS Ranked",
@@ -130,7 +130,7 @@ export function MarketingCurriculumSection({
     },
     {
       name: "Arka Jain University",
-      logo: "/images/arkajain-logo.jpg",
+      logo: "/images/arka-jain-logo.png",
       fallbackLogo: "/images/arka-jain-logo.png",
       image: "/images/arkajain-campus.webp",
       accreditation: "NAAC Accredited | UGC-Entitled",
@@ -141,7 +141,7 @@ export function MarketingCurriculumSection({
     },
     {
       name: "Lovely Professional University",
-      logo: "/images/lovely-logo.png",
+      logo: "/images/lpu-logo.svg",
       fallbackLogo: "/images/lpu-logo.svg",
       image: "/images/lovely-campus.webp",
       accreditation: "NAAC A++ | UGC-Entitled | NIRF Top 30",
@@ -205,6 +205,20 @@ export function MarketingCurriculumSection({
         <p className="mt-4 text-xs text-gray-500 italic text-center">
           {salaryDisclaimer}
         </p>
+
+        {/* Relevant CTA with Microtext after Career Opportunities (Requirement 4) */}
+        <div className="mt-8 text-center">
+          <button
+            onClick={() => onDownloadCurriculum('Career Opportunities Counselling')}
+            className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+          >
+            <span>Explore High-Growth Roles for Your Profile</span>
+            <ChevronRight size={16} />
+          </button>
+          <p className="text-[11px] text-gray-500 font-medium mt-2">
+            💼 Free profile evaluation • Salary hike benchmark reports • Unbiased career advice
+          </p>
+        </div>
       </section>
 
       {/* Section 6: Curriculum */}
@@ -392,6 +406,25 @@ export function MarketingCurriculumSection({
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Relevant CTA with Microtext after University Curriculum Downloads (Requirement 4) */}
+        <div className="mt-12 bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 border border-orange-200 rounded-2xl p-6 sm:p-8 text-center max-w-4xl mx-auto shadow-xs">
+          <h3 className="text-lg sm:text-xl font-bold text-[#0B1B48] mb-2">
+            Need Help Comparing Electives &amp; Exam Patterns Across Universities?
+          </h3>
+          <p className="text-xs sm:text-sm text-gray-600 mb-4 max-w-2xl mx-auto">
+            Our academic counselors provide comprehensive side-by-side syllabi, live lecture schedules, and grading schemes for all partner universities.
+          </p>
+          <button
+            onClick={() => onDownloadCurriculum('Compare All University Syllabi')}
+            className="bg-[#F26522] hover:bg-[#D4551A] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+          >
+            <Download size={15} /> Request Complete University Syllabus Comparison
+          </button>
+          <p className="text-[11px] text-gray-500 font-medium mt-2">
+            ⚡ Free 1-on-1 counselor guidance • 100% verified university syllabi • Zero spam
+          </p>
         </div>
       </section>
     </div>

@@ -1,6 +1,7 @@
 import React from 'react';
-import { Award, Users, CheckCircle2, Briefcase, GraduationCap, Building } from 'lucide-react';
-import { IMAGES } from '../../data/images';
+import { Award, Users, CheckCircle2, Briefcase, GraduationCap, ArrowRight } from 'lucide-react';
+import { IMAGES, HIRING_PARTNERS } from '../../data/images';
+import { useModal } from '../../context/ModalContext';
 import { MarketingFacultySection } from './MarketingFacultySection';
 import { MarketingVideoTestimonialsSection, VideoTestimonialItem } from './MarketingVideoTestimonialsSection';
 
@@ -82,6 +83,13 @@ export function MarketingFacultyTestimonials({
   videoTitle,
   videoSubtitle
 }: MarketingFacultyTestimonialsProps) {
+  const { openModal } = useModal();
+
+  const row1Partners = HIRING_PARTNERS.slice(0, 6);
+  const row2Partners = HIRING_PARTNERS.slice(6);
+  const marqueeRow1 = [...row1Partners, ...row1Partners, ...row1Partners, ...row1Partners];
+  const marqueeRow2 = [...row2Partners, ...row2Partners, ...row2Partners, ...row2Partners];
+
   return (
     <div className="space-y-16 py-12">
       {/* Section 8: Faculty */}
@@ -176,6 +184,20 @@ export function MarketingFacultyTestimonials({
               </div>
             </div>
           </div>
+
+          {/* Relevant CTA with Microtext after Section 9 & 10 */}
+          <div className="mt-10 text-center">
+            <button
+              onClick={() => openModal('specialization_suitability_check')}
+              className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+            >
+              <span>Check Specialization Suitability &amp; Admission Criteria</span>
+              <ArrowRight size={16} />
+            </button>
+            <p className="text-[11px] text-gray-500 font-medium mt-2">
+              ⚡ Instant Profile Evaluation • No Registration Fee • Expert Counselor Guidance
+            </p>
+          </div>
         </div>
       </section>
 
@@ -187,7 +209,7 @@ export function MarketingFacultyTestimonials({
         videoSubtitle={videoSubtitle}
       />
 
-      {/* Section 14: Placement & Career Support */}
+      {/* Section 14: Placement & Career Support (2x2 Matrix - Requirement 6) */}
       <section className="bg-[#FAFAFA] py-14 border-y border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
@@ -203,21 +225,41 @@ export function MarketingFacultyTestimonials({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* 2x2 Matrix Arrangement */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {placementPillars.map((pillar, i) => (
-              <div key={i} className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:border-[#F26522] transition-colors">
-                <div className="w-10 h-10 rounded-full bg-orange-100 text-[#F26522] flex items-center justify-center font-bold text-sm mb-3">
+              <div 
+                key={i} 
+                className="bg-white p-6 sm:p-7 rounded-xl border border-gray-200 shadow-sm hover:border-[#F26522] transition-colors flex items-start gap-4"
+              >
+                <div className="w-12 h-12 rounded-xl bg-orange-50 text-[#F26522] flex items-center justify-center font-extrabold text-base shrink-0 border border-orange-200">
                   0{i + 1}
                 </div>
-                <h3 className="font-bold text-base text-gray-900 mb-2">{pillar.title}</h3>
-                <p className="text-xs text-gray-600 leading-relaxed">{pillar.desc}</p>
+                <div>
+                  <h3 className="font-bold text-base sm:text-lg text-gray-900 mb-1.5">{pillar.title}</h3>
+                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">{pillar.desc}</p>
+                </div>
               </div>
             ))}
+          </div>
+
+          {/* Relevant CTA with Microtext after Placement Support */}
+          <div className="mt-10 text-center">
+            <button
+              onClick={() => openModal('placement_report_request')}
+              className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+            >
+              <span>Download Placement Report &amp; Recruiter Directory</span>
+              <ArrowRight size={16} />
+            </button>
+            <p className="text-[11px] text-gray-500 font-medium mt-2">
+              ⚡ 500+ Partner Recruiters • 100% Placement Support • Highest CTC ₹25+ LPA
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Section 15: Top Hiring Companies */}
+      {/* Section 15: Top Hiring Companies (2-Row Auto-Scrolling Marquee - Requirement 7) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
@@ -229,19 +271,64 @@ export function MarketingFacultyTestimonials({
           </p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 max-w-4xl mx-auto mb-4">
-          {hiringCompanies.map((c, i) => (
-            <div 
-              key={i} 
-              className="bg-white border border-gray-200 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-gray-800 shadow-sm hover:border-[#F26522] hover:text-[#F26522] transition-colors flex items-center gap-2"
-            >
-              <Building size={14} className="text-[#F26522]" /> {c}
-            </div>
-          ))}
+        {/* 2 Rows Auto-Horizontal Scrolling Marquee */}
+        <div className="logo-strip-container overflow-hidden max-w-6xl mx-auto py-2 space-y-4 mb-6">
+          {/* Row 1: Scrolling Left */}
+          <div className="flex gap-4 logo-row-1 w-max">
+            {marqueeRow1.map((partner, i) => (
+              <div
+                key={`row1-${i}`}
+                className="bg-white border border-gray-200 rounded-xl px-5 py-2.5 h-16 w-36 sm:w-40 shrink-0 flex items-center justify-center shadow-xs hover:border-[#F26522] transition-colors"
+                title={partner.name}
+              >
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="max-h-8 max-w-[100px] w-auto object-contain"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Row 2: Scrolling Right */}
+          <div className="flex gap-4 logo-row-2 w-max">
+            {marqueeRow2.map((partner, i) => (
+              <div
+                key={`row2-${i}`}
+                className="bg-white border border-gray-200 rounded-xl px-5 py-2.5 h-16 w-36 sm:w-40 shrink-0 flex items-center justify-center shadow-xs hover:border-[#F26522] transition-colors"
+                title={partner.name}
+              >
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="max-h-8 max-w-[100px] w-auto object-contain"
+                />
+              </div>
+            ))}
+          </div>
         </div>
-        <p className="text-xs text-gray-500 italic text-center max-w-2xl mx-auto">
+
+        <p className="text-xs text-gray-500 italic text-center max-w-2xl mx-auto mb-8">
           {hiringDisclaimer}
         </p>
+
+        {/* Relevant CTA with Microtext after Hiring Companies */}
+        <div className="text-center">
+          <button
+            onClick={() => openModal('hiring_partner_referrals')}
+            className="bg-[#F26522] hover:bg-[#d9531e] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+          >
+            <span>Check Program Placement Eligibility &amp; Support</span>
+            <ArrowRight size={16} />
+          </button>
+          <p className="text-[11px] text-gray-500 font-medium mt-2">
+            ⚡ University Placement Cells • 1-on-1 Career Mentorship • Verified Corporate Hiring Networks
+          </p>
+        </div>
       </section>
     </div>
   );

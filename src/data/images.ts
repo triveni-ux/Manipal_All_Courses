@@ -1,11 +1,30 @@
 import abdImage from '../assets/abd-desktop-mba.jpg';
 
+export interface HiringPartner {
+  name: string;
+  logo: string;
+}
+
+export const HIRING_PARTNERS: HiringPartner[] = [
+  { name: "HDFC Bank", logo: "/images/hiring-partners/hdfc-bank.svg" },
+  { name: "Tata Group", logo: "/images/hiring-partners/tata.svg" },
+  { name: "Infosys", logo: "/images/hiring-partners/infosys.svg" },
+  { name: "Flipkart", logo: "/images/hiring-partners/flipkart.svg" },
+  { name: "Airtel", logo: "/images/hiring-partners/airtel.svg" },
+  { name: "EY (Ernst & Young)", logo: "/images/hiring-partners/ernst.svg" },
+  { name: "Hindustan Unilever", logo: "/images/hiring-partners/hindustan-unilever.svg" },
+  { name: "Bajaj Finserv", logo: "/images/hiring-partners/bajaj-finserv.svg" },
+  { name: "Hero MotoCorp", logo: "/images/hiring-partners/hero.svg" },
+  { name: "Myntra", logo: "/images/hiring-partners/myntra.svg" },
+  { name: "PhonePe", logo: "/images/hiring-partners/phonepe.svg" },
+];
+
 export const IMAGES = {
   smuLogo: "/images/smu-logo.svg",
   mbaHeroBg: "/images/mba-marketing-hero-bg.jpg",
   abd: abdImage,
   ugc: "/images/UGC.svg",
-  aicte: "https://marvelleducation.com/wp-content/uploads/AICTE-3-1.jpg.webp",
+  aicte: "/images/aicte-logo.png",
   naac: "/images/naac-icon.svg",
   nba: "/images/NBA.jpg.webp",
   wes: "/images/WES-2.svg",
@@ -16,10 +35,10 @@ export const IMAGES = {
   arkaJainBuilding: "/images/arkajain-campus.webp",
   lpuBuilding: "/images/lovely-campus.webp",
   smuBuilding: "/images/smu-mba.svg",
-  amityOnlineLogo: "/images/amity-online-logo.jpg",
-  arkaJainLogoNew: "/images/arkajain-logo.jpg",
-  lpuLogoNew: "/images/lovely-logo.png",
-  onlineManipalLogoNew: "/images/online-manipal-logo.jpg",
+  amityOnlineLogo: "/images/amity-university-logo.svg",
+  arkaJainLogoNew: "/images/arka-jain-logo.png",
+  lpuLogoNew: "/images/lpu-logo.svg",
+  onlineManipalLogoNew: "/images/muj_jaipur_logo.svg",
   mujLogo: "/images/muj_jaipur_logo.svg",
   amityLogo: "/images/amity-university-logo.svg",
   arkaJainLogo: "/images/arka-jain-logo.png",
@@ -30,35 +49,5 @@ export const IMAGES = {
   navbarLogo: "https://marvelleducation.com/wp-content/uploads/LOGO_29-3cI8tf-1-scaled.webp",
   certificate: "https://marvelleducation.com/wp-content/uploads/SMU1sample-certificate-1.png",
   brochure: "https://marvelleducation.com/wp-content/uploads/Sikkim-Manipal-University-Online-MBA-Brochure-1.pdf",
-  hiringPartners: [
-    "https://marvelleducation.com/wp-content/uploads/Accenture.png",
-    "https://marvelleducation.com/wp-content/uploads/AllStates.png",
-    "https://marvelleducation.com/wp-content/uploads/Bajaj-Alliance.png",
-    "https://marvelleducation.com/wp-content/uploads/Cardekho.png",
-    "https://marvelleducation.com/wp-content/uploads/Colive.png",
-    "https://marvelleducation.com/wp-content/uploads/DIAGEO.png",
-    "https://marvelleducation.com/wp-content/uploads/EY.png",
-    "https://marvelleducation.com/wp-content/uploads/Fincar.png",
-    "https://marvelleducation.com/wp-content/uploads/Goldman-Sachs.png",
-    "https://marvelleducation.com/wp-content/uploads/GRG-Health.png",
-    "https://marvelleducation.com/wp-content/uploads/HDFC-ERGO.png",
-    "https://marvelleducation.com/wp-content/uploads/Hexa-Health.png",
-    "https://marvelleducation.com/wp-content/uploads/HP.png",
-    "https://marvelleducation.com/wp-content/uploads/Infinity-Learn.png",
-    "https://marvelleducation.com/wp-content/uploads/Jogo.png",
-    "https://marvelleducation.com/wp-content/uploads/Lencekart.png",
-    "https://marvelleducation.com/wp-content/uploads/LTIMintree.png",
-    "https://marvelleducation.com/wp-content/uploads/Manipal-Hospitals.png",
-    "https://marvelleducation.com/wp-content/uploads/Meddi-Assist.png",
-    "https://marvelleducation.com/wp-content/uploads/Nobrocker.png",
-    "https://marvelleducation.com/wp-content/uploads/PlanetSpark.png",
-    "https://marvelleducation.com/wp-content/uploads/pregrad.png",
-    "https://marvelleducation.com/wp-content/uploads/Quess.png",
-    "https://marvelleducation.com/wp-content/uploads/rippeling.png",
-    "https://marvelleducation.com/wp-content/uploads/russeltobin.png",
-    "https://marvelleducation.com/wp-content/uploads/SBI-Securities.png",
-    "https://marvelleducation.com/wp-content/uploads/SportDunia.png",
-    "https://marvelleducation.com/wp-content/uploads/Sutherland.png",
-    "https://marvelleducation.com/wp-content/uploads/Team-Lease.png"
-  ]
+  hiringPartners: HIRING_PARTNERS.map(p => p.logo)
 };
