@@ -416,20 +416,6 @@ export function MarketingHero({
                     { title: "NBA Accredited", logo: IMAGES.nba, desc: "National Board of Accreditation" },
                     { title: "WES Recognized", logo: IMAGES.wes, desc: "World Education Services" },
                     { title: "QS Ranked", logo: IMAGES.qs, desc: "QS World University Rankings" },
-                    { title: "UGC Entitled", logo: IMAGES.ugc, desc: "University Grants Commission - DEB Entitled" },
-                    { title: "NAAC A+ / A++", logo: IMAGES.naac, desc: "National Assessment and Accreditation Council" },
-                    { title: "NIRF Top 100", logo: IMAGES.nirf, desc: "National Institutional Ranking Framework" },
-                    { title: "AICTE Approved", logo: IMAGES.aicte, desc: "All India Council for Technical Education" },
-                    { title: "NBA Accredited", logo: IMAGES.nba, desc: "National Board of Accreditation" },
-                    { title: "WES Recognized", logo: IMAGES.wes, desc: "World Education Services" },
-                    { title: "QS Ranked", logo: IMAGES.qs, desc: "QS World University Rankings" },
-                    { title: "UGC Entitled", logo: IMAGES.ugc, desc: "University Grants Commission - DEB Entitled" },
-                    { title: "NAAC A+ / A++", logo: IMAGES.naac, desc: "National Assessment and Accreditation Council" },
-                    { title: "NIRF Top 100", logo: IMAGES.nirf, desc: "National Institutional Ranking Framework" },
-                    { title: "AICTE Approved", logo: IMAGES.aicte, desc: "All India Council for Technical Education" },
-                    { title: "NBA Accredited", logo: IMAGES.nba, desc: "National Board of Accreditation" },
-                    { title: "WES Recognized", logo: IMAGES.wes, desc: "World Education Services" },
-                    { title: "QS Ranked", logo: IMAGES.qs, desc: "QS World University Rankings" },
                   ].map((item, idx) => (
                     <div
                       key={`accred-${idx}`}
@@ -479,7 +465,7 @@ export function MarketingHero({
         </section>
 
       {/* Section 3: Key Highlights */}
-      <section className="py-14 bg-[#FAFAFA]">
+      <section className="py-14 bg-[#FAFAFA] cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
@@ -522,7 +508,7 @@ export function MarketingHero({
       </section>
 
       {/* Section 4: Why Choose an Online MBA */}
-      <section className="py-14 bg-white border-t border-gray-200">
+      <section className="py-14 bg-white border-t border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">

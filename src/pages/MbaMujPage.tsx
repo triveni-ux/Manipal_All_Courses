@@ -24,8 +24,10 @@ export function MbaMujPage() {
   const [roadblockError, setRoadblockError] = useState('');
   const [isRoadblockSubmitting, setIsRoadblockSubmitting] = useState(false);
 
-  // 10s Closeable Popup Timer
+  // 10s Closeable Popup Timer (Desktop only)
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) return;
+
     const popup10sTimer = setTimeout(() => {
       const hasSubmitted = localStorage.getItem('muj_form_submitted') || localStorage.getItem('formSubmitted');
       const popup10sShown = sessionStorage.getItem('muj_10s_popup_shown');
@@ -45,8 +47,10 @@ export function MbaMujPage() {
     return () => clearTimeout(popup10sTimer);
   }, [openModal, showRoadblock, isOpen]);
 
-  // Independent Exit-Intent and 75% Scroll Triggers
+  // Independent Exit-Intent and 75% Scroll Triggers (Desktop only)
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) return;
+
     // 1. Exit Intent (Scholarship + Coursera offer)
     const triggerExitIntent = () => {
       const hasSubmitted = localStorage.getItem('muj_form_submitted') || localStorage.getItem('formSubmitted');
@@ -128,8 +132,10 @@ export function MbaMujPage() {
     };
   }, [openModal, showRoadblock, isOpen]);
 
-  // 75s Roadblock Timer
+  // 75s Roadblock Timer (Desktop only)
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) return;
+
     const roadblockTimer = setTimeout(() => {
       const hasSubmitted = localStorage.getItem('muj_roadblock_submitted');
       if (!hasSubmitted) {

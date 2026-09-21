@@ -8,8 +8,8 @@ export function useAutoPopup(currentCourse?: Course) {
   isOpenRef.current = isOpen;
 
   useEffect(() => {
-    // Check if form was already submitted
-    if (localStorage.getItem('formSubmitted') === 'true') {
+    // Check if form was already submitted or if on mobile viewport (Do not auto-open on mobile)
+    if (localStorage.getItem('formSubmitted') === 'true' || (typeof window !== 'undefined' && window.innerWidth < 768)) {
       return;
     }
 

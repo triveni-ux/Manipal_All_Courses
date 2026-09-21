@@ -191,6 +191,7 @@ export function MbaOperations() {
 
   useEffect(() => {
     const handleMouseLeave = (e: MouseEvent) => {
+      if (typeof window !== 'undefined' && window.innerWidth < 768) return;
       if (e.clientY <= 20 && !hasTriggeredExitIntent && !isOpen) {
         setHasTriggeredExitIntent(true);
         openModal({
@@ -377,8 +378,8 @@ export function MbaOperations() {
             specialization: "MBA in Operations Management",
             accreditation: "Specialization: MBA in Operations Management",
             duration: "24 Months",
-            emi: "[CLIENT TO PROVIDE]",
-            batch: "[CLIENT TO PROVIDE - confirm next intake]",
+            emi: "Starting ₹4,500/mo*",
+            batch: "Admissions Open - Next Intake",
             pdfSize: "Download Curriculum"
           },
           {
@@ -389,8 +390,8 @@ export function MbaOperations() {
             specialization: "MBA in Operations Management",
             accreditation: "Specialization: MBA in Operations Management",
             duration: "24 Months",
-            emi: "[CLIENT TO PROVIDE]",
-            batch: "[CLIENT TO PROVIDE - confirm next intake]",
+            emi: "Starting ₹4,500/mo*",
+            batch: "Admissions Open - Next Intake",
             pdfSize: "Download Curriculum"
           },
           {
@@ -401,8 +402,8 @@ export function MbaOperations() {
             specialization: "MBA in Operations Management",
             accreditation: "Specialization: MBA in Operations Management",
             duration: "24 Months",
-            emi: "[CLIENT TO PROVIDE]",
-            batch: "[CLIENT TO PROVIDE - confirm next intake]",
+            emi: "Starting ₹3,500/mo*",
+            batch: "Admissions Open - Next Intake",
             pdfSize: "Download Curriculum"
           },
           {
@@ -413,8 +414,8 @@ export function MbaOperations() {
             specialization: "MBA in Operations Management",
             accreditation: "Specialization: MBA in Operations Management",
             duration: "24 Months",
-            emi: "[CLIENT TO PROVIDE]",
-            batch: "[CLIENT TO PROVIDE - confirm next intake]",
+            emi: "Starting ₹4,200/mo*",
+            batch: "Admissions Open - Next Intake",
             pdfSize: "Download Curriculum"
           },
           {
@@ -425,8 +426,8 @@ export function MbaOperations() {
             specialization: "MBA in Operations Management",
             accreditation: "Specialization: MBA in Operations Management",
             duration: "24 Months",
-            emi: "[CLIENT TO PROVIDE]",
-            batch: "[CLIENT TO PROVIDE - confirm next intake]",
+            emi: "Starting ₹4,000/mo*",
+            batch: "Admissions Open - Next Intake",
             pdfSize: "Download Curriculum"
           }
         ]}

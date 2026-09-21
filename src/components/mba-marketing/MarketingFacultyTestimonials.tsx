@@ -147,7 +147,7 @@ export function MarketingFacultyTestimonials({
       <MarketingFacultySection title={facultyTitle} subtitle={facultySubtitle} />
 
       {/* Section 9 & 10: Who Should Choose & Learning Experience */}
-      <section className="bg-[#FAFAFA] py-14 border-y border-gray-200">
+      <section className="bg-[#FAFAFA] py-14 border-y border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Section 9: Who Should Choose */}
@@ -221,7 +221,7 @@ export function MarketingFacultyTestimonials({
       />
 
       {/* Section 14: Placement & Career Support (2x2 Matrix - Requirement 6) */}
-      <section className="bg-[#FAFAFA] py-14 border-y border-gray-200">
+      <section className="bg-[#FAFAFA] py-14 border-y border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
@@ -271,7 +271,7 @@ export function MarketingFacultyTestimonials({
       </section>
 
       {/* Section 15: Top Hiring Companies (2-Row Auto-Scrolling Marquee - Requirement 7) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
         <div className="text-center max-w-3xl mx-auto mb-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
             {hiringTitle}

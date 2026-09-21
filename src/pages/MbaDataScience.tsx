@@ -191,6 +191,7 @@ export function MbaDataScience() {
 
   useEffect(() => {
     const handleMouseLeave = (e: MouseEvent) => {
+      if (typeof window !== 'undefined' && window.innerWidth < 768) return;
       if (e.clientY <= 20 && !hasTriggeredExitIntent && !isOpen) {
         setHasTriggeredExitIntent(true);
         openModal({

@@ -32,10 +32,20 @@
 
 .logo-row-1 {
   animation: marquee-left 35s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .logo-row-2 {
   animation: marquee-right 35s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Offscreen content rendering optimization for mobile PageSpeed */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 500px;
 }
 
 .logo-strip-container:hover .logo-row-1,
