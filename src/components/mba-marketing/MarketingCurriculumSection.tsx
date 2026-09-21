@@ -325,6 +325,10 @@ export function MarketingCurriculumSection({
                 <img 
                   src={univ.image} 
                   alt={univ.name} 
+                  loading="lazy"
+                  decoding="async"
+                  width="400"
+                  height="192"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                   referrerPolicy="no-referrer"
                   onError={(e) => {
@@ -338,6 +342,10 @@ export function MarketingCurriculumSection({
                   <img 
                     src={univ.logo} 
                     alt={`${univ.name} Logo`} 
+                    loading="lazy"
+                    decoding="async"
+                    width="110"
+                    height="28"
                     className="max-h-7 max-w-[110px] w-auto object-contain"
                     onError={(e) => {
                       if (univ.fallbackLogo) {

@@ -22,13 +22,16 @@ export default defineConfig(({mode}) => {
       hmr: process.env.DISABLE_HMR !== 'true',
     },
     build: {
-      target: 'esnext',
+      target: 'es2020',
+      minify: 'esbuild',
+      cssMinify: true,
       cssCodeSplit: true,
-      chunkSizeWarningLimit: 1000,
+      modulePreload: { polyfill: false },
+      chunkSizeWarningLimit: 800,
       rollupOptions: {
         output: {
           manualChunks(id) {
-            if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/react-router')) {
+            if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/react-router')) {
               return 'vendor';
             }
             if (id.includes('node_modules/lucide-react')) {
