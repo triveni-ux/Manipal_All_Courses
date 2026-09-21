@@ -452,7 +452,6 @@ export function MbaDataScience() {
         facultySubtitle="Guidance from PhD academicians, brand consultants, and industry practitioners across partner universities."
         videoTitle="Video Testimonials"
         videoSubtitle="Hear directly from students about their experience with the programme:"
-        videoPlaceholderNotice="[PLACEHOLDER - embed real, consent-given video testimonials on the live page. Placeholder thumbnails and durations shown for layout reference only.]"
         placementTitle="Placement / Career Support"
         placementSubtitle="Dedicated placement assistance, resume building, and career counselling throughout and after the programme."
         placementPillars={[
@@ -733,7 +732,6 @@ export function MbaDataScience() {
             icon: Sparkles
           }
         ]}
-        feePlaceholderNotice="[CLIENT TO PROVIDE: current fee slabs and scholarship percentages per partner university for accurate on-page display]"
         comparisonTitle="MBA in Data Science vs a Standalone Data Science / Analytics Certification"
         comparisonSubtitle="A direct evaluation of technical depth, career outcomes, and industry readiness."
         comparisonColumns={{

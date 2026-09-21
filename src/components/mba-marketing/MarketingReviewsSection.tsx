@@ -322,7 +322,7 @@ export interface MarketingReviewsSectionProps {
 
 export function MarketingReviewsSection({
   genericReviews = MARKETING_MANAGEMENT_DEFAULT_REVIEWS,
-  reviewsPlaceholderNotice = "The following are placeholder testimonials illustrating tone, length and format. Replace every quote with a real, consent-given student or alumni testimonial (with name, photo and university) before this page goes live.",
+  reviewsPlaceholderNotice,
   reviewsTitle = "Student & Alumni Reviews",
   reviewsSubtitle = "Verified experiences from working professionals and students enrolled in Online MBA in Marketing Management programmes.",
   stats = [

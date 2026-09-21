@@ -94,7 +94,7 @@ export function MarketingFacultyTestimonials({
       desc: "Dedicated mentor for doubt resolution, assignment guidance and semester progress tracking."
     }
   ],
-  facultyPlaceholderNotice = "[PLACEHOLDER - replace with real faculty names, photographs, designations and university affiliations before publishing. Faculty credibility is a strong trust signal for this specialization and should not remain generic on the live page.]",
+  facultyPlaceholderNotice,
   genericVideos = [
     {
       id: "video-1",
@@ -130,7 +130,7 @@ export function MarketingFacultyTestimonials({
       duration: "1:58"
     }
   ],
-  videoPlaceholderNotice = "[PLACEHOLDER - embed real, consent-given video testimonials on the live page. Placeholder thumbnails and durations shown for layout reference only.]",
+  videoPlaceholderNotice,
   videoTitle = "Hear directly from students about their experience with the programme:",
   videoSubtitle = "Real stories from working professionals and graduates who transformed their careers through our partner universities."
 }: MarketingFacultyTestimonialsProps) {

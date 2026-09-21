@@ -542,11 +542,9 @@ export function MbaDigitalMarketing() {
         facultyTitle="Learn From Faculty Who Bring the MBA in Digital Marketing Industry Into the Classroom"
         facultySubtitle="Industry leaders, experienced professors and guest lecturers bringing real agency and brand experience into every module."
         genericFacultyList={genericFacultyList}
-        facultyPlaceholderNotice="[PLACEHOLDER - replace with real faculty names, photographs, designations and university affiliations before publishing. Faculty credibility is a strong trust signal for this specialization and should not remain generic on the live page.]"
         whoShouldChooseItems={whoShouldChooseItems}
         learningExperienceItems={learningExperienceItems}
         genericVideos={genericVideos}
-        videoPlaceholderNotice="[PLACEHOLDER - embed real, consent-given video testimonials on the live page. Placeholder thumbnails and durations shown for layout reference only.]"
         videoTitle="Hear directly from students about their experience with the programme:"
         placementTitle="Placement / Career Support"
         placementSubtitle="Placement assistance and career guidance throughout and after the programme."
@@ -561,7 +559,6 @@ export function MbaDigitalMarketing() {
         admissionEligibility={admissionEligibility}
         admissionSteps={admissionSteps}
         feeHighlights={feeHighlights}
-        feePlaceholderNotice="[CLIENT TO PROVIDE: current fee slabs and scholarship percentages per partner university for accurate on-page display]"
         comparisonTitle="MBA in Digital Marketing vs MBA in Marketing Management"
         comparisonSubtitle="Detailed comparison between the digital marketing specialization and alternative marketing pathways"
         comparisonColumns={{ col1: "Factor", col2: "This Specialization", col3: "Alternative" }}

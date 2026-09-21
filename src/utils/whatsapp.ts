@@ -27,6 +27,8 @@ export const WHATSAPP_MESSAGES: Record<string, string> = {
   "/mba/data-science/": "Hi, I want to know more about the MBA in Data Science programme.",
   "/mba/data-science-analytics": "Hi, I want to know more about the MBA in Data Science programme.",
   "/mba/business-analytics": "Hi, I want to know more about the MBA in Data Science programme.",
+  "/mba/international-business": "Hi, I want to know more about the MBA in International Business programme.",
+  "/mba/international-business/": "Hi, I want to know more about the MBA in International Business programme.",
   "default": "Hi! I am interested in Online Manipal courses. Want to know more."
 };
 

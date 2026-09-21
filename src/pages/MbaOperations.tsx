@@ -719,7 +719,6 @@ export function MbaOperations() {
             icon: Sparkles
           }
         ]}
-        feePlaceholderNotice="[CLIENT TO PROVIDE: current fee slabs and scholarship percentages per partner university for accurate on-page display]"
         comparisonTitle="MBA in Operations Management vs General MBA"
         comparisonSubtitle="Detailed comparison to help you choose the right educational pathway for your career goals"
         comparisonColumns={{
