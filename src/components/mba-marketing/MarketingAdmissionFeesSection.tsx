@@ -222,7 +222,7 @@ export function MarketingAdmissionFeesSection({
 
                 <div className="space-y-2.5">
                   {admissionSteps.map((item, idx) => {
-                    const Icon = item.icon;
+                    const Icon = item.icon || CheckCircle2;
                     const isCurrent = activeStep === idx;
                     return (
                       <div
@@ -338,7 +338,7 @@ export function MarketingAdmissionFeesSection({
               {/* Fee Features List */}
               <div className="space-y-3 mb-6">
                 {feeHighlights.map((f, i) => {
-                  const FeatureIcon = f.icon;
+                  const FeatureIcon = f.icon || FileText;
                   return (
                     <div
                       key={i}
