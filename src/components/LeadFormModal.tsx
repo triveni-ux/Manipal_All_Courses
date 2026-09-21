@@ -98,6 +98,15 @@ export function LeadFormModal() {
       };
     }
 
+    // International Business MBA specific exit intent (Appendix A: CRO Note #8)
+    if ((t.includes('international') || t.includes('ib')) && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still Exploring MBA in International Business Options?",
+        subtitle: "Get a free comparison of fees, specialization depth and placement support across 20+ universities.",
+        submitButtonText: "Get Programme Details"
+      };
+    }
+
     // Exit intent & scholarship triggers
     if (t.includes('exit_intent') || t.includes('scholarship')) {
       const isMba = inferredContext?.course_name?.toUpperCase().includes('MBA');
@@ -527,20 +536,19 @@ export function LeadFormModal() {
                     )}
                     
                     <div>
-                      <label className="block text-sm font-medium text-[#333333] mb-1">Work Experience *</label>
+                      <label className="block text-sm font-medium text-[#333333] mb-1">Highest Qualification *</label>
                       <select 
                         required
                         value={workExperience}
                         onChange={e => setWorkExperience(e.target.value)}
                         className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
                       >
-                        <option value="">Select experience</option>
-                        <option value="Fresher (0 years)">Fresher (0 years)</option>
-                        <option value="Less than 1 year">Less than 1 year</option>
-                        <option value="1–2 years">1–2 years</option>
-                        <option value="2–5 years">2–5 years</option>
-                        <option value="5–10 years">5–10 years</option>
-                        <option value="10+ years">10+ years</option>
+                        <option value="">Select qualification</option>
+                        <option value="Graduation / Bachelor's Degree">Graduation / Bachelor's Degree</option>
+                        <option value="Post Graduation / Master's Degree">Post Graduation / Master's Degree</option>
+                        <option value="Diploma Holder">Diploma Holder</option>
+                        <option value="12th / Higher Secondary">12th / Higher Secondary</option>
+                        <option value="Other / Professional">Other / Professional</option>
                       </select>
                     </div>
 

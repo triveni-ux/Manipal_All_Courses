@@ -467,58 +467,63 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
           </div>
         </div>
       ) : (
-        /* Verified Faculty Cards Grid */
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          {currentUniv.faculty.map((member, index) => {
-            const isHighlighted = index === 1; // e.g. Dr. Avnish Vijay highlighted as shown in screenshot
-            return (
-              <div
-                key={`${currentUniv.id}-faculty-${index}`}
-                className={`group bg-white rounded-2xl overflow-hidden transition-all duration-200 flex flex-col justify-between ${
-                  isHighlighted
-                    ? 'border-2 border-[#F26522] shadow-md'
-                    : 'border border-gray-200 shadow-2xs hover:shadow-md hover:border-[#F26522]/50'
-                }`}
-              >
-                <div>
-                  <FacultyAvatar
-                    src={member.image}
-                    alt={`${member.name} - Faculty`}
-                    name={member.name}
-                  />
-                  
-                  <div className="p-4 sm:p-5">
-                    <h4 className="text-base font-extrabold text-[#0B1B48] group-hover:text-[#F26522] transition-colors leading-snug">
-                      {member.name}
-                    </h4>
-                    <p className="text-xs font-bold text-[#F26522] mt-1">
-                      {member.designation}
-                    </p>
+        /* Verified Faculty Cards Horizontal Scrollable List */
+        <div>
+          <div className="flex overflow-x-auto gap-5 sm:gap-6 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth snap-x snap-mandatory hide-scrollbar">
+            {currentUniv.faculty.map((member, index) => {
+              const isHighlighted = index === 1; // e.g. Dr. Avnish Vijay highlighted as shown in screenshot
+              return (
+                <div
+                  key={`${currentUniv.id}-faculty-${index}`}
+                  className={`group bg-white rounded-2xl overflow-hidden transition-all duration-200 flex flex-col justify-between shrink-0 w-[285px] sm:w-[310px] snap-start ${
+                    isHighlighted
+                      ? 'border-2 border-[#F26522] shadow-md'
+                      : 'border border-gray-200 shadow-2xs hover:shadow-md hover:border-[#F26522]/50'
+                  }`}
+                >
+                  <div>
+                    <FacultyAvatar
+                      src={member.image}
+                      alt={`${member.name} - Faculty`}
+                      name={member.name}
+                    />
+                    
+                    <div className="p-4 sm:p-5">
+                      <h4 className="text-base font-extrabold text-[#0B1B48] group-hover:text-[#F26522] transition-colors leading-snug">
+                        {member.name}
+                      </h4>
+                      <p className="text-xs font-bold text-[#F26522] mt-1">
+                        {member.designation}
+                      </p>
 
-                    {member.experience && (
-                      <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-gray-600 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md mt-2.5">
-                        <Award size={12} className="text-[#F26522] shrink-0" />
-                        <span>{member.experience}</span>
-                      </div>
-                    )}
+                      {member.experience && (
+                        <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-gray-600 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md mt-2.5">
+                          <Award size={12} className="text-[#F26522] shrink-0" />
+                          <span>{member.experience}</span>
+                        </div>
+                      )}
 
-                    <p className="text-xs text-gray-600 leading-relaxed mt-3 line-clamp-4">
-                      {member.background}
-                    </p>
+                      <p className="text-xs text-gray-600 leading-relaxed mt-3 line-clamp-4">
+                        {member.background}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-4 sm:px-5 py-3.5 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 mt-auto">
+                    <span className="font-medium text-gray-600 truncate">
+                      {member.university}
+                    </span>
+                    <span className="text-[#F26522] font-semibold text-[10px] uppercase tracking-wider">
+                      Verified
+                    </span>
                   </div>
                 </div>
-
-                <div className="px-4 sm:px-5 py-3.5 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 mt-auto">
-                  <span className="font-medium text-gray-600 truncate">
-                    {member.university}
-                  </span>
-                  <span className="text-[#F26522] font-semibold text-[10px] uppercase tracking-wider">
-                    Verified
-                  </span>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+          <div className="flex items-center justify-center gap-1.5 text-xs text-gray-400 font-semibold mt-2">
+            <span>← Swipe / Scroll Horizontally to view all faculty members →</span>
+          </div>
         </div>
       )}
 

@@ -195,22 +195,6 @@ export function MarketingHero({
                 >
                   <Download size={16} /> Download Brochure
                 </button>
-
-                <a
-                  href={getWhatsAppURL('/mba/marketing-management')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-3 rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 shadow-sm"
-                >
-                  <MessageSquare size={16} /> WhatsApp Us
-                </a>
-
-                <a
-                  href="tel:+919986893013"
-                  className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-4 py-3 rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2"
-                >
-                  <Phone size={16} /> Call Now
-                </a>
               </div>
               <p className="text-xs text-gray-300 flex items-center gap-1.5 mt-2">
                 <ShieldCheck size={14} className="text-emerald-400 shrink-0" />

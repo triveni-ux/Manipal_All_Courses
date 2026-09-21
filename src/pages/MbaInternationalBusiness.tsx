@@ -325,7 +325,7 @@ export function MbaInternationalBusiness() {
         title="Online MBA in International Business for"
         highlightText="Global Career Opportunities"
         subtitle="Build expertise in global trade, cross-border strategy, international finance and export-import management with an industry-focused Online MBA in International Business from top universities."
-        specs={["2 Years", "100% Online", "UGC-Entitled", "Placement Assistance", "EMI Available*"]}
+        specs={["UGC Entitled", "NAAC A+ Partner Universities", "Placement Assistance", "Easy EMI"]}
         highlightsTitle="Key Programme Highlights"
         highlightsSubtitle="Everything you need to build expertise in global trade, export-import management, and international strategy."
         defaultSpecialization="MBA in International Business"
@@ -935,9 +935,21 @@ export function MbaInternationalBusiness() {
         ]}
         ctaTitle="Get Complete MBA in International Business Programme Information" 
         ctaSubtitle="Get details about: Eligibility | Fees & EMI | Curriculum | Career Opportunities | Admission Process | Programme Duration"
-        ctaButtonText="Get Details"
+        ctaButtonText="Get Programme Details"
         defaultSpecialization="MBA in International Business"
       />
+
+      {/* SEO-focused Specialist Hub Information (incorporating target keywords) */}
+      <section className="bg-white border-y border-gray-200/60 py-10 my-8">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h4 className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-3">
+            Online Specialization Research Hub
+          </h4>
+          <p className="text-xs text-gray-500 leading-relaxed max-w-3xl mx-auto">
+            Are you looking for an <strong>online mba degree in international business</strong> or evaluating <strong>distance mba in international business</strong> options? At Marvell, we help you choose the right path, whether you want to enroll in <strong>international mba online programs</strong>, compare <strong>MBA in international business fees</strong>, or find a <strong>correspondence mba in international business</strong> from UGC-DEB entitled institutions. Dive into the <strong>online mba international business syllabus</strong>, evaluate the <strong>masters program in international business</strong> curriculum, and compare an <strong>executive mba in international business</strong> format against standard <strong>online mba in international business</strong> courses. Connect with expert counsellors to secure your admission for an <strong>MBA in International Business from top Universities</strong> with flexible EMI support.
+          </p>
+        </div>
+      </section>
 
       {/* Mobile Sticky CTA Footer */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-2.5 z-40 flex items-center gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
@@ -945,7 +957,7 @@ export function MbaInternationalBusiness() {
           onClick={() => handleOpenLeadModal('mobile_sticky_get_details')}
           className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm"
         >
-          <span>Get Details</span>
+          <span>Get Programme Details</span>
           <ArrowRight size={14} />
         </button>
         <a
