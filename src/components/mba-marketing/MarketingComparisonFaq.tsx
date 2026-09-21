@@ -54,19 +54,19 @@ export function MarketingComparisonFaq({
   admissionSteps,
   feeHighlights,
   feePlaceholderNotice,
-  comparisonTitle = "MBA in Finance vs General MBA",
-  comparisonSubtitle = "Detailed comparison between the finance specialization and alternative general MBA pathways",
+  comparisonTitle = "This MBA vs a General MBA or MBA in Digital Marketing",
+  comparisonSubtitle = "Detailed comparison between the Online MBA in Marketing Management and alternative MBA pathways",
   comparisonColumns = { col1: "Factor", col2: "This Specialization", col3: "Alternative" },
   comparisonRows = [
-    { factor: "Curriculum Depth in Finance", thisSpec: "70-80% finance-focused subjects including modelling and investment analysis", alt: "General MBA: broad exposure, under 20% finance-specific content" },
-    { factor: "Career Specificity", thisSpec: "Directly targets banking, investment and corporate finance roles", alt: "Suited for those still exploring functional direction" },
-    { factor: "Best Suited For", thisSpec: "Aspiring financial analysts, investment bankers and finance managers", alt: "Candidates undecided on specialization" }
+    { factor: "Curriculum Depth in Marketing", thisSpec: "70-80% marketing-focused electives", alt: "General MBA: under 20% marketing content | MBA Digital Marketing: narrower, digital-only focus" },
+    { factor: "Career Breadth", thisSpec: "Brand, product, sales, research and consulting roles", alt: "Broader but less specialized for marketing roles | Narrower, digital-channel roles only" },
+    { factor: "Best Suited For", thisSpec: "Aspiring brand managers, marketing generalists, product marketers", alt: "Undecided career direction | Performance marketing and SEO-focused careers" }
   ],
   faqsData,
-  ctaTitle = "Get Complete MBA in Finance Programme Information",
+  ctaTitle = "Get Complete MBA in Marketing Management Programme Information",
   ctaSubtitle = "Get details about:",
-  ctaButtonText = "Get MBA Details",
-  defaultSpecialization = "MBA in Finance"
+  ctaButtonText = "Get Details",
+  defaultSpecialization = "MBA in Marketing Management"
 }: MarketingComparisonFaqProps = {}) {
   const { openModal } = useModal();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -85,40 +85,40 @@ export function MarketingComparisonFaq({
 
   const defaultFaqs = [
     {
-      q: "Q1. Is an Online MBA in Finance valid for banking sector jobs in India?",
-      a: "Yes. UGC-entitled Online MBA degrees from approved universities are recognised by banks, NBFCs and financial institutions for recruitment."
+      q: "Q1. Is an Online MBA in Marketing Management valid in India?",
+      a: "Yes. UGC-entitled Online MBA degrees from approved universities are recognised across India for employment and further studies, on par with regular MBA degrees."
     },
     {
-      q: "Q2. Do I need a commerce background to pursue MBA in Finance?",
-      a: "No. The programme is open to graduates from any discipline; the curriculum builds financial fundamentals from the ground up."
+      q: "Q2. What is the difference between MBA in Marketing and MBA in Digital Marketing?",
+      a: "MBA in Marketing covers branding, consumer behaviour, sales and marketing strategy broadly, while MBA in Digital Marketing focuses specifically on digital channels, SEO, paid media and marketing technology."
     },
     {
-      q: "Q3. What is the difference between MBA Finance and a CFA or CA qualification?",
-      a: "MBA Finance provides broader management and strategic training alongside finance depth, while CFA and CA are specialised, exam-based professional certifications. Many professionals pursue both for complementary career benefits."
+      q: "Q3. Can working professionals pursue this programme?",
+      a: "Yes. The programme is designed for working professionals with live evening/weekend classes and recorded sessions for flexible learning."
     },
     {
-      q: "Q4. What career roles can I expect after this MBA?",
-      a: "Common roles include Financial Analyst, Investment Banking Analyst, Corporate Finance Manager, Risk Manager and FP&A Manager."
+      q: "Q4. What is the eligibility for MBA in Marketing Management?",
+      a: "A bachelor's degree in any discipline from a recognised university, typically with a minimum of 50% aggregate marks (varies slightly by university)."
     },
     {
-      q: "Q5. Can working professionals in finance pursue this online?",
-      a: "Yes. Live evening/weekend classes and recorded sessions make it suitable for working finance and accounting professionals."
+      q: "Q5. Is prior marketing experience required?",
+      a: "No. The programme is designed for both fresh graduates and professionals switching into marketing from another function."
     },
     {
-      q: "Q6. Does the curriculum cover FinTech and digital finance?",
-      a: "Yes. The specialization includes a dedicated module on FinTech and digital finance to keep the curriculum aligned with industry trends."
+      q: "Q6. What career roles can I expect after this MBA?",
+      a: "Common roles include Brand Manager, Digital Marketing Manager, Product Marketing Manager, Sales Manager and Marketing Consultant."
     },
     {
-      q: "Q7. What is the eligibility criteria?",
-      a: "A bachelor's degree in any discipline from a recognised university, typically with a minimum of 50% aggregate marks (varies by university)."
+      q: "Q7. Does the programme include live projects?",
+      a: "Yes. The specialization includes case studies and a capstone project based on real marketing scenarios."
     },
     {
       q: "Q8. Is EMI available for the programme fee?",
-      a: "Yes. Most partner universities offer EMI and instalment options, along with scholarships for eligible candidates."
+      a: "Yes. Most partner universities offer EMI and instalment options; some also offer scholarships for meritorious and working-professional candidates."
     },
     {
-      q: "Q9. How long does the programme take?",
-      a: "The standard duration is 2 years (4 semesters), on par with a regular MBA."
+      q: "Q9. How is the programme different from an MBA at a regular campus?",
+      a: "The curriculum, credits and degree value are equivalent; the online mode adds flexibility to study alongside a job."
     },
     {
       q: "Q10. Which universities offer this specialization through Marvell Education?",

@@ -335,47 +335,48 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
     <section id="faculty-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
-        <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
-          Academic Leadership
+        <div className="inline-block bg-[#FFF0EA] border border-[#FFC8B3] text-[#F26522] text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2.5 shadow-2xs">
+          ACADEMIC LEADERSHIP
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-3">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B1B48] mb-2.5 tracking-tight">
           {title || "Learn From Faculty Who Bring the MBA Industry Into the Classroom"}
         </h2>
-        <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
-        <p className="text-sm sm:text-base text-gray-600">
+        <div className="w-12 h-1 bg-[#F26522] mx-auto rounded-full mb-3" />
+        <p className="text-sm sm:text-base text-gray-600 mb-6 sm:mb-8">
           {subtitle || "Guidance from PhD academicians, brand consultants, and industry practitioners across partner universities."}
         </p>
       </div>
 
-      {/* Intrusive University Discovery Card (Requirement 2) */}
-      <div className="bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-orange-500/10 border-2 border-[#F26522] rounded-2xl p-4 sm:p-5 mb-7 shadow-sm">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-3">
-          <div className="flex items-center gap-2 text-center sm:text-left">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F26522] text-white font-bold text-xs shadow-xs">
-              ★
-            </span>
+      {/* Intrusive University Discovery Card */}
+      <div className="bg-[#FFF6F2] border-2 border-[#FFC8B3] rounded-2xl p-4 sm:p-6 mb-7 shadow-2xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-[#F26522] text-white flex items-center justify-center shrink-0 shadow-xs">
+              <Sparkles size={16} className="fill-white" />
+            </div>
             <div>
-              <h3 className="text-sm sm:text-base font-extrabold text-[#0B1B48]">
+              <h3 className="text-base sm:text-lg font-extrabold text-[#0B1B48]">
                 Explore Faculty by Partner University
               </h3>
-              <p className="text-xs text-gray-600">
+              <p className="text-xs sm:text-sm text-gray-600 mt-0.5">
                 Select a university below to view verified professors, doctoral scholars &amp; corporate practitioners.
               </p>
             </div>
           </div>
-          <span className="text-[11px] font-bold text-[#F26522] bg-white border border-[#F26522]/40 px-3 py-1 rounded-full shadow-xs whitespace-nowrap">
-            6 Partner Universities Available
+          <span className="text-xs font-bold text-[#F26522] bg-[#FFF0EA] border border-[#FFC8B3] px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-2xs self-start sm:self-auto">
+            {FACULTY_DATA.length} Partner Universities Available
           </span>
         </div>
 
         {/* Prominent University Buttons */}
         <div 
-          className="flex items-center gap-2 overflow-x-auto hide-scrollbar scroll-smooth py-1 -mx-2 px-2 sm:mx-0 sm:px-0"
+          className="flex items-center gap-2.5 overflow-x-auto hide-scrollbar scroll-smooth py-1 -mx-2 px-2 sm:mx-0 sm:px-0"
           role="tablist"
           aria-label="University Faculty Selection"
         >
           {FACULTY_DATA.map((univ) => {
             const isActive = selectedUnivId === univ.id;
+            const facultyCount = univ.faculty.length;
             return (
               <button
                 key={univ.id}
@@ -383,20 +384,22 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setSelectedUnivId(univ.id)}
-                className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-xs ${
+                className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 cursor-pointer ${
                   isActive
-                    ? 'bg-[#F26522] text-white shadow-md ring-2 ring-[#F26522] ring-offset-1 scale-[1.02]'
-                    : 'bg-white text-gray-700 border border-gray-300 hover:border-[#F26522] hover:text-[#F26522] hover:bg-orange-50/50'
+                    ? 'bg-[#F26522] text-white font-bold shadow-md scale-[1.01]'
+                    : 'bg-white text-[#1E293B] font-semibold border border-gray-200 hover:border-[#FFC8B3] hover:text-[#F26522] hover:bg-orange-50/50 shadow-2xs'
                 }`}
               >
                 <span>{univ.name}</span>
-                {univ.faculty.length > 0 && (
+                {facultyCount > 0 && (
                   <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                      isActive ? 'bg-white text-[#F26522]' : 'bg-gray-100 text-gray-600'
+                    className={`text-[11px] font-extrabold ${
+                      isActive
+                        ? 'bg-white text-[#F26522] w-5 h-5 rounded-full flex items-center justify-center ml-0.5'
+                        : 'bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full ml-0.5'
                     }`}
                   >
-                    {univ.faculty.length}
+                    {facultyCount}
                   </span>
                 )}
               </button>
@@ -406,42 +409,34 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
       </div>
 
       {/* Active University Context Banner */}
-      <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 mb-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 mb-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="flex flex-wrap items-center gap-2 mb-1">
-            <h3 className="text-base sm:text-lg font-bold text-[#0B1B48]">
+          <div className="flex flex-wrap items-center gap-2.5 mb-1">
+            <h3 className="text-base sm:text-lg font-extrabold text-[#0B1B48]">
               {currentUniv.name}
             </h3>
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600 bg-gray-100 px-2.5 py-0.5 rounded-full border border-gray-200">
-              <ShieldCheck size={13} className="text-[#F26522]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-700 bg-gray-50 border border-gray-200 px-3 py-1 rounded-full">
+              <ShieldCheck size={14} className="text-[#F26522]" />
               {currentUniv.badge}
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-gray-600">
+          <p className="text-xs sm:text-sm text-gray-600 mt-1">
             {currentUniv.summary}
           </p>
         </div>
 
         <div className="shrink-0 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
-            <CheckCircle2 size={14} />
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-lg">
+            <CheckCircle2 size={14} className="text-emerald-600" />
             Verified Faculty Roster
           </span>
         </div>
       </div>
 
-      {/* Mobile Swipe Guidance Notice (Requirement 2) */}
-      {!currentUniv.isPlaceholder && currentUniv.faculty.length > 1 && (
-        <div className="sm:hidden flex items-center justify-between text-[11px] text-gray-500 font-medium px-1 mb-3">
-          <span>👈 Swipe horizontally to view more profiles 👉</span>
-          <span className="font-bold text-[#F26522]">{currentUniv.faculty.length} Professors</span>
-        </div>
-      )}
-
-      {/* Content Area: Horizontally Scrollable on Mobile (Requirement 2) */}
+      {/* Content Area */}
       {currentUniv.isPlaceholder ? (
-        /* Clean Coming Soon Placeholder for universities without individual profiles published */
-        <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-xs">
+        /* Clean Coming Soon Placeholder */
+        <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-2xs">
           <div className="w-14 h-14 rounded-2xl bg-orange-50 text-[#F26522] mx-auto flex items-center justify-center mb-4">
             <GraduationCap size={28} />
           </div>
@@ -469,68 +464,75 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
           </div>
         </div>
       ) : (
-        /* Verified Faculty Cards: Horizontally scrollable on mobile (flex) & responsive grid on sm+ */
-        <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible pb-4 sm:pb-0 snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
-          {currentUniv.faculty.map((member, index) => (
-            <div
-              key={`${currentUniv.id}-faculty-${index}`}
-              className="min-w-[285px] w-[82vw] max-w-[320px] sm:min-w-0 sm:w-auto shrink-0 snap-start group bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-md hover:border-[#F26522]/60 transition-all duration-200 overflow-hidden flex flex-col justify-between"
-            >
-              <div>
-                <FacultyAvatar
-                  src={member.image}
-                  alt={`${member.name} - Faculty`}
-                  name={member.name}
-                />
-                
-                <div className="p-4 sm:p-5">
-                  <h4 className="text-base font-bold text-[#0B1B48] group-hover:text-[#F26522] transition-colors leading-snug">
-                    {member.name}
-                  </h4>
-                  <p className="text-xs font-semibold text-[#F26522] mt-1">
-                    {member.designation}
-                  </p>
+        /* Verified Faculty Cards Grid */
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          {currentUniv.faculty.map((member, index) => {
+            const isHighlighted = index === 1; // e.g. Dr. Avnish Vijay highlighted as shown in screenshot
+            return (
+              <div
+                key={`${currentUniv.id}-faculty-${index}`}
+                className={`group bg-white rounded-2xl overflow-hidden transition-all duration-200 flex flex-col justify-between ${
+                  isHighlighted
+                    ? 'border-2 border-[#F26522] shadow-md'
+                    : 'border border-gray-200 shadow-2xs hover:shadow-md hover:border-[#F26522]/50'
+                }`}
+              >
+                <div>
+                  <FacultyAvatar
+                    src={member.image}
+                    alt={`${member.name} - Faculty`}
+                    name={member.name}
+                  />
+                  
+                  <div className="p-4 sm:p-5">
+                    <h4 className="text-base font-extrabold text-[#0B1B48] group-hover:text-[#F26522] transition-colors leading-snug">
+                      {member.name}
+                    </h4>
+                    <p className="text-xs font-bold text-[#F26522] mt-1">
+                      {member.designation}
+                    </p>
 
-                  {member.experience && (
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-gray-600 bg-gray-50 border border-gray-200 px-2 py-0.5 rounded-md mt-2">
-                      <Award size={12} className="text-[#F26522] shrink-0" />
-                      <span>{member.experience}</span>
-                    </div>
-                  )}
+                    {member.experience && (
+                      <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-gray-600 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md mt-2.5">
+                        <Award size={12} className="text-[#F26522] shrink-0" />
+                        <span>{member.experience}</span>
+                      </div>
+                    )}
 
-                  <p className="text-xs text-gray-600 leading-relaxed mt-3 line-clamp-4">
-                    {member.background}
-                  </p>
+                    <p className="text-xs text-gray-600 leading-relaxed mt-3 line-clamp-4">
+                      {member.background}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-4 sm:px-5 py-3.5 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 mt-auto">
+                  <span className="font-medium text-gray-600 truncate">
+                    {member.university}
+                  </span>
+                  <span className="text-[#F26522] font-semibold text-[10px] uppercase tracking-wider">
+                    Verified
+                  </span>
                 </div>
               </div>
-
-              <div className="px-4 sm:px-5 pb-4 pt-2 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-500">
-                <span className="font-medium text-gray-600 truncate">
-                  {member.university}
-                </span>
-                <span className="text-[#F26522] font-semibold text-[10px] uppercase tracking-wider">
-                  Verified
-                </span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
       {/* Faculty Credentials Guarantee Bar */}
-      <div className="mt-8 bg-gray-50 border border-gray-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-        <div className="flex items-center gap-2">
-          <UserCheck size={18} className="text-[#F26522] shrink-0" />
+      <div className="mt-8 bg-gray-50 border border-gray-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-2xs">
+        <div className="flex items-center gap-2.5">
+          <UserCheck size={20} className="text-[#F26522] shrink-0" />
           <p className="text-xs text-gray-700 font-medium">
             All partner university faculty hold UGC-prescribed qualifications, doctoral degrees, or extensive corporate management leadership.
           </p>
         </div>
-        <div className="text-xs text-gray-500 whitespace-nowrap">
+        <div className="text-xs text-gray-500 font-semibold whitespace-nowrap">
           Live Interactive Masterclasses &amp; Doubt Sessions
         </div>
       </div>
 
-      {/* Relevant CTA with Microtext after Faculty Section (Requirement 4) */}
+      {/* Relevant CTA with Microtext after Faculty Section */}
       <div className="mt-8 text-center">
         <button
           onClick={() => openModal('faculty_counselor_guidance')}

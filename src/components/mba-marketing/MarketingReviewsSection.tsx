@@ -219,6 +219,99 @@ const UNIVERSITY_REVIEWS_DATA: UniversityReviewsConfig[] = [
   }
 ];
 
+const MARKETING_MANAGEMENT_DEFAULT_REVIEWS: StudentReviewItem[] = [
+  {
+    id: 'mkt-ananya',
+    studentName: 'Ananya Sharma',
+    programme: 'Online MBA in Marketing Management',
+    university: 'Manipal University Jaipur',
+    placementOrCompany: 'Brand Manager',
+    rating: 5,
+    reviewText: 'The live classes fit perfectly around my job, and the MBA in Marketing Management specialization gave me the exact skills I needed to move into a Brand Manager role.'
+  },
+  {
+    id: 'mkt-rohit',
+    studentName: 'Rohit Reddy',
+    programme: 'Online MBA in Marketing Management',
+    university: 'Amity University Online',
+    placementOrCompany: 'Marketing Lead',
+    rating: 5,
+    reviewText: 'I compared multiple universities through Marvell Education before choosing mine. The counselling made the decision so much easier.'
+  },
+  {
+    id: 'mkt-priya',
+    studentName: 'Priya Menon',
+    programme: 'Online MBA in Marketing Management',
+    university: 'Arka Jain University',
+    placementOrCompany: 'Product Marketer',
+    rating: 5,
+    reviewText: 'The capstone project and case studies felt real, not just theory. It helped me speak confidently about my specialization in interviews.'
+  },
+  {
+    id: 'mkt-sandeep',
+    studentName: 'Sandeep Rao',
+    programme: 'Online MBA in Marketing Management',
+    university: 'LPU Online',
+    placementOrCompany: 'Marketing Specialist',
+    rating: 5,
+    reviewText: 'Studying online while working full-time was tough at first, but the recorded sessions and faculty support made it manageable.'
+  },
+  {
+    id: 'mkt-neha',
+    studentName: 'Neha Sharma',
+    programme: 'Online MBA in Marketing Management',
+    university: 'Sikkim Manipal University',
+    placementOrCompany: 'Marketing Research Analyst',
+    rating: 5,
+    reviewText: 'The placement assistance team helped me rework my resume and prepare for interviews. I landed a Marketing Research Analyst role within months of graduating.'
+  },
+  {
+    id: 'mkt-arjun',
+    studentName: 'Arjun Reddy',
+    programme: 'Online MBA in Marketing Management',
+    university: 'Manipal University Jaipur',
+    placementOrCompany: 'Digital Marketing Manager',
+    rating: 5,
+    reviewText: 'I chose this specialization because the curriculum matched exactly what recruiters were asking for in interviews.'
+  },
+  {
+    id: 'mkt-kavya',
+    studentName: 'Kavya Menon',
+    programme: 'Online MBA in Marketing Management',
+    university: 'Amity University Online',
+    placementOrCompany: 'Marketing Executive',
+    rating: 5,
+    reviewText: 'The EMI option made a UGC-entitled MBA affordable without disrupting my monthly budget.'
+  },
+  {
+    id: 'mkt-vikram',
+    studentName: 'Vikram Rao',
+    programme: 'Online MBA in Marketing Management',
+    university: 'Arka Jain University',
+    placementOrCompany: 'Corporate Strategist',
+    rating: 5,
+    reviewText: "Marvell Education's counsellors were honest about which university suited my background and location, not just the one paying them the most."
+  },
+  {
+    id: 'mkt-meera',
+    studentName: 'Meera Sharma',
+    programme: 'Online MBA in Marketing Management',
+    university: 'LPU Online',
+    placementOrCompany: 'Senior Marketing Manager',
+    rating: 5,
+    reviewText: 'Two years, a full-time job and a growing family. This programme was the only realistic way for me to complete my MBA.'
+  },
+  {
+    id: 'mkt-rahul',
+    studentName: 'Rahul Reddy',
+    programme: 'Online MBA in Marketing Management',
+    university: 'Sikkim Manipal University',
+    placementOrCompany: 'Digital Marketing Manager',
+    rating: 5,
+    reviewText: 'The specialization subjects in the final two semesters made all the difference when I moved from a generalist role into Digital Marketing Manager.'
+  }
+];
+
 export interface MarketingReviewsSectionProps {
   genericReviews?: StudentReviewItem[];
   reviewsPlaceholderNotice?: string;
@@ -228,11 +321,15 @@ export interface MarketingReviewsSectionProps {
 }
 
 export function MarketingReviewsSection({
-  genericReviews,
-  reviewsPlaceholderNotice,
-  reviewsTitle,
-  reviewsSubtitle,
-  stats
+  genericReviews = MARKETING_MANAGEMENT_DEFAULT_REVIEWS,
+  reviewsPlaceholderNotice = "The following are placeholder testimonials illustrating tone, length and format. Replace every quote with a real, consent-given student or alumni testimonial (with name, photo and university) before this page goes live.",
+  reviewsTitle = "Student & Alumni Reviews",
+  reviewsSubtitle = "Verified experiences from working professionals and students enrolled in Online MBA in Marketing Management programmes.",
+  stats = [
+    { value: '20,000+', label: 'Active Students Guided' },
+    { value: '4.8/5', label: 'Average Learner Rating' },
+    { value: '20+', label: 'Partner Universities' }
+  ]
 }: MarketingReviewsSectionProps = {}) {
   const [selectedUnivId, setSelectedUnivId] = useState<UniversityReviewsConfig['id']>('muj');
   const [expandedReviewId, setExpandedReviewId] = useState<string | null>(null);

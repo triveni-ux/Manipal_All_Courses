@@ -27,11 +27,11 @@ interface MarketingFacultyTestimonialsProps {
 
 export function MarketingFacultyTestimonials({
   whoShouldChooseItems = [
-    "Commerce and finance graduates aiming for banking, investment or corporate finance careers",
-    "Working professionals in accounting or finance functions seeking career progression",
-    "Engineers and professionals from other backgrounds seeking a career pivot into finance",
-    "Entrepreneurs who want stronger command over business finance and capital decisions",
-    "Professionals aiming for roles such as Financial Analyst, Finance Manager or CFO in the long term"
+    "Graduates who want to build a career in brand, digital or product marketing",
+    "Working professionals in sales, communications or client servicing seeking a management qualification",
+    "Entrepreneurs who want to market their own products or services more effectively",
+    "Career switchers moving from operations, finance or IT into marketing functions",
+    "Professionals aiming for leadership roles such as Marketing Manager, Brand Head or CMO"
   ],
   learningExperienceItems = [
     "Live interactive classes conducted by industry-experienced faculty",
@@ -42,20 +42,20 @@ export function MarketingFacultyTestimonials({
     "Peer learning through discussion forums and group projects"
   ],
   hiringCompanies = [
-    "HDFC Bank",
-    "ICICI Bank",
+    "Hindustan Unilever (HUL)",
+    "Procter & Gamble",
+    "ITC Limited",
+    "Google",
+    "Amazon",
     "Deloitte",
-    "KPMG",
-    "EY",
-    "Axis Bank",
-    "Kotak Mahindra Bank",
-    "Bajaj Finserv"
+    "Tech Mahindra",
+    "Spencer's Retail"
   ],
-  hiringTitle = "Top Hiring Companies for Finance Roles",
-  hiringSubtitle = "Organisations actively hiring for finance roles in India include:",
-  hiringDisclaimer = "* This is an illustrative list of companies known to hire for this specialization in India, based on published industry sources.",
-  placementTitle,
-  placementSubtitle,
+  hiringTitle = "Top Hiring Companies",
+  hiringSubtitle = "Organisations actively hiring for marketing management roles in India include:",
+  hiringDisclaimer = "This is an illustrative list of companies known to hire for this specialization in India, based on published industry sources. It is not a confirmed placement partner list; verify current recruiter tie-ups with each partner university's placement cell before publishing as a claim.",
+  placementTitle = "Placement / Career Support",
+  placementSubtitle = "End-to-end guidance to bridge your academic learning with top hiring managers.",
   placementPillars = [
     {
       title: "Placement Assistance",
@@ -63,25 +63,76 @@ export function MarketingFacultyTestimonials({
     },
     {
       title: "Resume & Interview Prep",
-      desc: "Professional resume building, LinkedIn optimization, and mock interview preparation support."
+      desc: "Resume building and interview preparation support."
     },
     {
       title: "Recruiter Networks",
-      desc: "Access to recruiter and employer networks actively maintained by partner universities."
+      desc: "Access to recruiter and employer networks maintained by partner universities."
     },
     {
       title: "Career Mentorship",
-      desc: "Personalized career guidance sessions to help you choose the right specialization and growth trajectory."
+      desc: "Career guidance sessions to help you choose the right specialization and career path."
     }
   ],
-  facultyTitle,
-  facultySubtitle,
-  genericFacultyList,
-  facultyPlaceholderNotice,
-  genericVideos,
-  videoPlaceholderNotice,
-  videoTitle,
-  videoSubtitle
+  facultyTitle = "Learn From Faculty Who Bring the MBA in Marketing Management Industry Into the Classroom",
+  facultySubtitle = "Industry leaders, experienced professors and guest lecturers bringing real agency and brand experience into every module.",
+  genericFacultyList = [
+    {
+      role: "Programme Faculty - Core Management",
+      desc: "15+ years combined industry and teaching experience across strategy, economics and business communication."
+    },
+    {
+      role: "Specialization Faculty",
+      desc: "Practitioners with hands-on corporate experience in the specialization, teaching applied, case-based modules rather than pure theory."
+    },
+    {
+      role: "Adjunct / Guest Faculty",
+      desc: "Senior industry professionals invited for guest sessions, masterclasses and capstone project mentoring."
+    },
+    {
+      role: "Academic Mentor",
+      desc: "Dedicated mentor for doubt resolution, assignment guidance and semester progress tracking."
+    }
+  ],
+  facultyPlaceholderNotice = "[PLACEHOLDER - replace with real faculty names, photographs, designations and university affiliations before publishing. Faculty credibility is a strong trust signal for this specialization and should not remain generic on the live page.]",
+  genericVideos = [
+    {
+      id: "video-1",
+      studentName: "Rohit Verma",
+      programme: "Online MBA in Marketing Management",
+      university: "Manipal University Jaipur",
+      thumbnail: "/images/manipal-campus.png",
+      youtubeId: "dQw4w9WgXcQ",
+      context: "The live classes fit perfectly around my job, and the MBA in Marketing Management specialization gave me the exact skills I needed to move into a Brand Manager role.",
+      batchOrPlacement: "Now working as: Brand Manager",
+      duration: "1:42"
+    },
+    {
+      id: "video-2",
+      studentName: "Neha Nair",
+      programme: "Online MBA in Marketing Management",
+      university: "Amity University Online",
+      thumbnail: "/images/amity-campus.webp",
+      youtubeId: "dQw4w9WgXcQ",
+      context: "The capstone project and case studies felt real, not just theory. It helped me speak confidently about my specialization in interviews.",
+      batchOrPlacement: "Now working as: Product Marketing Manager",
+      duration: "2:05"
+    },
+    {
+      id: "video-3",
+      studentName: "Vikram Kulkarni",
+      programme: "Online MBA in Marketing Management",
+      university: "LPU Online",
+      thumbnail: "/images/lovely-campus.webp",
+      youtubeId: "dQw4w9WgXcQ",
+      context: "The placement assistance team helped me rework my resume and prepare for interviews. I landed a Marketing Research Analyst role within months of graduating.",
+      batchOrPlacement: "Now working as: Marketing Research Analyst",
+      duration: "1:58"
+    }
+  ],
+  videoPlaceholderNotice = "[PLACEHOLDER - embed real, consent-given video testimonials on the live page. Placeholder thumbnails and durations shown for layout reference only.]",
+  videoTitle = "Hear directly from students about their experience with the programme:",
+  videoSubtitle = "Real stories from working professionals and graduates who transformed their careers through our partner universities."
 }: MarketingFacultyTestimonialsProps) {
   const { openModal } = useModal();
 
@@ -93,46 +144,7 @@ export function MarketingFacultyTestimonials({
   return (
     <div className="space-y-16 py-12">
       {/* Section 8: Faculty */}
-      {genericFacultyList ? (
-        <section id="faculty-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-            <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
-              Academic Leadership
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-3">
-              {facultyTitle || "Learn From Faculty Who Bring the Industry Into the Classroom"}
-            </h2>
-            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
-            {facultySubtitle && (
-              <p className="text-sm sm:text-base text-gray-600">
-                {facultySubtitle}
-              </p>
-            )}
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            {genericFacultyList.map((faculty, idx) => (
-              <div key={idx} className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm flex items-start gap-4">
-                <div className="bg-blue-50 p-3 rounded-full shrink-0">
-                  <Award className="text-blue-600" size={24} />
-                </div>
-                <div>
-                  <h4 className="text-lg font-bold text-[#1A1A1A] mb-1">{faculty.role}</h4>
-                  <p className="text-sm text-gray-600 leading-relaxed">{faculty.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {facultyPlaceholderNotice && (
-            <div className="bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm p-4 rounded-lg text-center max-w-4xl mx-auto">
-              <span className="font-bold">Note:</span> {facultyPlaceholderNotice}
-            </div>
-          )}
-        </section>
-      ) : (
-        <MarketingFacultySection title={facultyTitle} subtitle={facultySubtitle} />
-      )}
+      <MarketingFacultySection title={facultyTitle} subtitle={facultySubtitle} />
 
       {/* Section 9 & 10: Who Should Choose & Learning Experience */}
       <section className="bg-[#FAFAFA] py-14 border-y border-gray-200">
@@ -203,7 +215,6 @@ export function MarketingFacultyTestimonials({
 
       {/* Section 11: Video Testimonials */}
       <MarketingVideoTestimonialsSection 
-        genericVideos={genericVideos}
         videoPlaceholderNotice={videoPlaceholderNotice}
         videoTitle={videoTitle}
         videoSubtitle={videoSubtitle}

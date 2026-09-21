@@ -183,48 +183,48 @@ export function MarketingVideoTestimonialsSection({
     <section id="video-testimonials-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
-        <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
-          Verified Student Stories
+        <div className="inline-block bg-[#FFF0EA] border border-[#FFC8B3] text-[#F26522] text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2.5 shadow-2xs">
+          VERIFIED STUDENT STORIES
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-3">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B1B48] mb-2.5 tracking-tight">
           {videoTitle || "Video Testimonials"}
         </h2>
-        <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
-        <p className="text-sm sm:text-base text-gray-600">
+        <p className="text-sm sm:text-base text-gray-600 mb-6 sm:mb-8">
           {videoSubtitle || "Hear directly from students about their experience with the programme:"}
         </p>
       </div>
 
-      {/* Intrusive University Discovery Card (Requirement 3) */}
+      {/* Intrusive University Discovery Card */}
       {!isGenericMode && (
-        <div className="bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-orange-500/10 border-2 border-[#F26522] rounded-2xl p-4 sm:p-5 mb-7 shadow-sm">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-3">
-            <div className="flex items-center gap-2 text-center sm:text-left">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F26522] text-white font-bold text-xs shadow-xs">
-                ▶
-              </span>
+        <div className="bg-[#FFF6F2] border-2 border-[#FFC8B3] rounded-2xl p-4 sm:p-6 mb-7 shadow-2xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-full bg-[#F26522] text-white flex items-center justify-center shrink-0 shadow-xs">
+                <Play size={14} className="fill-white ml-0.5" />
+              </div>
               <div>
-                <h3 className="text-sm sm:text-base font-extrabold text-[#0B1B48]">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#0B1B48]">
                   Explore Video Testimonials by Partner University
                 </h3>
-                <p className="text-xs text-gray-600">
+                <p className="text-xs sm:text-sm text-gray-600 mt-0.5">
                   Select a university below to watch unfiltered student reviews and verified alumni journeys.
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-bold text-[#F26522] bg-white border border-[#F26522]/40 px-3 py-1 rounded-full shadow-xs whitespace-nowrap">
-              6 Partner Universities Available
+            <span className="text-xs font-bold text-[#F26522] bg-[#FFF0EA] border border-[#FFC8B3] px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-2xs self-start sm:self-auto">
+              {UNIVERSITY_VIDEO_TESTIMONIALS.length} Partner Universities Available
             </span>
           </div>
 
           {/* Prominent University Buttons */}
           <div
-            className="flex items-center gap-2 overflow-x-auto hide-scrollbar scroll-smooth py-1 -mx-2 px-2 sm:mx-0 sm:px-0"
+            className="flex items-center gap-2.5 overflow-x-auto hide-scrollbar scroll-smooth py-1 -mx-2 px-2 sm:mx-0 sm:px-0"
             role="tablist"
             aria-label="University Video Testimonials Selection"
           >
             {UNIVERSITY_VIDEO_TESTIMONIALS.map((univ) => {
               const isActive = selectedUnivId === univ.id;
+              const videoCount = univ.videos.length;
               return (
                 <button
                   key={univ.id}
@@ -232,20 +232,22 @@ export function MarketingVideoTestimonialsSection({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setSelectedUnivId(univ.id)}
-                  className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-xs ${
+                  className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 cursor-pointer ${
                     isActive
-                      ? 'bg-[#F26522] text-white shadow-md ring-2 ring-[#F26522] ring-offset-1 scale-[1.02]'
-                      : 'bg-white text-gray-700 border border-gray-300 hover:border-[#F26522] hover:text-[#F26522] hover:bg-orange-50/50'
+                      ? 'bg-[#F26522] text-white font-bold shadow-md scale-[1.01]'
+                      : 'bg-white text-[#1E293B] font-semibold border border-gray-200 hover:border-[#FFC8B3] hover:text-[#F26522] hover:bg-orange-50/50 shadow-2xs'
                   }`}
                 >
                   <span>{univ.name}</span>
-                  {univ.videos.length > 0 && (
+                  {videoCount > 0 && (
                     <span
-                      className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                        isActive ? 'bg-white text-[#F26522]' : 'bg-gray-100 text-gray-600'
+                      className={`text-[11px] font-extrabold ${
+                        isActive
+                          ? 'bg-white text-[#F26522] w-5 h-5 rounded-full flex items-center justify-center ml-0.5'
+                          : 'bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full ml-0.5'
                       }`}
                     >
-                      {univ.videos.length}
+                      {videoCount}
                     </span>
                   )}
                 </button>
@@ -257,13 +259,13 @@ export function MarketingVideoTestimonialsSection({
 
       {/* Active University Context Banner */}
       {!isGenericMode && (
-        <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 mb-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 mb-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="flex flex-wrap items-center gap-2 mb-1">
-              <h3 className="text-base sm:text-lg font-bold text-[#0B1B48]">
+            <div className="flex flex-wrap items-center gap-2.5 mb-1">
+              <h3 className="text-base sm:text-lg font-extrabold text-[#0B1B48]">
                 {currentUniv.name}
               </h3>
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600 bg-gray-100 px-2.5 py-0.5 rounded-full border border-gray-200">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-700 bg-gray-50 border border-gray-200 px-3 py-1 rounded-full">
                 <ShieldCheck size={13} className="text-[#F26522]" />
                 {currentUniv.badge}
               </span>
@@ -275,8 +277,8 @@ export function MarketingVideoTestimonialsSection({
             </p>
           </div>
           <div className="shrink-0">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-200">
-              <Video size={14} />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 bg-blue-50/80 border border-blue-200 px-3.5 py-1.5 rounded-lg">
+              <Video size={14} className="text-blue-600" />
               {currentUniv.videos.length > 0 ? `${currentUniv.videos.length} Verified Videos` : 'In Production'}
             </span>
           </div>
@@ -327,69 +329,69 @@ export function MarketingVideoTestimonialsSection({
           {displayVideos.map((item) => (
             <div
               key={item.id}
-              className="min-w-[290px] w-[84vw] max-w-[340px] sm:min-w-0 sm:w-auto shrink-0 snap-start bg-white rounded-xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-md hover:border-[#F26522]/60 transition-all duration-200 flex flex-col justify-between group cursor-pointer"
+              className="min-w-[290px] w-[84vw] max-w-[340px] sm:min-w-0 sm:w-auto shrink-0 snap-start bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-2xs hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 flex flex-col justify-between group cursor-pointer"
               onClick={() => setActiveModalVideo(item)}
             >
               <div>
                 {/* Video Thumbnail with Play Overlay */}
-                <div className="relative aspect-video bg-gray-900 overflow-hidden">
+                <div className="relative aspect-video bg-slate-900 overflow-hidden">
                   <img
                     src={item.thumbnail}
                     alt={`${item.studentName} - Video Testimonial`}
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="absolute inset-0 bg-black/35 flex items-center justify-center transition-colors group-hover:bg-black/20">
-                    <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#F26522] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center transition-colors group-hover:bg-black/15">
+                    <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#F26522] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
                       <Play size={22} className="fill-white ml-1" />
                     </div>
                   </div>
 
+                  <span className="absolute top-2.5 right-2.5 bg-[#0F172A] text-white text-[10px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider shadow-2xs">
+                    {item.isShort ? 'SHORT STORY' : 'STUDENT STORY'}
+                  </span>
+
                   {item.batchOrPlacement && (
-                    <span className="absolute bottom-2.5 left-2.5 bg-black/80 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-md border border-white/20">
+                    <span className="absolute bottom-2.5 left-2.5 bg-black/80 text-white text-xs font-bold px-2.5 py-1 rounded-md border border-white/20 backdrop-blur-2xs shadow-2xs">
                       {item.batchOrPlacement}
                     </span>
                   )}
 
                   {item.duration && (
-                    <span className="absolute bottom-2.5 right-2.5 bg-black/85 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded border border-white/20 flex items-center gap-1 shadow-sm">
+                    <span className="absolute bottom-2.5 right-2.5 bg-black/85 text-white text-[10px] font-bold px-2 py-0.5 rounded border border-white/20 flex items-center gap-1 shadow-2xs">
                       <span className="text-[#F26522]">▶</span> {item.duration}
                     </span>
                   )}
-
-                  <span className="absolute top-2.5 right-2.5 bg-[#0B1B48]/85 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
-                    {item.isShort ? 'Short Story' : 'Student Story'}
-                  </span>
                 </div>
 
                 {/* Card Info */}
                 <div className="p-4 sm:p-5">
-                  <div className="flex items-center justify-between gap-2 mb-1">
+                  <div className="flex items-start justify-between gap-2 mb-1">
                     <h4 className="text-base font-bold text-[#0B1B48] group-hover:text-[#F26522] transition-colors">
                       {item.studentName}
                     </h4>
-                    <span className="text-[11px] font-semibold text-[#F26522] shrink-0">
+                    <span className="text-xs font-bold text-[#F26522] shrink-0 mt-0.5">
                       {item.programme}
                     </span>
                   </div>
 
-                  <p className="text-xs text-gray-500 font-medium mb-2">
+                  <p className="text-xs text-gray-500 font-medium mb-2.5">
                     {item.university}
                   </p>
 
-                  <p className="text-xs text-gray-700 font-semibold leading-relaxed line-clamp-3">
+                  <p className="text-xs text-gray-600 leading-relaxed line-clamp-3">
                     {item.context}
                   </p>
                 </div>
               </div>
 
               {/* Card Footer */}
-              <div className="px-4 sm:px-5 pb-4 pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
-                <span className="text-[#F26522] font-semibold flex items-center gap-1 group-hover:underline">
+              <div className="px-4 sm:px-5 py-3.5 border-t border-gray-100 flex items-center justify-between text-xs mt-auto">
+                <span className="text-[#F26522] font-semibold flex items-center gap-1.5 group-hover:underline">
                   <Play size={12} className="fill-[#F26522]" /> Watch Video
                 </span>
-                <span className="text-gray-400 font-medium">
+                <span className="text-gray-400 font-medium text-[11px]">
                   Verified Learner
                 </span>
               </div>

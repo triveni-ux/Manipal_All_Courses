@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { CheckCircle, Clock, Download, ShieldCheck, ArrowRight, Star } from 'lucide-react';
+import { CheckCircle, Clock, Download, ShieldCheck, ArrowRight, Star, MessageSquare, Phone } from 'lucide-react';
 import { useModal } from '../../context/ModalContext';
 import { captureLead, validateLeadData } from '../../services/leadService';
 import { trackConversion } from '../../utils/conversionTracking';
 import { IMAGES } from '../../data/images';
 import { OtpVerification } from '../OtpVerification';
+import { getWhatsAppURL } from '../../utils/whatsapp';
 
 interface MarketingHeroProps {
   onOpenLeadModal: (trigger: string, university?: string) => void;
@@ -27,75 +28,80 @@ interface MarketingHeroProps {
 
 export function MarketingHero({ 
   onOpenLeadModal, 
-  title = "Online MBA in Digital Marketing for the", 
-  highlightText = "AI-Driven, Data-First Marketing Era",
-  subtitle = "Master SEO, performance marketing, marketing analytics, social media strategy and marketing automation with an industry-aligned Online MBA built for the digital economy.",
-  specs = ["UGC Entitled", "NAAC A+ Partner Universities", "Placement Assistance", "Easy EMI", "100% Online"],
-  highlightsTitle = "Key Programme Highlights",
+  title = "Online MBA in Marketing Management for", 
+  highlightText = "Career Growth & Leadership Opportunities",
+  subtitle = "Build expertise in brand management, consumer behaviour, marketing analytics and integrated marketing strategy with an industry-focused Online MBA designed for aspiring marketing leaders.",
+  specs = ["2 Years", "100% Online", "UGC-Entitled", "Placement Assistance", "EMI Available*"],
+  highlightsTitle = "Key Highlights",
   highlightsSubtitle = "Everything you need to advance into modern marketing, branding, and strategic business leadership.",
   highlights = [
     {
-      title: "2-year UGC-entitled Online MBA",
-      desc: "2-year UGC-entitled Online MBA with a dedicated Digital Marketing specialization track"
+      title: "UGC-Entitled Online Degree",
+      desc: "2-year UGC-entitled Online MBA, recognised across India for higher studies and government jobs"
     },
     {
-      title: "SEO, Paid Media & Analytics",
-      desc: "Hands-on exposure to SEO, paid media, marketing analytics tools and social platforms"
+      title: "Live & Recorded Classes",
+      desc: "Live interactive classes plus recorded sessions for anytime revision"
     },
     {
-      title: "Live Classes + Recordings",
-      desc: "Live classes plus recordings, so you never miss a session while working full-time"
+      title: "Specialization Electives",
+      desc: "Specialization-focused electives: Brand Management, Digital Marketing, Consumer Behaviour, Marketing Analytics"
     },
     {
-      title: "AI-Assisted Content & GenAI",
-      desc: "Curriculum updated for AI-assisted content, GenAI marketing tools and automation"
+      title: "Capstone Project",
+      desc: "Capstone project and case studies based on real marketing campaigns"
     },
     {
-      title: "Capstone Campaign Project",
-      desc: "Capstone project executed on a real or simulated digital campaign"
+      title: "Placement Assistance",
+      desc: "Dedicated placement assistance and resume/interview preparation"
     },
     {
-      title: "Placement & Interview Support",
-      desc: "Placement assistance, resume building and interview preparation support"
+      title: "Flexible EMI Plans",
+      desc: "Flexible EMI options with no-cost instalment plans on select universities"
     },
     {
-      title: "Flexible EMI Options",
-      desc: "Flexible EMI options across all partner universities"
+      title: "20+ Partner Universities",
+      desc: "Choice of 20+ UGC-entitled universities including Manipal University Jaipur, Amity University Online and Arka Jain University"
     },
     {
-      title: "20+ UGC Universities",
-      desc: "Choose from 20+ UGC-entitled universities including Amity University Online and Manipal University Jaipur"
+      title: "100% Online Flexibility",
+      desc: "Study from anywhere, ideal for working professionals and fresh graduates alike"
     }
   ],
-  whyChooseTitle = "Why Choose an Online MBA in Digital Marketing?",
-  whyChooseSubtitle = "Modern digital marketing requires a connected approach combining analytics, strategy, and emerging tech.",
+  whyChooseTitle = "Why Choose an Online MBA in Marketing Management?",
+  whyChooseSubtitle = "Develop practical, data-driven, and leadership-focused marketing expertise to accelerate your career growth.",
   whyChoose = [
     {
-      title: "Master the Full Digital Funnel",
-      desc: "Learn SEO, performance marketing, content strategy, email and marketing automation as one connected discipline, not isolated tools."
+      title: "Build Marketing Expertise",
+      desc: "Develop practical, job-ready knowledge of branding, digital marketing, consumer psychology and marketing strategy that goes beyond textbook theory."
     },
     {
-      title: "Become Analytics-Fluent",
-      desc: "Build fluency in GA4, campaign dashboards and attribution models so every marketing decision is backed by data."
+      title: "Develop Leadership Skills",
+      desc: "Learn to manage teams, campaign budgets, marketing calendars and cross-functional business growth initiatives."
     },
     {
-      title: "Future-Proof Your Career With AI",
-      desc: "Work with GenAI tools for content, creative testing and campaign optimisation, a skill set employers are actively hiring for in 2026."
+      title: "Become Data-Driven",
+      desc: "Use marketing analytics tools, customer insight platforms and performance dashboards to make sharper business decisions."
     },
     {
-      title: "Bridge Brand and Digital",
-      desc: "Combine core MBA business strategy with hands-on digital execution, positioning you for both strategic and hands-on roles."
+      title: "Prepare for High-Growth Roles",
+      desc: "Open doors across marketing, sales, product, advertising, consulting and fast-growing digital-first businesses."
     },
     {
-      title: "Open High-Growth Career Paths",
-      desc: "Digital roles increasingly command salary premiums over traditional marketing roles as companies compete for digitally fluent managers."
+      title: "Stay Ahead of the Curve",
+      desc: "Study integrated marketing communication alongside emerging areas like performance marketing and marketing technology."
     },
     {
-      title: "Industry-Aligned Curriculum",
-      desc: "Stay ahead with an updated curriculum reflecting real-world corporate requirements and agency standards."
+      title: "Learn From Industry Practitioners",
+      desc: "Faculty bring real agency, brand and corporate marketing experience into every module."
     }
-  ]
-, formTitle = "Get Programme & Fee Details", formSubtitle = "Compare 20+ universities offering Online MBA in Marketing Management.", formButtonText = "Get Programme Details", defaultSpecialization = "MBA in Digital Marketing", showSpecializationField = false }: MarketingHeroProps) {
+  ], 
+  formTitle = "Get Programme & Fee Details", 
+  formSubtitle = "Compare 20+ universities offering Online MBA in Marketing Management.", 
+  formButtonText = "Get Programme Details", 
+  defaultSpecialization = "MBA in Marketing Management", 
+  showSpecializationField = false 
+}: MarketingHeroProps) {
   const { openModal } = useModal();
   const [timeLeft, setTimeLeft] = useState("2d 14h 22m 10s");
 
@@ -175,24 +181,40 @@ export function MarketingHero({
 
             {/* Action Buttons with High-CTR Microtext */}
             <div className="mb-6">
-              <div className="flex flex-wrap items-center gap-3.5 mb-2">
+              <div className="flex flex-wrap items-center gap-3 mb-2">
                 <button
                   onClick={() => onOpenLeadModal('marketing_hero_primary_cta')}
-                  className="bg-[#F26522] hover:bg-[#D4551A] text-white px-7 py-3.5 rounded-lg font-bold text-base transition-all shadow-lg hover:shadow-xl flex items-center gap-2 hover:-translate-y-0.5 cursor-pointer"
+                  className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-3 rounded-lg font-bold text-sm sm:text-base transition-all shadow-lg hover:shadow-xl flex items-center gap-2 hover:-translate-y-0.5 cursor-pointer"
                 >
                   Get Programme Details <ArrowRight size={18} />
                 </button>
 
                 <button
                   onClick={() => onOpenLeadModal('marketing_hero_brochure')}
-                  className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-6 py-3.5 rounded-lg font-semibold text-base transition-colors flex items-center gap-2 cursor-pointer"
+                  className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-4 py-3 rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 cursor-pointer"
                 >
-                  <Download size={18} /> Download Brochure
+                  <Download size={16} /> Download Brochure
                 </button>
+
+                <a
+                  href={getWhatsAppURL('/mba/marketing-management')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-3 rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 shadow-sm"
+                >
+                  <MessageSquare size={16} /> WhatsApp Us
+                </a>
+
+                <a
+                  href="tel:+919986893013"
+                  className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-4 py-3 rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2"
+                >
+                  <Phone size={16} /> Call Now
+                </a>
               </div>
-              <p className="text-xs text-gray-300 flex items-center gap-1.5">
+              <p className="text-xs text-gray-300 flex items-center gap-1.5 mt-2">
                 <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
-                Free personalized eligibility check &amp; fee structure • 100% unbiased university guidance • No spam
+                Our admission counsellor will contact you with programme details, fees, eligibility and admission guidance.
               </p>
             </div>
 
