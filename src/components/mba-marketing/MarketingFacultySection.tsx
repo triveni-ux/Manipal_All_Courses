@@ -335,7 +335,7 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
   const currentUniv = FACULTY_DATA.find((u) => u.id === selectedUnivId) || FACULTY_DATA[0];
 
   return (
-    <section id="faculty-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="faculty-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
         <div className="inline-block bg-[#FFF0EA] border border-[#FFC8B3] text-[#F26522] text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2.5 shadow-2xs">

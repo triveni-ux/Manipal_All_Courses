@@ -124,7 +124,7 @@ export function MarketingAdmissionFeesSection({
   const feeHighlights = customFeeHighlights || defaultFeeHighlights;
 
   return (
-    <section id="admission-fees-section" className="relative py-12 sm:py-16 bg-[#F8FAFC]">
+    <section id="admission-fees-section" className="relative py-12 sm:py-16 bg-[#F8FAFC] cv-auto">
       {/* Decorative subtle background accents */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-orange-100/40 rounded-full blur-3xl" />

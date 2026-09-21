@@ -13,18 +13,56 @@ export function MbaDigitalMarketing() {
 
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = "Online MBA in Digital Marketing | Compare Top Universities - Marvell";
+    const metaTitle = "Online MBA in Digital Marketing | Compare Top Universities - Marvell";
+    document.title = metaTitle;
 
     let metaDesc = document.querySelector('meta[name="description"]');
     const prevDesc = metaDesc ? metaDesc.getAttribute('content') : '';
+    const newDesc = 'Master SEO, performance marketing, marketing analytics, social media strategy and marketing automation with an industry-aligned Online MBA built for the digital economy.';
     if (metaDesc) {
-      metaDesc.setAttribute('content', 'Master SEO, performance marketing, marketing analytics, social media strategy and marketing automation with an industry-aligned Online MBA built for the digital economy.');
+      metaDesc.setAttribute('content', newDesc);
     } else {
       metaDesc = document.createElement('meta');
       metaDesc.setAttribute('name', 'description');
-      metaDesc.setAttribute('content', 'Master SEO, performance marketing, marketing analytics, social media strategy and marketing automation with an industry-aligned Online MBA built for the digital economy.');
+      metaDesc.setAttribute('content', newDesc);
       document.head.appendChild(metaDesc);
     }
+
+    // OpenGraph Tags
+    let ogTitle = document.querySelector('meta[property="og:title"]');
+    if (!ogTitle) {
+      ogTitle = document.createElement('meta');
+      ogTitle.setAttribute('property', 'og:title');
+      document.head.appendChild(ogTitle);
+    }
+    ogTitle.setAttribute('content', metaTitle);
+
+    let ogDesc = document.querySelector('meta[property="og:description"]');
+    if (!ogDesc) {
+      ogDesc = document.createElement('meta');
+      ogDesc.setAttribute('property', 'og:description');
+      document.head.appendChild(ogDesc);
+    }
+    ogDesc.setAttribute('content', newDesc);
+
+    let ogUrl = document.querySelector('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.setAttribute('content', window.location.origin + '/mba/digital-marketing/');
+
+    // Canonical link
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    let createdCanonical = false;
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+      createdCanonical = true;
+    }
+    canonicalLink.setAttribute('href', window.location.origin + '/mba/digital-marketing/');
 
     const courseSchema = {
       "@context": "https://schema.org",
@@ -40,9 +78,32 @@ export function MbaDigitalMarketing() {
       "timeRequired": "P2Y"
     };
 
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is an Online MBA in Digital Marketing valid in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. UGC-entitled Online MBA degrees from approved universities are recognised across India for employment and further studies, on par with regular MBA degrees."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What core skills are covered in MBA in Digital Marketing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Key modules include Performance Marketing, SEO, Social Media Strategy, Marketing Analytics (GA4), Content Marketing, and AI-assisted automation."
+          }
+        }
+      ]
+    };
+
     const scriptTag = document.createElement('script');
     scriptTag.type = 'application/ld+json';
-    scriptTag.text = JSON.stringify(courseSchema);
+    scriptTag.text = JSON.stringify([courseSchema, faqSchema]);
     scriptTag.id = 'digital-marketing-mba-schema';
     document.head.appendChild(scriptTag);
 
@@ -54,6 +115,9 @@ export function MbaDigitalMarketing() {
       const existingScript = document.getElementById('digital-marketing-mba-schema');
       if (existingScript) {
         existingScript.remove();
+      }
+      if (createdCanonical && canonicalLink) {
+        canonicalLink.remove();
       }
     };
   }, []);

@@ -138,8 +138,8 @@ export function MarketingFacultyTestimonials({
 
   const row1Partners = HIRING_PARTNERS.slice(0, 6);
   const row2Partners = HIRING_PARTNERS.slice(6);
-  const marqueeRow1 = [...row1Partners, ...row1Partners, ...row1Partners, ...row1Partners];
-  const marqueeRow2 = [...row2Partners, ...row2Partners, ...row2Partners, ...row2Partners];
+  const marqueeRow1 = [...row1Partners, ...row1Partners];
+  const marqueeRow2 = [...row2Partners, ...row2Partners];
 
   return (
     <div className="space-y-16 py-12">

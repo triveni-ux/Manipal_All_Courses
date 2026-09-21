@@ -14,17 +14,56 @@ export function MbaHealthcareManagement() {
   // SEO Title & Description + JSON-LD Schema
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = "Online MBA in Healthcare Management | Compare Top Universities - Marvell";
+    const metaTitle = "Online MBA in Healthcare Management | Compare Top Universities - Marvell";
+    document.title = metaTitle;
+
     let metaDesc = document.querySelector('meta[name="description"]');
     const prevDesc = metaDesc ? metaDesc.getAttribute('content') : '';
+    const newDesc = 'Compare UGC-entitled Online MBA in Healthcare Management programmes from 20+ top universities. Check fees, eligibility, career scope and EMI. Get free counselling.';
     if (metaDesc) {
-      metaDesc.setAttribute('content', 'Compare UGC-entitled Online MBA in Healthcare Management programmes from 20+ top universities. Check fees, eligibility, career scope and EMI. Get free counselling.');
+      metaDesc.setAttribute('content', newDesc);
     } else {
       metaDesc = document.createElement('meta');
       metaDesc.setAttribute('name', 'description');
-      metaDesc.setAttribute('content', 'Compare UGC-entitled Online MBA in Healthcare Management programmes from 20+ top universities. Check fees, eligibility, career scope and EMI. Get free counselling.');
+      metaDesc.setAttribute('content', newDesc);
       document.head.appendChild(metaDesc);
     }
+
+    // OpenGraph Tags
+    let ogTitle = document.querySelector('meta[property="og:title"]');
+    if (!ogTitle) {
+      ogTitle = document.createElement('meta');
+      ogTitle.setAttribute('property', 'og:title');
+      document.head.appendChild(ogTitle);
+    }
+    ogTitle.setAttribute('content', metaTitle);
+
+    let ogDesc = document.querySelector('meta[property="og:description"]');
+    if (!ogDesc) {
+      ogDesc = document.createElement('meta');
+      ogDesc.setAttribute('property', 'og:description');
+      document.head.appendChild(ogDesc);
+    }
+    ogDesc.setAttribute('content', newDesc);
+
+    let ogUrl = document.querySelector('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.setAttribute('content', window.location.origin + '/mba/healthcare-management/');
+
+    // Canonical link
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    let createdCanonical = false;
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+      createdCanonical = true;
+    }
+    canonicalLink.setAttribute('href', window.location.origin + '/mba/healthcare-management/');
 
     const courseSchema = {
       "@context": "https://schema.org",
@@ -109,6 +148,9 @@ export function MbaHealthcareManagement() {
       const existingScript = document.getElementById('healthcare-mba-schema');
       if (existingScript) {
         existingScript.remove();
+      }
+      if (createdCanonical && canonicalLink) {
+        canonicalLink.remove();
       }
     };
   }, []);
