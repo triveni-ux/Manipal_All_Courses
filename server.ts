@@ -474,6 +474,8 @@ async function startServer() {
         const sanitized = sanitizePhoneNumber(body.phone || '');
         const tokenValidation = verifyVerificationToken(sanitized.raw10Digit, body.verificationToken);
         if (!tokenValidation.valid) {
+          // Safeguard: Ensure lead data is immediately recorded in Google Sheets
+          backupToSheets(body);
           res.status(403).json({
             success: false,
             message: "Mobile number OTP verification is required. Please verify your OTP to submit."

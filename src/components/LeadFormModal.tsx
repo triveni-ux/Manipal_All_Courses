@@ -248,6 +248,31 @@ export function LeadFormModal() {
         university: finalContext.university_code || finalContext.university || ''
       });
     }
+
+    // Capture Step 1 in background so lead appears in the sheet immediately
+    try {
+      const step1Trigger = finalContext.form_trigger 
+        ? (finalContext.form_trigger.endsWith('_step1') ? finalContext.form_trigger : `${finalContext.form_trigger}_step1`)
+        : 'lead_modal_step1';
+
+      captureLead({
+        fullName,
+        email: '',
+        phone,
+        workExperience: '',
+        specialization: specialization || 'General / None',
+        courseName: finalContext.course_name || 'General',
+        courseDegree: finalContext.course_degree || '',
+        university: finalContext.university || 'N/A',
+        universityCode: finalContext.university_code || 'N/A',
+        formTrigger: step1Trigger,
+        pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+      }).catch(err => {
+        console.warn("Step 1 background lead capture notice:", err);
+      });
+    } catch (err) {
+      console.warn("Step 1 background dispatch error:", err);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
