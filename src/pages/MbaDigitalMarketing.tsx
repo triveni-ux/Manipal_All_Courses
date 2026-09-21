@@ -3,7 +3,6 @@ import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 import { MarketingCurriculumSection } from '../components/mba-marketing/MarketingCurriculumSection';
 import { MarketingFacultyTestimonials } from '../components/mba-marketing/MarketingFacultyTestimonials';
-import { MarketingReviewsSection, StudentReviewItem } from '../components/mba-marketing/MarketingReviewsSection';
 import { MarketingComparisonFaq } from '../components/mba-marketing/MarketingComparisonFaq';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { MessageSquare, Phone, ArrowRight } from 'lucide-react';
@@ -222,7 +221,8 @@ export function MbaDigitalMarketing() {
   const downloadUniversities = [
     {
       name: "Manipal University Jaipur",
-      logo: "/images/muj-logo.webp",
+      logo: "/images/muj_jaipur_logo.svg",
+      fallbackLogo: "/images/muj_jaipur_logo.svg",
       image: "/images/manipal-campus.png",
       accreditation: "NAAC A+ Accredited • UGC-Entitled",
       specialization: "MBA in Digital Marketing",
@@ -233,7 +233,8 @@ export function MbaDigitalMarketing() {
     },
     {
       name: "Amity University Online",
-      logo: "/images/amity-logo.webp",
+      logo: "/images/amity-university-logo.svg",
+      fallbackLogo: "/images/amity-university-logo.svg",
       image: "/images/amity-campus.webp",
       accreditation: "NAAC A+ Accredited • UGC-Entitled",
       specialization: "MBA in Digital Marketing",
@@ -244,8 +245,9 @@ export function MbaDigitalMarketing() {
     },
     {
       name: "Arka Jain University",
-      logo: "/images/arka-jain-logo.webp",
-      image: "/images/arka-jain-campus.webp",
+      logo: "/images/arka-jain-logo.png",
+      fallbackLogo: "/images/arka-jain-logo.png",
+      image: "/images/arkajain-campus.webp",
       accreditation: "UGC Recognized • NAAC Accredited",
       specialization: "MBA in Digital Marketing",
       duration: "24 Months",
@@ -255,7 +257,8 @@ export function MbaDigitalMarketing() {
     },
     {
       name: "LPU Online",
-      logo: "/images/lpu-logo.webp",
+      logo: "/images/lpu-logo.svg",
+      fallbackLogo: "/images/lpu-logo.svg",
       image: "/images/lovely-campus.webp",
       accreditation: "NAAC A++ Accredited • UGC-Entitled",
       specialization: "MBA in Digital Marketing",
@@ -266,8 +269,9 @@ export function MbaDigitalMarketing() {
     },
     {
       name: "Sikkim Manipal University",
-      logo: "/images/smu-logo.png",
-      image: "/images/smu-campus.webp",
+      logo: "/images/smu-logo.svg",
+      fallbackLogo: "/images/smu-logo.svg",
+      image: "/images/smu-mba.svg",
       accreditation: "NAAC A+ Accredited • UGC-Entitled",
       specialization: "MBA in Digital Marketing",
       duration: "24 Months",
@@ -433,100 +437,6 @@ export function MbaDigitalMarketing() {
     "Zomato"
   ];
 
-  // Custom Student Reviews (Section 16)
-  const genericReviews: StudentReviewItem[] = [
-    {
-      id: "dm-ananya",
-      studentName: "Ananya Sharma",
-      programme: "Online MBA in Digital Marketing",
-      university: "Manipal University Jaipur",
-      placementOrCompany: "Performance Marketing Manager",
-      rating: 5,
-      reviewText: "The live classes fit perfectly around my job, and the MBA in Digital Marketing specialization gave me the exact skills I needed to move into a Performance Marketing Manager role."
-    },
-    {
-      id: "dm-rohit",
-      studentName: "Rohit Reddy",
-      programme: "Online MBA in Digital Marketing",
-      university: "Amity University Online",
-      placementOrCompany: "Digital Marketing Manager",
-      rating: 5,
-      reviewText: "I compared multiple universities through Marvell Education before choosing mine. The counselling made the decision so much easier."
-    },
-    {
-      id: "dm-priya",
-      studentName: "Priya Menon",
-      programme: "Online MBA in Digital Marketing",
-      university: "Arka Jain University",
-      placementOrCompany: "Specialization Graduate",
-      rating: 5,
-      reviewText: "The capstone project and case studies felt real, not just theory. It helped me speak confidently about my specialization in interviews."
-    },
-    {
-      id: "dm-sandeep",
-      studentName: "Sandeep Rao",
-      programme: "Online MBA in Digital Marketing",
-      university: "LPU Online",
-      placementOrCompany: "Working Professional Learner",
-      rating: 5,
-      reviewText: "Studying online while working full-time was tough at first, but the recorded sessions and faculty support made it manageable."
-    },
-    {
-      id: "dm-neha",
-      studentName: "Neha Sharma",
-      programme: "Online MBA in Digital Marketing",
-      university: "Sikkim Manipal University",
-      placementOrCompany: "Social Media Marketing Manager",
-      rating: 5,
-      reviewText: "The placement assistance team helped me rework my resume and prepare for interviews. I landed a Social Media Marketing Manager role within months of graduating."
-    },
-    {
-      id: "dm-arjun",
-      studentName: "Arjun Reddy",
-      programme: "Online MBA in Digital Marketing",
-      university: "Manipal University Jaipur",
-      placementOrCompany: "Digital Marketing Specialist",
-      rating: 5,
-      reviewText: "I chose this specialization because the curriculum matched exactly what recruiters were asking for in interviews."
-    },
-    {
-      id: "dm-kavya",
-      studentName: "Kavya Menon",
-      programme: "Online MBA in Digital Marketing",
-      university: "Amity University Online",
-      placementOrCompany: "Marketing Professional",
-      rating: 5,
-      reviewText: "The EMI option made a UGC-entitled MBA affordable without disrupting my monthly budget."
-    },
-    {
-      id: "dm-vikram",
-      studentName: "Vikram Rao",
-      programme: "Online MBA in Digital Marketing",
-      university: "Arka Jain University",
-      placementOrCompany: "Digital Strategist",
-      rating: 5,
-      reviewText: "Marvell Education's counsellors were honest about which university suited my background and location, not just the one paying them the most."
-    },
-    {
-      id: "dm-meera",
-      studentName: "Meera Sharma",
-      programme: "Online MBA in Digital Marketing",
-      university: "LPU Online",
-      placementOrCompany: "MBA Graduate",
-      rating: 5,
-      reviewText: "Two years, a full-time job and a growing family. This programme was the only realistic way for me to complete my MBA."
-    },
-    {
-      id: "dm-rahul",
-      studentName: "Rahul Reddy",
-      programme: "Online MBA in Digital Marketing",
-      university: "Sikkim Manipal University",
-      placementOrCompany: "SEO / Content Strategy Manager",
-      rating: 5,
-      reviewText: "The specialization subjects in the final two semesters made all the difference when I moved from a generalist role into SEO / Content Strategy Manager."
-    }
-  ];
-
   // Custom Comparison Rows (Section 17)
   const comparisonRows = [
     {
@@ -646,20 +556,7 @@ export function MbaDigitalMarketing() {
         hiringDisclaimer="This is an illustrative list of companies known to hire for this specialization in India, based on published industry sources. It is not a confirmed placement partner list; verify current recruiter tie-ups with each partner university's placement cell before publishing as a claim."
       />
 
-      {/* 4. Student / Alumni Proof (Section 16) */}
-      <MarketingReviewsSection
-        reviewsTitle="Student / Alumni Proof"
-        reviewsSubtitle="Verified experiences from working professionals and students enrolled in Online MBA in Digital Marketing programmes."
-        reviewsPlaceholderNotice="The following are placeholder testimonials illustrating tone, length and format. Replace every quote with a real, consent-given student or alumni testimonial (with name, photo and university) before this page goes live."
-        genericReviews={genericReviews}
-        stats={[
-          { value: '20,000+', label: 'Active Students Guided' },
-          { value: '4.8/5', label: 'Average Learner Rating' },
-          { value: '20+', label: 'Partner Universities' }
-        ]}
-      />
-
-      {/* 5. Admission Process, Fees, Comparison, FAQs & Final CTA */}
+      {/* 4. Admission Process, Fees, Comparison, FAQs & Final CTA */}
       <MarketingComparisonFaq
         admissionEligibility={admissionEligibility}
         admissionSteps={admissionSteps}
