@@ -314,6 +314,9 @@ function FacultyAvatar({ src, alt, name }: { src?: string; alt: string; name: st
         onError={() => setHasError(true)}
         className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
         loading="lazy"
+        decoding="async"
+        width="220"
+        height="208"
         referrerPolicy="no-referrer"
       />
     </div>

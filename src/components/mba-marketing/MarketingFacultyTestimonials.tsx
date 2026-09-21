@@ -296,6 +296,9 @@ export function MarketingFacultyTestimonials({
                   src={partner.logo}
                   alt={partner.name}
                   loading="lazy"
+                  decoding="async"
+                  width="100"
+                  height="32"
                   referrerPolicy="no-referrer"
                   className="max-h-8 max-w-[100px] w-auto object-contain"
                 />
@@ -315,6 +318,9 @@ export function MarketingFacultyTestimonials({
                   src={partner.logo}
                   alt={partner.name}
                   loading="lazy"
+                  decoding="async"
+                  width="100"
+                  height="32"
                   referrerPolicy="no-referrer"
                   className="max-h-8 max-w-[100px] w-auto object-contain"
                 />

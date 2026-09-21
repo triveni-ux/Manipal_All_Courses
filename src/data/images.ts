@@ -1,5 +1,3 @@
-import abdImage from '../assets/abd-desktop-mba.jpg';
-
 export interface HiringPartner {
   name: string;
   logo: string;
@@ -21,33 +19,33 @@ export const HIRING_PARTNERS: HiringPartner[] = [
 
 export const IMAGES = {
   smuLogo: "/images/smu-logo.svg",
-  mbaHeroBg: "/images/mba-marketing-hero-bg.jpg",
-  abd: abdImage,
+  mbaHeroBg: "/images/mba-marketing-hero-bg.webp",
+  abd: "/images/manipal-campus.webp",
   ugc: "/images/UGC.svg",
-  aicte: "/images/aicte-logo.png",
+  aicte: "/images/aicte-logo.webp",
   naac: "/images/naac-icon.svg",
   nba: "/images/NBA.jpg.webp",
   wes: "/images/WES-2.svg",
   qs: "/images/QS-2.svg",
   nirf: "/images/NIRF-1.svg",
-  mujBuilding: "/images/manipal-campus.png",
+  mujBuilding: "/images/manipal-campus.webp",
   amityBuilding: "/images/amity-campus.webp",
   arkaJainBuilding: "/images/arkajain-campus.webp",
   lpuBuilding: "/images/lovely-campus.webp",
   smuBuilding: "/images/smu-mba.svg",
   amityOnlineLogo: "/images/amity-university-logo.svg",
-  arkaJainLogoNew: "/images/arka-jain-logo.png",
+  arkaJainLogoNew: "/images/arka-jain-logo.webp",
   lpuLogoNew: "/images/lpu-logo.svg",
   onlineManipalLogoNew: "/images/muj_jaipur_logo.svg",
   mujLogo: "/images/muj_jaipur_logo.svg",
   amityLogo: "/images/amity-university-logo.svg",
-  arkaJainLogo: "/images/arka-jain-logo.png",
+  arkaJainLogo: "/images/arka-jain-logo.webp",
   lpuLogo: "/images/lpu-logo.svg",
   glaLogo: "/images/gla-online-logo.webp",
   glaOnlineLogo: "/images/gla-online-logo.webp",
-  onlineManipalLogo: "https://marvelleducation.com/wp-content/uploads/SMU-online-MBA-logo-2.webp",
-  navbarLogo: "https://marvelleducation.com/wp-content/uploads/LOGO_29-3cI8tf-1-scaled.webp",
-  certificate: "https://marvelleducation.com/wp-content/uploads/SMU1sample-certificate-1.png",
+  onlineManipalLogo: "/images/muj_jaipur_logo.svg",
+  navbarLogo: "/images/logo.svg",
+  certificate: "/images/smu-certificate.svg",
   brochure: "https://marvelleducation.com/wp-content/uploads/Sikkim-Manipal-University-Online-MBA-Brochure-1.pdf",
   hiringPartners: HIRING_PARTNERS.map(p => p.logo)
 };

@@ -11,7 +11,7 @@ export function Footer() {
           {/* Column 1 */}
           <div className="lg:col-span-1">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <img src="https://marvelleducation.com/assets/images/logo.png" alt="Marvell Education" width="160" height="40" loading="lazy" decoding="async" className="h-10 brightness-0 invert w-auto object-contain" />
+              <img src="/images/logo.svg" alt="Marvell Education" width="160" height="40" loading="lazy" decoding="async" className="h-10 brightness-0 invert w-auto object-contain" onError={(e) => { (e.currentTarget as HTMLImageElement).src = 'https://marvelleducation.com/assets/images/logo.png'; }} />
             </Link>
             <p className="text-gray-400 text-sm mb-6">
               Explore UGC-entitled online degree programs from recognized universities.

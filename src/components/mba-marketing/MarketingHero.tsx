@@ -285,8 +285,11 @@ export function MarketingHero({
                   <img 
                     src={IMAGES.mujLogo} 
                     alt="Manipal University Jaipur" 
-                    className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    width="120"
+                    height="48"
+                    decoding="async"
                     loading="lazy"
+                    className="max-h-10 sm:max-h-12 w-auto object-contain"
                   />
                 </div>
 
@@ -299,8 +302,11 @@ export function MarketingHero({
                   <img 
                     src={IMAGES.amityLogo} 
                     alt="Amity University Online" 
-                    className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    width="120"
+                    height="48"
+                    decoding="async"
                     loading="lazy"
+                    className="max-h-10 sm:max-h-12 w-auto object-contain"
                   />
                 </div>
 
@@ -313,8 +319,11 @@ export function MarketingHero({
                   <img 
                     src={IMAGES.arkaJainLogo} 
                     alt="Arka Jain University" 
-                    className="max-h-9 sm:max-h-11 w-auto object-contain"
+                    width="120"
+                    height="48"
+                    decoding="async"
                     loading="lazy"
+                    className="max-h-9 sm:max-h-11 w-auto object-contain"
                   />
                 </div>
 
@@ -327,8 +336,11 @@ export function MarketingHero({
                   <img 
                     src={IMAGES.lpuLogo} 
                     alt="Lovely Professional University (LPU)" 
-                    className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    width="120"
+                    height="48"
+                    decoding="async"
                     loading="lazy"
+                    className="max-h-10 sm:max-h-12 w-auto object-contain"
                   />
                 </div>
 
@@ -341,8 +353,11 @@ export function MarketingHero({
                   <img 
                     src={IMAGES.smuLogo} 
                     alt="Sikkim Manipal University (SMU)" 
-                    className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    width="120"
+                    height="48"
+                    decoding="async"
                     loading="lazy"
+                    className="max-h-10 sm:max-h-12 w-auto object-contain"
                   />
                 </div>
 
@@ -355,8 +370,11 @@ export function MarketingHero({
                   <img 
                     src={IMAGES.glaOnlineLogo} 
                     alt="GLA University Online" 
-                    className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    width="120"
+                    height="48"
+                    decoding="async"
                     loading="lazy"
+                    className="max-h-10 sm:max-h-12 w-auto object-contain"
                   />
                 </div>
               </div>
@@ -422,6 +440,9 @@ export function MarketingHero({
                         src={item.logo}
                         alt={item.title}
                         loading="lazy"
+                        decoding="async"
+                        width="48"
+                        height="36"
                         referrerPolicy="no-referrer"
                         className="max-h-8 sm:max-h-9 max-w-[48px] w-auto object-contain"
                       />
