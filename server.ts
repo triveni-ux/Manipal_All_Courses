@@ -185,8 +185,8 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
   console.info("\n--- LEADSQUARED OUTGOING LAPP REQUEST ---");
   console.info("[Payload]:", JSON.stringify(payload, null, 2));
 
-  const endpoint = `https://lappsin21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=${encodeURIComponent(xapikey)}`;
-  console.info("[Endpoint]:", `https://lappsin21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=HIDDEN`);
+  const endpoint = `https://lapps-in21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=${encodeURIComponent(xapikey)}`;
+  console.info("[Endpoint Host]: lapps-in21.leadsquared.com (xapikey=HIDDEN)");
 
   try {
     const response = await fetch(endpoint, {

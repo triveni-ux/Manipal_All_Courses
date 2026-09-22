@@ -219,7 +219,7 @@ export default async function handler(req: any, res: any) {
     let capturedLeadId: string | undefined;
     let isSuccess = false;
 
-    const apiUrl = `https://lappsin21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=${encodeURIComponent(xapikey)}`;
+    const apiUrl = `https://lapps-in21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=${encodeURIComponent(xapikey)}`;
 
     try {
       const crmCall = async () => {
@@ -232,17 +232,19 @@ export default async function handler(req: any, res: any) {
         });
 
         const crmText = await crmRes.text();
-        console.log("[LeadSquared Lapp Response Status]:", crmRes.status, crmText);
+        console.log("[LeadSquared Lapp Response Status]:", crmRes.status, `(Host: lapps-in21.leadsquared.com)`);
 
         if (crmRes.ok) {
           let crmData: any = null;
           try { crmData = JSON.parse(crmText); } catch { crmData = {}; }
+          const leadId = crmData?.message?.Message?.Id || crmData?.leadId || crmData?.Id || crmData?.Message?.Id;
           return {
             success: true,
-            leadId: crmData?.leadId || crmData?.Id || crmData?.Message?.Id
+            leadId: leadId
           };
         } else {
-          return { success: false };
+          console.warn(`[LeadSquared Lapp Non-2xx]: Status ${crmRes.status}, Body: ${crmText}`);
+          return { success: false, status: crmRes.status };
         }
       };
 
@@ -258,10 +260,10 @@ export default async function handler(req: any, res: any) {
       if (result.success) {
         isSuccess = true;
         capturedLeadId = result.leadId;
-        console.log("[LeadSquared Lapp] Lead successfully captured in CRM:", capturedLeadId);
+        console.log("[LeadSquared Lapp] Lead successfully captured in CRM. Lead ID:", capturedLeadId || "Created");
       }
     } catch (err: any) {
-      console.warn("[LeadSquared Lapp] CRM fetch error:", err.message);
+      console.warn("[LeadSquared Lapp Error] Host: lapps-in21.leadsquared.com, Cause:", err?.cause?.message || err?.message || err);
     }
 
     return res.status(200).json({
