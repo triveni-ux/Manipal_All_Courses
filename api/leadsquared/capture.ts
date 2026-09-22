@@ -172,6 +172,9 @@ export default async function handler(req: any, res: any) {
 
     body = body || ({} as ServerLeadPayload);
 
+    console.log(`[Flow Trace] 1. Form submission received. University: ${body.university || 'N/A'}, Course: ${body.courseName || 'N/A'}`);
+    console.log("[Flow Trace] 2. OTP verification successful (passed via verified token from frontend).");
+
     // Validation
     const cleanPhone = String(body.phone || '').replace(/\D/g, '');
     const cleanName = String(body.fullName || '').trim();
@@ -222,10 +225,21 @@ export default async function handler(req: any, res: any) {
       { Attribute: "mx_Enquired_University", Value: university }
     ];
 
+    const safePayloadForLogging = payload.map(attr => {
+      if (["FirstName", "EmailAddress", "Phone"].includes(attr.Attribute)) {
+        return { Attribute: attr.Attribute, Value: "[REDACTED_SENSITIVE]" };
+      }
+      return attr;
+    });
+
+    console.info("\n--- LEADSQUARED OUTGOING LAPP REQUEST ---");
+    console.info("[Sanitized Payload]:", JSON.stringify(safePayloadForLogging, null, 2));
+
     let capturedLeadId: string | undefined;
     let isSuccess = false;
 
     const apiUrl = `https://lappsin21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=${encodeURIComponent(xapikey)}`;
+    console.log("[Flow Trace] 3. LeadSquared API request started.");
 
     try {
       const crmCall = async () => {
@@ -238,7 +252,8 @@ export default async function handler(req: any, res: any) {
         });
 
         const crmText = await crmRes.text();
-        console.log("[LeadSquared Lapp Response Status]:", crmRes.status, crmText);
+        console.log("[Flow Trace] 4. LeadSquared HTTP status:", crmRes.status);
+        console.log("[Flow Trace] 5. LeadSquared response body:", crmText);
 
         if (crmRes.ok) {
           let crmData: any = null;

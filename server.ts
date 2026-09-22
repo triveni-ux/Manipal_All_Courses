@@ -185,11 +185,19 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
     { Attribute: "mx_Enquired_University", Value: university }
   ];
 
+  const safePayloadForLogging = payload.map(attr => {
+    if (["FirstName", "EmailAddress", "Phone"].includes(attr.Attribute)) {
+      return { Attribute: attr.Attribute, Value: "[REDACTED_SENSITIVE]" };
+    }
+    return attr;
+  });
+
   console.info("\n--- LEADSQUARED OUTGOING LAPP REQUEST ---");
-  console.info("[Payload]:", JSON.stringify(payload, null, 2));
+  console.info("[Sanitized Payload]:", JSON.stringify(safePayloadForLogging, null, 2));
 
   const endpoint = `https://lappsin21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=${encodeURIComponent(xapikey)}`;
   console.info("[Endpoint]:", `https://lappsin21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=HIDDEN`);
+  console.log("[Flow Trace] 3. LeadSquared API request started.");
 
   try {
     const response = await fetch(endpoint, {
@@ -201,8 +209,8 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
     });
 
     const text = await response.text();
-    console.info("[LeadSquared Lapp Response Status]:", response.status, response.statusText);
-    console.info("[LeadSquared Lapp Response Body]:", text);
+    console.log("[Flow Trace] 4. LeadSquared HTTP status:", response.status);
+    console.log("[Flow Trace] 5. LeadSquared response body:", text);
     console.info("----------------------------------------\n");
 
     if (response.ok) {
@@ -409,6 +417,8 @@ async function startServer() {
         }
       }
 
+      console.log(`[Flow Trace] 1. Form submission received. University: ${body.university || 'N/A'}, Course: ${body.courseName || 'N/A'}`);
+
       // 1. Spam & Rate Limiting Check
       const cooldownCheck = checkCrmCooldown(body.phone || '');
       if (cooldownCheck.limited) {
@@ -459,6 +469,9 @@ async function startServer() {
           });
           return;
         }
+        console.log("[Flow Trace] 2. OTP verification successful.");
+      } else {
+        console.log("[Flow Trace] 2. Skipping OTP check (Step 1 partial submission).");
       }
 
       // 4. Trigger and await the Google Sheets backup immediately (guaranteeing write reliability)
