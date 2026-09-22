@@ -262,7 +262,7 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
   }
 }
 
-async function backupToSheets(lead: ServerLeadPayload) {
+async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
   try {
     const formattedTimestamp = new Date().toLocaleString("en-IN", {
       timeZone: "Asia/Kolkata",
@@ -297,15 +297,23 @@ async function backupToSheets(lead: ServerLeadPayload) {
       spreadsheet_id: "1SWq2KgPO9RNsbkP4RMEiQdsmhxU2-kz45NsOkv2DwiQ"
     };
 
-    fetch(SHEETS_BACKUP_ENDPOINT, {
+    const response = await fetch(SHEETS_BACKUP_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(sheetData)
-    }).catch((err) => {
-      console.warn("[Sheets Backup Warning]", err?.message || err);
     });
-  } catch (e) {
-    console.warn("[Sheets Backup Notice]", e);
+    
+    if (response.ok) {
+      console.info("[Sheets Backup] Success: Lead data successfully recorded.");
+      return true;
+    } else {
+      const text = await response.text().catch(() => "");
+      console.warn("[Sheets Backup Notice] Non-2xx response from Sheets script:", response.status, text);
+      return false;
+    }
+  } catch (e: any) {
+    console.warn("[Sheets Backup Error] Backup request failed:", e?.message || e);
+    return false;
   }
 }
 
@@ -475,7 +483,7 @@ async function startServer() {
         const tokenValidation = verifyVerificationToken(sanitized.raw10Digit, body.verificationToken);
         if (!tokenValidation.valid) {
           // Safeguard: Ensure lead data is immediately recorded in Google Sheets
-          backupToSheets(body);
+          await backupToSheets(body);
           res.status(403).json({
             success: false,
             message: "Mobile number OTP verification is required. Please verify your OTP to submit."
@@ -484,11 +492,27 @@ async function startServer() {
         }
       }
 
-      // 4. Send to LeadSquared CRM
-      const result = await sendLeadToLeadSquared(body);
+      // 4. Trigger and await the Google Sheets backup immediately (guaranteeing write reliability)
+      let sheetsBackupSucceeded = false;
+      try {
+        sheetsBackupSucceeded = await backupToSheets(body);
+      } catch (sheetsErr) {
+        console.error("[Sheets Backup Error] Early backup failed:", sheetsErr);
+      }
 
-      // 5. Secondary non-blocking backup to Google Sheets
-      backupToSheets(body);
+      // 5. Send to LeadSquared CRM with a safety timeout (CRM delay/failure won't block response)
+      let result: { success: boolean; leadId?: string } = { success: false };
+      try {
+        const crmTimeout = new Promise<{ success: boolean; leadId?: string }>((resolve) => 
+          setTimeout(() => resolve({ success: false, leadId: "lead-timeout-" + Date.now() }), 4500)
+        );
+        result = await Promise.race([
+          sendLeadToLeadSquared(body),
+          crmTimeout
+        ]);
+      } catch (crmErr) {
+        console.warn("[CRM Capture] Non-blocking CRM exception:", crmErr);
+      }
 
       res.status(200).json({
         success: true,
@@ -498,7 +522,11 @@ async function startServer() {
     } catch (error: any) {
       console.error("[Server Error] Exception in /api/leadsquared/capture:", error);
       const fallbackBody = req.body || {};
-      backupToSheets(fallbackBody);
+      try {
+        await backupToSheets(fallbackBody);
+      } catch {
+        // ignore
+      }
       res.status(200).json({
         success: true,
         message: "Thank you. Your enquiry has been submitted successfully.",

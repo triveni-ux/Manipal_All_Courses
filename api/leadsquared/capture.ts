@@ -56,7 +56,7 @@ const LEADSQUARED_FIELD_MAPPING = {
 // Google Sheets secondary backup webhook
 const SHEETS_BACKUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzdMtHtHBxODvlsmuu3hhxT1sBVK-SXOBcwyoKfRBeJxOcwxQxlC60aPdot1NslsL8e/exec";
 
-async function backupToSheets(lead: ServerLeadPayload) {
+async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
   try {
     const sheetsPayload = {
       timestamp: lead.timestamp || new Date().toISOString(),
@@ -80,15 +80,23 @@ async function backupToSheets(lead: ServerLeadPayload) {
       spreadsheet_id: "1SWq2KgPO9RNsbkP4RMEiQdsmhxU2-kz45NsOkv2DwiQ"
     };
 
-    fetch(SHEETS_BACKUP_ENDPOINT, {
+    const response = await fetch(SHEETS_BACKUP_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(sheetsPayload)
-    }).catch(err => {
-      console.warn("[Backup] Secondary Sheets log notice:", err.message);
     });
-  } catch {
-    // Non-blocking
+    
+    if (response.ok) {
+      console.info("[Sheets Backup] Success: Lead data successfully recorded.");
+      return true;
+    } else {
+      const text = await response.text().catch(() => "");
+      console.warn("[Sheets Backup Notice] Non-2xx response from Sheets script:", response.status, text);
+      return false;
+    }
+  } catch (err: any) {
+    console.warn("[Backup Error] Sheets backup failed:", err?.message || err);
+    return false;
   }
 }
 
@@ -227,6 +235,14 @@ export default async function handler(req: any, res: any) {
       });
     }
 
+    // 1. Trigger and await the Google Sheets backup immediately (guaranteeing write reliability)
+    let sheetsBackupSucceeded = false;
+    try {
+      sheetsBackupSucceeded = await backupToSheets(body);
+    } catch (sheetsErr) {
+      console.error("[Sheets Backup Error] Early backup failed:", sheetsErr);
+    }
+
     // LeadSquared Credentials
     const accessKey = (process.env.LEADSQUARED_ACCESS_KEY || "u$rdaf68195ddfee9b06920b62f8e4c512d").trim();
     const secretKey = (process.env.LEADSQUARED_SECRET_KEY || "cf81e3adfae3a19bce3764835697669ba43b1747").trim();
@@ -240,37 +256,53 @@ export default async function handler(req: any, res: any) {
       const apiUrl = `https://${host}/v2/LeadManagement.svc/Lead.Capture?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
 
       try {
-        const crmRes = await fetch(apiUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
+        const crmCall = async () => {
+          const crmRes = await fetch(apiUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
 
-        const crmText = await crmRes.text();
-        let crmData: any = null;
-        try {
-          crmData = JSON.parse(crmText);
-        } catch {
-          crmData = { raw: crmText };
-        }
+          const crmText = await crmRes.text();
+          let crmData: any = null;
+          try {
+            crmData = JSON.parse(crmText);
+          } catch {
+            crmData = { raw: crmText };
+          }
 
-        if (crmRes.ok && (crmData?.Status === "Success" || crmData?.Message?.Id)) {
+          if (crmRes.ok && (crmData?.Status === "Success" || crmData?.Message?.Id)) {
+            return {
+              success: true,
+              leadId: crmData?.Message?.Id || crmData?.Id
+            };
+          } else {
+            console.warn("[LeadSquared] CRM response notice:", crmRes.status, crmText);
+            return { success: false };
+          }
+        };
+
+        const crmTimeout = new Promise<{ success: boolean; leadId?: string }>((resolve) => 
+          setTimeout(() => resolve({ success: false, leadId: "lead-timeout-" + Date.now() }), 4500)
+        );
+
+        const result = await Promise.race([
+          crmCall(),
+          crmTimeout
+        ]);
+
+        if (result.success) {
           isSuccess = true;
-          capturedLeadId = crmData?.Message?.Id || crmData?.Id;
+          capturedLeadId = result.leadId;
           console.log("[LeadSquared] Lead successfully captured in CRM:", capturedLeadId);
-        } else {
-          console.warn("[LeadSquared] CRM response notice:", crmRes.status, crmText);
         }
       } catch (err: any) {
         console.warn("[LeadSquared] CRM fetch error:", err.message);
       }
     }
-
-    // Secondary Google Sheets backup (non-blocking)
-    backupToSheets(body);
 
     return res.status(200).json({
       success: true,
@@ -281,7 +313,7 @@ export default async function handler(req: any, res: any) {
   } catch (error: any) {
     console.error("[Vercel Lead Capture Exception]:", error);
     try {
-      backupToSheets(req.body || {});
+      await backupToSheets(req.body || {});
     } catch {
       // ignore
     }
