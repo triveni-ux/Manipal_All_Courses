@@ -281,6 +281,47 @@ export default async function handler(req: any, res: any) {
       }
     };
 
+    // Direct LeadSquared REST API Credentials for UPSERT
+    const accessKey = (process.env.LEADSQUARED_ACCESS_KEY || "").trim();
+    const secretKey = (process.env.LEADSQUARED_SECRET_KEY || "").trim();
+
+    // If direct LeadSquared API keys are configured, execute Lead.Capture with SearchBy=Phone for true native CRM UPSERT
+    if (accessKey && secretKey) {
+      try {
+        const directApiUrl = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Capture?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
+        const directPayload = [
+          { Attribute: "SearchBy", Value: "Phone" },
+          { Attribute: "FirstName", Value: (body.fullName || "").trim() },
+          { Attribute: "EmailAddress", Value: (body.email || "").trim() },
+          { Attribute: "Phone", Value: cleanPhone },
+          { Attribute: "Source", Value: "Agents" },
+          { Attribute: "SourceMedium", Value: "MANU" },
+          { Attribute: "mx_Mobile", Value: "+91-9738870606" },
+          { Attribute: "mx_Course", Value: courseApplyingFor },
+          { Attribute: "mx_University", Value: university }
+        ];
+
+        const directRes = await fetch(directApiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(directPayload)
+        });
+
+        const directData = await directRes.json().catch(() => null);
+        if (directRes.ok && directData?.Status === "Success") {
+          const isCreated = directData?.Message?.IsCreated;
+          const directId = directData?.Message?.Id;
+          console.info(`[LeadSquared Direct Upsert] Lead successfully ${isCreated ? 'Created' : 'Updated'} in LeadSquared CRM (Lead ID: ${directId})`);
+          if (!capturedLeadId) {
+            capturedLeadId = directId;
+            isSuccess = true;
+          }
+        }
+      } catch (directErr: any) {
+        console.warn("[LeadSquared Direct Upsert Warning]:", directErr?.message || directErr);
+      }
+    }
+
     try {
       let result = await executeLappCall(1);
 
@@ -293,8 +334,10 @@ export default async function handler(req: any, res: any) {
 
       if (result.success) {
         isSuccess = true;
-        capturedLeadId = result.leadId;
-        console.info("[LeadSquared Lapp] Lead successfully captured in CRM. Lead ID:", capturedLeadId || "Created");
+        if (!capturedLeadId || result.leadId) {
+          capturedLeadId = result.leadId;
+        }
+        console.info("[LeadSquared Lapp] Lead status confirmed in CRM. Lead ID:", capturedLeadId || "Synced");
       }
     } catch (err: any) {
       console.warn("[LeadSquared Lapp Handler Error]:", err?.message || err);

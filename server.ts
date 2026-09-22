@@ -226,6 +226,43 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
     console.info(`[LeadSquared Lapp Response Body]: ${text}`);
     console.info("----------------------------------------\n");
 
+    // Direct LeadSquared REST API Credentials for UPSERT
+    const accessKey = (process.env.LEADSQUARED_ACCESS_KEY || "").trim();
+    const secretKey = (process.env.LEADSQUARED_SECRET_KEY || "").trim();
+    const cleanPhone = (lead.phone || "").replace(/\D/g, "");
+
+    if (accessKey && secretKey) {
+      try {
+        const directApiUrl = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Capture?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
+        const directPayload = [
+          { Attribute: "SearchBy", Value: "Phone" },
+          { Attribute: "FirstName", Value: (lead.fullName || "").trim() },
+          { Attribute: "EmailAddress", Value: (lead.email || "").trim() },
+          { Attribute: "Phone", Value: cleanPhone },
+          { Attribute: "Source", Value: "Agents" },
+          { Attribute: "SourceMedium", Value: "MANU" },
+          { Attribute: "mx_Mobile", Value: "+91-9738870606" },
+          { Attribute: "mx_Course", Value: courseApplyingFor },
+          { Attribute: "mx_University", Value: university }
+        ];
+
+        const directRes = await fetch(directApiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(directPayload)
+        });
+
+        const directData = await directRes.json().catch(() => null);
+        if (directRes.ok && directData?.Status === "Success") {
+          const isCreated = directData?.Message?.IsCreated;
+          const directId = directData?.Message?.Id;
+          console.info(`[LeadSquared Direct Upsert] Lead successfully ${isCreated ? 'Created' : 'Updated'} in LeadSquared CRM (Lead ID: ${directId})`);
+        }
+      } catch (directErr: any) {
+        console.warn("[LeadSquared Direct Upsert Warning]:", directErr?.message || directErr);
+      }
+    }
+
     if (response.ok) {
       let parsedData: any = null;
       try { parsedData = JSON.parse(text); } catch { parsedData = {}; }
@@ -234,7 +271,7 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
       return { success: true, leadId };
     } else if (response.status === 409) {
       console.info(`[LeadSquared Lapp] Contact already exists in LeadSquared (HTTP 409): ${text}`);
-      return { success: true, leadId: "existing-lead-" + (lead.phone || '').replace(/\D/g, '') };
+      return { success: true, leadId: "existing-lead-" + cleanPhone };
     } else {
       console.warn(`[CRM Lapp Error] Endpoint returned non-2xx status: ${response.status}`, text);
       return { success: false, message: `Lapp API returned ${response.status}: ${text}` };
