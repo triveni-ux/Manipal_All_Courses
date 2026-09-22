@@ -219,51 +219,82 @@ export default async function handler(req: any, res: any) {
     let capturedLeadId: string | undefined;
     let isSuccess = false;
 
-    const apiUrl = `https://lapps-in21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=${encodeURIComponent(xapikey)}`;
+    const endpointHost = "lapps-in21.leadsquared.com";
+    const lappName = "da_54036_e738136c";
+    const stage = "Live";
+    const apiUrl = `https://${endpointHost}/executebylapptoken?name=${lappName}&stage=${stage}&xapikey=${encodeURIComponent(xapikey)}`;
 
-    try {
-      const crmCall = async () => {
+    console.info(`[LeadSquared Lapp] Request started | Host: ${endpointHost} | Lapp: ${lappName} | Stage: ${stage} | xapikey: Present`);
+
+    const executeLappCall = async (attempt: number): Promise<{ success: boolean; leadId?: string; status?: number }> => {
+      const controller = new AbortController();
+      const timeoutMs = 8000;
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      const startTime = Date.now();
+
+      try {
         const crmRes = await fetch(apiUrl, {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
 
+        clearTimeout(timeoutId);
+        const elapsed = Date.now() - startTime;
         const crmText = await crmRes.text();
-        console.log("[LeadSquared Lapp Response Status]:", crmRes.status, `(Host: lapps-in21.leadsquared.com)`);
+
+        const safeHeaders: Record<string, string> = {};
+        for (const [key, value] of crmRes.headers.entries()) {
+          if (['content-type', 'date', 'x-amzn-requestid', 'x-amz-apigw-id', 'x-amzn-trace-id'].includes(key.toLowerCase())) {
+            safeHeaders[key] = value;
+          }
+        }
+
+        console.info(`[LeadSquared Lapp Attempt ${attempt}] HTTP Status: ${crmRes.status} (${elapsed}ms) | Headers:`, JSON.stringify(safeHeaders));
+        console.info(`[LeadSquared Lapp Attempt ${attempt}] Response Body:`, crmText);
 
         if (crmRes.ok) {
           let crmData: any = null;
           try { crmData = JSON.parse(crmText); } catch { crmData = {}; }
           const leadId = crmData?.message?.Message?.Id || crmData?.leadId || crmData?.Id || crmData?.Message?.Id;
-          return {
-            success: true,
-            leadId: leadId
-          };
+          return { success: true, leadId, status: crmRes.status };
         } else {
-          console.warn(`[LeadSquared Lapp Non-2xx]: Status ${crmRes.status}, Body: ${crmText}`);
+          console.warn(`[LeadSquared Lapp Non-2xx] Attempt ${attempt} returned HTTP ${crmRes.status}:`, crmText);
           return { success: false, status: crmRes.status };
         }
-      };
+      } catch (err: any) {
+        clearTimeout(timeoutId);
+        const elapsed = Date.now() - startTime;
+        if (err.name === 'AbortError') {
+          console.warn(`[LeadSquared Lapp Timeout] Local client fetch timed out after ${elapsed}ms (${timeoutMs}ms limit)`);
+        } else {
+          console.warn(`[LeadSquared Lapp Network Error] Host: ${endpointHost}, Cause:`, err?.cause?.message || err?.message || err);
+        }
+        return { success: false, status: 0 };
+      }
+    };
 
-      const crmTimeout = new Promise<{ success: boolean; leadId?: string }>((resolve) => 
-        setTimeout(() => resolve({ success: false, leadId: "lead-timeout-" + Date.now() }), 4500)
-      );
+    try {
+      let result = await executeLappCall(1);
 
-      const result = await Promise.race([
-        crmCall(),
-        crmTimeout
-      ]);
+      // If LeadSquared API Gateway returned transient 504 upstream timeout, retry once after a short pause
+      if (!result.success && result.status === 504) {
+        console.info("[LeadSquared Lapp] Upstream 504 Gateway Timeout received from LeadSquared. Retrying in 1000ms...");
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        result = await executeLappCall(2);
+      }
 
       if (result.success) {
         isSuccess = true;
         capturedLeadId = result.leadId;
-        console.log("[LeadSquared Lapp] Lead successfully captured in CRM. Lead ID:", capturedLeadId || "Created");
+        console.info("[LeadSquared Lapp] Lead successfully captured in CRM. Lead ID:", capturedLeadId || "Created");
       }
     } catch (err: any) {
-      console.warn("[LeadSquared Lapp Error] Host: lapps-in21.leadsquared.com, Cause:", err?.cause?.message || err?.message || err);
+      console.warn("[LeadSquared Lapp Handler Error]:", err?.message || err);
     }
 
     return res.status(200).json({

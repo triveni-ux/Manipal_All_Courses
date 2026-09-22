@@ -185,34 +185,64 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
   console.info("\n--- LEADSQUARED OUTGOING LAPP REQUEST ---");
   console.info("[Payload]:", JSON.stringify(payload, null, 2));
 
-  const endpoint = `https://lapps-in21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=${encodeURIComponent(xapikey)}`;
-  console.info("[Endpoint Host]: lapps-in21.leadsquared.com (xapikey=HIDDEN)");
+  const endpointHost = "lapps-in21.leadsquared.com";
+  const lappName = "da_54036_e738136c";
+  const stage = "Live";
+  const endpoint = `https://${endpointHost}/executebylapptoken?name=${lappName}&stage=${stage}&xapikey=${encodeURIComponent(xapikey)}`;
+  
+  console.info(`\n--- LEADSQUARED OUTGOING LAPP REQUEST ---`);
+  console.info(`[Endpoint]: https://${endpointHost}/executebylapptoken?name=${lappName}&stage=${stage}&xapikey=HIDDEN`);
+  console.info(`[Payload]:`, JSON.stringify(payload, null, 2));
+
+  const controller = new AbortController();
+  const timeoutMs = 8000;
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  const startTime = Date.now();
 
   try {
     const response = await fetch(endpoint, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "Accept": "application/json"
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: controller.signal
     });
 
+    clearTimeout(timeoutId);
+    const elapsed = Date.now() - startTime;
     const text = await response.text();
-    console.info("[LeadSquared Lapp Response Status]:", response.status, response.statusText);
-    console.info("[LeadSquared Lapp Response Body]:", text);
+
+    const safeHeaders: Record<string, string> = {};
+    for (const [key, value] of response.headers.entries()) {
+      if (['content-type', 'date', 'x-amzn-requestid', 'x-amz-apigw-id', 'x-amzn-trace-id'].includes(key.toLowerCase())) {
+        safeHeaders[key] = value;
+      }
+    }
+
+    console.info(`[LeadSquared Lapp Response Status]: ${response.status} ${response.statusText} (${elapsed}ms)`);
+    console.info(`[LeadSquared Lapp Headers]:`, JSON.stringify(safeHeaders));
+    console.info(`[LeadSquared Lapp Response Body]: ${text}`);
     console.info("----------------------------------------\n");
 
     if (response.ok) {
       let parsedData: any = null;
       try { parsedData = JSON.parse(text); } catch { parsedData = {}; }
       
-      const leadId = parsedData?.leadId || parsedData?.Id || parsedData?.Message?.Id || "lapp-lead-" + Date.now();
+      const leadId = parsedData?.message?.Message?.Id || parsedData?.leadId || parsedData?.Id || parsedData?.Message?.Id || "lapp-lead-" + Date.now();
       return { success: true, leadId };
     } else {
-      console.warn("[CRM Lapp Error] Endpoint returned non-2xx status:", response.status, text);
+      console.warn(`[CRM Lapp Error] Endpoint returned non-2xx status: ${response.status}`, text);
       return { success: false, message: `Lapp API returned ${response.status}: ${text}` };
     }
   } catch (error: any) {
+    clearTimeout(timeoutId);
+    const elapsed = Date.now() - startTime;
+    if (error.name === 'AbortError') {
+      console.warn(`[CRM Lapp Error] Local request timed out after ${elapsed}ms (${timeoutMs}ms limit)`);
+      return { success: false, message: `Local request timed out after ${elapsed}ms` };
+    }
     console.error("[CRM Lapp Error] Network request failed:", error);
     return { success: false, message: error?.message || "Lapp API network error" };
   }
