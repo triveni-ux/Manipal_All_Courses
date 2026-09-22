@@ -100,89 +100,44 @@ async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
   }
 }
 
-function buildLeadSquaredPayload(lead: ServerLeadPayload): LeadSquaredAttribute[] {
-  const cleanPhone = String(lead.phone || '').replace(/\D/g, '');
-  const cleanFullName = String(lead.fullName || '').trim();
-  const nameParts = cleanFullName.split(/\s+/);
-  const firstName = nameParts[0] || cleanFullName;
-  const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : '.';
+function formatPhoneWithCountryCode(phone: string): string {
+  const cleaned = (phone || "").replace(/\D/g, "");
+  const last10 = cleaned.slice(-10);
+  return `+91-${last10}`;
+}
 
-  const attributes: LeadSquaredAttribute[] = [
-    // Unique identifier search criterion (enables update on step 2 and prevents MXDuplicateEntryException)
-    { Attribute: LEADSQUARED_FIELD_MAPPING.searchBy, Value: "Phone" },
-    { Attribute: LEADSQUARED_FIELD_MAPPING.phone, Value: cleanPhone },
-    { Attribute: LEADSQUARED_FIELD_MAPPING.firstName, Value: firstName },
-    { Attribute: LEADSQUARED_FIELD_MAPPING.lastName, Value: lastName }
-  ];
+function getNormalizedUniversity(uni: string, uniCode: string): 'MUJ' | 'SMU' {
+  const str = (uniCode || uni || "").toUpperCase();
+  if (str.includes("SMU") || str.includes("SIKKIM")) return "SMU";
+  return "MUJ";
+}
 
-  if (lead.email && typeof lead.email === 'string' && lead.email.trim()) {
-    attributes.push({
-      Attribute: LEADSQUARED_FIELD_MAPPING.email,
-      Value: lead.email.trim()
-    });
+function getAllowedCourse(university: 'MUJ' | 'SMU', inputCourse: string): string {
+  const normalized = (inputCourse || "").trim().toLowerCase();
+  
+  if (university === 'MUJ') {
+    if (normalized.includes('mba')) return 'MBA';
+    if (normalized.includes('bba')) return 'BBA';
+    if (normalized.includes('b.com') || normalized.includes('bcom')) return 'B.Com';
+    if (normalized.includes('m.com') || normalized.includes('mcom')) return 'M.Com';
+    if (normalized.includes('bca')) return 'BCA';
+    if (normalized.includes('mca')) return 'MCA';
+    if (normalized.includes('jmc') || normalized.includes('journalism')) return 'MA.JMC';
+    if (normalized.includes('economics')) return 'MA in Economics';
+    if (normalized.includes('math') || normalized.includes('mathematics')) return 'MSc in Mathematics';
+    return 'MBA'; // Fallback
+  } else {
+    if (normalized.includes('mba')) return 'MBA';
+    if (normalized.includes('bba')) return 'BBA';
+    if (normalized.includes('b.com') || normalized.includes('bcom')) return 'B.Com';
+    if (normalized.includes('m.com') || normalized.includes('mcom')) return 'M.Com';
+    if (normalized.includes('mca')) return 'MCA';
+    if (normalized.includes('political')) return 'MA in Political Science';
+    if (normalized.includes('sociology')) return 'MA in Sociology';
+    if (normalized.includes('english')) return 'MA in English';
+    if (normalized.includes('ba')) return 'BA';
+    return 'MBA'; // Fallback
   }
-
-  // Lead Source
-  const sourceValue = lead.utm_source ? String(lead.utm_source).trim() : "Website / Landing Page";
-  attributes.push({
-    Attribute: LEADSQUARED_FIELD_MAPPING.leadSource,
-    Value: sourceValue
-  });
-
-  // UTM parameters
-  if (lead.utm_medium) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.utm_medium, Value: String(lead.utm_medium).trim() });
-  }
-  if (lead.utm_campaign) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.utm_campaign, Value: String(lead.utm_campaign).trim() });
-  }
-  if (lead.utm_content) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.utm_content, Value: String(lead.utm_content).trim() });
-  }
-
-  // Course & University
-  if (lead.courseName) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.course, Value: String(lead.courseName).trim() });
-  }
-  if (lead.university) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.university, Value: String(lead.university).trim() });
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.universityName, Value: String(lead.university).trim() });
-  }
-  if (lead.specialization && lead.specialization !== "General / None") {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.specialization, Value: String(lead.specialization).trim() });
-  }
-  if (lead.workExperience) {
-    attributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.workExperience, Value: String(lead.workExperience).trim() });
-  }
-
-  // Complete Detailed Notes compilation
-  const notesLines = [
-    `Course: ${lead.courseName || 'General'} (${lead.university || 'N/A'})`,
-    lead.courseDegree ? `Degree: ${lead.courseDegree}` : null,
-    lead.specialization ? `Specialization: ${lead.specialization}` : null,
-    lead.workExperience ? `Work Experience: ${lead.workExperience}` : null,
-    lead.formTrigger ? `Form Trigger: ${lead.formTrigger}` : null,
-    lead.landingPageUrl || lead.pageUrl ? `Landing URL: ${lead.landingPageUrl || lead.pageUrl}` : null,
-    lead.referrer ? `Referrer: ${lead.referrer}` : null,
-    `UTM Source: ${lead.utm_source || 'direct'}`,
-    `UTM Medium: ${lead.utm_medium || 'none'}`,
-    `UTM Campaign: ${lead.utm_campaign || 'none'}`,
-    lead.utm_term ? `UTM Term: ${lead.utm_term}` : null,
-    lead.utm_content ? `UTM Content: ${lead.utm_content}` : null,
-    lead.placement ? `Placement: ${lead.placement}` : null,
-    lead.utm_adgroup ? `AdGroup: ${lead.utm_adgroup}` : null,
-    lead.utm_device ? `Device: ${lead.utm_device}` : null,
-    lead.gclid ? `GCLID: ${lead.gclid}` : null,
-    lead.fbclid ? `FBCLID: ${lead.fbclid}` : null,
-    `Submission Timestamp: ${lead.timestamp || new Date().toISOString()}`
-  ].filter(Boolean).join('\n');
-
-  attributes.push({
-    Attribute: LEADSQUARED_FIELD_MAPPING.notes,
-    Value: notesLines
-  });
-
-  return attributes;
 }
 
 export default async function handler(req: any, res: any) {
@@ -243,65 +198,76 @@ export default async function handler(req: any, res: any) {
       console.error("[Sheets Backup Error] Early backup failed:", sheetsErr);
     }
 
-    // LeadSquared Credentials
-    const accessKey = (process.env.LEADSQUARED_ACCESS_KEY || "u$rdaf68195ddfee9b06920b62f8e4c512d").trim();
-    const secretKey = (process.env.LEADSQUARED_SECRET_KEY || "cf81e3adfae3a19bce3764835697669ba43b1747").trim();
-    const host = (process.env.LEADSQUARED_HOST || "api-in21.leadsquared.com").trim();
+    // LeadSquared Lapp Token Credentials
+    const xapikey = (process.env.LEADSQUARED_X_API_KEY || "").trim();
+    if (!xapikey) {
+      return res.status(500).json({
+        success: false,
+        message: "Server configuration error: LeadSquared API key is missing on the server."
+      });
+    }
 
-    const payload = buildLeadSquaredPayload(body);
+    const university = getNormalizedUniversity(body.university || "", body.universityCode || "");
+    const courseApplyingFor = getAllowedCourse(university, body.courseName || body.specialization || "");
+    const formattedPhone = formatPhoneWithCountryCode(body.phone);
+
+    const payload = [
+      { Attribute: "FirstName", Value: (body.fullName || "").trim() },
+      { Attribute: "EmailAddress", Value: (body.email || "").trim() },
+      { Attribute: "Phone", Value: formattedPhone },
+      { Attribute: "mx_course_applying_for", Value: courseApplyingFor },
+      { Attribute: "Source", Value: "Agents" },
+      { Attribute: "SourceMedium", Value: (body.utm_medium || "MANU").trim() },
+      { Attribute: "mx_Mobile", Value: (body.utm_source || "+91-9738870606").trim() },
+      { Attribute: "mx_Enquired_University", Value: university }
+    ];
+
     let capturedLeadId: string | undefined;
     let isSuccess = false;
 
-    if (accessKey && secretKey) {
-      const apiUrl = `https://${host}/v2/LeadManagement.svc/Lead.Capture?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
+    const apiUrl = `https://lappsin21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=${encodeURIComponent(xapikey)}`;
 
-      try {
-        const crmCall = async () => {
-          const crmRes = await fetch(apiUrl, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(payload)
-          });
+    try {
+      const crmCall = async () => {
+        const crmRes = await fetch(apiUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
 
-          const crmText = await crmRes.text();
+        const crmText = await crmRes.text();
+        console.log("[LeadSquared Lapp Response Status]:", crmRes.status, crmText);
+
+        if (crmRes.ok) {
           let crmData: any = null;
-          try {
-            crmData = JSON.parse(crmText);
-          } catch {
-            crmData = { raw: crmText };
-          }
-
-          if (crmRes.ok && (crmData?.Status === "Success" || crmData?.Message?.Id)) {
-            return {
-              success: true,
-              leadId: crmData?.Message?.Id || crmData?.Id
-            };
-          } else {
-            console.warn("[LeadSquared] CRM response notice:", crmRes.status, crmText);
-            return { success: false };
-          }
-        };
-
-        const crmTimeout = new Promise<{ success: boolean; leadId?: string }>((resolve) => 
-          setTimeout(() => resolve({ success: false, leadId: "lead-timeout-" + Date.now() }), 4500)
-        );
-
-        const result = await Promise.race([
-          crmCall(),
-          crmTimeout
-        ]);
-
-        if (result.success) {
-          isSuccess = true;
-          capturedLeadId = result.leadId;
-          console.log("[LeadSquared] Lead successfully captured in CRM:", capturedLeadId);
+          try { crmData = JSON.parse(crmText); } catch { crmData = {}; }
+          return {
+            success: true,
+            leadId: crmData?.leadId || crmData?.Id || crmData?.Message?.Id
+          };
+        } else {
+          return { success: false };
         }
-      } catch (err: any) {
-        console.warn("[LeadSquared] CRM fetch error:", err.message);
+      };
+
+      const crmTimeout = new Promise<{ success: boolean; leadId?: string }>((resolve) => 
+        setTimeout(() => resolve({ success: false, leadId: "lead-timeout-" + Date.now() }), 4500)
+      );
+
+      const result = await Promise.race([
+        crmCall(),
+        crmTimeout
+      ]);
+
+      if (result.success) {
+        isSuccess = true;
+        capturedLeadId = result.leadId;
+        console.log("[LeadSquared Lapp] Lead successfully captured in CRM:", capturedLeadId);
       }
+    } catch (err: any) {
+      console.warn("[LeadSquared Lapp] CRM fetch error:", err.message);
     }
 
     return res.status(200).json({

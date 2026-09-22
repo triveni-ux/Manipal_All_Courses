@@ -124,141 +124,100 @@ function validateServerLead(data: ServerLeadPayload): { valid: boolean; error?: 
   return { valid: true };
 }
 
+function formatPhoneWithCountryCode(phone: string): string {
+  const cleaned = (phone || "").replace(/\D/g, "");
+  const last10 = cleaned.slice(-10);
+  return `+91-${last10}`;
+}
+
+function getNormalizedUniversity(uni: string, uniCode: string): 'MUJ' | 'SMU' {
+  const str = (uniCode || uni || "").toUpperCase();
+  if (str.includes("SMU") || str.includes("SIKKIM")) return "SMU";
+  return "MUJ";
+}
+
+function getAllowedCourse(university: 'MUJ' | 'SMU', inputCourse: string): string {
+  const normalized = (inputCourse || "").trim().toLowerCase();
+  
+  if (university === 'MUJ') {
+    if (normalized.includes('mba')) return 'MBA';
+    if (normalized.includes('bba')) return 'BBA';
+    if (normalized.includes('b.com') || normalized.includes('bcom')) return 'B.Com';
+    if (normalized.includes('m.com') || normalized.includes('mcom')) return 'M.Com';
+    if (normalized.includes('bca')) return 'BCA';
+    if (normalized.includes('mca')) return 'MCA';
+    if (normalized.includes('jmc') || normalized.includes('journalism')) return 'MA.JMC';
+    if (normalized.includes('economics')) return 'MA in Economics';
+    if (normalized.includes('math') || normalized.includes('mathematics')) return 'MSc in Mathematics';
+    return 'MBA'; // Fallback
+  } else {
+    if (normalized.includes('mba')) return 'MBA';
+    if (normalized.includes('bba')) return 'BBA';
+    if (normalized.includes('b.com') || normalized.includes('bcom')) return 'B.Com';
+    if (normalized.includes('m.com') || normalized.includes('mcom')) return 'M.Com';
+    if (normalized.includes('mca')) return 'MCA';
+    if (normalized.includes('political')) return 'MA in Political Science';
+    if (normalized.includes('sociology')) return 'MA in Sociology';
+    if (normalized.includes('english')) return 'MA in English';
+    if (normalized.includes('ba')) return 'BA';
+    return 'MBA'; // Fallback
+  }
+}
+
 async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success: boolean; leadId?: string; message?: string }> {
-  const accessKey = process.env.LEADSQUARED_ACCESS_KEY?.trim();
-  const secretKey = process.env.LEADSQUARED_SECRET_KEY?.trim();
-
-  const fullNameParts = (lead.fullName || "").trim().split(/\s+/);
-  const firstName = fullNameParts[0] || "";
-  const lastName = fullNameParts.slice(1).join(" ") || "";
-
-  const leadAttributes = [
-    { Attribute: "FirstName", Value: firstName },
-    { Attribute: "LastName", Value: lastName },
-    { Attribute: "EmailAddress", Value: lead.email?.trim() || "" },
-    { Attribute: "Phone", Value: lead.phone?.replace(/\D/g, '') || "" },
-    { Attribute: "Source", Value: lead.utm_source || "Google" },
-    { Attribute: "mx_Course", Value: lead.courseName || lead.specialization || "Sample Course" },
-    { Attribute: "mx_UTM_Source", Value: lead.utm_source || "" },
-    { Attribute: "mx_UTM_Medium", Value: lead.utm_medium || "" },
-    { Attribute: "mx_UTM_Campaign", Value: lead.utm_campaign || "" },
-    { Attribute: "mx_UTM_AdGroup", Value: lead.utm_adgroup || lead.placement || "" },
-    { Attribute: "mx_UTM_Content", Value: lead.utm_content || "" },
-    { Attribute: "mx_UTM_MatchType", Value: lead.matchtype || "" },
-    { Attribute: "mx_UTM_Device", Value: lead.utm_device || "" },
-    { Attribute: "mx_UTM_Term", Value: lead.utm_term || "" },
-    { Attribute: "mx_GCLID", Value: lead.gclid || "" },
-    { Attribute: "mx_Page_URL", Value: lead.pageUrl || "" }
-  ];
-
-  console.info("\n--- LEADSQUARED OUTGOING REQUEST ---");
-  console.info("[Payload]:", JSON.stringify(leadAttributes, null, 2));
-
-  if (!accessKey || !secretKey) {
-    console.info("[CRM Notice] LeadCaptured in simulation mode (LeadSquared keys not set in env).");
-    return {
-      success: true,
-      leadId: "simulated-lead-" + Date.now(),
-      message: "Lead processed successfully (simulation mode)."
-    };
+  const xapikey = (process.env.LEADSQUARED_X_API_KEY || "").trim();
+  if (!xapikey) {
+    throw new Error("Server configuration error: LeadSquared API key is missing.");
   }
 
-  const endpoint = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Capture?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
-  console.info("[Endpoint]:", `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Capture?accessKey=HIDDEN&secretKey=HIDDEN`);
-  
+  const university = getNormalizedUniversity(lead.university || "", lead.universityCode || "");
+  const courseApplyingFor = getAllowedCourse(university, lead.courseName || lead.specialization || "");
+  const formattedPhone = formatPhoneWithCountryCode(lead.phone);
+
+  const payload = [
+    { Attribute: "FirstName", Value: (lead.fullName || "").trim() },
+    { Attribute: "EmailAddress", Value: (lead.email || "").trim() },
+    { Attribute: "Phone", Value: formattedPhone },
+    { Attribute: "mx_course_applying_for", Value: courseApplyingFor },
+    { Attribute: "Source", Value: "Agents" },
+    { Attribute: "SourceMedium", Value: (lead.utm_medium || "MANU").trim() },
+    { Attribute: "mx_Mobile", Value: (lead.utm_source || "+91-9738870606").trim() },
+    { Attribute: "mx_Enquired_University", Value: university }
+  ];
+
+  console.info("\n--- LEADSQUARED OUTGOING LAPP REQUEST ---");
+  console.info("[Payload]:", JSON.stringify(payload, null, 2));
+
+  const endpoint = `https://lappsin21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=${encodeURIComponent(xapikey)}`;
+  console.info("[Endpoint]:", `https://lappsin21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=HIDDEN`);
+
   try {
     const response = await fetch(endpoint, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
+        "Content-Type": "application/json"
       },
-      body: JSON.stringify(leadAttributes)
+      body: JSON.stringify(payload)
     });
 
-    const data: any = await response.json().catch(() => ({}));
-    
-    console.info("[LeadSquared Response Status]:", response.status, response.statusText);
-    console.info("[LeadSquared Response Body]:", JSON.stringify(data, null, 2));
-    console.info("------------------------------------\n");
+    const text = await response.text();
+    console.info("[LeadSquared Lapp Response Status]:", response.status, response.statusText);
+    console.info("[LeadSquared Lapp Response Body]:", text);
+    console.info("----------------------------------------\n");
 
-    if (response.ok && data.Status === "Success") {
-      const leadId = data.Message?.Id || data.Message?.LeadId || "lead-" + Date.now();
-      console.info(`[LeadSquared] SUCCESS: Lead CREATED/CAPTURED with ID ${leadId}`);
+    if (response.ok) {
+      let parsedData: any = null;
+      try { parsedData = JSON.parse(text); } catch { parsedData = {}; }
+      
+      const leadId = parsedData?.leadId || parsedData?.Id || parsedData?.Message?.Id || "lapp-lead-" + Date.now();
       return { success: true, leadId };
     } else {
-      const isDuplicate = 
-        data.ExceptionType === "MXDuplicateEntityException" || 
-        data.ExceptionType === "MXDuplicateEntryException" ||
-        (data.ExceptionMessage && data.ExceptionMessage.toLowerCase().includes("already exists"));
-
-      if (isDuplicate) {
-        console.info("[LeadSquared] Duplicate phone detected. Attempting to search and UPDATE existing lead...");
-        const cleanPhone = lead.phone?.replace(/\D/g, '') || "";
-        const searchEndpoint = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Leads.Get?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
-        
-        const searchByPhone = async (phoneVal: string) => {
-          try {
-            const res = await fetch(searchEndpoint, {
-              method: 'POST',
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ Parameter: { LookupName: "Phone", LookupValue: phoneVal } })
-            });
-            if (!res.ok) return null;
-            const sData = await res.json();
-            if (Array.isArray(sData) && sData.length > 0) return sData[0].ProspectID;
-          } catch (e) {
-            console.error("[CRM Error] Search by phone failed:", e);
-          }
-          return null;
-        };
-
-        let prospectId = await searchByPhone(cleanPhone);
-        if (!prospectId && cleanPhone.length === 10) {
-          prospectId = await searchByPhone(`+91-${cleanPhone}`);
-        }
-        if (!prospectId && cleanPhone.length > 10) {
-          prospectId = await searchByPhone(`+${cleanPhone}`);
-        }
-
-        if (prospectId) {
-          console.info(`[LeadSquared] Found existing lead (ID: ${prospectId}). Applying updates...`);
-          const updateEndpoint = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Update?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}&leadId=${prospectId}`;
-          
-          const updateResponse = await fetch(updateEndpoint, {
-            method: 'POST',
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify(leadAttributes)
-          });
-          
-          const updateData: any = await updateResponse.json().catch(() => ({}));
-          console.info("[LeadSquared Update Response]:", updateResponse.status, JSON.stringify(updateData));
-
-          if (updateResponse.ok && updateData.Status === "Success") {
-            console.info(`[LeadSquared] SUCCESS: Existing lead UPDATED with ID ${prospectId}`);
-            return { success: true, leadId: prospectId };
-          } else {
-            console.warn("[CRM Error] Failed to update existing lead:", updateData);
-            return { success: true, leadId: prospectId, message: "Lead update attempted." };
-          }
-        } else {
-          console.warn("[CRM Error] Could not locate duplicate lead by phone.");
-        }
-      }
-
-      console.warn("[CRM Notice] LeadSquared returned a non-success status:", data);
-      return {
-        success: true,
-        leadId: "lead-fallback-" + Date.now(),
-        message: data.ExceptionMessage || "Lead captured."
-      };
+      console.warn("[CRM Lapp Error] Endpoint returned non-2xx status:", response.status, text);
+      return { success: false, message: `Lapp API returned ${response.status}: ${text}` };
     }
   } catch (error: any) {
-    console.error("[CRM Error] LeadSquared API call failed:", error);
-    return {
-      success: true,
-      leadId: "lead-offline-" + Date.now()
-    };
+    console.error("[CRM Lapp Error] Network request failed:", error);
+    return { success: false, message: error?.message || "Lapp API network error" };
   }
 }
 
@@ -472,6 +431,16 @@ async function startServer() {
         res.status(400).json({
           success: false,
           message: validation.error || "Invalid form data provided."
+        });
+        return;
+      }
+
+      // 2b. Verify LeadSquared API Configuration
+      const xapikey = (process.env.LEADSQUARED_X_API_KEY || "").trim();
+      if (!xapikey) {
+        res.status(500).json({
+          success: false,
+          message: "Server configuration error: LeadSquared API key is missing on the server."
         });
         return;
       }
