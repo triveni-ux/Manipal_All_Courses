@@ -1,6 +1,9 @@
 // Vercel Serverless Function: Lead Capture via LeadSquared CRM API
 // Documentation: https://apidocs.leadsquared.com/capture-lead/#api
 
+import https from "https";
+import { URL } from "url";
+
 interface ServerLeadPayload {
   fullName: string;
   email?: string;
@@ -144,6 +147,78 @@ function getAllowedCourse(university: 'MUJ' | 'SMU', inputCourse: string): strin
   }
 }
 
+async function callLeadSquaredLapp(endpoint: string, payload: any, xapikey: string): Promise<{ ok: boolean; status: number; text: string }> {
+  console.log("[LeadSquared Request Hostname]: lappsin21.leadsquared.com");
+  console.log("[LeadSquared Key Configured]:", !!xapikey);
+
+  // Attempt 1: Fetch
+  try {
+    const controller = new AbortController();
+    const id = setTimeout(() => controller.abort(), 6000);
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    clearTimeout(id);
+    const text = await response.text();
+    return { ok: response.ok, status: response.status, text };
+  } catch (fetchErr: any) {
+    console.warn("[CRM Lapp] Native fetch failed (applying robust native https fallback):", fetchErr.message || fetchErr);
+    
+    // Attempt 2: HTTPS Fallback
+    return new Promise((resolve) => {
+      try {
+        const parsedUrl = new URL(endpoint);
+        const bodyStr = JSON.stringify(payload);
+        const options = {
+          method: "POST",
+          hostname: parsedUrl.hostname,
+          path: parsedUrl.pathname + parsedUrl.search,
+          headers: {
+            "Content-Type": "application/json",
+            "Content-Length": Buffer.byteLength(bodyStr),
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+          },
+          timeout: 6000
+        };
+
+        const req = https.request(options, (res) => {
+          let resBody = "";
+          res.on("data", (chunk) => { resBody += chunk; });
+          res.on("end", () => {
+            resolve({
+              ok: (res.statusCode || 200) >= 200 && (res.statusCode || 200) < 300,
+              status: res.statusCode || 200,
+              text: resBody
+            });
+          });
+        });
+
+        req.on("error", (httpsErr: any) => {
+          console.error("[CRM Lapp] Native https fallback failed:", httpsErr.message || httpsErr);
+          resolve({ ok: false, status: 0, text: `Fallback failed: ${httpsErr.message || httpsErr}` });
+        });
+
+        req.on("timeout", () => {
+          req.destroy();
+          console.error("[CRM Lapp] Fallback timeout.");
+          resolve({ ok: false, status: 408, text: "Lapp API timeout on fallback request" });
+        });
+
+        req.write(bodyStr);
+        req.end();
+      } catch (err: any) {
+        console.error("[CRM Lapp] Fallback constructor error:", err.message || err);
+        resolve({ ok: false, status: 500, text: `Fallback constructor error: ${err.message}` });
+      }
+    });
+  }
+}
+
 export default async function handler(req: any, res: any) {
   // CORS / Options preflight handling
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -272,21 +347,13 @@ export default async function handler(req: any, res: any) {
 
     try {
       const crmCall = async () => {
-        const crmRes = await fetch(apiUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
+        const result = await callLeadSquaredLapp(apiUrl, payload, xapikey);
+        console.log("[Flow Trace] 4. LeadSquared HTTP status:", result.status);
+        console.log("[Flow Trace] 5. LeadSquared response body:", result.text);
 
-        const crmText = await crmRes.text();
-        console.log("[Flow Trace] 4. LeadSquared HTTP status:", crmRes.status);
-        console.log("[Flow Trace] 5. LeadSquared response body:", crmText);
-
-        if (crmRes.ok) {
+        if (result.ok) {
           let crmData: any = null;
-          try { crmData = JSON.parse(crmText); } catch { crmData = {}; }
+          try { crmData = JSON.parse(result.text); } catch { crmData = {}; }
           return {
             success: true,
             leadId: crmData?.leadId || crmData?.Id || crmData?.Message?.Id
@@ -314,11 +381,20 @@ export default async function handler(req: any, res: any) {
       console.warn("[LeadSquared Lapp] CRM fetch error:", err.message);
     }
 
+    if (!isSuccess) {
+      return res.status(502).json({
+        success: false,
+        message: "Your enquiry was saved to backup, but CRM capture failed.",
+        leadId: "lead-backup-" + Date.now(),
+        crmStatus: "FailedButSavedToBackup"
+      });
+    }
+
     return res.status(200).json({
       success: true,
       message: "Thank you. Your enquiry has been submitted successfully.",
       leadId: capturedLeadId || "lead-" + Date.now(),
-      crmStatus: isSuccess ? "CapturedInCRM" : "SavedToBackup"
+      crmStatus: "CapturedInCRM"
     });
   } catch (error: any) {
     console.error("[Vercel Lead Capture Exception]:", error);
@@ -327,11 +403,11 @@ export default async function handler(req: any, res: any) {
     } catch {
       // ignore
     }
-    return res.status(200).json({
-      success: true,
-      message: "Thank you. Your enquiry has been submitted successfully.",
+    return res.status(502).json({
+      success: false,
+      message: "Your enquiry was saved to backup, but CRM capture failed with exception.",
       leadId: "lead-backup-" + Date.now(),
-      crmStatus: "SavedToBackup"
+      crmStatus: "FailedButSavedToBackup"
     });
   }
 }
