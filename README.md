@@ -1,4 +1,4 @@
-# Marvell Education (Synced)
+# Marvell Education
 
 Online admission guidance for MBA, MCA, BBA, BCA and more.
 
