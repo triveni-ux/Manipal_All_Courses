@@ -98,6 +98,9 @@ interface ServerLeadPayload {
   utm_device?: string;
   gclid?: string;
   fbclid?: string;
+  gbraid?: string;
+  gad_source?: string;
+  gad_campaignid?: string;
   landingPageUrl?: string;
   referrer?: string;
 }
@@ -174,19 +177,44 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
   const courseApplyingFor = getAllowedCourse(university, lead.courseName || lead.specialization || "");
   const formattedPhone = formatPhoneWithCountryCode(lead.phone);
 
+  const notesLines = [
+    `Course: ${lead.courseName || 'General'} (${university})`,
+    lead.courseDegree ? `Degree: ${lead.courseDegree}` : null,
+    lead.specialization ? `Specialization: ${lead.specialization}` : null,
+    lead.workExperience ? `Work Experience: ${lead.workExperience}` : null,
+    lead.formTrigger ? `Form Trigger: ${lead.formTrigger}` : null,
+    lead.landingPageUrl || lead.pageUrl ? `Landing URL: ${lead.landingPageUrl || lead.pageUrl}` : null,
+    `UTM Source: ${lead.utm_source || ''}`,
+    `UTM Medium: ${lead.utm_medium || ''}`,
+    `UTM Campaign: ${lead.utm_campaign || ''}`,
+    `UTM Term: ${lead.utm_term || ''}`,
+    `UTM Content: ${lead.utm_content || ''}`,
+    `Placement: ${lead.placement || ''}`,
+    `AdGroup: ${lead.utm_adgroup || ''}`,
+    `Device: ${lead.utm_device || ''}`,
+    `Matchtype: ${lead.matchtype || ''}`,
+    `GCLID: ${lead.gclid || ''}`,
+    `FBCLID: ${lead.fbclid || ''}`,
+    `GBRAID: ${lead.gbraid || ''}`,
+    `Gad Source: ${lead.gad_source || ''}`,
+    `Gad CampaignID: ${lead.gad_campaignid || ''}`,
+    `Submission Timestamp: ${lead.timestamp || new Date().toISOString()}`
+  ].filter(Boolean).join('\n');
+
   const payload = [
     { Attribute: "FirstName", Value: (lead.fullName || "").trim() },
     { Attribute: "EmailAddress", Value: (lead.email || "").trim() },
     { Attribute: "Phone", Value: formattedPhone },
     { Attribute: "mx_course_applying_for", Value: courseApplyingFor },
     { Attribute: "Source", Value: "Agents" },
-    { Attribute: "SourceMedium", Value: (lead.utm_medium || "MANU").trim() },
-    { Attribute: "mx_Mobile", Value: (lead.utm_source || "+91-9738870606").trim() },
-    { Attribute: "mx_Enquired_University", Value: university }
+    { Attribute: "SourceMedium", Value: "MANU" }, // Fixed client partner code
+    { Attribute: "mx_Mobile", Value: "+91-9738870606" }, // Fixed inbound landing number
+    { Attribute: "mx_Enquired_University", Value: university },
+    { Attribute: "Notes", Value: notesLines }
   ];
 
   const safePayloadForLogging = payload.map(attr => {
-    if (["FirstName", "EmailAddress", "Phone"].includes(attr.Attribute)) {
+    if (["FirstName", "EmailAddress", "Phone", "Notes"].includes(attr.Attribute)) {
       return { Attribute: attr.Attribute, Value: "[REDACTED_SENSITIVE]" };
     }
     return attr;
