@@ -64,7 +64,7 @@ const LEADSQUARED_FIELD_MAPPING = {
 // Google Sheets secondary backup webhook
 const SHEETS_BACKUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzdMtHtHBxODvlsmuu3hhxT1sBVK-SXOBcwyoKfRBeJxOcwxQxlC60aPdot1NslsL8e/exec";
 
-async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
+async function backupToSheets(lead: ServerLeadPayload, traceId: string): Promise<boolean> {
   try {
     const sheetsPayload = {
       timestamp: lead.timestamp || new Date().toISOString(),
@@ -91,19 +91,20 @@ async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
     const response = await fetch(SHEETS_BACKUP_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(sheetsPayload)
+      body: JSON.stringify(sheetsPayload),
+      redirect: 'follow'
     });
     
-    if (response.ok) {
-      console.info("[Sheets Backup] Success: Lead data successfully recorded.");
+    if (response.ok || response.status === 302 || response.status === 200) {
+      console.info(`[Trace ID: ${traceId}] Google Sheets status: Success (${response.status})`);
       return true;
     } else {
       const text = await response.text().catch(() => "");
-      console.warn("[Sheets Backup Notice] Non-2xx response from Sheets script:", response.status, text);
+      console.warn(`[Trace ID: ${traceId}] Google Sheets status: Non-2xx (${response.status}) - ${text}`);
       return false;
     }
   } catch (err: any) {
-    console.warn("[Backup Error] Sheets backup failed:", err?.message || err);
+    console.warn(`[Trace ID: ${traceId}] Google Sheets status: Failed - ${err?.message || err}`);
     return false;
   }
 }
@@ -153,16 +154,7 @@ async function callLeadSquaredLapp(endpoint: string, payload: any, xapikey: stri
   console.log(`[Trace ID: ${traceId}] [LeadSquared Request Hostname]:`, parsedEndpoint.hostname);
   console.log(`[Trace ID: ${traceId}] [LeadSquared Key Configured]:`, !!xapikey);
 
-  // DNS & Network Diagnostics
-  try {
-    const lookupCorrect = await dns.promises.lookup("lapps-in21.leadsquared.com").catch(err => ({ error: err }));
-    console.log(`[Trace ID: ${traceId}] [Diagnostics] DNS Results:`);
-    console.log(`[Trace ID: ${traceId}]   - Correct Host (lapps-in21.leadsquared.com):`, 'address' in lookupCorrect ? lookupCorrect.address : `FAIL`);
-  } catch (diagErr: any) {
-    console.warn(`[Trace ID: ${traceId}] [Diagnostics] Safe diagnostics execution issue:`, diagErr.message);
-  }
-
-  // Pure Native HTTPS Client (Exactly One Single Safe Connection, Resolving Undici Socket Pool & Duplicate Submission Retries)
+  // Pure Native HTTPS Client (Exactly One Single Safe Connection with Header Authentication)
   return new Promise((resolve) => {
     try {
       const bodyStr = JSON.stringify(payload);
@@ -173,6 +165,9 @@ async function callLeadSquaredLapp(endpoint: string, payload: any, xapikey: stri
         headers: {
           "Content-Type": "application/json",
           "Content-Length": Buffer.byteLength(bodyStr),
+          "X-ApiKey": xapikey,
+          "x-api-key": xapikey,
+          "Authorization": xapikey,
           "User-Agent": "Mozilla/5.0 (Vercel Node Serverless; CRM Agent)"
         },
         timeout: 12000 // 12-second generous socket timeout
@@ -194,12 +189,6 @@ async function callLeadSquaredLapp(endpoint: string, payload: any, xapikey: stri
 
       req.on("error", (httpsErr: any) => {
         console.error(`[Trace ID: ${traceId}] [CRM Lapp] Native https request failed:`, httpsErr.message || httpsErr);
-        console.error(`[Trace ID: ${traceId}] [CRM Lapp Error Detail]:`, {
-          code: httpsErr.code,
-          message: httpsErr.message,
-          hostname: httpsErr.hostname,
-          syscall: httpsErr.syscall
-        });
         resolve({ ok: false, status: 0, text: `Fallback failed: ${httpsErr.message || httpsErr}` });
       });
 
@@ -235,6 +224,7 @@ export default async function handler(req: any, res: any) {
     });
   }
 
+  const traceId = "req_" + Math.random().toString(36).substring(2, 11);
   try {
     let body: ServerLeadPayload = req.body;
     if (typeof body === 'string') {
@@ -249,7 +239,6 @@ export default async function handler(req: any, res: any) {
     }
 
     body = body || ({} as ServerLeadPayload);
-    const traceId = "req_" + Math.random().toString(36).substring(2, 11);
 
     console.log(`[Trace ID: ${traceId}] [Flow Trace] 1. Form submission received. University: ${body.university || 'N/A'}, Course: ${body.courseName || 'N/A'}`);
     console.log(`[Trace ID: ${traceId}] [Flow Trace] 2. OTP verification successful (passed via verified token from frontend).`);
@@ -275,7 +264,7 @@ export default async function handler(req: any, res: any) {
     // 1. Trigger and await the Google Sheets backup immediately (guaranteeing write reliability)
     let sheetsBackupSucceeded = false;
     try {
-      sheetsBackupSucceeded = await backupToSheets(body);
+      sheetsBackupSucceeded = await backupToSheets(body, traceId);
     } catch (sheetsErr) {
       console.error(`[Trace ID: ${traceId}] [Sheets Backup Error] Early backup failed:`, sheetsErr);
     }
@@ -341,12 +330,14 @@ export default async function handler(req: any, res: any) {
 
     let capturedLeadId: string | undefined;
     let isSuccess = false;
+    let lastResult: any = { status: 0, text: 'Not executed' };
 
     const apiUrl = `https://lapps-in21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=${encodeURIComponent(xapikey)}`;
     console.log(`[Trace ID: ${traceId}] [Flow Trace] 3. LeadSquared API request started.`);
 
     try {
       const result = await callLeadSquaredLapp(apiUrl, payload, xapikey, traceId);
+      lastResult = result;
       console.log(`[Trace ID: ${traceId}] [Flow Trace] 4. LeadSquared HTTP status:`, result.status);
       console.log(`[Trace ID: ${traceId}] [Flow Trace] 5. LeadSquared response body:`, result.text);
 
@@ -367,6 +358,11 @@ export default async function handler(req: any, res: any) {
       console.warn(`[Trace ID: ${traceId}] [LeadSquared Lapp] CRM fetch error:`, err.message);
     }
 
+    console.log(`[Trace ID: ${traceId}] LeadSquared HTTP status: ${lastResult.status}`);
+    console.log(`[Trace ID: ${traceId}] LeadSquared response body: ${lastResult.text}`);
+    console.log(`[Trace ID: ${traceId}] Google Sheets status: ${sheetsBackupSucceeded ? 'Success' : 'Failed'}`);
+    console.log(`[Trace ID: ${traceId}] Final capture status: ${isSuccess ? 'Success (200)' : 'Failed (502)'}`);
+
     if (!isSuccess) {
       return res.status(502).json({
         success: false,
@@ -385,7 +381,7 @@ export default async function handler(req: any, res: any) {
   } catch (error: any) {
     console.error("[Vercel Lead Capture Exception]:", error);
     try {
-      await backupToSheets(req.body || {});
+      await backupToSheets(req.body || {}, traceId);
     } catch {
       // ignore
     }
