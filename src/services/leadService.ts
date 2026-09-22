@@ -94,10 +94,10 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
     matchtype: tracking.matchtype,
     utm_device: tracking.utm_device,
     gclid: tracking.gclid,
-    fbclid: tracking.fbclid,
-    gbraid: tracking.gbraid,
-    gad_source: tracking.gad_source,
     gad_campaignid: tracking.gad_campaignid,
+    gad_source: tracking.gad_source,
+    gbraid: tracking.gbraid,
+    fbclid: tracking.fbclid,
     landingPageUrl: tracking.landing_page_url,
     referrer: tracking.referrer
   };

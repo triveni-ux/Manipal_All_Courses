@@ -9,10 +9,10 @@ export interface UTMTrackingData {
   matchtype: string;
   utm_device: string;
   gclid: string;
-  fbclid: string;
-  gbraid: string;
-  gad_source: string;
   gad_campaignid: string;
+  gad_source: string;
+  gbraid: string;
+  fbclid: string;
   landing_page_url: string;
   referrer: string;
 }
@@ -28,10 +28,10 @@ export const UTM_PARAMS = [
   "matchtype",
   "utm_device",
   "gclid",
-  "fbclid",
-  "gbraid",
+  "gad_campaignid",
   "gad_source",
-  "gad_campaignid"
+  "gbraid",
+  "fbclid"
 ];
 
 const STORAGE_KEY = "marvell_utm_tracking";
@@ -51,10 +51,10 @@ export function captureUTMParams(): UTMTrackingData {
       matchtype: "",
       utm_device: "",
       gclid: "",
-      fbclid: "",
-      gbraid: "",
-      gad_source: "",
       gad_campaignid: "",
+      gad_source: "",
+      gbraid: "",
+      fbclid: "",
       landing_page_url: "",
       referrer: ""
     };
@@ -81,10 +81,10 @@ export function captureUTMParams(): UTMTrackingData {
       matchtype: data.matchtype || "",
       utm_device: data.utm_device || "",
       gclid: data.gclid || "",
-      fbclid: data.fbclid || "",
-      gbraid: data.gbraid || "",
-      gad_source: data.gad_source || "",
       gad_campaignid: data.gad_campaignid || "",
+      gad_source: data.gad_source || "",
+      gbraid: data.gbraid || "",
+      fbclid: data.fbclid || "",
       landing_page_url: window.location.href,
       referrer: typeof document !== "undefined" ? document.referrer || "" : ""
     };
@@ -132,10 +132,10 @@ export function captureUTMParams(): UTMTrackingData {
     matchtype: data.matchtype || "",
     utm_device: data.utm_device || "",
     gclid: data.gclid || "",
-    fbclid: data.fbclid || "",
-    gbraid: data.gbraid || "",
-    gad_source: data.gad_source || "",
     gad_campaignid: data.gad_campaignid || "",
+    gad_source: data.gad_source || "",
+    gbraid: data.gbraid || "",
+    fbclid: data.fbclid || "",
     landing_page_url: window.location.href,
     referrer: typeof document !== "undefined" ? document.referrer || "" : ""
   };
@@ -167,10 +167,10 @@ export function getUTMParams(): Record<string, string> {
     matchtype: tracking.matchtype,
     utm_device: tracking.utm_device,
     gclid: tracking.gclid,
-    fbclid: tracking.fbclid,
-    gbraid: tracking.gbraid,
-    gad_source: tracking.gad_source,
     gad_campaignid: tracking.gad_campaignid,
+    gad_source: tracking.gad_source,
+    gbraid: tracking.gbraid,
+    fbclid: tracking.fbclid,
     landing_page_url: tracking.landing_page_url,
     referrer: tracking.referrer
   };

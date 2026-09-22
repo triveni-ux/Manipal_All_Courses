@@ -97,6 +97,9 @@ interface ServerLeadPayload {
   matchtype?: string;
   utm_device?: string;
   gclid?: string;
+  gad_campaignid?: string;
+  gad_source?: string;
+  gbraid?: string;
   fbclid?: string;
   landingPageUrl?: string;
   referrer?: string;
@@ -179,7 +182,20 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
     { Attribute: "Source", Value: "Agents" },
     { Attribute: "SourceMedium", Value: "MANU" },
     { Attribute: "mx_Mobile", Value: "+91-9738870606" },
-    { Attribute: "mx_Enquired_University", Value: university }
+    { Attribute: "mx_Enquired_University", Value: university },
+    ...(lead.utm_source ? [{ Attribute: "mx_utm_source", Value: String(lead.utm_source) }] : []),
+    ...(lead.utm_medium ? [{ Attribute: "mx_utm_medium", Value: String(lead.utm_medium) }] : []),
+    ...(lead.utm_campaign ? [{ Attribute: "mx_utm_campaign", Value: String(lead.utm_campaign) }] : []),
+    ...(lead.utm_adgroup ? [{ Attribute: "mx_utm_ad_group", Value: String(lead.utm_adgroup) }] : []),
+    ...(lead.utm_content ? [{ Attribute: "mx_utm_content", Value: String(lead.utm_content) }] : []),
+    ...(lead.utm_term ? [{ Attribute: "mx_utm_term", Value: String(lead.utm_term) }] : []),
+    ...(lead.utm_device ? [{ Attribute: "mx_utm_device", Value: String(lead.utm_device) }] : []),
+    ...(lead.gclid ? [{ Attribute: "gclid", Value: String(lead.gclid) }] : []),
+    ...(lead.gad_campaignid ? [{ Attribute: "gad_campaignid", Value: String(lead.gad_campaignid) }] : []),
+    ...(lead.gad_source ? [{ Attribute: "gad_source", Value: String(lead.gad_source) }] : []),
+    ...(lead.gbraid ? [{ Attribute: "gbraid", Value: String(lead.gbraid) }] : []),
+    ...(lead.matchtype ? [{ Attribute: "matchtype", Value: String(lead.matchtype) }] : []),
+    ...(lead.fbclid ? [{ Attribute: "fbclid", Value: String(lead.fbclid) }] : [])
   ];
 
   console.info("\n--- LEADSQUARED OUTGOING LAPP REQUEST ---");
@@ -243,7 +259,20 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
           { Attribute: "SourceMedium", Value: "MANU" },
           { Attribute: "mx_Mobile", Value: "+91-9738870606" },
           { Attribute: "mx_Course", Value: courseApplyingFor },
-          { Attribute: "mx_University", Value: university }
+          { Attribute: "mx_University", Value: university },
+          ...(lead.utm_source ? [{ Attribute: "mx_utm_source", Value: String(lead.utm_source) }] : []),
+          ...(lead.utm_medium ? [{ Attribute: "mx_utm_medium", Value: String(lead.utm_medium) }] : []),
+          ...(lead.utm_campaign ? [{ Attribute: "mx_utm_campaign", Value: String(lead.utm_campaign) }] : []),
+          ...(lead.utm_adgroup ? [{ Attribute: "mx_utm_ad_group", Value: String(lead.utm_adgroup) }] : []),
+          ...(lead.utm_content ? [{ Attribute: "mx_utm_content", Value: String(lead.utm_content) }] : []),
+          ...(lead.utm_term ? [{ Attribute: "mx_utm_term", Value: String(lead.utm_term) }] : []),
+          ...(lead.utm_device ? [{ Attribute: "mx_utm_device", Value: String(lead.utm_device) }] : []),
+          ...(lead.gclid ? [{ Attribute: "gclid", Value: String(lead.gclid) }] : []),
+          ...(lead.gad_campaignid ? [{ Attribute: "gad_campaignid", Value: String(lead.gad_campaignid) }] : []),
+          ...(lead.gad_source ? [{ Attribute: "gad_source", Value: String(lead.gad_source) }] : []),
+          ...(lead.gbraid ? [{ Attribute: "gbraid", Value: String(lead.gbraid) }] : []),
+          ...(lead.matchtype ? [{ Attribute: "matchtype", Value: String(lead.matchtype) }] : []),
+          ...(lead.fbclid ? [{ Attribute: "fbclid", Value: String(lead.fbclid) }] : [])
         ];
 
         const directRes = await fetch(directApiUrl, {
