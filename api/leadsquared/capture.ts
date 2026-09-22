@@ -243,66 +243,11 @@ export default async function handler(req: any, res: any) {
 
     console.info(`[LeadSquared Lapp] Request started | Host: ${endpointHost} | Lapp: ${lappName} | Stage: ${stage} | xapikey: Present`);
 
-    const executeLappCall = async (attempt: number): Promise<{ success: boolean; leadId?: string; status?: number }> => {
-      const controller = new AbortController();
-      const timeoutMs = 8000;
-      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-      const startTime = Date.now();
-
-      try {
-        const crmRes = await fetch(apiUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload),
-          signal: controller.signal
-        });
-
-        clearTimeout(timeoutId);
-        const elapsed = Date.now() - startTime;
-        const crmText = await crmRes.text();
-
-        const safeHeaders: Record<string, string> = {};
-        for (const [key, value] of crmRes.headers.entries()) {
-          if (['content-type', 'date', 'x-amzn-requestid', 'x-amz-apigw-id', 'x-amzn-trace-id'].includes(key.toLowerCase())) {
-            safeHeaders[key] = value;
-          }
-        }
-
-        console.info(`[LeadSquared Lapp Attempt ${attempt}] HTTP Status: ${crmRes.status} (${elapsed}ms) | Headers:`, JSON.stringify(safeHeaders));
-        console.info(`[LeadSquared Lapp Attempt ${attempt}] Response Body:`, crmText);
-
-        if (crmRes.ok) {
-          let crmData: any = null;
-          try { crmData = JSON.parse(crmText); } catch { crmData = {}; }
-          const leadId = crmData?.message?.Message?.Id || crmData?.leadId || crmData?.Id || crmData?.Message?.Id;
-          return { success: true, leadId, status: crmRes.status };
-        } else if (crmRes.status === 409) {
-          console.info(`[LeadSquared Lapp] Contact already exists in LeadSquared (HTTP 409): ${crmText}`);
-          return { success: true, leadId: "existing-lead-" + cleanPhone, status: 409 };
-        } else {
-          console.warn(`[LeadSquared Lapp Non-2xx] Attempt ${attempt} returned HTTP ${crmRes.status}:`, crmText);
-          return { success: false, status: crmRes.status };
-        }
-      } catch (err: any) {
-        clearTimeout(timeoutId);
-        const elapsed = Date.now() - startTime;
-        if (err.name === 'AbortError') {
-          console.warn(`[LeadSquared Lapp Timeout] Local client fetch timed out after ${elapsed}ms (${timeoutMs}ms limit)`);
-        } else {
-          console.warn(`[LeadSquared Lapp Network Error] Host: ${endpointHost}, Cause:`, err?.cause?.message || err?.message || err);
-        }
-        return { success: false, status: 0 };
-      }
-    };
-
     // Direct LeadSquared REST API Credentials for UPSERT
     const accessKey = (process.env.LEADSQUARED_ACCESS_KEY || "").trim();
     const secretKey = (process.env.LEADSQUARED_SECRET_KEY || "").trim();
 
-    // If direct LeadSquared API keys are configured, execute Lead.Capture with SearchBy=Phone for true native CRM UPSERT
+    // 2. If direct LeadSquared API keys are configured, execute Lead.Capture with SearchBy=Phone for true native CRM UPSERT
     if (accessKey && secretKey) {
       try {
         const directApiUrl = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Capture?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
@@ -351,6 +296,61 @@ export default async function handler(req: any, res: any) {
         console.warn("[LeadSquared Direct Upsert Warning]:", directErr?.message || directErr);
       }
     }
+
+    const executeLappCall = async (attempt: number): Promise<{ success: boolean; leadId?: string; status?: number }> => {
+      const controller = new AbortController();
+      const timeoutMs = 15000;
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      const startTime = Date.now();
+
+      try {
+        const crmRes = await fetch(apiUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+
+        clearTimeout(timeoutId);
+        const elapsed = Date.now() - startTime;
+        const crmText = await crmRes.text();
+
+        const safeHeaders: Record<string, string> = {};
+        for (const [key, value] of crmRes.headers.entries()) {
+          if (['content-type', 'date', 'x-amzn-requestid', 'x-amz-apigw-id', 'x-amzn-trace-id'].includes(key.toLowerCase())) {
+            safeHeaders[key] = value;
+          }
+        }
+
+        console.info(`[LeadSquared Lapp Attempt ${attempt}] HTTP Status: ${crmRes.status} (${elapsed}ms) | Headers:`, JSON.stringify(safeHeaders));
+        console.info(`[LeadSquared Lapp Attempt ${attempt}] Response Body:`, crmText);
+
+        if (crmRes.ok) {
+          let crmData: any = null;
+          try { crmData = JSON.parse(crmText); } catch { crmData = {}; }
+          const leadId = crmData?.message?.Message?.Id || crmData?.leadId || crmData?.Id || crmData?.Message?.Id;
+          return { success: true, leadId, status: crmRes.status };
+        } else if (crmRes.status === 409) {
+          console.info(`[LeadSquared Lapp] Contact already exists in LeadSquared (HTTP 409): ${crmText}`);
+          return { success: true, leadId: "existing-lead-" + cleanPhone, status: 409 };
+        } else {
+          console.warn(`[LeadSquared Lapp Non-2xx] Attempt ${attempt} returned HTTP ${crmRes.status}:`, crmText);
+          return { success: false, status: crmRes.status };
+        }
+      } catch (err: any) {
+        clearTimeout(timeoutId);
+        const elapsed = Date.now() - startTime;
+        if (err.name === 'AbortError') {
+          console.warn(`[LeadSquared Lapp Notice] Lapp fetch timed out after ${elapsed}ms (${timeoutMs}ms limit)`);
+        } else {
+          console.warn(`[LeadSquared Lapp Notice] Host: ${endpointHost}, Issue:`, err?.cause?.message || err?.message || err);
+        }
+        return { success: false, status: 0 };
+      }
+    };
 
     try {
       let result = await executeLappCall(1);

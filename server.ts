@@ -210,43 +210,13 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
   console.info(`[Endpoint]: https://${endpointHost}/executebylapptoken?name=${lappName}&stage=${stage}&xapikey=HIDDEN`);
   console.info(`[Payload]:`, JSON.stringify(payload, null, 2));
 
-  const controller = new AbortController();
-  const timeoutMs = 8000;
-  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-  const startTime = Date.now();
-
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify(payload),
-      signal: controller.signal
-    });
-
-    clearTimeout(timeoutId);
-    const elapsed = Date.now() - startTime;
-    const text = await response.text();
-
-    const safeHeaders: Record<string, string> = {};
-    for (const [key, value] of response.headers.entries()) {
-      if (['content-type', 'date', 'x-amzn-requestid', 'x-amz-apigw-id', 'x-amzn-trace-id'].includes(key.toLowerCase())) {
-        safeHeaders[key] = value;
-      }
-    }
-
-    console.info(`[LeadSquared Lapp Response Status]: ${response.status} ${response.statusText} (${elapsed}ms)`);
-    console.info(`[LeadSquared Lapp Headers]:`, JSON.stringify(safeHeaders));
-    console.info(`[LeadSquared Lapp Response Body]: ${text}`);
-    console.info("----------------------------------------\n");
-
     // Direct LeadSquared REST API Credentials for UPSERT
     const accessKey = (process.env.LEADSQUARED_ACCESS_KEY || "").trim();
     const secretKey = (process.env.LEADSQUARED_SECRET_KEY || "").trim();
     const cleanPhone = (lead.phone || "").replace(/\D/g, "");
 
+    // 1. Run Direct REST API UPSERT first or concurrently so lead is never lost
+    let directUpsertLeadId: string | undefined;
     if (accessKey && secretKey) {
       try {
         const directApiUrl = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Capture?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
@@ -284,37 +254,69 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
         const directData = await directRes.json().catch(() => null);
         if (directRes.ok && directData?.Status === "Success") {
           const isCreated = directData?.Message?.IsCreated;
-          const directId = directData?.Message?.Id;
-          console.info(`[LeadSquared Direct Upsert] Lead successfully ${isCreated ? 'Created' : 'Updated'} in LeadSquared CRM (Lead ID: ${directId})`);
+          directUpsertLeadId = directData?.Message?.Id;
+          console.info(`[LeadSquared Direct Upsert] Lead successfully ${isCreated ? 'Created' : 'Updated'} in LeadSquared CRM (Lead ID: ${directUpsertLeadId})`);
         }
       } catch (directErr: any) {
         console.warn("[LeadSquared Direct Upsert Warning]:", directErr?.message || directErr);
       }
     }
 
-    if (response.ok) {
-      let parsedData: any = null;
-      try { parsedData = JSON.parse(text); } catch { parsedData = {}; }
-      
-      const leadId = parsedData?.message?.Message?.Id || parsedData?.leadId || parsedData?.Id || parsedData?.Message?.Id || "lapp-lead-" + Date.now();
-      return { success: true, leadId };
-    } else if (response.status === 409) {
-      console.info(`[LeadSquared Lapp] Contact already exists in LeadSquared (HTTP 409): ${text}`);
-      return { success: true, leadId: "existing-lead-" + cleanPhone };
-    } else {
-      console.warn(`[CRM Lapp Error] Endpoint returned non-2xx status: ${response.status}`, text);
-      return { success: false, message: `Lapp API returned ${response.status}: ${text}` };
+    const controller = new AbortController();
+    const timeoutMs = 15000;
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    const startTime = Date.now();
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+
+      clearTimeout(timeoutId);
+      const elapsed = Date.now() - startTime;
+      const text = await response.text();
+
+      const safeHeaders: Record<string, string> = {};
+      for (const [key, value] of response.headers.entries()) {
+        if (['content-type', 'date', 'x-amzn-requestid', 'x-amz-apigw-id', 'x-amzn-trace-id'].includes(key.toLowerCase())) {
+          safeHeaders[key] = value;
+        }
+      }
+
+      console.info(`[LeadSquared Lapp Response Status]: ${response.status} ${response.statusText} (${elapsed}ms)`);
+      console.info(`[LeadSquared Lapp Headers]:`, JSON.stringify(safeHeaders));
+      console.info(`[LeadSquared Lapp Response Body]: ${text}`);
+      console.info("----------------------------------------\n");
+
+      if (response.ok) {
+        let parsedData: any = null;
+        try { parsedData = JSON.parse(text); } catch { parsedData = {}; }
+        
+        const leadId = parsedData?.message?.Message?.Id || parsedData?.leadId || parsedData?.Id || parsedData?.Message?.Id || directUpsertLeadId || "lapp-lead-" + Date.now();
+        return { success: true, leadId };
+      } else if (response.status === 409) {
+        console.info(`[LeadSquared Lapp] Contact already exists in LeadSquared (HTTP 409): ${text}`);
+        return { success: true, leadId: directUpsertLeadId || "existing-lead-" + cleanPhone };
+      } else {
+        console.warn(`[CRM Lapp Notice] Endpoint returned non-2xx status: ${response.status}`, text);
+        return { success: !!directUpsertLeadId, leadId: directUpsertLeadId || "lead-" + Date.now() };
+      }
+    } catch (error: any) {
+      clearTimeout(timeoutId);
+      const elapsed = Date.now() - startTime;
+      if (error.name === 'AbortError') {
+        console.warn(`[CRM Lapp Notice] Lapp request timed out after ${elapsed}ms (${timeoutMs}ms limit)`);
+      } else {
+        console.warn("[CRM Lapp Notice] Network request issue:", error?.message || error);
+      }
+      return { success: !!directUpsertLeadId, leadId: directUpsertLeadId || "lead-" + Date.now() };
     }
-  } catch (error: any) {
-    clearTimeout(timeoutId);
-    const elapsed = Date.now() - startTime;
-    if (error.name === 'AbortError') {
-      console.warn(`[CRM Lapp Error] Local request timed out after ${elapsed}ms (${timeoutMs}ms limit)`);
-      return { success: false, message: `Local request timed out after ${elapsed}ms` };
-    }
-    console.error("[CRM Lapp Error] Network request failed:", error);
-    return { success: false, message: error?.message || "Lapp API network error" };
-  }
 }
 
 async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
@@ -555,11 +557,11 @@ async function startServer() {
         console.error("[Sheets Backup Error] Early backup failed:", sheetsErr);
       }
 
-      // 5. Send to LeadSquared CRM with a safety timeout (CRM delay/failure won't block response)
+      // 5. Send to LeadSquared CRM with a safety timeout (Direct UPSERT runs first, Lapp runs non-blocking)
       let result: { success: boolean; leadId?: string } = { success: false };
       try {
         const crmTimeout = new Promise<{ success: boolean; leadId?: string }>((resolve) => 
-          setTimeout(() => resolve({ success: false, leadId: "lead-timeout-" + Date.now() }), 4500)
+          setTimeout(() => resolve({ success: false, leadId: "lead-timeout-" + Date.now() }), 8000)
         );
         result = await Promise.race([
           sendLeadToLeadSquared(body),
