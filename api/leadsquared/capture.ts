@@ -211,8 +211,8 @@ export default async function handler(req: any, res: any) {
       { Attribute: "Phone", Value: formattedPhone },
       { Attribute: "mx_course_applying_for", Value: courseApplyingFor },
       { Attribute: "Source", Value: "Agents" },
-      { Attribute: "SourceMedium", Value: (body.utm_medium || "MANU").trim() },
-      { Attribute: "mx_Mobile", Value: (body.utm_source || "+91-9738870606").trim() },
+      { Attribute: "SourceMedium", Value: "MANU" },
+      { Attribute: "mx_Mobile", Value: "+91-9738870606" },
       { Attribute: "mx_Enquired_University", Value: university }
     ];
 

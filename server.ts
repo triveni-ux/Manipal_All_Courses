@@ -177,8 +177,8 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
     { Attribute: "Phone", Value: formattedPhone },
     { Attribute: "mx_course_applying_for", Value: courseApplyingFor },
     { Attribute: "Source", Value: "Agents" },
-    { Attribute: "SourceMedium", Value: (lead.utm_medium || "MANU").trim() },
-    { Attribute: "mx_Mobile", Value: (lead.utm_source || "+91-9738870606").trim() },
+    { Attribute: "SourceMedium", Value: "MANU" },
+    { Attribute: "mx_Mobile", Value: "+91-9738870606" },
     { Attribute: "mx_Enquired_University", Value: university }
   ];
 
