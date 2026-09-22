@@ -232,6 +232,9 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
       
       const leadId = parsedData?.message?.Message?.Id || parsedData?.leadId || parsedData?.Id || parsedData?.Message?.Id || "lapp-lead-" + Date.now();
       return { success: true, leadId };
+    } else if (response.status === 409) {
+      console.info(`[LeadSquared Lapp] Contact already exists in LeadSquared (HTTP 409): ${text}`);
+      return { success: true, leadId: "existing-lead-" + (lead.phone || '').replace(/\D/g, '') };
     } else {
       console.warn(`[CRM Lapp Error] Endpoint returned non-2xx status: ${response.status}`, text);
       return { success: false, message: `Lapp API returned ${response.status}: ${text}` };

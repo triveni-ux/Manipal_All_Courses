@@ -262,6 +262,9 @@ export default async function handler(req: any, res: any) {
           try { crmData = JSON.parse(crmText); } catch { crmData = {}; }
           const leadId = crmData?.message?.Message?.Id || crmData?.leadId || crmData?.Id || crmData?.Message?.Id;
           return { success: true, leadId, status: crmRes.status };
+        } else if (crmRes.status === 409) {
+          console.info(`[LeadSquared Lapp] Contact already exists in LeadSquared (HTTP 409): ${crmText}`);
+          return { success: true, leadId: "existing-lead-" + cleanPhone, status: 409 };
         } else {
           console.warn(`[LeadSquared Lapp Non-2xx] Attempt ${attempt} returned HTTP ${crmRes.status}:`, crmText);
           return { success: false, status: crmRes.status };
