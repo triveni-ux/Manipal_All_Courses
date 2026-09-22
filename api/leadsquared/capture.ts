@@ -148,110 +148,74 @@ function getAllowedCourse(university: 'MUJ' | 'SMU', inputCourse: string): strin
   }
 }
 
-async function callLeadSquaredLapp(endpoint: string, payload: any, xapikey: string): Promise<{ ok: boolean; status: number; text: string }> {
+async function callLeadSquaredLapp(endpoint: string, payload: any, xapikey: string, traceId: string): Promise<{ ok: boolean; status: number; text: string }> {
   const parsedEndpoint = new URL(endpoint);
-  console.log("[LeadSquared Request Hostname]:", parsedEndpoint.hostname);
-  console.log("[LeadSquared Key Configured]:", !!xapikey);
+  console.log(`[Trace ID: ${traceId}] [LeadSquared Request Hostname]:`, parsedEndpoint.hostname);
+  console.log(`[Trace ID: ${traceId}] [LeadSquared Key Configured]:`, !!xapikey);
 
   // DNS & Network Diagnostics
   try {
-    console.log("[Diagnostics] Initiating DNS lookup...");
-    const lookupOrig = await dns.promises.lookup("lappsin21.leadsquared.com").catch(err => ({ error: err }));
     const lookupCorrect = await dns.promises.lookup("lapps-in21.leadsquared.com").catch(err => ({ error: err }));
-
-    console.log("[Diagnostics] DNS Results:");
-    console.log("  - Original Host (lappsin21.leadsquared.com):", 'address' in lookupOrig ? lookupOrig.address : `FAIL`);
-    if ('error' in lookupOrig) {
-      console.log(`    Error Details: code=${lookupOrig.error.code}, message=${lookupOrig.error.message}, hostname=${lookupOrig.error.hostname}, syscall=${lookupOrig.error.syscall}`);
-    }
-    console.log("  - Correct Host (lapps-in21.leadsquared.com):", 'address' in lookupCorrect ? lookupCorrect.address : `FAIL`);
-    if ('error' in lookupCorrect) {
-      console.log(`    Error Details: code=${lookupCorrect.error.code}, message=${lookupCorrect.error.message}, hostname=${lookupCorrect.error.hostname}, syscall=${lookupCorrect.error.syscall}`);
-    }
+    console.log(`[Trace ID: ${traceId}] [Diagnostics] DNS Results:`);
+    console.log(`[Trace ID: ${traceId}]   - Correct Host (lapps-in21.leadsquared.com):`, 'address' in lookupCorrect ? lookupCorrect.address : `FAIL`);
   } catch (diagErr: any) {
-    console.warn("[Diagnostics] Safe diagnostics execution issue:", diagErr.message);
+    console.warn(`[Trace ID: ${traceId}] [Diagnostics] Safe diagnostics execution issue:`, diagErr.message);
   }
 
-  // Attempt 1: Fetch
-  try {
-    const controller = new AbortController();
-    const id = setTimeout(() => controller.abort(), 6000);
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(payload),
-      signal: controller.signal
-    });
-    clearTimeout(id);
-    const text = await response.text();
-    return { ok: response.ok, status: response.status, text };
-  } catch (fetchErr: any) {
-    console.warn("[CRM Lapp] Native fetch failed (applying robust native https fallback):", fetchErr.message || fetchErr);
-    console.warn("[CRM Lapp Error Detail]:", {
-      code: fetchErr.code,
-      message: fetchErr.message,
-      hostname: fetchErr.hostname,
-      syscall: fetchErr.syscall,
-      cause: fetchErr.cause ? fetchErr.cause.message || fetchErr.cause : undefined
-    });
-    
-    // Attempt 2: HTTPS Fallback
-    return new Promise((resolve) => {
-      try {
-        const parsedUrl = new URL(endpoint);
-        const bodyStr = JSON.stringify(payload);
-        const options = {
-          method: "POST",
-          hostname: parsedUrl.hostname,
-          path: parsedUrl.pathname + parsedUrl.search,
-          headers: {
-            "Content-Type": "application/json",
-            "Content-Length": Buffer.byteLength(bodyStr),
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-          },
-          timeout: 6000
-        };
+  // Pure Native HTTPS Client (Exactly One Single Safe Connection, Resolving Undici Socket Pool & Duplicate Submission Retries)
+  return new Promise((resolve) => {
+    try {
+      const bodyStr = JSON.stringify(payload);
+      const options = {
+        method: "POST",
+        hostname: parsedEndpoint.hostname,
+        path: parsedEndpoint.pathname + parsedEndpoint.search,
+        headers: {
+          "Content-Type": "application/json",
+          "Content-Length": Buffer.byteLength(bodyStr),
+          "User-Agent": "Mozilla/5.0 (Vercel Node Serverless; CRM Agent)"
+        },
+        timeout: 12000 // 12-second generous socket timeout
+      };
 
-        const req = https.request(options, (res) => {
-          let resBody = "";
-          res.on("data", (chunk) => { resBody += chunk; });
-          res.on("end", () => {
-            resolve({
-              ok: (res.statusCode || 200) >= 200 && (res.statusCode || 200) < 300,
-              status: res.statusCode || 200,
-              text: resBody
-            });
+      const req = https.request(options, (res) => {
+        let resBody = "";
+        res.on("data", (chunk) => { resBody += chunk; });
+        res.on("end", () => {
+          const statusCode = res.statusCode || 200;
+          const ok = statusCode >= 200 && statusCode < 300;
+          resolve({
+            ok,
+            status: statusCode,
+            text: resBody
           });
         });
+      });
 
-        req.on("error", (httpsErr: any) => {
-          console.error("[CRM Lapp] Native https fallback failed:", httpsErr.message || httpsErr);
-          console.error("[CRM Lapp Fallback Error Detail]:", {
-            code: httpsErr.code,
-            message: httpsErr.message,
-            hostname: httpsErr.hostname,
-            syscall: httpsErr.syscall,
-            cause: httpsErr.cause ? httpsErr.cause.message || httpsErr.cause : undefined
-          });
-          resolve({ ok: false, status: 0, text: `Fallback failed: ${httpsErr.message || httpsErr}` });
+      req.on("error", (httpsErr: any) => {
+        console.error(`[Trace ID: ${traceId}] [CRM Lapp] Native https request failed:`, httpsErr.message || httpsErr);
+        console.error(`[Trace ID: ${traceId}] [CRM Lapp Error Detail]:`, {
+          code: httpsErr.code,
+          message: httpsErr.message,
+          hostname: httpsErr.hostname,
+          syscall: httpsErr.syscall
         });
+        resolve({ ok: false, status: 0, text: `Fallback failed: ${httpsErr.message || httpsErr}` });
+      });
 
-        req.on("timeout", () => {
-          req.destroy();
-          console.error("[CRM Lapp] Fallback timeout.");
-          resolve({ ok: false, status: 408, text: "Lapp API timeout on fallback request" });
-        });
+      req.on("timeout", () => {
+        req.destroy();
+        console.error(`[Trace ID: ${traceId}] [CRM Lapp] Native request timed out.`);
+        resolve({ ok: false, status: 408, text: "Lapp API timeout on native request" });
+      });
 
-        req.write(bodyStr);
-        req.end();
-      } catch (err: any) {
-        console.error("[CRM Lapp] Fallback constructor error:", err.message || err);
-        resolve({ ok: false, status: 500, text: `Fallback constructor error: ${err.message}` });
-      }
-    });
-  }
+      req.write(bodyStr);
+      req.end();
+    } catch (err: any) {
+      console.error(`[Trace ID: ${traceId}] [CRM Lapp] Request constructor error:`, err.message || err);
+      resolve({ ok: false, status: 500, text: `Constructor error: ${err.message}` });
+    }
+  });
 }
 
 export default async function handler(req: any, res: any) {
@@ -285,9 +249,10 @@ export default async function handler(req: any, res: any) {
     }
 
     body = body || ({} as ServerLeadPayload);
+    const traceId = "req_" + Math.random().toString(36).substring(2, 11);
 
-    console.log(`[Flow Trace] 1. Form submission received. University: ${body.university || 'N/A'}, Course: ${body.courseName || 'N/A'}`);
-    console.log("[Flow Trace] 2. OTP verification successful (passed via verified token from frontend).");
+    console.log(`[Trace ID: ${traceId}] [Flow Trace] 1. Form submission received. University: ${body.university || 'N/A'}, Course: ${body.courseName || 'N/A'}`);
+    console.log(`[Trace ID: ${traceId}] [Flow Trace] 2. OTP verification successful (passed via verified token from frontend).`);
 
     // Validation
     const cleanPhone = String(body.phone || '').replace(/\D/g, '');
@@ -312,7 +277,7 @@ export default async function handler(req: any, res: any) {
     try {
       sheetsBackupSucceeded = await backupToSheets(body);
     } catch (sheetsErr) {
-      console.error("[Sheets Backup Error] Early backup failed:", sheetsErr);
+      console.error(`[Trace ID: ${traceId}] [Sheets Backup Error] Early backup failed:`, sheetsErr);
     }
 
     // LeadSquared Lapp Token Credentials
@@ -371,49 +336,35 @@ export default async function handler(req: any, res: any) {
       return attr;
     });
 
-    console.info("\n--- LEADSQUARED OUTGOING LAPP REQUEST ---");
-    console.info("[Sanitized Payload]:", JSON.stringify(safePayloadForLogging, null, 2));
+    console.info(`\n[Trace ID: ${traceId}] --- LEADSQUARED OUTGOING LAPP REQUEST ---`);
+    console.info(`[Trace ID: ${traceId}] [Sanitized Payload]:`, JSON.stringify(safePayloadForLogging, null, 2));
 
     let capturedLeadId: string | undefined;
     let isSuccess = false;
 
     const apiUrl = `https://lapps-in21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=${encodeURIComponent(xapikey)}`;
-    console.log("[Flow Trace] 3. LeadSquared API request started.");
+    console.log(`[Trace ID: ${traceId}] [Flow Trace] 3. LeadSquared API request started.`);
 
     try {
-      const crmCall = async () => {
-        const result = await callLeadSquaredLapp(apiUrl, payload, xapikey);
-        console.log("[Flow Trace] 4. LeadSquared HTTP status:", result.status);
-        console.log("[Flow Trace] 5. LeadSquared response body:", result.text);
+      const result = await callLeadSquaredLapp(apiUrl, payload, xapikey, traceId);
+      console.log(`[Trace ID: ${traceId}] [Flow Trace] 4. LeadSquared HTTP status:`, result.status);
+      console.log(`[Trace ID: ${traceId}] [Flow Trace] 5. LeadSquared response body:`, result.text);
 
-        if (result.ok) {
-          let crmData: any = null;
-          try { crmData = JSON.parse(result.text); } catch { crmData = {}; }
-          return {
-            success: true,
-            leadId: crmData?.leadId || crmData?.Id || crmData?.Message?.Id
-          };
-        } else {
-          return { success: false };
-        }
-      };
+      const textLower = (result.text || "").toLowerCase().trim();
+      const indicatesSuccess = result.ok || 
+                               textLower === "success" || 
+                               textLower.includes('"status":"success"') || 
+                               textLower.includes('"success":true');
 
-      const crmTimeout = new Promise<{ success: boolean; leadId?: string }>((resolve) => 
-        setTimeout(() => resolve({ success: false, leadId: "lead-timeout-" + Date.now() }), 4500)
-      );
-
-      const result = await Promise.race([
-        crmCall(),
-        crmTimeout
-      ]);
-
-      if (result.success) {
+      if (indicatesSuccess) {
         isSuccess = true;
-        capturedLeadId = result.leadId;
-        console.log("[LeadSquared Lapp] Lead successfully captured in CRM:", capturedLeadId);
+        let crmData: any = null;
+        try { crmData = JSON.parse(result.text); } catch { crmData = {}; }
+        capturedLeadId = crmData?.leadId || crmData?.Id || crmData?.Message?.Id;
+        console.log(`[Trace ID: ${traceId}] [LeadSquared Lapp] Lead successfully captured in CRM:`, capturedLeadId || "Success_Flag");
       }
     } catch (err: any) {
-      console.warn("[LeadSquared Lapp] CRM fetch error:", err.message);
+      console.warn(`[Trace ID: ${traceId}] [LeadSquared Lapp] CRM fetch error:`, err.message);
     }
 
     if (!isSuccess) {
