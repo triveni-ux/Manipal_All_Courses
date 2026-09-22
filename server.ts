@@ -3,6 +3,7 @@ import cors from "cors";
 import path from "path";
 import https from "https";
 import { URL } from "url";
+import dns from "dns";
 import { createServer as createViteServer } from "vite";
 import {
   sendTwilioOtp,
@@ -170,8 +171,28 @@ function getAllowedCourse(university: 'MUJ' | 'SMU', inputCourse: string): strin
 }
 
 async function callLeadSquaredLapp(endpoint: string, payload: any, xapikey: string): Promise<{ ok: boolean; status: number; text: string }> {
-  console.log("[LeadSquared Request Hostname]: lappsin21.leadsquared.com");
+  const parsedEndpoint = new URL(endpoint);
+  console.log("[LeadSquared Request Hostname]:", parsedEndpoint.hostname);
   console.log("[LeadSquared Key Configured]:", !!xapikey);
+
+  // DNS & Network Diagnostics
+  try {
+    console.log("[Diagnostics] Initiating DNS lookup...");
+    const lookupOrig = await dns.promises.lookup("lappsin21.leadsquared.com").catch(err => ({ error: err }));
+    const lookupCorrect = await dns.promises.lookup("lapps-in21.leadsquared.com").catch(err => ({ error: err }));
+
+    console.log("[Diagnostics] DNS Results:");
+    console.log("  - Original Host (lappsin21.leadsquared.com):", 'address' in lookupOrig ? lookupOrig.address : `FAIL`);
+    if ('error' in lookupOrig) {
+      console.log(`    Error Details: code=${lookupOrig.error.code}, message=${lookupOrig.error.message}, hostname=${lookupOrig.error.hostname}, syscall=${lookupOrig.error.syscall}`);
+    }
+    console.log("  - Correct Host (lapps-in21.leadsquared.com):", 'address' in lookupCorrect ? lookupCorrect.address : `FAIL`);
+    if ('error' in lookupCorrect) {
+      console.log(`    Error Details: code=${lookupCorrect.error.code}, message=${lookupCorrect.error.message}, hostname=${lookupCorrect.error.hostname}, syscall=${lookupCorrect.error.syscall}`);
+    }
+  } catch (diagErr: any) {
+    console.warn("[Diagnostics] Safe diagnostics execution issue:", diagErr.message);
+  }
 
   // Attempt 1: Fetch
   try {
@@ -190,6 +211,13 @@ async function callLeadSquaredLapp(endpoint: string, payload: any, xapikey: stri
     return { ok: response.ok, status: response.status, text };
   } catch (fetchErr: any) {
     console.warn("[CRM Lapp] Native fetch failed (applying robust native https fallback):", fetchErr.message || fetchErr);
+    console.warn("[CRM Lapp Error Detail]:", {
+      code: fetchErr.code,
+      message: fetchErr.message,
+      hostname: fetchErr.hostname,
+      syscall: fetchErr.syscall,
+      cause: fetchErr.cause ? fetchErr.cause.message || fetchErr.cause : undefined
+    });
     
     // Attempt 2: HTTPS Fallback
     return new Promise((resolve) => {
@@ -222,6 +250,13 @@ async function callLeadSquaredLapp(endpoint: string, payload: any, xapikey: stri
 
         req.on("error", (httpsErr: any) => {
           console.error("[CRM Lapp] Native https fallback failed:", httpsErr.message || httpsErr);
+          console.error("[CRM Lapp Fallback Error Detail]:", {
+            code: httpsErr.code,
+            message: httpsErr.message,
+            hostname: httpsErr.hostname,
+            syscall: httpsErr.syscall,
+            cause: httpsErr.cause ? httpsErr.cause.message || httpsErr.cause : undefined
+          });
           resolve({ ok: false, status: 0, text: `Fallback failed: ${httpsErr.message || httpsErr}` });
         });
 
@@ -297,7 +332,7 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
   console.info("\n--- LEADSQUARED OUTGOING LAPP REQUEST ---");
   console.info("[Sanitized Payload]:", JSON.stringify(safePayloadForLogging, null, 2));
 
-  const endpoint = `https://lappsin21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=${encodeURIComponent(xapikey)}`;
+  const endpoint = `https://lapps-in21.leadsquared.com/executebylapptoken?name=da_54036_e738136c&stage=Live&xapikey=${encodeURIComponent(xapikey)}`;
   console.log("[Flow Trace] 3. LeadSquared API request started.");
 
   try {
