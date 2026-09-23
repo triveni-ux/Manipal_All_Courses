@@ -311,6 +311,33 @@ export function LeadFormModal() {
       }
     }
 
+    // Determine brochure to open
+    const targetCourse = COURSES.find(c => 
+      c.shortName === finalContext.course_name && 
+      c.universityCode === finalContext.university_code &&
+      c.degree === finalContext.course_degree
+    ) || COURSES.find(c => 
+      c.shortName === finalContext.course_name && 
+      c.universityCode === finalContext.university_code
+    ) || (finalContext.course_name ? COURSES.find(c => c.shortName === finalContext.course_name) : null);
+    
+    const brochureToOpen = targetCourse?.brochureUrl || '/brochures/brochure-3.pdf';
+
+    // Open blank window synchronously during the user click gesture to prevent browser popup blocking
+    let popupWindow: Window | null = null;
+    try {
+      popupWindow = window.open('', '_blank');
+      if (popupWindow) {
+        try {
+          popupWindow.document.write(`<!DOCTYPE html><html><head><title>Loading Brochure...</title></head><body style="display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-family:sans-serif;color:#333;background:#fafafa;"><div style="text-align:center;"><h3 style="margin-bottom:8px;">Preparing your brochure...</h3><p style="font-size:14px;color:#666;">Please wait a moment while we load your document.</p></div></body></html>`);
+        } catch {
+          // Ignore document write restrictions
+        }
+      }
+    } catch {
+      popupWindow = null;
+    }
+
     try {
       const response = await captureLead({
         fullName,
@@ -376,22 +403,33 @@ export function LeadFormModal() {
 
         closeModal();
         
-        const course = COURSES.find(c => 
-          c.shortName === finalContext.course_name && 
-          c.universityCode === finalContext.university_code &&
-          c.degree === finalContext.course_degree
-        );
+        // Navigate the pre-opened window to the brochure URL
+        if (popupWindow && !popupWindow.closed) {
+          popupWindow.location.href = brochureToOpen;
+        } else {
+          // Fallback if popup window was blocked or closed
+          const link = document.createElement('a');
+          link.href = brochureToOpen;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
         
-        const brochureToOpen = course?.brochureUrl || '/brochures/brochure-3.pdf';
-        
-        window.open(brochureToOpen, '_blank');
         showToast("Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with programme details, fees and next steps.");
       } else {
+        if (popupWindow && !popupWindow.closed) {
+          popupWindow.close();
+        }
         const errorMsg = response.message || "Unable to submit your enquiry. Please try again.";
         setFormError(errorMsg);
         showToast(errorMsg, "error");
       }
     } catch (err) {
+      if (popupWindow && !popupWindow.closed) {
+        popupWindow.close();
+      }
       console.error("Form submission failed:", err);
       const errorMsg = "Unable to submit your enquiry. Please try again.";
       setFormError(errorMsg);

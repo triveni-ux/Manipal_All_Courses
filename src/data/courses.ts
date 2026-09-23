@@ -99,7 +99,7 @@ export const COURSES: Course[] = [
     image: '/images/mca-muj.svg',
     emi: '6,583',
     certificateImage: '/images/mca-certificate-muj.svg',
-    brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MCA-MUJ.pdf.pdf'
+    brochureUrl: '/brochures/brochure-3.pdf'
   },
   {
     id: 'mca-smu',
@@ -139,7 +139,7 @@ export const COURSES: Course[] = [
     image: '/images/bca-muj.svg',
     emi: '3,875',
     certificateImage: '/images/mca-certificate-muj.svg',
-    brochureUrl: 'https://marvelleducation.com/wp-content/uploads/BCA-brochure-1.pdf.pdf'
+    brochureUrl: '/brochures/brochure-3.pdf'
   },
   {
     id: 'bcom-muj',
@@ -157,7 +157,7 @@ export const COURSES: Course[] = [
     image: '/images/bcom-muj.svg',
     emi: '2,750',
     certificateImage: '/images/bcom-certificate-muj.svg',
-    brochureUrl: 'https://marvelleducation.com/wp-content/uploads/Bcom-MUJ.pdf.pdf'
+    brochureUrl: '/brochures/brochure-3.pdf'
   },
   {
     id: 'bcom-smu',
@@ -175,7 +175,7 @@ export const COURSES: Course[] = [
     image: '/images/bcom-smu.svg',
     emi: '2,083',
     certificateImage: '/images/bcom-certificate-smu.svg',
-    brochureUrl: 'https://marvelleducation.com/wp-content/uploads/Bcom-Smu.pdf.pdf'
+    brochureUrl: '/brochures/smu-mba.pdf'
   },
   {
     id: 'mcom-muj',
@@ -193,7 +193,7 @@ export const COURSES: Course[] = [
     image: '/images/mcom-muj.svg',
     emi: '4,500',
     certificateImage: '/images/mcom-certificate-muj.svg',
-    brochureUrl: 'https://marvelleducation.com/wp-content/uploads/Mcom.pdf.pdf'
+    brochureUrl: '/brochures/brochure-3.pdf'
   },
   {
     id: 'mcom-smu',
@@ -211,7 +211,7 @@ export const COURSES: Course[] = [
     image: '/images/mcom-smu.svg',
     emi: '3,125',
     certificateImage: '/images/mcom-certificate-smu.svg',
-    brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MCom-SMU.pdf.pdf'
+    brochureUrl: '/brochures/smu-mba.pdf'
   },
   {
     id: 'ba-smu',
@@ -230,7 +230,7 @@ export const COURSES: Course[] = [
     image: '/images/ba-smu.svg',
     emi: '2,083',
     certificateImage: '/images/ba-certificate-smu.svg',
-    brochureUrl: 'https://marvelleducation.com/wp-content/uploads/BA-Brochure.pdf.pdf'
+    brochureUrl: '/brochures/smu-mba.pdf'
   },
   {
     id: 'ma-english-smu',
@@ -249,7 +249,7 @@ export const COURSES: Course[] = [
     image: '/images/ma-english-smu.svg',
     emi: '3,125',
     certificateImage: '/images/ma-english-certificate-smu.svg',
-    brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MA-SMU.pdf.pdf'
+    brochureUrl: '/brochures/smu-mba.pdf'
   },
   {
     id: 'ma-economics-muj',
@@ -267,7 +267,7 @@ export const COURSES: Course[] = [
     image: '/images/ma-economics-muj.svg',
     emi: '3,333',
     certificateImage: '/images/ma-economics-certificate-muj.svg',
-    brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MA-in-Economics.pdf.pdf'
+    brochureUrl: '/brochures/brochure-3.pdf'
   },
   {
     id: 'ma-sociology-smu',
@@ -285,7 +285,7 @@ export const COURSES: Course[] = [
     image: '/images/ma-sociology-smu.svg',
     emi: '3,125',
     certificateImage: '/images/ma-sociology-certificate-smu.svg',
-    brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MA-SMU.pdf.pdf'
+    brochureUrl: '/brochures/smu-mba.pdf'
   },
   {
     id: 'ma-political-science-smu',
@@ -303,7 +303,7 @@ export const COURSES: Course[] = [
     image: '/images/ma-political-science-smu.svg',
     emi: '3,125',
     certificateImage: '/images/ma-political-science-certificate-smu-new.svg',
-    brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MA-SMU.pdf.pdf'
+    brochureUrl: '/brochures/smu-mba.pdf'
   },
   {
     id: 'ma-journalism-mass-communication-muj',
@@ -322,7 +322,7 @@ export const COURSES: Course[] = [
     imagePosition: 'center 40%',
     emi: '3,333',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/MA-Economics-certificate-MUJ.png',
-    brochureUrl: 'https://marvelleducation.com/wp-content/uploads/MAJMC.pdf.pdf'
+    brochureUrl: '/brochures/brochure-3.pdf'
   }
 ];
 

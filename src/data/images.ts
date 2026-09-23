@@ -46,6 +46,6 @@ export const IMAGES = {
   onlineManipalLogo: "/images/muj_jaipur_logo.svg",
   navbarLogo: "/images/logo.svg",
   certificate: "/images/smu-certificate.svg",
-  brochure: "https://marvelleducation.com/wp-content/uploads/Sikkim-Manipal-University-Online-MBA-Brochure-1.pdf",
+  brochure: "/brochures/smu-mba.pdf",
   hiringPartners: HIRING_PARTNERS.map(p => p.logo)
 };
