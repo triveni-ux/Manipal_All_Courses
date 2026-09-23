@@ -209,28 +209,61 @@ export default async function handler(req: any, res: any) {
     const courseApplyingFor = getAllowedCourse(university, body.courseName || body.specialization || "");
     const formattedPhone = formatPhoneWithCountryCode(body.phone);
 
+    // Derive standard LeadSquared Source and SourceMedium from UTMs or default to Agents / MANU
+    const hasUtmSource = !!(body.utm_source && String(body.utm_source).trim());
+    const hasUtmMedium = !!(body.utm_medium && String(body.utm_medium).trim());
+    const sourceValue = hasUtmSource ? String(body.utm_source).trim() : "Agents";
+    const sourceMediumValue = hasUtmMedium ? String(body.utm_medium).trim() : "MANU";
+
+    // Build schema-validated attribute list for LeadSquared
+    const trackingAttributes: { Attribute: string; Value: string }[] = [];
+
+    // Standard LeadSquared tracking fields
+    if (body.utm_campaign && String(body.utm_campaign).trim()) {
+      trackingAttributes.push({ Attribute: "SourceCampaign", Value: String(body.utm_campaign).trim() });
+    }
+    if (body.utm_content && String(body.utm_content).trim()) {
+      trackingAttributes.push({ Attribute: "SourceContent", Value: String(body.utm_content).trim() });
+    }
+    if (body.referrer && String(body.referrer).trim()) {
+      trackingAttributes.push({ Attribute: "SourceReferrer", Value: String(body.referrer).trim() });
+    }
+    if (body.landingPageUrl && String(body.landingPageUrl).trim()) {
+      trackingAttributes.push({ Attribute: "SourceReferrerURL", Value: String(body.landingPageUrl).trim() });
+    }
+
+    // Custom LeadSquared tracking fields verified in schema
+    if (body.utm_source && String(body.utm_source).trim()) {
+      trackingAttributes.push({ Attribute: "mx_utm_source", Value: String(body.utm_source).trim() });
+    }
+    if (body.utm_medium && String(body.utm_medium).trim()) {
+      trackingAttributes.push({ Attribute: "mx_utm_medium", Value: String(body.utm_medium).trim() });
+    }
+    if (body.utm_campaign && String(body.utm_campaign).trim()) {
+      trackingAttributes.push({ Attribute: "mx_utm_campaign", Value: String(body.utm_campaign).trim() });
+    }
+    if (body.utm_adgroup && String(body.utm_adgroup).trim()) {
+      trackingAttributes.push({ Attribute: "mx_utm_ad_group", Value: String(body.utm_adgroup).trim() });
+    }
+    if (body.utm_content && String(body.utm_content).trim()) {
+      trackingAttributes.push({ Attribute: "mx_utm_content", Value: String(body.utm_content).trim() });
+    }
+    if (body.utm_term && String(body.utm_term).trim()) {
+      trackingAttributes.push({ Attribute: "mx_utm_term", Value: String(body.utm_term).trim() });
+    }
+
+    console.info(`[LeadSquared Mapping Diagnostic] Source: "${sourceValue}", SourceMedium: "${sourceMediumValue}", Attributes mapped: ${trackingAttributes.map(a => a.Attribute).join(", ") || "none"}`);
+
     const payload = [
       { Attribute: "FirstName", Value: (body.fullName || "").trim() },
       { Attribute: "EmailAddress", Value: (body.email || "").trim() },
       { Attribute: "Phone", Value: formattedPhone },
       { Attribute: "mx_course_applying_for", Value: courseApplyingFor },
-      { Attribute: "Source", Value: "Agents" },
-      { Attribute: "SourceMedium", Value: "MANU" },
-      { Attribute: "mx_Mobile", Value: "+91-9738870606" },
+      { Attribute: "Source", Value: sourceValue },
+      { Attribute: "SourceMedium", Value: sourceMediumValue },
+      { Attribute: "mx_Mobile", Value: formattedPhone },
       { Attribute: "mx_Enquired_University", Value: university },
-      ...(body.utm_source ? [{ Attribute: "mx_utm_source", Value: String(body.utm_source) }] : []),
-      ...(body.utm_medium ? [{ Attribute: "mx_utm_medium", Value: String(body.utm_medium) }] : []),
-      ...(body.utm_campaign ? [{ Attribute: "mx_utm_campaign", Value: String(body.utm_campaign) }] : []),
-      ...(body.utm_adgroup ? [{ Attribute: "mx_utm_ad_group", Value: String(body.utm_adgroup) }] : []),
-      ...(body.utm_content ? [{ Attribute: "mx_utm_content", Value: String(body.utm_content) }] : []),
-      ...(body.utm_term ? [{ Attribute: "mx_utm_term", Value: String(body.utm_term) }] : []),
-      ...(body.utm_device ? [{ Attribute: "mx_utm_device", Value: String(body.utm_device) }] : []),
-      ...(body.gclid ? [{ Attribute: "gclid", Value: String(body.gclid) }] : []),
-      ...(body.gad_campaignid ? [{ Attribute: "gad_campaignid", Value: String(body.gad_campaignid) }] : []),
-      ...(body.gad_source ? [{ Attribute: "gad_source", Value: String(body.gad_source) }] : []),
-      ...(body.gbraid ? [{ Attribute: "gbraid", Value: String(body.gbraid) }] : []),
-      ...(body.matchtype ? [{ Attribute: "matchtype", Value: String(body.matchtype) }] : []),
-      ...(body.fbclid ? [{ Attribute: "fbclid", Value: String(body.fbclid) }] : [])
+      ...trackingAttributes
     ];
 
     let capturedLeadId: string | undefined;
@@ -256,24 +289,12 @@ export default async function handler(req: any, res: any) {
           { Attribute: "FirstName", Value: (body.fullName || "").trim() },
           { Attribute: "EmailAddress", Value: (body.email || "").trim() },
           { Attribute: "Phone", Value: cleanPhone },
-          { Attribute: "Source", Value: "Agents" },
-          { Attribute: "SourceMedium", Value: "MANU" },
-          { Attribute: "mx_Mobile", Value: "+91-9738870606" },
+          { Attribute: "Source", Value: sourceValue },
+          { Attribute: "SourceMedium", Value: sourceMediumValue },
+          { Attribute: "mx_Mobile", Value: formattedPhone },
           { Attribute: "mx_Course", Value: courseApplyingFor },
           { Attribute: "mx_University", Value: university },
-          ...(body.utm_source ? [{ Attribute: "mx_utm_source", Value: String(body.utm_source) }] : []),
-          ...(body.utm_medium ? [{ Attribute: "mx_utm_medium", Value: String(body.utm_medium) }] : []),
-          ...(body.utm_campaign ? [{ Attribute: "mx_utm_campaign", Value: String(body.utm_campaign) }] : []),
-          ...(body.utm_adgroup ? [{ Attribute: "mx_utm_ad_group", Value: String(body.utm_adgroup) }] : []),
-          ...(body.utm_content ? [{ Attribute: "mx_utm_content", Value: String(body.utm_content) }] : []),
-          ...(body.utm_term ? [{ Attribute: "mx_utm_term", Value: String(body.utm_term) }] : []),
-          ...(body.utm_device ? [{ Attribute: "mx_utm_device", Value: String(body.utm_device) }] : []),
-          ...(body.gclid ? [{ Attribute: "gclid", Value: String(body.gclid) }] : []),
-          ...(body.gad_campaignid ? [{ Attribute: "gad_campaignid", Value: String(body.gad_campaignid) }] : []),
-          ...(body.gad_source ? [{ Attribute: "gad_source", Value: String(body.gad_source) }] : []),
-          ...(body.gbraid ? [{ Attribute: "gbraid", Value: String(body.gbraid) }] : []),
-          ...(body.matchtype ? [{ Attribute: "matchtype", Value: String(body.matchtype) }] : []),
-          ...(body.fbclid ? [{ Attribute: "fbclid", Value: String(body.fbclid) }] : [])
+          ...trackingAttributes
         ];
 
         const directRes = await fetch(directApiUrl, {
