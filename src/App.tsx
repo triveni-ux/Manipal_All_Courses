@@ -28,6 +28,7 @@ const MbaHealthcareManagement = lazy(() => import('./pages/MbaHealthcareManageme
 const MbaOperations = lazy(() => import('./pages/MbaOperations').then(m => ({ default: m.MbaOperations })));
 const MbaDataScience = lazy(() => import('./pages/MbaDataScience').then(m => ({ default: m.MbaDataScience })));
 const MbaInternationalBusiness = lazy(() => import('./pages/MbaInternationalBusiness').then(m => ({ default: m.MbaInternationalBusiness })));
+const MbaInformationSystems = lazy(() => import('./pages/MbaInformationSystems').then(m => ({ default: m.MbaInformationSystems })));
 
 function PageLoader() {
   return (
@@ -83,6 +84,10 @@ export default function App() {
               <Route path="mba/business-analytics/" element={<MbaDataScience />} />
               <Route path="mba/international-business" element={<MbaInternationalBusiness />} />
               <Route path="mba/international-business/" element={<MbaInternationalBusiness />} />
+              <Route path="mba/information-systems" element={<MbaInformationSystems />} />
+              <Route path="mba/information-systems/" element={<MbaInformationSystems />} />
+              <Route path="mba/information-systems-management" element={<MbaInformationSystems />} />
+              <Route path="mba/information-systems-management/" element={<MbaInformationSystems />} />
               <Route path=":category/:slug" element={<CourseDetail />} />
             </Route>
           </Routes>

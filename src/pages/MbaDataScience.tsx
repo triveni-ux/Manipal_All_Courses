@@ -654,6 +654,12 @@ export function MbaDataScience() {
                 >
                   MBA in Digital Marketing
                 </Link>
+                <Link
+                  to="/mba/information-systems"
+                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                >
+                  MBA in Information Systems
+                </Link>
               </div>
             </div>
           </div>

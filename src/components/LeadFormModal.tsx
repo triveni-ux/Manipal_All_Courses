@@ -107,6 +107,15 @@ export function LeadFormModal() {
       };
     }
 
+    // Information Systems MBA specific exit intent (Appendix A: CRO Note #8)
+    if ((t.includes('information_systems') || t.includes('information-systems') || t.includes('information_system')) && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still Exploring MBA in Information Systems Options?",
+        subtitle: "Get a free comparison of fees, specialization depth and placement support across 20+ universities.",
+        submitButtonText: "Get Programme Details"
+      };
+    }
+
     // Exit intent & scholarship triggers
     if (t.includes('exit_intent') || t.includes('scholarship')) {
       const isMba = inferredContext?.course_name?.toUpperCase().includes('MBA');
