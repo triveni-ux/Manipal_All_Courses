@@ -149,6 +149,23 @@ export function MarketingComparisonFaq({
     if (!activeToken) {
       setErrorMessage('');
       setShowOtp(true);
+      // Immediately create/update lead in LeadSquared with mx_OTP_Verified = "No" so user is never lost
+      captureLead({
+        fullName: finalForm.fullName,
+        email: finalForm.email,
+        phone: finalForm.phone,
+        workExperience: finalForm.qualification,
+        specialization: finalForm.preferredSpecialization,
+        courseName: defaultSpecialization,
+        courseDegree: 'Master of Business Administration',
+        university: '20+ Partner Universities',
+        universityCode: 'MULTI-UNIV',
+        formTrigger: 'marketing_mba_final_cta_step1',
+        pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+        otpVerified: 'No'
+      }).catch(err => {
+        console.warn("Pre-OTP background lead capture notice:", err);
+      });
       return;
     }
 
