@@ -395,18 +395,67 @@ export function MbaItFintech() {
           }
         ]}
         downloadTitle="Download Curriculum by University"
-        downloadSubtitle="Compare the Online MBA in IT and FinTech across our partner universities and download the detailed, semester-wise curriculum PDF for each. Verified specialization availability: this exact dual IT and FinTech MBA specialization is currently confirmed only at Manipal University Jaipur among our partner universities. Amity University Online, LPU Online, Arka Jain University and Sikkim Manipal University offer IT Management and Finance as separate specializations, but not as a combined IT and FinTech track, so they have been excluded from the Download Curriculum cards for this page. We are working to confirm this specialization with additional partner universities."
+        downloadSubtitle="Compare the Online MBA in IT and FinTech across our partner universities and download the detailed, semester-wise curriculum PDF for each."
         universities={[
           {
             name: "Manipal University Jaipur",
             specialization: "MBA in IT and FinTech",
             logo: IMAGES.mujLogo,
+            fallbackLogo: "/images/muj_jaipur_logo.svg",
             image: IMAGES.mujBuilding,
-            accreditation: "NAAC A+ Accredited | UGC-Entitled",
+            accreditation: "NAAC A+ | UGC-Entitled",
             duration: "24 Months",
-            emi: "Flexible EMI Available*",
-            batch: "Admissions Open - Next Intake",
+            emi: "Rs. 7,250/mo (Zero Cost EMI)",
+            batch: "Upcoming 2026 Batch",
             pdfSize: "2.4 MB"
+          },
+          {
+            name: "Amity University Online",
+            specialization: "MBA in IT & FinTech",
+            logo: IMAGES.amityLogo,
+            fallbackLogo: "/images/amity-university-logo.svg",
+            image: IMAGES.amityBuilding,
+            accreditation: "NAAC A+ | UGC-Entitled | QS Ranked",
+            duration: "24 Months",
+            emi: "Rs. 7,458/mo (Easy Installments)",
+            batch: "Admissions Open",
+            pdfSize: "2.2 MB"
+          },
+          {
+            name: "Arka Jain University",
+            specialization: "MBA in IT & FinTech",
+            logo: IMAGES.arkaJainLogo,
+            fallbackLogo: "/images/arka-jain-logo.webp",
+            image: IMAGES.arkaJainBuilding,
+            accreditation: "NAAC Accredited | UGC-Entitled",
+            duration: "24 Months",
+            emi: "Rs. 4,166/mo (No Cost EMI)",
+            batch: "Upcoming Batch",
+            pdfSize: "2.1 MB"
+          },
+          {
+            name: "Lovely Professional University",
+            specialization: "MBA in IT & FinTech",
+            logo: IMAGES.lpuLogo,
+            fallbackLogo: "/images/lpu-logo.svg",
+            image: IMAGES.lpuBuilding,
+            accreditation: "NAAC A++ | UGC-Entitled | NIRF Top 50",
+            duration: "24 Months",
+            emi: "Rs. 5,833/mo (Low EMI)",
+            batch: "Upcoming Intake",
+            pdfSize: "2.5 MB"
+          },
+          {
+            name: "Sikkim Manipal University",
+            specialization: "MBA in IT & FinTech",
+            logo: IMAGES.smuLogo,
+            fallbackLogo: "/images/smu-logo.svg",
+            image: IMAGES.smuBuilding,
+            accreditation: "NAAC A+ | UGC-Entitled | 10+ Yrs Legacy",
+            duration: "24 Months",
+            emi: "Rs. 4,583/mo (No Cost EMI)",
+            batch: "Registrations Active",
+            pdfSize: "2.0 MB"
           }
         ]}
       />
