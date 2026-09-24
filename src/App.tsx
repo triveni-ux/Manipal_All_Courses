@@ -35,6 +35,7 @@ const MbaOperationsSupplyChain = lazy(() => import('./pages/MbaOperationsSupplyC
 const MbaRetailManagement = lazy(() => import('./pages/MbaRetailManagement').then(m => ({ default: m.MbaRetailManagement })));
 const McaCloudComputing = lazy(() => import('./pages/McaCloudComputing').then(m => ({ default: m.McaCloudComputing })));
 const McaCybersecurity = lazy(() => import('./pages/McaCybersecurity').then(m => ({ default: m.McaCybersecurity })));
+const McaArtificialIntelligenceMachineLearning = lazy(() => import('./pages/McaArtificialIntelligenceMachineLearning').then(m => ({ default: m.McaArtificialIntelligenceMachineLearning })));
 
 function PageLoader() {
   return (
@@ -108,6 +109,10 @@ export default function App() {
               <Route path="mca/cybersecurity/" element={<McaCybersecurity />} />
               <Route path="mca/cyber-security" element={<McaCybersecurity />} />
               <Route path="mca/cyber-security/" element={<McaCybersecurity />} />
+              <Route path="mca/artificial-intelligence-machine-learning" element={<McaArtificialIntelligenceMachineLearning />} />
+              <Route path="mca/artificial-intelligence-machine-learning/" element={<McaArtificialIntelligenceMachineLearning />} />
+              <Route path="mca/ai-ml" element={<McaArtificialIntelligenceMachineLearning />} />
+              <Route path="mca/ai-ml/" element={<McaArtificialIntelligenceMachineLearning />} />
               <Route path=":category/:slug" element={<CourseDetail />} />
             </Route>
           </Routes>
