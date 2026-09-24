@@ -32,6 +32,7 @@ const MbaInformationSystems = lazy(() => import('./pages/MbaInformationSystems')
 const MbaBfsi = lazy(() => import('./pages/MbaBfsi').then(m => ({ default: m.MbaBfsi })));
 const MbaItFintech = lazy(() => import('./pages/MbaItFintech').then(m => ({ default: m.MbaItFintech })));
 const MbaOperationsSupplyChain = lazy(() => import('./pages/MbaOperationsSupplyChain').then(m => ({ default: m.MbaOperationsSupplyChain })));
+const MbaRetailManagement = lazy(() => import('./pages/MbaRetailManagement').then(m => ({ default: m.MbaRetailManagement })));
 
 function PageLoader() {
   return (
@@ -97,6 +98,8 @@ export default function App() {
               <Route path="mba/it-fintech/" element={<MbaItFintech />} />
               <Route path="mba/operations-supply-chain" element={<MbaOperationsSupplyChain />} />
               <Route path="mba/operations-supply-chain/" element={<MbaOperationsSupplyChain />} />
+              <Route path="mba/retail-management" element={<MbaRetailManagement />} />
+              <Route path="mba/retail-management/" element={<MbaRetailManagement />} />
               <Route path=":category/:slug" element={<CourseDetail />} />
             </Route>
           </Routes>
