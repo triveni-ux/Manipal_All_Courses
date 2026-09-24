@@ -125,6 +125,15 @@ export function LeadFormModal() {
       };
     }
 
+    // IT and FinTech MBA specific exit intent (Appendix A: CRO Note #8)
+    if ((t.includes('it_fintech') || t.includes('it-fintech') || t.includes('fintech')) && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still Exploring MBA in IT and FinTech Options?",
+        subtitle: "Get a free comparison of fees, specialization depth and placement support.",
+        submitButtonText: "Get Programme Details"
+      };
+    }
+
     // Exit intent & scholarship triggers
     if (t.includes('exit_intent') || t.includes('scholarship')) {
       const isMba = inferredContext?.course_name?.toUpperCase().includes('MBA');

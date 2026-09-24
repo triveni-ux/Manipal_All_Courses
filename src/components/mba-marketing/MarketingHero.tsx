@@ -252,8 +252,8 @@ export function MarketingHero({
           {/* Featured University Partners Logo Section */}
           <div className="pt-2">
             <div className="text-center max-w-3xl mx-auto mb-6">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
-                Trusted University Partners
+              <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+                TRUSTED UNIVERSITY PARTNERS
               </span>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-2">
                 Our Featured University Partners
@@ -263,131 +263,130 @@ export function MarketingHero({
               </p>
             </div>
 
-            {/* University Logo Cards - Arranged in a Single Row */}
+            {/* University Logo Cards - Arranged in 6 Columns Row matching screenshot */}
             <div className="overflow-x-auto no-scrollbar py-2 mb-6">
-              {partnerLogos && partnerLogos.length > 0 ? (
-                <div className={`grid ${partnerLogos.length === 2 ? 'grid-cols-2 max-w-md' : partnerLogos.length === 3 ? 'grid-cols-3 max-w-2xl' : partnerLogos.length === 4 ? 'grid-cols-2 sm:grid-cols-4 max-w-3xl' : 'grid-cols-6 min-w-[660px] sm:min-w-0'} gap-3 sm:gap-4 mx-auto`}>
+              {partnerLogos && partnerLogos.length > 1 ? (
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 max-w-7xl mx-auto">
                   {partnerLogos.map((partner) => (
                     <div
                       key={partner.id}
                       id={partner.id}
-                      className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                      className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
                       title={partner.title || partner.name}
                     >
                       <img 
                         src={partner.logo} 
                         alt={partner.name} 
-                        width="120"
-                        height="48"
+                        width="130"
+                        height="52"
                         decoding="async"
                         loading="lazy"
-                        className="max-h-10 sm:max-h-12 w-auto object-contain"
+                        className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform group-hover:scale-105"
                       />
-                      <span className="text-[11px] font-semibold text-gray-700 mt-2 text-center line-clamp-1">{partner.name}</span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="grid grid-cols-6 gap-2.5 sm:gap-3 lg:gap-4 min-w-[660px] sm:min-w-0">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 max-w-7xl mx-auto">
                   {/* Manipal University Jaipur */}
                   <div 
                     id="partner-card-muj"
-                    className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
                     title="Manipal University Jaipur"
                   >
                     <img 
                       src={IMAGES.mujLogo} 
                       alt="Manipal University Jaipur" 
-                      width="120"
-                      height="48"
+                      width="130"
+                      height="52"
                       decoding="async"
                       loading="lazy"
-                      className="max-h-10 sm:max-h-12 w-auto object-contain"
+                      className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform group-hover:scale-105"
                     />
                   </div>
 
                   {/* Amity University Online */}
                   <div 
                     id="partner-card-amity"
-                    className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
                     title="Amity University Online"
                   >
                     <img 
                       src={IMAGES.amityLogo} 
                       alt="Amity University Online" 
-                      width="120"
-                      height="48"
+                      width="130"
+                      height="52"
                       decoding="async"
                       loading="lazy"
-                      className="max-h-10 sm:max-h-12 w-auto object-contain"
+                      className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform group-hover:scale-105"
                     />
                   </div>
 
                   {/* Arka Jain University */}
                   <div 
                     id="partner-card-arkajain"
-                    className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
                     title="Arka Jain University"
                   >
                     <img 
                       src={IMAGES.arkaJainLogo} 
                       alt="Arka Jain University" 
-                      width="120"
-                      height="48"
+                      width="130"
+                      height="52"
                       decoding="async"
                       loading="lazy"
-                      className="max-h-9 sm:max-h-11 w-auto object-contain"
+                      className="max-h-10 sm:max-h-12 w-auto object-contain transition-transform group-hover:scale-105"
                     />
                   </div>
 
                   {/* Lovely Professional University (LPU) */}
                   <div 
                     id="partner-card-lpu"
-                    className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
                     title="Lovely Professional University (LPU)"
                   >
                     <img 
                       src={IMAGES.lpuLogo} 
                       alt="Lovely Professional University (LPU)" 
-                      width="120"
-                      height="48"
+                      width="130"
+                      height="52"
                       decoding="async"
                       loading="lazy"
-                      className="max-h-10 sm:max-h-12 w-auto object-contain"
+                      className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform group-hover:scale-105"
                     />
                   </div>
 
                   {/* Sikkim Manipal University (SMU) */}
                   <div 
                     id="partner-card-smu"
-                    className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                    className="bg-white rounded-2xl border border-gray-200 hover:border-[#F26522] shadow-xs hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
                     title="Sikkim Manipal University (SMU)"
                   >
                     <img 
                       src={IMAGES.smuLogo} 
                       alt="Sikkim Manipal University (SMU)" 
-                      width="120"
-                      height="48"
+                      width="130"
+                      height="52"
                       decoding="async"
                       loading="lazy"
-                      className="max-h-10 sm:max-h-12 w-auto object-contain"
+                      className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform group-hover:scale-105"
                     />
                   </div>
 
                   {/* GLA University Online */}
                   <div 
                     id="partner-card-gla"
-                    className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
                     title="GLA University Online"
                   >
                     <img 
                       src={IMAGES.glaOnlineLogo} 
                       alt="GLA University Online" 
-                      width="120"
-                      height="48"
+                      width="130"
+                      height="52"
                       decoding="async"
                       loading="lazy"
-                      className="max-h-10 sm:max-h-12 w-auto object-contain"
+                      className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform group-hover:scale-105"
                     />
                   </div>
                 </div>

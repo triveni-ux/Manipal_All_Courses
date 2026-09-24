@@ -263,21 +263,6 @@ export function MbaBfsi() {
         formTitle="Get Programme Details"
         formSubtitle="Compare top partner universities offering Online MBA in BFSI."
         formButtonText="Get Programme Details"
-        partnerLogos={[
-          {
-            name: "Manipal University Jaipur",
-            logo: IMAGES.mujLogo,
-            id: "partner-card-muj",
-            title: "Manipal University Jaipur"
-          },
-          {
-            name: "LPU Online",
-            logo: IMAGES.lpuLogo,
-            id: "partner-card-lpu",
-            title: "Lovely Professional University (LPU)"
-          }
-        ]}
-        partnerNote="Offering UGC-entitled Online MBA in BFSI with Manipal University Jaipur and LPU Online."
         highlights={[
           {
             title: "UGC-Entitled BFSI Degree",
@@ -642,6 +627,12 @@ export function MbaBfsi() {
                   className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Information Systems
+                </Link>
+                <Link
+                  to="/mba/it-fintech"
+                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                >
+                  MBA in IT &amp; FinTech
                 </Link>
                 <Link
                   to="/mba/operations"

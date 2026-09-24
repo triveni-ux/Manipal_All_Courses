@@ -731,6 +731,12 @@ export function MbaInformationSystems() {
                 >
                   MBA in BFSI
                 </Link>
+                <Link
+                  to="/mba/it-fintech"
+                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                >
+                  MBA in IT &amp; FinTech
+                </Link>
               </div>
             </div>
           </div>
