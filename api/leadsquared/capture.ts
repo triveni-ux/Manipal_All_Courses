@@ -233,9 +233,6 @@ export default async function handler(req: any, res: any) {
     if (body.referrer && String(body.referrer).trim()) {
       trackingAttributes.push({ Attribute: "SourceReferrer", Value: String(body.referrer).trim() });
     }
-    if (body.landingPageUrl && String(body.landingPageUrl).trim()) {
-      trackingAttributes.push({ Attribute: "SourceReferrerURL", Value: String(body.landingPageUrl).trim() });
-    }
 
     // Custom LeadSquared tracking fields verified in schema
     if (body.utm_source && String(body.utm_source).trim()) {

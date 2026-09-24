@@ -253,9 +253,6 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
   if (lead.referrer && String(lead.referrer).trim()) {
     trackingAttributes.push({ Attribute: "SourceReferrer", Value: String(lead.referrer).trim() });
   }
-  if (lead.landingPageUrl && String(lead.landingPageUrl).trim()) {
-    trackingAttributes.push({ Attribute: "SourceReferrerURL", Value: String(lead.landingPageUrl).trim() });
-  }
 
   // Custom LeadSquared tracking fields verified in schema
   if (lead.utm_source && String(lead.utm_source).trim()) {
