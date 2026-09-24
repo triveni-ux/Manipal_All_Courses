@@ -16,6 +16,7 @@ export interface LeadPayload {
   conversionReferrerUrl?: string;
   sourceReferrerUrl?: string;
   verificationToken?: string;
+  otpVerified?: 'Yes' | 'No' | string;
 }
 
 export interface LeadSubmissionResponse {
@@ -82,6 +83,7 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
     sourceReferrerUrl: payload.sourceReferrerUrl || tracking.referrer || (typeof document !== 'undefined' ? document.referrer : ''),
     timestamp: formattedTimestamp,
     verificationToken: payload.verificationToken || "",
+    otpVerified: payload.otpVerified || (payload.verificationToken ? 'Yes' : 'No'),
 
     // UTM & Tracking attribution
     utm_source: tracking.utm_source,

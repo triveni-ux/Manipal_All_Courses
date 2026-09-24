@@ -245,6 +245,7 @@ export function MbaSmuPage() {
         universityCode: 'SMU',
         formTrigger: 'smu_roadblock_step1',
         pageUrl: window.location.href,
+        otpVerified: 'No'
       });
     } catch (err) {
       console.error("Roadblock Step 1 background notice:", err);
@@ -289,6 +290,7 @@ export function MbaSmuPage() {
         formTrigger: 'smu_roadblock_popup',
         pageUrl: window.location.href,
         verificationToken: roadblockVerificationToken,
+        otpVerified: 'Yes'
       });
 
       if (response.success) {

@@ -87,6 +87,7 @@ interface ServerLeadPayload {
   sourceReferrerUrl?: string;
   timestamp?: string;
   verificationToken?: string;
+  otpVerified?: 'Yes' | 'No' | string;
   utm_source?: string;
   utm_medium?: string;
   utm_campaign?: string;
@@ -167,12 +168,62 @@ function getAllowedCourse(university: 'MUJ' | 'SMU', inputCourse: string): strin
   }
 }
 
+// Helper to update OTP verification status on an existing LeadSquared lead using Phone as the key
+async function updateLeadSquaredOtpStatus(phone: string, status: 'Yes' | 'No'): Promise<boolean> {
+  const accessKey = (process.env.LEADSQUARED_ACCESS_KEY || "").trim();
+  const secretKey = (process.env.LEADSQUARED_SECRET_KEY || "").trim();
+  const cleanPhone = (phone || "").replace(/\D/g, "").slice(-10);
+
+  if (!accessKey || !secretKey || !cleanPhone) {
+    return false;
+  }
+
+  try {
+    const directApiUrl = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Capture?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
+    const payload = [
+      { Attribute: "SearchBy", Value: "Phone" },
+      { Attribute: "Phone", Value: cleanPhone },
+      { Attribute: "mx_OTP_Verified", Value: status }
+    ];
+
+    const res = await fetch(directApiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.Status === "Success") {
+      console.info(`[LeadSquared OTP Status] Updated OTP Verified = '${status}' for lead with Phone ${cleanPhone} (Lead ID: ${data?.Message?.Id || data?.Message?.RelatedId})`);
+      return true;
+    } else {
+      console.warn(`[LeadSquared OTP Status Warning] Failed to update OTP status for ${cleanPhone}:`, data);
+      return false;
+    }
+  } catch (err: any) {
+    console.warn("[LeadSquared OTP Status Exception]:", err?.message || err);
+    return false;
+  }
+}
+
 async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success: boolean; leadId?: string; message?: string }> {
   const xapikey = (process.env.LEADSQUARED_X_API_KEY || process.env.LEADSQUARED_XAPIKEY || "402809e910794df692e68da913bfee87").trim();
 
   const university = getNormalizedUniversity(lead.university || "", lead.universityCode || "");
   const courseApplyingFor = getAllowedCourse(university, lead.courseName || lead.specialization || "");
   const formattedPhone = formatPhoneWithCountryCode(lead.phone);
+  const cleanPhone = (lead.phone || "").replace(/\D/g, "").slice(-10);
+
+  // Derive OTP status ('Yes' if token verified or explicitly Yes, otherwise 'No')
+  let otpVerifiedStatus: 'Yes' | 'No' = 'No';
+  if (lead.otpVerified === 'Yes') {
+    otpVerifiedStatus = 'Yes';
+  } else if (lead.verificationToken && cleanPhone) {
+    const tokenValidation = verifyVerificationToken(cleanPhone, lead.verificationToken);
+    if (tokenValidation.valid) {
+      otpVerifiedStatus = 'Yes';
+    }
+  }
 
   // Derive standard LeadSquared Source and SourceMedium from UTMs or default to Agents / MANU
   const hasUtmSource = !!(lead.utm_source && String(lead.utm_source).trim());
@@ -216,125 +267,126 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
   if (lead.utm_term && String(lead.utm_term).trim()) {
     trackingAttributes.push({ Attribute: "mx_utm_term", Value: String(lead.utm_term).trim() });
   }
+  if (lead.pageUrl && String(lead.pageUrl).trim()) {
+    trackingAttributes.push({ Attribute: "mx_Page_URL", Value: String(lead.pageUrl).trim() });
+  }
 
-  console.info(`[LeadSquared Mapping Diagnostic] Source: "${sourceValue}", SourceMedium: "${sourceMediumValue}", Attributes mapped: ${trackingAttributes.map(a => a.Attribute).join(", ") || "none"}`);
+  console.info(`[LeadSquared Mapping Diagnostic] Phone: ${cleanPhone}, OTP Verified: ${otpVerifiedStatus}, Source: "${sourceValue}", SourceMedium: "${sourceMediumValue}"`);
 
-  const payload = [
+  const payload: { Attribute: string; Value: string }[] = [
     { Attribute: "FirstName", Value: (lead.fullName || "").trim() },
-    { Attribute: "EmailAddress", Value: (lead.email || "").trim() },
     { Attribute: "Phone", Value: formattedPhone },
     { Attribute: "mx_course_applying_for", Value: courseApplyingFor },
     { Attribute: "Source", Value: sourceValue },
     { Attribute: "SourceMedium", Value: sourceMediumValue },
     { Attribute: "mx_Mobile", Value: formattedPhone },
     { Attribute: "mx_Enquired_University", Value: university },
+    { Attribute: "mx_OTP_Verified", Value: otpVerifiedStatus },
     ...trackingAttributes
   ];
+
+  if (lead.email && lead.email.trim()) {
+    payload.push({ Attribute: "EmailAddress", Value: lead.email.trim() });
+  }
 
   const endpointHost = "lapps-in21.leadsquared.com";
   const lappName = "da_54036_e738136c";
   const stage = "Live";
   const endpoint = `https://${endpointHost}/executebylapptoken?name=${lappName}&stage=${stage}&xapikey=${encodeURIComponent(xapikey)}`;
-  
-  console.info(`\n--- LEADSQUARED OUTGOING LAPP REQUEST ---`);
-  console.info(`[Endpoint]: https://${endpointHost}/executebylapptoken?name=${lappName}&stage=${stage}&xapikey=HIDDEN`);
-  console.info(`[Payload]:`, JSON.stringify(payload, null, 2));
 
-    // Direct LeadSquared REST API Credentials for UPSERT
-    const accessKey = (process.env.LEADSQUARED_ACCESS_KEY || "").trim();
-    const secretKey = (process.env.LEADSQUARED_SECRET_KEY || "").trim();
-    const cleanPhone = (lead.phone || "").replace(/\D/g, "");
+  // Direct LeadSquared REST API Credentials for UPSERT
+  const accessKey = (process.env.LEADSQUARED_ACCESS_KEY || "").trim();
+  const secretKey = (process.env.LEADSQUARED_SECRET_KEY || "").trim();
 
-    // 1. Run Direct REST API UPSERT first or concurrently so lead is never lost
-    let directUpsertLeadId: string | undefined;
-    if (accessKey && secretKey) {
-      try {
-        const directApiUrl = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Capture?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
-        const directPayload = [
-          { Attribute: "SearchBy", Value: "Phone" },
-          { Attribute: "FirstName", Value: (lead.fullName || "").trim() },
-          { Attribute: "EmailAddress", Value: (lead.email || "").trim() },
-          { Attribute: "Phone", Value: cleanPhone },
-          { Attribute: "Source", Value: sourceValue },
-          { Attribute: "SourceMedium", Value: sourceMediumValue },
-          { Attribute: "mx_Mobile", Value: formattedPhone },
-          { Attribute: "mx_Course", Value: courseApplyingFor },
-          { Attribute: "mx_University", Value: university },
-          ...trackingAttributes
-        ];
-
-        const directRes = await fetch(directApiUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(directPayload)
-        });
-
-        const directData = await directRes.json().catch(() => null);
-        if (directRes.ok && directData?.Status === "Success") {
-          const isCreated = directData?.Message?.IsCreated;
-          directUpsertLeadId = directData?.Message?.Id;
-          console.info(`[LeadSquared Direct Upsert] Lead successfully ${isCreated ? 'Created' : 'Updated'} in LeadSquared CRM (Lead ID: ${directUpsertLeadId})`);
-        }
-      } catch (directErr: any) {
-        console.warn("[LeadSquared Direct Upsert Warning]:", directErr?.message || directErr);
-      }
-    }
-
-    const controller = new AbortController();
-    const timeoutMs = 15000;
-    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-    const startTime = Date.now();
-
+  // 1. Run Direct REST API UPSERT using Phone as primary search key
+  let directUpsertLeadId: string | undefined;
+  if (accessKey && secretKey) {
     try {
-      const response = await fetch(endpoint, {
+      const directApiUrl = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Capture?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
+      const directPayload: { Attribute: string; Value: string }[] = [
+        { Attribute: "SearchBy", Value: "Phone" },
+        { Attribute: "FirstName", Value: (lead.fullName || "").trim() },
+        { Attribute: "Phone", Value: cleanPhone },
+        { Attribute: "mx_Mobile", Value: formattedPhone },
+        { Attribute: "Source", Value: sourceValue },
+        { Attribute: "SourceMedium", Value: sourceMediumValue },
+        { Attribute: "mx_Course", Value: courseApplyingFor },
+        { Attribute: "mx_course_applying_for", Value: courseApplyingFor },
+        { Attribute: "mx_University", Value: university },
+        { Attribute: "mx_Enquired_University", Value: university },
+        { Attribute: "mx_OTP_Verified", Value: otpVerifiedStatus },
+        ...trackingAttributes
+      ];
+
+      if (lead.email && lead.email.trim()) {
+        directPayload.push({ Attribute: "EmailAddress", Value: lead.email.trim() });
+      }
+      if (lead.workExperience && lead.workExperience.trim()) {
+        directPayload.push({ Attribute: "mx_Work_Experience", Value: lead.workExperience.trim() });
+        directPayload.push({ Attribute: "mx_Qualification", Value: lead.workExperience.trim() });
+      }
+      if (lead.specialization && lead.specialization.trim()) {
+        directPayload.push({ Attribute: "mx_Preferred_Specialization", Value: lead.specialization.trim() });
+      }
+
+      const directRes = await fetch(directApiUrl, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(payload),
-        signal: controller.signal
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(directPayload)
       });
 
-      clearTimeout(timeoutId);
-      const elapsed = Date.now() - startTime;
-      const text = await response.text();
-
-      const safeHeaders: Record<string, string> = {};
-      for (const [key, value] of response.headers.entries()) {
-        if (['content-type', 'date', 'x-amzn-requestid', 'x-amz-apigw-id', 'x-amzn-trace-id'].includes(key.toLowerCase())) {
-          safeHeaders[key] = value;
-        }
+      const directData = await directRes.json().catch(() => null);
+      if (directRes.ok && directData?.Status === "Success") {
+        const isCreated = directData?.Message?.IsCreated;
+        directUpsertLeadId = directData?.Message?.Id;
+        console.info(`[LeadSquared Direct Upsert] Lead successfully ${isCreated ? 'Created' : 'Updated (UPSERT on Phone)'} in LeadSquared CRM (Lead ID: ${directUpsertLeadId})`);
       }
+    } catch (directErr: any) {
+      console.warn("[LeadSquared Direct Upsert Warning]:", directErr?.message || directErr);
+    }
+  }
 
-      console.info(`[LeadSquared Lapp Response Status]: ${response.status} ${response.statusText} (${elapsed}ms)`);
-      console.info(`[LeadSquared Lapp Headers]:`, JSON.stringify(safeHeaders));
-      console.info(`[LeadSquared Lapp Response Body]: ${text}`);
-      console.info("----------------------------------------\n");
+  const controller = new AbortController();
+  const timeoutMs = 15000;
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  const startTime = Date.now();
 
-      if (response.ok) {
-        let parsedData: any = null;
-        try { parsedData = JSON.parse(text); } catch { parsedData = {}; }
-        
-        const leadId = parsedData?.message?.Message?.Id || parsedData?.leadId || parsedData?.Id || parsedData?.Message?.Id || directUpsertLeadId || "lapp-lead-" + Date.now();
-        return { success: true, leadId };
-      } else if (response.status === 409) {
-        console.info(`[LeadSquared Lapp] Contact already exists in LeadSquared (HTTP 409): ${text}`);
-        return { success: true, leadId: directUpsertLeadId || "existing-lead-" + cleanPhone };
-      } else {
-        console.warn(`[CRM Lapp Notice] Endpoint returned non-2xx status: ${response.status}`, text);
-        return { success: !!directUpsertLeadId, leadId: directUpsertLeadId || "lead-" + Date.now() };
-      }
-    } catch (error: any) {
-      clearTimeout(timeoutId);
-      const elapsed = Date.now() - startTime;
-      if (error.name === 'AbortError') {
-        console.warn(`[CRM Lapp Notice] Lapp request timed out after ${elapsed}ms (${timeoutMs}ms limit)`);
-      } else {
-        console.warn("[CRM Lapp Notice] Network request issue:", error?.message || error);
-      }
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+
+    clearTimeout(timeoutId);
+    const elapsed = Date.now() - startTime;
+    const text = await response.text();
+
+    console.info(`[LeadSquared Lapp Response Status]: ${response.status} ${response.statusText} (${elapsed}ms)`);
+    console.info(`[LeadSquared Lapp Response Body]: ${text}`);
+
+    if (response.ok) {
+      let parsedData: any = null;
+      try { parsedData = JSON.parse(text); } catch { parsedData = {}; }
+      
+      const leadId = parsedData?.message?.Message?.Id || parsedData?.leadId || parsedData?.Id || parsedData?.Message?.Id || directUpsertLeadId || "lapp-lead-" + Date.now();
+      return { success: true, leadId };
+    } else if (response.status === 409) {
+      console.info(`[LeadSquared Lapp] Contact already exists in LeadSquared (HTTP 409) - handled via Phone UPSERT.`);
+      return { success: true, leadId: directUpsertLeadId || "existing-lead-" + cleanPhone };
+    } else {
+      console.warn(`[CRM Lapp Notice] Endpoint returned non-2xx status: ${response.status}`, text);
       return { success: !!directUpsertLeadId, leadId: directUpsertLeadId || "lead-" + Date.now() };
     }
+  } catch (error: any) {
+    clearTimeout(timeoutId);
+    console.warn("[CRM Lapp Notice] Network request issue:", error?.message || error);
+    return { success: !!directUpsertLeadId, leadId: directUpsertLeadId || "lead-" + Date.now() };
+  }
 }
 
 async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
@@ -468,6 +520,14 @@ async function startServer() {
       }
 
       const result = await verifyTwilioOtp(phone, otp);
+      
+      // If OTP verified successfully, immediately update LeadSquared lead's OTP status to 'Yes'
+      if (result.success) {
+        updateLeadSquaredOtpStatus(phone, 'Yes').catch(err => {
+          console.warn("[OTP Verify -> LeadSquared Update Error]:", err);
+        });
+      }
+
       res.status(result.success ? 200 : 400).json(result);
     } catch (err: any) {
       console.error("[OTP Error] Exception in /api/otp/verify:", err);
@@ -551,31 +611,23 @@ async function startServer() {
         return;
       }
 
-      // 3. Mobile OTP Verification Enforcement
-      const isStep1Partial = body.formTrigger?.endsWith('_step1') && !body.email;
-      if (!isStep1Partial) {
-        const sanitized = sanitizePhoneNumber(body.phone || '');
-        const tokenValidation = verifyVerificationToken(sanitized.raw10Digit, body.verificationToken);
-        if (!tokenValidation.valid) {
-          // Safeguard: Ensure lead data is immediately recorded in Google Sheets
-          await backupToSheets(body);
-          res.status(403).json({
-            success: false,
-            message: "Mobile number OTP verification is required. Please verify your OTP to submit."
-          });
-          return;
-        }
+      // 3. Determine OTP Verification Status
+      const sanitized = sanitizePhoneNumber(body.phone || '');
+      const tokenValidation = verifyVerificationToken(sanitized.raw10Digit, body.verificationToken);
+      if (tokenValidation.valid) {
+        body.otpVerified = 'Yes';
+      } else if (!body.otpVerified) {
+        body.otpVerified = 'No';
       }
 
-      // 4. Trigger and await the Google Sheets backup immediately (guaranteeing write reliability)
-      let sheetsBackupSucceeded = false;
+      // 4. Trigger Google Sheets backup immediately (guaranteeing write reliability)
       try {
-        sheetsBackupSucceeded = await backupToSheets(body);
+        await backupToSheets(body);
       } catch (sheetsErr) {
         console.error("[Sheets Backup Error] Early backup failed:", sheetsErr);
       }
 
-      // 5. Send to LeadSquared CRM with a safety timeout (Direct UPSERT runs first, Lapp runs non-blocking)
+      // 5. Send/Update LeadSquared CRM with Phone-based UPSERT
       let result: { success: boolean; leadId?: string } = { success: false };
       try {
         const crmTimeout = new Promise<{ success: boolean; leadId?: string }>((resolve) => 

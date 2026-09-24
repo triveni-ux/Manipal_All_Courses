@@ -294,6 +294,7 @@ export function LeadFormModal() {
         universityCode: finalContext.university_code || 'N/A',
         formTrigger: step1Trigger,
         pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+        otpVerified: 'No',
       }).catch(err => {
         console.warn("Step 1 background lead capture notice:", err);
       });
@@ -379,6 +380,7 @@ export function LeadFormModal() {
         formTrigger: finalContext.form_trigger,
         pageUrl: finalContext.page_url,
         verificationToken,
+        otpVerified: 'Yes',
       });
 
       if (response.success) {

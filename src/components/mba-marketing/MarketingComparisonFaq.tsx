@@ -168,7 +168,8 @@ export function MarketingComparisonFaq({
         universityCode: 'MULTI-UNIV',
         formTrigger: 'marketing_mba_final_cta_form',
         pageUrl: typeof window !== 'undefined' ? window.location.href : '',
-        verificationToken: activeToken
+        verificationToken: activeToken,
+        otpVerified: 'Yes'
       });
 
       if (res.success) {

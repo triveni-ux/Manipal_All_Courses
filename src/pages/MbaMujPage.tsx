@@ -186,6 +186,7 @@ export function MbaMujPage() {
         universityCode: 'MUJ',
         formTrigger: 'muj_roadblock_step1',
         pageUrl: window.location.href,
+        otpVerified: 'No'
       });
     } catch (err) {
       console.error("MUJ Roadblock Step 1 background notice:", err);
@@ -230,6 +231,7 @@ export function MbaMujPage() {
         formTrigger: 'muj_roadblock_popup',
         pageUrl: window.location.href,
         verificationToken: roadblockVerificationToken,
+        otpVerified: 'Yes'
       });
 
       if (response.success) {
