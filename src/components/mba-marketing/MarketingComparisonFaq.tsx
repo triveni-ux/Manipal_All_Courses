@@ -33,11 +33,13 @@ export interface MarketingComparisonFaqProps {
     col1: string;
     col2: string;
     col3: string;
+    col4?: string;
   };
   comparisonRows?: Array<{
     factor: string;
     thisSpec: string;
     alt: string;
+    alt2?: string;
   }>;
   faqsData?: Array<{
     q: string;
@@ -223,17 +225,23 @@ export function MarketingComparisonFaq({
             <table className="min-w-full divide-y divide-gray-200 text-left text-xs sm:text-sm">
               <thead className="bg-[#F8F9FA]">
                 <tr>
-                  <th className="px-6 py-4 font-bold text-gray-900">{comparisonColumns.col1}</th>
-                  <th className="px-6 py-4 font-bold text-[#F26522] bg-orange-50/50">{comparisonColumns.col2}</th>
-                  <th className="px-6 py-4 font-bold text-gray-700">{comparisonColumns.col3}</th>
+                  <th className="px-5 py-4 font-bold text-gray-900">{comparisonColumns.col1}</th>
+                  <th className="px-5 py-4 font-bold text-[#F26522] bg-orange-50/50">{comparisonColumns.col2}</th>
+                  <th className="px-5 py-4 font-bold text-gray-700">{comparisonColumns.col3}</th>
+                  {comparisonColumns.col4 && (
+                    <th className="px-5 py-4 font-bold text-gray-700">{comparisonColumns.col4}</th>
+                  )}
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {comparisonRows.map((row, idx) => (
                   <tr key={idx}>
-                    <td className="px-6 py-4 font-bold text-gray-900">{row.factor}</td>
-                    <td className="px-6 py-4 font-semibold text-[#F26522] bg-orange-50/20">{row.thisSpec}</td>
-                    <td className="px-6 py-4 text-gray-600">{row.alt}</td>
+                    <td className="px-5 py-4 font-bold text-gray-900 align-top">{row.factor}</td>
+                    <td className="px-5 py-4 font-semibold text-[#F26522] bg-orange-50/20 align-top">{row.thisSpec}</td>
+                    <td className="px-5 py-4 text-gray-600 align-top">{row.alt}</td>
+                    {comparisonColumns.col4 && (
+                      <td className="px-5 py-4 text-gray-600 align-top">{row.alt2 || '-'}</td>
+                    )}
                   </tr>
                 ))}
               </tbody>

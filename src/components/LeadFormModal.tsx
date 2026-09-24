@@ -116,6 +116,15 @@ export function LeadFormModal() {
       };
     }
 
+    // BFSI MBA specific exit intent
+    if (t.includes('bfsi') && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still Exploring MBA in BFSI Options?",
+        subtitle: "Get a free comparison of fees, specialization depth and placement support across 20+ universities.",
+        submitButtonText: "Get Programme Details"
+      };
+    }
+
     // Exit intent & scholarship triggers
     if (t.includes('exit_intent') || t.includes('scholarship')) {
       const isMba = inferredContext?.course_name?.toUpperCase().includes('MBA');

@@ -725,6 +725,12 @@ export function MbaInformationSystems() {
                 >
                   MBA in International Business
                 </Link>
+                <Link
+                  to="/mba/bfsi"
+                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                >
+                  MBA in BFSI
+                </Link>
               </div>
             </div>
           </div>

@@ -24,6 +24,9 @@ interface MarketingHeroProps {
   formButtonText?: string;
   defaultSpecialization?: string;
   showSpecializationField?: boolean;
+  partnerLogos?: Array<{ name: string; logo: string; id: string; title: string }>;
+  partnersSubtitle?: string;
+  partnerNote?: string;
 }
 
 export function MarketingHero({ 
@@ -100,7 +103,10 @@ export function MarketingHero({
   formSubtitle = "Compare 20+ universities offering Online MBA in Marketing Management.", 
   formButtonText = "Get Programme Details", 
   defaultSpecialization = "MBA in Marketing Management", 
-  showSpecializationField = false 
+  showSpecializationField = false,
+  partnerLogos,
+  partnersSubtitle = "Study with recognized universities offering flexible, career-focused online MBA programs designed for working professionals and fresh graduates.",
+  partnerNote
 }: MarketingHeroProps) {
   const { openModal } = useModal();
   const [timeLeft, setTimeLeft] = useState("2d 14h 22m 10s");
@@ -259,115 +265,141 @@ export function MarketingHero({
 
             {/* University Logo Cards - Arranged in a Single Row */}
             <div className="overflow-x-auto no-scrollbar py-2 mb-6">
-              <div className="grid grid-cols-6 gap-2.5 sm:gap-3 lg:gap-4 min-w-[660px] sm:min-w-0">
-                {/* Manipal University Jaipur */}
-                <div 
-                  id="partner-card-muj"
-                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
-                  title="Manipal University Jaipur"
-                >
-                  <img 
-                    src={IMAGES.mujLogo} 
-                    alt="Manipal University Jaipur" 
-                    width="120"
-                    height="48"
-                    decoding="async"
-                    loading="lazy"
-                    className="max-h-10 sm:max-h-12 w-auto object-contain"
-                  />
+              {partnerLogos && partnerLogos.length > 0 ? (
+                <div className={`grid ${partnerLogos.length === 2 ? 'grid-cols-2 max-w-md' : partnerLogos.length === 3 ? 'grid-cols-3 max-w-2xl' : partnerLogos.length === 4 ? 'grid-cols-2 sm:grid-cols-4 max-w-3xl' : 'grid-cols-6 min-w-[660px] sm:min-w-0'} gap-3 sm:gap-4 mx-auto`}>
+                  {partnerLogos.map((partner) => (
+                    <div
+                      key={partner.id}
+                      id={partner.id}
+                      className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                      title={partner.title || partner.name}
+                    >
+                      <img 
+                        src={partner.logo} 
+                        alt={partner.name} 
+                        width="120"
+                        height="48"
+                        decoding="async"
+                        loading="lazy"
+                        className="max-h-10 sm:max-h-12 w-auto object-contain"
+                      />
+                      <span className="text-[11px] font-semibold text-gray-700 mt-2 text-center line-clamp-1">{partner.name}</span>
+                    </div>
+                  ))}
                 </div>
+              ) : (
+                <div className="grid grid-cols-6 gap-2.5 sm:gap-3 lg:gap-4 min-w-[660px] sm:min-w-0">
+                  {/* Manipal University Jaipur */}
+                  <div 
+                    id="partner-card-muj"
+                    className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                    title="Manipal University Jaipur"
+                  >
+                    <img 
+                      src={IMAGES.mujLogo} 
+                      alt="Manipal University Jaipur" 
+                      width="120"
+                      height="48"
+                      decoding="async"
+                      loading="lazy"
+                      className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    />
+                  </div>
 
-                {/* Amity University Online */}
-                <div 
-                  id="partner-card-amity"
-                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
-                  title="Amity University Online"
-                >
-                  <img 
-                    src={IMAGES.amityLogo} 
-                    alt="Amity University Online" 
-                    width="120"
-                    height="48"
-                    decoding="async"
-                    loading="lazy"
-                    className="max-h-10 sm:max-h-12 w-auto object-contain"
-                  />
-                </div>
+                  {/* Amity University Online */}
+                  <div 
+                    id="partner-card-amity"
+                    className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                    title="Amity University Online"
+                  >
+                    <img 
+                      src={IMAGES.amityLogo} 
+                      alt="Amity University Online" 
+                      width="120"
+                      height="48"
+                      decoding="async"
+                      loading="lazy"
+                      className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    />
+                  </div>
 
-                {/* Arka Jain University */}
-                <div 
-                  id="partner-card-arkajain"
-                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
-                  title="Arka Jain University"
-                >
-                  <img 
-                    src={IMAGES.arkaJainLogo} 
-                    alt="Arka Jain University" 
-                    width="120"
-                    height="48"
-                    decoding="async"
-                    loading="lazy"
-                    className="max-h-9 sm:max-h-11 w-auto object-contain"
-                  />
-                </div>
+                  {/* Arka Jain University */}
+                  <div 
+                    id="partner-card-arkajain"
+                    className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                    title="Arka Jain University"
+                  >
+                    <img 
+                      src={IMAGES.arkaJainLogo} 
+                      alt="Arka Jain University" 
+                      width="120"
+                      height="48"
+                      decoding="async"
+                      loading="lazy"
+                      className="max-h-9 sm:max-h-11 w-auto object-contain"
+                    />
+                  </div>
 
-                {/* Lovely Professional University (LPU) */}
-                <div 
-                  id="partner-card-lpu"
-                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
-                  title="Lovely Professional University (LPU)"
-                >
-                  <img 
-                    src={IMAGES.lpuLogo} 
-                    alt="Lovely Professional University (LPU)" 
-                    width="120"
-                    height="48"
-                    decoding="async"
-                    loading="lazy"
-                    className="max-h-10 sm:max-h-12 w-auto object-contain"
-                  />
-                </div>
+                  {/* Lovely Professional University (LPU) */}
+                  <div 
+                    id="partner-card-lpu"
+                    className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                    title="Lovely Professional University (LPU)"
+                  >
+                    <img 
+                      src={IMAGES.lpuLogo} 
+                      alt="Lovely Professional University (LPU)" 
+                      width="120"
+                      height="48"
+                      decoding="async"
+                      loading="lazy"
+                      className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    />
+                  </div>
 
-                {/* Sikkim Manipal University (SMU) */}
-                <div 
-                  id="partner-card-smu"
-                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
-                  title="Sikkim Manipal University (SMU)"
-                >
-                  <img 
-                    src={IMAGES.smuLogo} 
-                    alt="Sikkim Manipal University (SMU)" 
-                    width="120"
-                    height="48"
-                    decoding="async"
-                    loading="lazy"
-                    className="max-h-10 sm:max-h-12 w-auto object-contain"
-                  />
-                </div>
+                  {/* Sikkim Manipal University (SMU) */}
+                  <div 
+                    id="partner-card-smu"
+                    className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                    title="Sikkim Manipal University (SMU)"
+                  >
+                    <img 
+                      src={IMAGES.smuLogo} 
+                      alt="Sikkim Manipal University (SMU)" 
+                      width="120"
+                      height="48"
+                      decoding="async"
+                      loading="lazy"
+                      className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    />
+                  </div>
 
-                {/* GLA University Online */}
-                <div 
-                  id="partner-card-gla"
-                  className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
-                  title="GLA University Online"
-                >
-                  <img 
-                    src={IMAGES.glaOnlineLogo} 
-                    alt="GLA University Online" 
-                    width="120"
-                    height="48"
-                    decoding="async"
-                    loading="lazy"
-                    className="max-h-10 sm:max-h-12 w-auto object-contain"
-                  />
+                  {/* GLA University Online */}
+                  <div 
+                    id="partner-card-gla"
+                    className="bg-white rounded-xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-sm transition-all p-3 sm:p-4 flex flex-col items-center justify-center min-h-[95px] sm:min-h-[110px] lg:min-h-[118px]"
+                    title="GLA University Online"
+                  >
+                    <img 
+                      src={IMAGES.glaOnlineLogo} 
+                      alt="GLA University Online" 
+                      width="120"
+                      height="48"
+                      decoding="async"
+                      loading="lazy"
+                      className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    />
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
 
             {/* University Partners Note */}
             <div className="text-center pb-4">
               <p className="text-xs text-gray-500 font-medium">
-                Offering UGC-entitled Online MBA programmes with <span className="font-semibold text-gray-700">Manipal, Amity, Arka Jain, LPU, SMU, GLA</span> &amp; 20+ top accredited universities.
+                {partnerNote ? partnerNote : (
+                  <>Offering UGC-entitled Online MBA programmes with <span className="font-semibold text-gray-700">Manipal, Amity, Arka Jain, LPU, SMU, GLA</span> &amp; 20+ top accredited universities.</>
+                )}
               </p>
             </div>
 
