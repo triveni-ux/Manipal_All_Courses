@@ -34,6 +34,7 @@ const MbaItFintech = lazy(() => import('./pages/MbaItFintech').then(m => ({ defa
 const MbaOperationsSupplyChain = lazy(() => import('./pages/MbaOperationsSupplyChain').then(m => ({ default: m.MbaOperationsSupplyChain })));
 const MbaRetailManagement = lazy(() => import('./pages/MbaRetailManagement').then(m => ({ default: m.MbaRetailManagement })));
 const McaCloudComputing = lazy(() => import('./pages/McaCloudComputing').then(m => ({ default: m.McaCloudComputing })));
+const McaCybersecurity = lazy(() => import('./pages/McaCybersecurity').then(m => ({ default: m.McaCybersecurity })));
 
 function PageLoader() {
   return (
@@ -103,6 +104,10 @@ export default function App() {
               <Route path="mba/retail-management/" element={<MbaRetailManagement />} />
               <Route path="mca/cloud-computing" element={<McaCloudComputing />} />
               <Route path="mca/cloud-computing/" element={<McaCloudComputing />} />
+              <Route path="mca/cybersecurity" element={<McaCybersecurity />} />
+              <Route path="mca/cybersecurity/" element={<McaCybersecurity />} />
+              <Route path="mca/cyber-security" element={<McaCybersecurity />} />
+              <Route path="mca/cyber-security/" element={<McaCybersecurity />} />
               <Route path=":category/:slug" element={<CourseDetail />} />
             </Route>
           </Routes>
