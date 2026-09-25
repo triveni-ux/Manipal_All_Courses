@@ -8,6 +8,7 @@ import { MarketingComparisonFaq } from '../components/mba-marketing/MarketingCom
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
 import { MessageSquare, Phone, ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard, ShieldCheck, Sparkles, ExternalLink, BookOpen } from 'lucide-react';
+import { getUniversityEmi, getNextUpcomingMonday } from '../data/universityEmiConfig';
 
 export function MbaOperations() {
   const { openModal, isOpen } = useModal();
@@ -378,8 +379,8 @@ export function MbaOperations() {
             specialization: "MBA in Operations Management",
             accreditation: "Specialization: MBA in Operations Management",
             duration: "24 Months",
-            emi: "Starting ₹4,500/mo*",
-            batch: "Admissions Open - Next Intake",
+            emi: getUniversityEmi("Manipal University Jaipur"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "Download Curriculum"
           },
           {
@@ -390,8 +391,8 @@ export function MbaOperations() {
             specialization: "MBA in Operations Management",
             accreditation: "Specialization: MBA in Operations Management",
             duration: "24 Months",
-            emi: "Starting ₹4,500/mo*",
-            batch: "Admissions Open - Next Intake",
+            emi: getUniversityEmi("Amity University Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "Download Curriculum"
           },
           {
@@ -402,8 +403,8 @@ export function MbaOperations() {
             specialization: "MBA in Operations Management",
             accreditation: "Specialization: MBA in Operations Management",
             duration: "24 Months",
-            emi: "Starting ₹3,500/mo*",
-            batch: "Admissions Open - Next Intake",
+            emi: getUniversityEmi("Arka Jain University"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "Download Curriculum"
           },
           {
@@ -414,8 +415,8 @@ export function MbaOperations() {
             specialization: "MBA in Operations Management",
             accreditation: "Specialization: MBA in Operations Management",
             duration: "24 Months",
-            emi: "Starting ₹4,200/mo*",
-            batch: "Admissions Open - Next Intake",
+            emi: getUniversityEmi("LPU Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "Download Curriculum"
           },
           {
@@ -426,8 +427,8 @@ export function MbaOperations() {
             specialization: "MBA in Operations Management",
             accreditation: "Specialization: MBA in Operations Management",
             duration: "24 Months",
-            emi: "Starting ₹4,000/mo*",
-            batch: "Admissions Open - Next Intake",
+            emi: getUniversityEmi("Sikkim Manipal University"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "Download Curriculum"
           }
         ]}

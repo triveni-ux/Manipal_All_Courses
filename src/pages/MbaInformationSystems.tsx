@@ -8,6 +8,7 @@ import { MarketingComparisonFaq } from '../components/mba-marketing/MarketingCom
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
 import { MessageSquare, Phone, ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard, ShieldCheck, Sparkles, BookOpen, Percent } from 'lucide-react';
+import { getUniversityEmi, getNextUpcomingMonday } from '../data/universityEmiConfig';
 
 export function MbaInformationSystems() {
   const { openModal, isOpen } = useModal();
@@ -399,8 +400,8 @@ export function MbaInformationSystems() {
             specialization: "MBA in Information Systems",
             accreditation: "NAAC A+ | UGC Entitled",
             duration: "24 Months",
-            emi: "[CLIENT TO PROVIDE]",
-            batch: "[CLIENT TO PROVIDE - confirm next intake]",
+            emi: getUniversityEmi("Manipal University Jaipur"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "Download Curriculum"
           },
           {
@@ -411,8 +412,8 @@ export function MbaInformationSystems() {
             specialization: "MBA in Information Technology Management",
             accreditation: "QS Globally Ranked | NAAC A+",
             duration: "24 Months",
-            emi: "[CLIENT TO PROVIDE]",
-            batch: "[CLIENT TO PROVIDE - confirm next intake]",
+            emi: getUniversityEmi("Amity University Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "Download Curriculum"
           },
           {
@@ -423,8 +424,8 @@ export function MbaInformationSystems() {
             specialization: "MBA in Information Systems",
             accreditation: "NAAC A++ | UGC Approved",
             duration: "24 Months",
-            emi: "[CLIENT TO PROVIDE]",
-            batch: "[CLIENT TO PROVIDE - confirm next intake]",
+            emi: getUniversityEmi("LPU Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "Download Curriculum"
           },
           {
@@ -435,8 +436,8 @@ export function MbaInformationSystems() {
             specialization: "MBA in Systems",
             accreditation: "UGC-DEB Approved | 50+ Yr Legacy",
             duration: "24 Months",
-            emi: "[CLIENT TO PROVIDE]",
-            batch: "[CLIENT TO PROVIDE - confirm next intake]",
+            emi: getUniversityEmi("Sikkim Manipal University"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "Download Curriculum"
           }
         ]}

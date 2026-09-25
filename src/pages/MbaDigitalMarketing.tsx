@@ -6,6 +6,7 @@ import { MarketingFacultyTestimonials } from '../components/mba-marketing/Market
 import { MarketingComparisonFaq } from '../components/mba-marketing/MarketingComparisonFaq';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { MessageSquare, Phone, ArrowRight } from 'lucide-react';
+import { getUniversityEmi, getNextUpcomingMonday } from '../data/universityEmiConfig';
 
 export function MbaDigitalMarketing() {
   const { openModal, isOpen } = useModal();
@@ -292,8 +293,8 @@ export function MbaDigitalMarketing() {
       accreditation: "NAAC A+ Accredited • UGC-Entitled",
       specialization: "MBA in Digital Marketing",
       duration: "24 Months",
-      emi: "[CLIENT TO PROVIDE]",
-      batch: "[CLIENT TO PROVIDE - confirm next intake]",
+      emi: getUniversityEmi("Manipal University Jaipur"),
+      batch: getNextUpcomingMonday(),
       pdfSize: "PDF • 2.4 MB"
     },
     {
@@ -304,8 +305,8 @@ export function MbaDigitalMarketing() {
       accreditation: "NAAC A+ Accredited • UGC-Entitled",
       specialization: "MBA in Digital Marketing",
       duration: "24 Months",
-      emi: "[CLIENT TO PROVIDE]",
-      batch: "[CLIENT TO PROVIDE - confirm next intake]",
+      emi: getUniversityEmi("Amity University Online"),
+      batch: getNextUpcomingMonday(),
       pdfSize: "PDF • 2.1 MB"
     },
     {
@@ -316,8 +317,8 @@ export function MbaDigitalMarketing() {
       accreditation: "UGC Recognized • NAAC Accredited",
       specialization: "MBA in Digital Marketing",
       duration: "24 Months",
-      emi: "[CLIENT TO PROVIDE]",
-      batch: "[CLIENT TO PROVIDE - confirm next intake]",
+      emi: getUniversityEmi("Arka Jain University"),
+      batch: getNextUpcomingMonday(),
       pdfSize: "PDF • 1.9 MB"
     },
     {
@@ -328,8 +329,8 @@ export function MbaDigitalMarketing() {
       accreditation: "NAAC A++ Accredited • UGC-Entitled",
       specialization: "MBA in Digital Marketing",
       duration: "24 Months",
-      emi: "[CLIENT TO PROVIDE]",
-      batch: "[CLIENT TO PROVIDE - confirm next intake]",
+      emi: getUniversityEmi("LPU Online"),
+      batch: getNextUpcomingMonday(),
       pdfSize: "PDF • 2.8 MB"
     },
     {
@@ -340,8 +341,8 @@ export function MbaDigitalMarketing() {
       accreditation: "NAAC A+ Accredited • UGC-Entitled",
       specialization: "MBA in Digital Marketing",
       duration: "24 Months",
-      emi: "[CLIENT TO PROVIDE]",
-      batch: "[CLIENT TO PROVIDE - confirm next intake]",
+      emi: getUniversityEmi("Sikkim Manipal University"),
+      batch: getNextUpcomingMonday(),
       pdfSize: "PDF • 2.2 MB"
     }
   ];

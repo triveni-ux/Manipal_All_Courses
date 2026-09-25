@@ -604,6 +604,12 @@ export function McaArtificialIntelligenceMachineLearning() {
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <Link
+                  to="/mca/data-science"
+                  className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:bg-orange-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
+                >
+                  MCA in Data Science →
+                </Link>
+                <Link
                   to="/mca/cloud-computing"
                   className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:bg-orange-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
                 >

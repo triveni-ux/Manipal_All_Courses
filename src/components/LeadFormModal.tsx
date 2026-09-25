@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useModal } from '../context/ModalContext';
 import { captureLead, validateLeadData } from '../services/leadService';
+import { FormContext } from '../utils/sheets';
 import { trackConversion } from '../utils/conversionTracking';
 import { COURSE_SPECIALIZATIONS, COURSES } from '../data/courses';
 import { X, CheckCircle2 } from 'lucide-react';
@@ -59,8 +60,35 @@ export function LeadFormModal() {
   const specializations = currentCourseId ? COURSE_SPECIALIZATIONS[currentCourseId] || [] : [];
   const showSpecialization = specializations.length > 0;
 
-  const getFormCopy = (trigger: string): { title: string; subtitle: string; submitButtonText: string } => {
+  const getFormCopy = (trigger: string, context?: FormContext | null): { title: string; subtitle: string; submitButtonText: string } => {
+    // 1. Direct explicit title/subtitle override from context if provided
+    if (context?.title) {
+      return {
+        title: context.title,
+        subtitle: context.subtitle || "Get a free comparison of fees, specialization depth and placement support.",
+        submitButtonText: context.submitButtonText || "Get Programme Details"
+      };
+    }
+
     const t = (trigger || '').toLowerCase();
+    
+    // MCA Data Science specific exit intent (Appendix A: CRO Note #8)
+    if ((t.includes('mca_data_science') || t.includes('mca_ds') || (t.includes('data_science') && context?.course_degree?.includes('MCA'))) && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still Exploring MCA in Data Science Options?",
+        subtitle: "Get a free comparison of fees, specialization depth and placement support.",
+        submitButtonText: "Get Programme Details"
+      };
+    }
+
+    // MCA AI & ML specific exit intent
+    if ((t.includes('mca_aiml') || t.includes('mca_ai')) && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still Exploring MCA in Artificial Intelligence and Machine Learning Options?",
+        subtitle: "Get a free comparison of fees, specialization depth and placement support.",
+        submitButtonText: "Get Programme Details"
+      };
+    }
     
     // Marketing MBA specific exit intent (Appendix A: CRO Note #8)
     if (t.includes('marketing') && (t.includes('exit_intent') || t.includes('leave'))) {
@@ -217,7 +245,7 @@ export function LeadFormModal() {
     };
   };
 
-  const formCopy = getFormCopy(inferredContext?.form_trigger || '');
+  const formCopy = getFormCopy(inferredContext?.form_trigger || '', inferredContext);
 
   
   const handleNextStep = async (e: React.FormEvent) => {

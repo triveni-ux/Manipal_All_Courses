@@ -111,6 +111,14 @@ export function CourseCard({ course }: CourseCardProps) {
                 <IndianRupee size={16} className="text-[#F26522]" />
                 <span>EMI from ₹{course.emi}/month</span>
               </div>
+            ) : course.shortName === 'MBA' ? (
+              <div 
+                onClick={handleApplyClick}
+                className="flex items-center gap-2 text-[#333333] hover:text-[#F26522] text-sm font-medium cursor-pointer"
+              >
+                <IndianRupee size={16} className="text-[#F26522]" />
+                <span>Contact for EMI</span>
+              </div>
             ) : (
               <div 
                 onClick={handleApplyClick}

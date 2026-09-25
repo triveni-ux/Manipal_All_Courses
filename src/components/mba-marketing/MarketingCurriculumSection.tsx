@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Download, BookOpen, Check, Building2, Calendar, CreditCard, ChevronRight, FileText } from 'lucide-react';
 import { IMAGES } from '../../data/images';
+import { getUniversityEmi, getNextUpcomingMonday } from '../../data/universityEmiConfig';
 
 interface MarketingCurriculumProps {
   onDownloadCurriculum: (universityName: string) => void;
@@ -113,8 +114,8 @@ export function MarketingCurriculumSection({
       image: "/images/manipal-campus.png",
       accreditation: "NAAC A+ | UGC-Entitled",
       duration: "24 Months",
-      emi: "Rs. 7,292/mo (Zero-Cost EMI)",
-      batch: "Upcoming 2026 Batch",
+      emi: getUniversityEmi("Manipal University Jaipur"),
+      batch: getNextUpcomingMonday(),
       pdfSize: "2.8 MB"
     },
     {
@@ -124,8 +125,8 @@ export function MarketingCurriculumSection({
       image: "/images/amity-campus.webp",
       accreditation: "NAAC A+ | UGC-Entitled | QS Ranked",
       duration: "24 Months",
-      emi: "Rs. 7,458/mo (Easy Instalments)",
-      batch: "Admissions Open",
+      emi: getUniversityEmi("Amity University Online"),
+      batch: getNextUpcomingMonday(),
       pdfSize: "3.2 MB"
     },
     {
@@ -135,8 +136,8 @@ export function MarketingCurriculumSection({
       image: "/images/arkajain-campus.webp",
       accreditation: "NAAC Accredited | UGC-Entitled",
       duration: "24 Months",
-      emi: "Rs. 4,166/mo (No-Cost EMI)",
-      batch: "Upcoming Batch",
+      emi: getUniversityEmi("Arka Jain University"),
+      batch: getNextUpcomingMonday(),
       pdfSize: "2.4 MB"
     },
     {
@@ -146,8 +147,8 @@ export function MarketingCurriculumSection({
       image: "/images/lovely-campus.webp",
       accreditation: "NAAC A++ | UGC-Entitled | NIRF Top 30",
       duration: "24 Months",
-      emi: "Rs. 5,833/mo (Low EMI)",
-      batch: "Upcoming Intake",
+      emi: getUniversityEmi("Lovely Professional University"),
+      batch: getNextUpcomingMonday(),
       pdfSize: "2.6 MB"
     },
     {
@@ -157,8 +158,8 @@ export function MarketingCurriculumSection({
       image: "/images/smu-mba.svg",
       accreditation: "NAAC A+ | UGC-Entitled | 30+ Yrs Legacy",
       duration: "24 Months",
-      emi: "Rs. 4,583/mo (No-Cost EMI)",
-      batch: "Registrations Active",
+      emi: getUniversityEmi("Sikkim Manipal University"),
+      batch: getNextUpcomingMonday(),
       pdfSize: "2.9 MB"
     }
   ]
@@ -386,14 +387,22 @@ export function MarketingCurriculumSection({
                     <span className="flex items-center gap-1.5 text-gray-500">
                       <CreditCard size={13} className="text-[#F26522]" /> EMI Starts With:
                     </span>
-                    <span className="font-bold text-[#F26522]">{univ.emi}</span>
+                    <span className="font-bold text-[#F26522]">
+                      {univ.emi && (univ.emi.startsWith('₹') || univ.emi === 'Contact for EMI')
+                        ? univ.emi 
+                        : getUniversityEmi(univ.name)}
+                    </span>
                   </div>
 
                   <div className="flex items-center justify-between py-1.5 border-b border-gray-100">
                     <span className="flex items-center gap-1.5 text-gray-500">
                       <Building2 size={13} className="text-[#F26522]" /> Batch Start Date:
                     </span>
-                    <span className="font-semibold text-gray-800">{univ.batch}</span>
+                    <span className="font-semibold text-gray-800">
+                      {univ.batch && univ.batch.startsWith('Monday,') 
+                        ? univ.batch 
+                        : getNextUpcomingMonday()}
+                    </span>
                   </div>
 
                   <div className="text-[11px] text-gray-500 bg-gray-50 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 border border-gray-100">

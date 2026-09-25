@@ -39,7 +39,7 @@ export const COURSES: Course[] = [
     eligibility: 'Bachelor\'s degree with min. 50% aggregate',
     summary: 'India\'s most popular online MBA — 2-year UGC-entitled program with 18+ specializations, live interactive sessions, and industry mentorship. Ideal for working professionals aiming to accelerate their careers.',
     image: '/images/muj-mba.svg',
-    emi: '7,292',
+    emi: '2,500',
     certificateImage: '/images/mba-certificate-muj.svg',
     brochureUrl: 'https://drive.google.com/file/d/1n0yXno64pPyByTgC-obPHE0iYLSnWABq/view?usp=drive_link'
   },
@@ -59,7 +59,6 @@ export const COURSES: Course[] = [
     eligibility: 'Bachelor\'s degree with min. 45% aggregate',
     summary: 'Affordable dual-specialization MBA from a NAAC A+ university. Get two specializations for the price of one — ideal for professionals seeking broader business expertise without breaking the bank.',
     image: '/images/smu-mba.svg',
-    emi: '4,583',
     certificateImage: '/images/smu-certificate.svg',
     brochureUrl: 'https://drive.google.com/file/d/13xlg8zIIwQObxbV91ye-8RuqoKs5HOKA/view?usp=drive_link'
   },

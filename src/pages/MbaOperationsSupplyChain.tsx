@@ -9,6 +9,7 @@ import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
 import { MessageSquare, Phone, ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard, ShieldCheck, Sparkles, Star } from 'lucide-react';
 import { IMAGES } from '../data/images';
+import { getUniversityEmi, getNextUpcomingMonday } from '../data/universityEmiConfig';
 
 export function MbaOperationsSupplyChain() {
   const { openModal, isOpen } = useModal();
@@ -326,8 +327,8 @@ export function MbaOperationsSupplyChain() {
             image: IMAGES.mujBuilding,
             accreditation: "NAAC A+ | UGC-Entitled",
             duration: "24 Months",
-            emi: "Flexible Installments Available",
-            batch: "Upcoming Intake",
+            emi: getUniversityEmi("Manipal University Jaipur"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.4 MB"
           },
           {
@@ -338,8 +339,8 @@ export function MbaOperationsSupplyChain() {
             image: IMAGES.lpuBuilding,
             accreditation: "NAAC A++ | UGC-Entitled | NIRF Top 50",
             duration: "24 Months",
-            emi: "Low EMI Available",
-            batch: "Upcoming Intake",
+            emi: getUniversityEmi("LPU Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.5 MB"
           },
           {
@@ -350,8 +351,8 @@ export function MbaOperationsSupplyChain() {
             image: IMAGES.smuBuilding,
             accreditation: "NAAC A+ | UGC-Entitled | 10+ Yrs Legacy",
             duration: "24 Months",
-            emi: "No Cost EMI",
-            batch: "Registrations Active",
+            emi: getUniversityEmi("Sikkim Manipal University"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.0 MB"
           }
         ]}

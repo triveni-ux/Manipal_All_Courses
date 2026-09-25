@@ -9,6 +9,7 @@ import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
 import { MessageSquare, Phone, ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard, ShieldCheck, Sparkles, Percent } from 'lucide-react';
 import { IMAGES } from '../data/images';
+import { getUniversityEmi, getNextUpcomingMonday } from '../data/universityEmiConfig';
 
 export function MbaItFintech() {
   const { openModal, isOpen } = useModal();
@@ -405,8 +406,8 @@ export function MbaItFintech() {
             image: IMAGES.mujBuilding,
             accreditation: "NAAC A+ | UGC-Entitled",
             duration: "24 Months",
-            emi: "Rs. 7,250/mo (Zero Cost EMI)",
-            batch: "Upcoming 2026 Batch",
+            emi: getUniversityEmi("Manipal University Jaipur"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.4 MB"
           },
           {
@@ -417,8 +418,8 @@ export function MbaItFintech() {
             image: IMAGES.amityBuilding,
             accreditation: "NAAC A+ | UGC-Entitled | QS Ranked",
             duration: "24 Months",
-            emi: "Rs. 7,458/mo (Easy Installments)",
-            batch: "Admissions Open",
+            emi: getUniversityEmi("Amity University Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.2 MB"
           },
           {
@@ -429,8 +430,8 @@ export function MbaItFintech() {
             image: IMAGES.arkaJainBuilding,
             accreditation: "NAAC Accredited | UGC-Entitled",
             duration: "24 Months",
-            emi: "Rs. 4,166/mo (No Cost EMI)",
-            batch: "Upcoming Batch",
+            emi: getUniversityEmi("Arka Jain University"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.1 MB"
           },
           {
@@ -441,8 +442,8 @@ export function MbaItFintech() {
             image: IMAGES.lpuBuilding,
             accreditation: "NAAC A++ | UGC-Entitled | NIRF Top 50",
             duration: "24 Months",
-            emi: "Rs. 5,833/mo (Low EMI)",
-            batch: "Upcoming Intake",
+            emi: getUniversityEmi("Lovely Professional University"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.5 MB"
           },
           {
@@ -453,8 +454,8 @@ export function MbaItFintech() {
             image: IMAGES.smuBuilding,
             accreditation: "NAAC A+ | UGC-Entitled | 10+ Yrs Legacy",
             duration: "24 Months",
-            emi: "Rs. 4,583/mo (No Cost EMI)",
-            batch: "Registrations Active",
+            emi: getUniversityEmi("Sikkim Manipal University"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.0 MB"
           }
         ]}

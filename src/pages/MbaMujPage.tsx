@@ -678,7 +678,7 @@ export function MbaMujPage() {
             <div className="lg:w-2/5 w-full relative z-10">
               <div className="bg-white rounded-2xl p-8 text-center shadow-2xl">
                 <p className="text-gray-500 text-sm font-bold uppercase tracking-wider mb-2">STARTING AT JUST</p>
-                <h3 className="text-5xl font-extrabold text-[#F26522] mb-1">₹6,375</h3>
+                <h3 className="text-5xl font-extrabold text-[#F26522] mb-1">₹2,500</h3>
                 <p className="text-gray-500 text-sm mb-4">per month (EMI)</p>
                 
                 <button 

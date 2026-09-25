@@ -15,6 +15,9 @@ export interface FormContext {
   university_code?: string;
   form_trigger: string;
   page_url: string;
+  title?: string;
+  subtitle?: string;
+  submitButtonText?: string;
 }
 
 export async function submitLeadForm(formData: LeadFormData, context: FormContext): Promise<boolean> {

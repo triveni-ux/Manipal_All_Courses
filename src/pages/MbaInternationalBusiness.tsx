@@ -8,6 +8,7 @@ import { MarketingComparisonFaq } from '../components/mba-marketing/MarketingCom
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
 import { MessageSquare, Phone, ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard, ShieldCheck, Sparkles, BookOpen } from 'lucide-react';
+import { getUniversityEmi, getNextUpcomingMonday } from '../data/universityEmiConfig';
 
 export function MbaInternationalBusiness() {
   const { openModal, isOpen } = useModal();
@@ -471,8 +472,8 @@ export function MbaInternationalBusiness() {
             image: "/images/manipal-campus.png",
             accreditation: "Specialization: MBA in International Business",
             duration: "24 Months",
-            emi: "Starting ₹4,500/mo*",
-            batch: "Admissions Open - Next Intake",
+            emi: getUniversityEmi("Manipal University Jaipur"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.8 MB"
           },
           {
@@ -482,8 +483,8 @@ export function MbaInternationalBusiness() {
             image: "/images/amity-campus.webp",
             accreditation: "Specialization: MBA in International Business",
             duration: "24 Months",
-            emi: "Starting ₹4,990/mo*",
-            batch: "Admissions Open - Next Intake",
+            emi: getUniversityEmi("Amity University Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "3.2 MB"
           },
           {
@@ -493,8 +494,8 @@ export function MbaInternationalBusiness() {
             image: "/images/arkajain-campus.webp",
             accreditation: "Specialization: MBA in International Business",
             duration: "24 Months",
-            emi: "Starting ₹3,750/mo*",
-            batch: "Admissions Open - Next Intake",
+            emi: getUniversityEmi("Arka Jain University"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.4 MB"
           },
           {
@@ -504,8 +505,8 @@ export function MbaInternationalBusiness() {
             image: "/images/lovely-campus.webp",
             accreditation: "Specialization: MBA in International Business",
             duration: "24 Months",
-            emi: "Starting ₹4,200/mo*",
-            batch: "Admissions Open - Next Intake",
+            emi: getUniversityEmi("LPU Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.6 MB"
           },
           {
@@ -515,8 +516,8 @@ export function MbaInternationalBusiness() {
             image: "/images/smu-campus.jpg",
             accreditation: "Specialization: MBA in International Business",
             duration: "24 Months",
-            emi: "Starting ₹3,950/mo*",
-            batch: "Admissions Open - Next Intake",
+            emi: getUniversityEmi("Sikkim Manipal University"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "3.1 MB"
           }
         ]}

@@ -9,6 +9,7 @@ import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
 import { MessageSquare, Phone, ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard, ShieldCheck, Sparkles, BookOpen, Percent } from 'lucide-react';
 import { IMAGES } from '../data/images';
+import { getUniversityEmi, getNextUpcomingMonday } from '../data/universityEmiConfig';
 
 export function MbaBfsi() {
   const { openModal, isOpen } = useModal();
@@ -404,8 +405,8 @@ export function MbaBfsi() {
             image: IMAGES.mujBuilding,
             accreditation: "NAAC A+ Accredited | UGC-Entitled",
             duration: "24 Months",
-            emi: "Flexible EMI Available*",
-            batch: "Admissions Open - Next Intake",
+            emi: getUniversityEmi("Manipal University Jaipur"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.4 MB"
           },
           {
@@ -415,8 +416,8 @@ export function MbaBfsi() {
             image: IMAGES.lpuBuilding,
             accreditation: "NAAC A++ Accredited | UGC-Entitled",
             duration: "24 Months",
-            emi: "Flexible EMI Available*",
-            batch: "Admissions Open - Next Intake",
+            emi: getUniversityEmi("LPU Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.3 MB"
           }
         ]}

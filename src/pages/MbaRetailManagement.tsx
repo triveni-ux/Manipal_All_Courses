@@ -9,6 +9,7 @@ import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
 import { MessageSquare, Phone, ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard, ShieldCheck, Sparkles, Star } from 'lucide-react';
 import { IMAGES } from '../data/images';
+import { getUniversityEmi, getNextUpcomingMonday } from '../data/universityEmiConfig';
 
 export function MbaRetailManagement() {
   const { openModal, isOpen } = useModal();
@@ -326,8 +327,8 @@ export function MbaRetailManagement() {
             image: IMAGES.mujBuilding,
             accreditation: "NAAC A+ | UGC-Entitled",
             duration: "24 Months",
-            emi: "Flexible Installments Available",
-            batch: "Upcoming Intake",
+            emi: getUniversityEmi("Manipal University Jaipur"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.4 MB"
           },
           {
@@ -338,8 +339,8 @@ export function MbaRetailManagement() {
             image: IMAGES.amityBuilding,
             accreditation: "NAAC A+ | UGC-Entitled | WES Recognised",
             duration: "24 Months",
-            emi: "Flexible Installments Available",
-            batch: "Upcoming Intake",
+            emi: getUniversityEmi("Amity University Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.6 MB"
           },
           {
@@ -350,8 +351,8 @@ export function MbaRetailManagement() {
             image: IMAGES.lpuBuilding,
             accreditation: "NAAC A++ | UGC-Entitled | NIRF Top 50",
             duration: "24 Months",
-            emi: "Low EMI Available",
-            batch: "Upcoming Intake",
+            emi: getUniversityEmi("LPU Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.5 MB"
           }
         ]}

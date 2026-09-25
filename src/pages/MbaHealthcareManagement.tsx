@@ -6,6 +6,7 @@ import { MarketingFacultyTestimonials } from '../components/mba-marketing/Market
 import { MarketingComparisonFaq } from '../components/mba-marketing/MarketingComparisonFaq';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { MessageSquare, Phone, ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard, ShieldCheck, Sparkles } from 'lucide-react';
+import { getUniversityEmi, getNextUpcomingMonday } from '../data/universityEmiConfig';
 
 export function MbaHealthcareManagement() {
   const { openModal, isOpen } = useModal();
@@ -337,8 +338,8 @@ export function MbaHealthcareManagement() {
             image: "/images/manipal-campus.png",
             accreditation: "Specialization: MBA in Healthcare Management",
             duration: "24 Months",
-            emi: "[CLIENT TO PROVIDE]",
-            batch: "[CLIENT TO PROVIDE - confirm next intake]",
+            emi: getUniversityEmi("Manipal University Jaipur"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.8 MB"
           },
           {
@@ -348,8 +349,8 @@ export function MbaHealthcareManagement() {
             image: "/images/amity-campus.webp",
             accreditation: "Specialization: MBA in Healthcare Management",
             duration: "24 Months",
-            emi: "[CLIENT TO PROVIDE]",
-            batch: "[CLIENT TO PROVIDE - confirm next intake]",
+            emi: getUniversityEmi("Amity University Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "3.2 MB"
           },
           {
@@ -359,8 +360,8 @@ export function MbaHealthcareManagement() {
             image: "/images/arkajain-campus.webp",
             accreditation: "Specialization: MBA in Healthcare Management",
             duration: "24 Months",
-            emi: "[CLIENT TO PROVIDE]",
-            batch: "[CLIENT TO PROVIDE - confirm next intake]",
+            emi: getUniversityEmi("Arka Jain University"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.4 MB"
           },
           {
@@ -370,8 +371,8 @@ export function MbaHealthcareManagement() {
             image: "/images/lovely-campus.webp",
             accreditation: "Specialization: MBA in Healthcare Management",
             duration: "24 Months",
-            emi: "[CLIENT TO PROVIDE]",
-            batch: "[CLIENT TO PROVIDE - confirm next intake]",
+            emi: getUniversityEmi("LPU Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.6 MB"
           },
           {
@@ -381,8 +382,8 @@ export function MbaHealthcareManagement() {
             image: "/images/smu-campus.jpg",
             accreditation: "Specialization: MBA in Healthcare Management",
             duration: "24 Months",
-            emi: "[CLIENT TO PROVIDE]",
-            batch: "[CLIENT TO PROVIDE - confirm next intake]",
+            emi: getUniversityEmi("Sikkim Manipal University"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "3.1 MB"
           }
         ]}
