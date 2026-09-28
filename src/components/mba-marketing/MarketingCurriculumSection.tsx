@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Download, BookOpen, Check, Building2, Calendar, CreditCard, ChevronRight, FileText } from 'lucide-react';
 import { IMAGES } from '../../data/images';
-import { getUniversityEmi, getNextUpcomingMonday } from '../../data/universityEmiConfig';
+import { getUniversityEmi, getUniversityMcaEmi, getNextUpcomingMonday, getUniversityMcaConfig } from '../../data/universityEmiConfig';
 
 interface MarketingCurriculumProps {
   onDownloadCurriculum: (universityName: string) => void;
@@ -166,6 +166,10 @@ export function MarketingCurriculumSection({
 }: MarketingCurriculumProps) {
   const [activeSemester, setActiveSemester] = useState(1);
 
+  const isMcaProgram = (specializationName || '').toLowerCase().includes('mca') ||
+    (downloadSubtitle || '').toLowerCase().includes('mca') ||
+    (downloadTitle || '').toLowerCase().includes('mca');
+
   return (
     <div className="space-y-16 py-12">
       {/* Section 5: Career Opportunities */}
@@ -316,7 +320,17 @@ export function MarketingCurriculumSection({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {universities.map((univ, i) => (
+          {universities.map((univ, i) => {
+            const mcaConfig = isMcaProgram ? getUniversityMcaConfig(univ.name) : undefined;
+            const effectiveEmi = (univ.emi && (univ.emi.startsWith('₹') || univ.emi === 'Contact for EMI'))
+              ? univ.emi 
+              : (isMcaProgram ? getUniversityMcaEmi(univ.name) : getUniversityEmi(univ.name));
+            const effectiveBatch = (univ.batch && univ.batch.startsWith('Monday,'))
+              ? univ.batch 
+              : getNextUpcomingMonday();
+            const effectiveAccreditation = mcaConfig?.accreditation || univ.accreditation;
+
+            return (
             <div 
               key={i} 
               className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group hover:-translate-y-1"
@@ -358,7 +372,7 @@ export function MarketingCurriculumSection({
 
                 {/* Accreditation Badge */}
                 <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-gray-900 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-xs border border-gray-200/70 z-10">
-                  {univ.accreditation.split('|')[0]}
+                  {effectiveAccreditation.split('|')[0].trim()}
                 </div>
 
                 {/* University Name & Degree */}
@@ -388,9 +402,7 @@ export function MarketingCurriculumSection({
                       <CreditCard size={13} className="text-[#F26522]" /> EMI Starts With:
                     </span>
                     <span className="font-bold text-[#F26522]">
-                      {univ.emi && (univ.emi.startsWith('₹') || univ.emi === 'Contact for EMI')
-                        ? univ.emi 
-                        : getUniversityEmi(univ.name)}
+                      {effectiveEmi}
                     </span>
                   </div>
 
@@ -399,15 +411,13 @@ export function MarketingCurriculumSection({
                       <Building2 size={13} className="text-[#F26522]" /> Batch Start Date:
                     </span>
                     <span className="font-semibold text-gray-800">
-                      {univ.batch && univ.batch.startsWith('Monday,') 
-                        ? univ.batch 
-                        : getNextUpcomingMonday()}
+                      {effectiveBatch}
                     </span>
                   </div>
 
                   <div className="text-[11px] text-gray-500 bg-gray-50 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 border border-gray-100">
                     <Check size={12} className="text-emerald-600 flex-shrink-0" />
-                    <span className="truncate">{univ.accreditation}</span>
+                    <span className="truncate">{effectiveAccreditation}</span>
                   </div>
                 </div>
 
@@ -422,7 +432,8 @@ export function MarketingCurriculumSection({
                 </button>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Relevant CTA with Microtext after University Curriculum Downloads (Requirement 4) */}

@@ -9,7 +9,7 @@ import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
 import { MessageSquare, Phone, ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard, ShieldCheck, Sparkles, Star } from 'lucide-react';
 import { IMAGES } from '../data/images';
-import { getUniversityEmi, getNextUpcomingMonday } from '../data/universityEmiConfig';
+import { getUniversityEmi, getUniversityMcaEmi, getNextUpcomingMonday } from '../data/universityEmiConfig';
 
 export function McaDataScience() {
   const { openModal, isOpen } = useModal();
@@ -412,9 +412,9 @@ export function McaDataScience() {
             logo: IMAGES.mujLogo,
             fallbackLogo: "/images/muj_jaipur_logo.svg",
             image: IMAGES.mujBuilding,
-            accreditation: "NAAC A+ | UGC-Entitled",
+            accreditation: "NAAC A+ | UGC-Entitled | AICTE Approved",
             duration: "24 Months",
-            emi: getUniversityEmi("Manipal University Jaipur"),
+            emi: getUniversityMcaEmi("Manipal University Jaipur"),
             batch: getNextUpcomingMonday(),
             pdfSize: "Download Curriculum"
           },
@@ -426,7 +426,7 @@ export function McaDataScience() {
             image: IMAGES.lpuBuilding,
             accreditation: "NAAC A++ | UGC-Entitled | NIRF Top 50",
             duration: "24 Months",
-            emi: getUniversityEmi("LPU Online"),
+            emi: getUniversityMcaEmi("LPU Online"),
             batch: getNextUpcomingMonday(),
             pdfSize: "Download Curriculum"
           },
@@ -436,9 +436,9 @@ export function McaDataScience() {
             logo: IMAGES.smuLogo,
             fallbackLogo: "/images/smu-logo.svg",
             image: IMAGES.smuBuilding,
-            accreditation: "NAAC A+ | UGC-Entitled",
+            accreditation: "NAAC A+ | UGC-Entitled | AICTE Approved",
             duration: "24 Months",
-            emi: getUniversityEmi("Sikkim Manipal University"),
+            emi: getUniversityMcaEmi("Sikkim Manipal University"),
             batch: getNextUpcomingMonday(),
             pdfSize: "Download Curriculum"
           }

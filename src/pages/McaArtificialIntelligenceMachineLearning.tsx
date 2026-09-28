@@ -9,6 +9,7 @@ import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
 import { MessageSquare, Phone, ArrowRight, Building2, GraduationCap, FileText, UploadCloud, CreditCard, ShieldCheck, Sparkles, Star } from 'lucide-react';
 import { IMAGES } from '../data/images';
+import { getUniversityMcaEmi, getNextUpcomingMonday } from '../data/universityEmiConfig';
 
 export function McaArtificialIntelligenceMachineLearning() {
   const { openModal, isOpen } = useModal();
@@ -344,10 +345,10 @@ export function McaArtificialIntelligenceMachineLearning() {
             logo: IMAGES.mujLogo,
             fallbackLogo: "/images/muj_jaipur_logo.svg",
             image: IMAGES.mujBuilding,
-            accreditation: "NAAC A+ | UGC-Entitled",
+            accreditation: "NAAC A+ | UGC-Entitled | AICTE Approved",
             duration: "24 Months",
-            emi: "Flexible Installments Available",
-            batch: "Upcoming Intake",
+            emi: getUniversityMcaEmi("Manipal University Jaipur"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.5 MB"
           },
           {
@@ -358,8 +359,8 @@ export function McaArtificialIntelligenceMachineLearning() {
             image: IMAGES.amityBuilding,
             accreditation: "NAAC A+ | UGC-Entitled | WES Recognised",
             duration: "24 Months",
-            emi: "Flexible Installments Available",
-            batch: "Upcoming Intake",
+            emi: getUniversityMcaEmi("Amity University Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.6 MB"
           },
           {
@@ -370,8 +371,8 @@ export function McaArtificialIntelligenceMachineLearning() {
             image: IMAGES.lpuBuilding,
             accreditation: "NAAC A++ | UGC-Entitled | NIRF Top 50",
             duration: "24 Months",
-            emi: "Low EMI Available",
-            batch: "Upcoming Intake",
+            emi: getUniversityMcaEmi("LPU Online"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.4 MB"
           },
           {
@@ -380,10 +381,10 @@ export function McaArtificialIntelligenceMachineLearning() {
             logo: IMAGES.smuLogo,
             fallbackLogo: "/images/smu-logo.svg",
             image: IMAGES.smuBuilding,
-            accreditation: "NAAC A+ | UGC-Entitled",
+            accreditation: "NAAC A+ | UGC-Entitled | AICTE Approved",
             duration: "24 Months",
-            emi: "Affordable Semester Fee",
-            batch: "Upcoming Intake",
+            emi: getUniversityMcaEmi("Sikkim Manipal University"),
+            batch: getNextUpcomingMonday(),
             pdfSize: "2.3 MB"
           }
         ]}
