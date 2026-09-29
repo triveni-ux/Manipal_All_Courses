@@ -368,16 +368,58 @@ export function LeadFormModal() {
     }
 
     // Determine brochure to open
-    const targetCourse = COURSES.find(c => 
-      c.shortName === finalContext.course_name && 
-      c.universityCode === finalContext.university_code &&
-      c.degree === finalContext.course_degree
-    ) || COURSES.find(c => 
-      c.shortName === finalContext.course_name && 
-      c.universityCode === finalContext.university_code
-    ) || (finalContext.course_name ? COURSES.find(c => c.shortName === finalContext.course_name) : null);
+    let brochureToOpen = (finalContext as any)?.brochure_url || '';
     
-    const brochureToOpen = targetCourse?.brochureUrl || '/brochures/brochure-3.pdf';
+    if (!brochureToOpen) {
+      const currentPath = typeof window !== 'undefined' ? window.location.pathname.toLowerCase() : '';
+      const courseFromPath = COURSES.find(c => c.slug.toLowerCase() === currentPath);
+      
+      const targetCourse = courseFromPath || COURSES.find(c => 
+        c.shortName === finalContext.course_name && 
+        c.universityCode === finalContext.university_code &&
+        c.degree === finalContext.course_degree
+      ) || COURSES.find(c => 
+        c.shortName === finalContext.course_name && 
+        c.universityCode === finalContext.university_code
+      ) || (finalContext.course_name ? COURSES.find(c => c.shortName === finalContext.course_name) : null);
+
+      if (targetCourse?.brochureUrl) {
+        brochureToOpen = targetCourse.brochureUrl;
+      } else {
+        const u = ((finalContext.university_code || '') + ' ' + (finalContext.university || '') + ' ' + currentPath).toLowerCase();
+        const c = ((finalContext.course_name || '') + ' ' + (finalContext.course_degree || '') + ' ' + currentPath).toLowerCase();
+
+        if (c.includes('mca')) {
+          brochureToOpen = u.includes('smu') ? '/brochures/SMU-MCA.pdf' : '/brochures/MUJ-MCA.pdf';
+        } else if (c.includes('bba')) {
+          brochureToOpen = '/brochures/MUJ-BBA.pdf';
+        } else if (c.includes('bca')) {
+          brochureToOpen = '/brochures/MUJ-BCA.pdf';
+        } else if (c.includes('bcom')) {
+          brochureToOpen = u.includes('smu') ? '/brochures/SMU-BCOM.pdf' : '/brochures/MUJ-BCOM.pdf';
+        } else if (c.includes('mcom')) {
+          brochureToOpen = u.includes('smu') ? '/brochures/SMU-MCOM.pdf' : '/brochures/MUJ-MCOM.pdf';
+        } else if (c.includes('english')) {
+          brochureToOpen = '/brochures/SMU-MA-English.pdf';
+        } else if (c.includes('economics')) {
+          brochureToOpen = '/brochures/MUJ-MA-Economics.pdf';
+        } else if (c.includes('political')) {
+          brochureToOpen = '/brochures/SMU-MA-Political-Science.pdf';
+        } else if (c.includes('sociology')) {
+          brochureToOpen = '/brochures/SMU-MA-Sociology.pdf';
+        } else if (c.includes('journalism') || c.includes('jmc')) {
+          brochureToOpen = '/brochures/MUJ-MAJMC.pdf';
+        } else if (c.includes('mathematics')) {
+          brochureToOpen = '/brochures/MUJ-MSC-Mathematics.pdf';
+        } else if (c.includes('mba')) {
+          brochureToOpen = u.includes('smu') ? '/brochures/SMU-MBA.pdf' : '/brochures/MUJ-MBA.pdf';
+        } else if (u.includes('smu')) {
+          brochureToOpen = '/brochures/SMU-Combined-Brochure.pdf';
+        } else {
+          brochureToOpen = '/brochures/MUJ-Combined-Brochure.pdf';
+        }
+      }
+    }
 
     // Open blank window synchronously during the user click gesture to prevent browser popup blocking
     let popupWindow: Window | null = null;

@@ -1,6 +1,7 @@
 import express, { Request, Response, NextFunction } from "express";
 import cors from "cors";
 import path from "path";
+import fs from "fs";
 import { createServer as createViteServer } from "vite";
 import {
   sendTwilioOtp,
@@ -691,6 +692,33 @@ async function startServer() {
       success: false,
       message: `API endpoint ${req.method} ${req.path} not found.`
     });
+  });
+
+  // Dedicated brochure serving route with case-insensitive fallback
+  app.get('/brochures/:filename', (req: Request, res: Response, next: NextFunction) => {
+    const filename = req.params.filename;
+    const brochuresDir = path.join(process.cwd(), 'public', 'brochures');
+    const directPath = path.join(brochuresDir, filename);
+
+    if (fs.existsSync(directPath)) {
+      res.setHeader('Content-Type', 'application/pdf');
+      return res.sendFile(directPath);
+    }
+
+    try {
+      if (fs.existsSync(brochuresDir)) {
+        const files = fs.readdirSync(brochuresDir);
+        const match = files.find(f => f.toLowerCase() === filename.toLowerCase());
+        if (match) {
+          res.setHeader('Content-Type', 'application/pdf');
+          return res.sendFile(path.join(brochuresDir, match));
+        }
+      }
+    } catch (e) {
+      console.error('[Brochures] Error resolving brochure:', e);
+    }
+
+    next();
   });
 
   // Vite Middleware Setup for Dev & Production

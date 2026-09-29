@@ -41,7 +41,7 @@ export const COURSES: Course[] = [
     image: '/images/muj-mba.svg',
     emi: '2,500',
     certificateImage: '/images/mba-certificate-muj.svg',
-    brochureUrl: 'https://drive.google.com/file/d/1n0yXno64pPyByTgC-obPHE0iYLSnWABq/view?usp=drive_link'
+    brochureUrl: '/brochures/MUJ-MBA.pdf'
   },
   {
     id: 'mba-smu',
@@ -60,7 +60,7 @@ export const COURSES: Course[] = [
     summary: 'Affordable dual-specialization MBA from a NAAC A+ university. Get two specializations for the price of one — ideal for professionals seeking broader business expertise without breaking the bank.',
     image: '/images/smu-mba.svg',
     certificateImage: '/images/smu-certificate.svg',
-    brochureUrl: 'https://drive.google.com/file/d/13xlg8zIIwQObxbV91ye-8RuqoKs5HOKA/view?usp=drive_link'
+    brochureUrl: '/brochures/SMU-MBA.pdf'
   },
   {
     id: 'bba-muj',
@@ -79,7 +79,7 @@ export const COURSES: Course[] = [
     image: '/images/bba-muj.svg',
     emi: '3,750',
     certificateImage: '/images/bba-certificate-muj.svg',
-    brochureUrl: 'https://drive.google.com/file/d/1j5-hs84TM7paV2e_Ujrefvj8s5pwQlF6/view?usp=sharing'
+    brochureUrl: '/brochures/MUJ-BBA.pdf'
   },
   {
     id: 'mca-muj',
@@ -98,7 +98,7 @@ export const COURSES: Course[] = [
     image: '/images/mca-muj.svg',
     emi: '6,583',
     certificateImage: '/images/mca-certificate-muj.svg',
-    brochureUrl: '/brochures/brochure-3.pdf'
+    brochureUrl: '/brochures/MUJ-MCA.pdf'
   },
   {
     id: 'mca-smu',
@@ -119,7 +119,7 @@ export const COURSES: Course[] = [
     imageFit: 'contain',
     emi: '4,083',
     certificateImage: '/images/mca_certificate_smu_new.svg',
-    brochureUrl: 'https://drive.google.com/file/d/1xwrLM93cIe1tJRwlsZB8Lj9O2F7L1yJa/view?usp=sharing'
+    brochureUrl: '/brochures/SMU-MCA.pdf'
   },
   {
     id: 'bca-muj',
@@ -138,7 +138,7 @@ export const COURSES: Course[] = [
     image: '/images/bca-muj.svg',
     emi: '3,875',
     certificateImage: '/images/mca-certificate-muj.svg',
-    brochureUrl: '/brochures/brochure-3.pdf'
+    brochureUrl: '/brochures/MUJ-BCA.pdf'
   },
   {
     id: 'bcom-muj',
@@ -156,7 +156,7 @@ export const COURSES: Course[] = [
     image: '/images/bcom-muj.svg',
     emi: '2,750',
     certificateImage: '/images/bcom-certificate-muj.svg',
-    brochureUrl: '/brochures/brochure-3.pdf'
+    brochureUrl: '/brochures/MUJ-BCOM.pdf'
   },
   {
     id: 'bcom-smu',
@@ -174,7 +174,7 @@ export const COURSES: Course[] = [
     image: '/images/bcom-smu.svg',
     emi: '2,083',
     certificateImage: '/images/bcom-certificate-smu.svg',
-    brochureUrl: '/brochures/smu-mba.pdf'
+    brochureUrl: '/brochures/SMU-BCOM.pdf'
   },
   {
     id: 'mcom-muj',
@@ -192,7 +192,7 @@ export const COURSES: Course[] = [
     image: '/images/mcom-muj.svg',
     emi: '4,500',
     certificateImage: '/images/mcom-certificate-muj.svg',
-    brochureUrl: '/brochures/brochure-3.pdf'
+    brochureUrl: '/brochures/MUJ-MCOM.pdf'
   },
   {
     id: 'mcom-smu',
@@ -210,7 +210,7 @@ export const COURSES: Course[] = [
     image: '/images/mcom-smu.svg',
     emi: '3,125',
     certificateImage: '/images/mcom-certificate-smu.svg',
-    brochureUrl: '/brochures/smu-mba.pdf'
+    brochureUrl: '/brochures/SMU-MCOM.pdf'
   },
   {
     id: 'ba-smu',
@@ -229,7 +229,7 @@ export const COURSES: Course[] = [
     image: '/images/ba-smu.svg',
     emi: '2,083',
     certificateImage: '/images/ba-certificate-smu.svg',
-    brochureUrl: '/brochures/smu-mba.pdf'
+    brochureUrl: '/brochures/SMU-BA.pdf'
   },
   {
     id: 'ma-english-smu',
@@ -248,7 +248,7 @@ export const COURSES: Course[] = [
     image: '/images/ma-english-smu.svg',
     emi: '3,125',
     certificateImage: '/images/ma-english-certificate-smu.svg',
-    brochureUrl: '/brochures/smu-mba.pdf'
+    brochureUrl: '/brochures/SMU-MA-English.pdf'
   },
   {
     id: 'ma-economics-muj',
@@ -266,7 +266,7 @@ export const COURSES: Course[] = [
     image: '/images/ma-economics-muj.svg',
     emi: '3,333',
     certificateImage: '/images/ma-economics-certificate-muj.svg',
-    brochureUrl: '/brochures/brochure-3.pdf'
+    brochureUrl: '/brochures/MUJ-MA-Economics.pdf'
   },
   {
     id: 'ma-sociology-smu',
@@ -284,7 +284,7 @@ export const COURSES: Course[] = [
     image: '/images/ma-sociology-smu.svg',
     emi: '3,125',
     certificateImage: '/images/ma-sociology-certificate-smu.svg',
-    brochureUrl: '/brochures/smu-mba.pdf'
+    brochureUrl: '/brochures/SMU-MA-Sociology.pdf'
   },
   {
     id: 'ma-political-science-smu',
@@ -302,7 +302,7 @@ export const COURSES: Course[] = [
     image: '/images/ma-political-science-smu.svg',
     emi: '3,125',
     certificateImage: '/images/ma-political-science-certificate-smu-new.svg',
-    brochureUrl: '/brochures/smu-mba.pdf'
+    brochureUrl: '/brochures/SMU-MA-Political-Science.pdf'
   },
   {
     id: 'ma-journalism-mass-communication-muj',
@@ -321,7 +321,7 @@ export const COURSES: Course[] = [
     imagePosition: 'center 40%',
     emi: '3,333',
     certificateImage: 'https://marvelleducation.com/wp-content/uploads/MA-Economics-certificate-MUJ.png',
-    brochureUrl: '/brochures/brochure-3.pdf'
+    brochureUrl: '/brochures/MUJ-MAJMC.pdf'
   }
 ];
 
