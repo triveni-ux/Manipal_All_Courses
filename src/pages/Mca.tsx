@@ -563,7 +563,7 @@ export function Mca() {
                         <ArrowRight size={13} />
                       </button>
                       <Link
-                        to="/it/online-mca-smu"
+                        to="/mca/sikkim-manipal-university/"
                         className="text-xs font-semibold text-[#F26522] hover:text-[#0B1B48] hover:underline whitespace-nowrap"
                       >
                         SMU MCA Page →
@@ -721,7 +721,7 @@ export function Mca() {
                     <ArrowRight size={13} />
                   </button>
                   <Link
-                    to="/it/online-mca-smu"
+                    to="/mca/sikkim-manipal-university/"
                     className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:underline"
                   >
                     Explore SMU MCA Page →

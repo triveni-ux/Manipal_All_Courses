@@ -72,6 +72,15 @@ export function LeadFormModal() {
 
     const t = (trigger || '').toLowerCase();
     
+    // Sikkim Manipal University Online MCA specific exit intent (Appendix A: CRO Note #8)
+    if ((t.includes('smu') || t.includes('sikkim') || context?.university_code === 'SMU' || (context?.university || '').toLowerCase().includes('sikkim')) && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still exploring SMU's Online MCA?",
+        subtitle: "Get a free breakdown of fees, specializations and placement support.",
+        submitButtonText: "Get Programme Details"
+      };
+    }
+
     // Online MCA hub page specific exit intent (Appendix A: CRO Note #8)
     if ((t.includes('mca_overview') || t.includes('mca_hub') || (context?.course_name === 'Online MCA')) && (t.includes('exit_intent') || t.includes('leave'))) {
       return {
@@ -525,9 +534,12 @@ export function LeadFormModal() {
           document.body.removeChild(link);
         }
         
+        const isSmuMca = (finalContext.university_code === 'SMU' || (finalContext.university || '').toLowerCase().includes('sikkim')) && ((finalContext.course_name || '').toUpperCase().includes('MCA') || (finalContext.course_degree || '').toUpperCase().includes('MCA') || (typeof window !== 'undefined' && window.location.pathname.includes('sikkim-manipal')));
         const isMcaHub = finalContext.course_name === 'Online MCA' || (typeof window !== 'undefined' && window.location.pathname.startsWith('/mca'));
         showToast(
-          isMcaHub
+          isSmuMca
+            ? "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, current SMU fees and next steps."
+            : isMcaHub
             ? "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, fees and next steps."
             : "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with programme details, fees and next steps."
         );

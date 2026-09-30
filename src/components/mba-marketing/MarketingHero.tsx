@@ -263,11 +263,13 @@ export function MarketingHero({
               </p>
             </div>
 
-            {/* University Logo Cards - Arranged in 6 Columns Row matching screenshot */}
+            {/* University Logo Cards - Arranged in Row matching design */}
             <div className="overflow-x-auto no-scrollbar py-2 mb-6">
-              {partnerLogos && partnerLogos.length > 1 ? (
+              {partnerLogos && partnerLogos.length > 0 ? (
                 <div className={`grid gap-3 sm:gap-4 max-w-7xl mx-auto ${
-                  partnerLogos.length === 2 
+                  partnerLogos.length === 1
+                    ? 'grid-cols-1 max-w-xs mx-auto'
+                    : partnerLogos.length === 2 
                     ? 'grid-cols-2 max-w-2xl' 
                     : partnerLogos.length === 3 
                     ? 'grid-cols-2 sm:grid-cols-3 max-w-4xl' 
