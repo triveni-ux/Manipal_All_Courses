@@ -40,6 +40,7 @@ const McaDataScience = lazy(() => import('./pages/McaDataScience').then(m => ({ 
 const Mca = lazy(() => import('./pages/Mca').then(m => ({ default: m.Mca })));
 const McaSmu = lazy(() => import('./pages/McaSmu').then(m => ({ default: m.McaSmu })));
 const McaManipalJaipurSikkimManipal = lazy(() => import('./pages/McaManipalJaipurSikkimManipal').then(m => ({ default: m.McaManipalJaipurSikkimManipal })));
+const McaMuj = lazy(() => import('./pages/McaMuj').then(m => ({ default: m.McaMuj })));
 
 function PageLoader() {
   return (
@@ -127,6 +128,10 @@ export default function App() {
               <Route path="mca/smu/" element={<McaSmu />} />
               <Route path="mca/manipal-jaipur-sikkim-manipal" element={<McaManipalJaipurSikkimManipal />} />
               <Route path="mca/manipal-jaipur-sikkim-manipal/" element={<McaManipalJaipurSikkimManipal />} />
+              <Route path="mca/manipal-university-jaipur" element={<McaMuj />} />
+              <Route path="mca/manipal-university-jaipur/" element={<McaMuj />} />
+              <Route path="mca/muj" element={<McaMuj />} />
+              <Route path="mca/muj/" element={<McaMuj />} />
               <Route path=":category/:slug" element={<CourseDetail />} />
             </Route>
           </Routes>

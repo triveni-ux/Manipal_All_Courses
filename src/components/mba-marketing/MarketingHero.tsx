@@ -27,6 +27,10 @@ interface MarketingHeroProps {
   partnerLogos?: Array<{ name: string; logo: string; id: string; title: string }>;
   partnersSubtitle?: string;
   partnerNote?: string;
+  heroMicrocopy?: string;
+  whatsappUrl?: string;
+  callNumber?: string;
+  showHeroDirectContactButtons?: boolean;
 }
 
 export function MarketingHero({ 
@@ -106,7 +110,11 @@ export function MarketingHero({
   showSpecializationField = false,
   partnerLogos,
   partnersSubtitle = "Study with recognized universities offering flexible, career-focused online MBA programs designed for working professionals and fresh graduates.",
-  partnerNote
+  partnerNote,
+  heroMicrocopy,
+  whatsappUrl,
+  callNumber,
+  showHeroDirectContactButtons = false
 }: MarketingHeroProps) {
   const { openModal } = useModal();
   const [timeLeft, setTimeLeft] = useState("2d 14h 22m 10s");
@@ -201,10 +209,32 @@ export function MarketingHero({
                 >
                   <Download size={16} /> Download Brochure
                 </button>
+
+                {showHeroDirectContactButtons && whatsappUrl && (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackConversion('whatsapp_click', { trigger: 'hero_whatsapp_click' })}
+                    className="bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/50 text-[#4ADE80] px-3.5 py-3 rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <MessageSquare size={15} /> WhatsApp Us
+                  </a>
+                )}
+
+                {showHeroDirectContactButtons && (
+                  <a
+                    href={`tel:${callNumber || '+919986893013'}`}
+                    onClick={() => trackConversion('call_click', { trigger: 'hero_call_click' })}
+                    className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-3.5 py-3 rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Phone size={15} /> Call Now
+                  </a>
+                )}
               </div>
               <p className="text-xs text-gray-300 flex items-center gap-1.5 mt-2">
                 <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
-                Our admission counsellor will contact you with programme details, fees, eligibility and admission guidance.
+                {heroMicrocopy || "Our admission counsellor will contact you with programme details, fees, eligibility and admission guidance."}
               </p>
             </div>
 

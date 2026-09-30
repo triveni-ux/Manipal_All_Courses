@@ -72,6 +72,15 @@ export function LeadFormModal() {
 
     const t = (trigger || '').toLowerCase();
     
+    // Manipal University Jaipur Online MCA specific exit intent
+    if ((t.includes('mca_muj') || t.includes('muj_mca') || (context?.university_code === 'MUJ' && (context?.course_name || '').includes('MCA')) || (typeof window !== 'undefined' && window.location.pathname.includes('manipal-university-jaipur'))) && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still exploring MUJ's Online MCA?",
+        subtitle: "Get a free breakdown of fees, specializations and placement support.",
+        submitButtonText: "Get Programme Details"
+      };
+    }
+
     // MUJ & SMU Combined Comparison MCA exit intent (Appendix A: CRO Note #8)
     if ((t.includes('mca_manipal_compare') || t.includes('manipal_compare') || (typeof window !== 'undefined' && window.location.pathname.includes('manipal-jaipur-sikkim-manipal'))) && (t.includes('exit_intent') || t.includes('leave'))) {
       return {
@@ -543,10 +552,13 @@ export function LeadFormModal() {
           document.body.removeChild(link);
         }
         
+        const isMujMca = (finalContext.university_code === 'MUJ' || (finalContext.university || '').toLowerCase().includes('jaipur')) && ((finalContext.course_name || '').toUpperCase().includes('MCA') || (finalContext.course_degree || '').toUpperCase().includes('MCA') || (typeof window !== 'undefined' && window.location.pathname.includes('manipal-university-jaipur')));
         const isSmuMca = (finalContext.university_code === 'SMU' || (finalContext.university || '').toLowerCase().includes('sikkim')) && ((finalContext.course_name || '').toUpperCase().includes('MCA') || (finalContext.course_degree || '').toUpperCase().includes('MCA') || (typeof window !== 'undefined' && window.location.pathname.includes('sikkim-manipal')));
         const isMcaHub = finalContext.course_name === 'Online MCA' || (typeof window !== 'undefined' && window.location.pathname.startsWith('/mca'));
         showToast(
-          isSmuMca
+          isMujMca
+            ? "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, current MUJ fees and next steps."
+            : isSmuMca
             ? "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, current SMU fees and next steps."
             : isMcaHub
             ? "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, fees and next steps."
