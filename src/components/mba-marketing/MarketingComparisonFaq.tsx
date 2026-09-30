@@ -47,8 +47,16 @@ export interface MarketingComparisonFaqProps {
   }>;
   ctaTitle?: string;
   ctaSubtitle?: string;
+  ctaChecklist?: string[];
+  ctaFormTitle?: string;
+  ctaFormSubtitle?: string;
+  ctaMicrocopy?: string;
   ctaButtonText?: string;
   defaultSpecialization?: string;
+  universityOptions?: string[];
+  specializationOptions?: string[];
+  thankYouMessage?: string;
+  whatsappUrl?: string;
 }
 
 export function MarketingComparisonFaq({
@@ -67,8 +75,16 @@ export function MarketingComparisonFaq({
   faqsData,
   ctaTitle = "Get Complete MBA in Marketing Management Programme Information",
   ctaSubtitle = "Get details about:",
+  ctaChecklist,
+  ctaFormTitle,
+  ctaFormSubtitle,
+  ctaMicrocopy,
   ctaButtonText = "Get Details",
-  defaultSpecialization = "MBA in Marketing Management"
+  defaultSpecialization = "MBA in Marketing Management",
+  universityOptions,
+  specializationOptions,
+  thankYouMessage,
+  whatsappUrl
 }: MarketingComparisonFaqProps = {}) {
   const { openModal } = useModal();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -77,7 +93,8 @@ export function MarketingComparisonFaq({
     phone: '',
     email: '',
     qualification: "Bachelor's Degree",
-    preferredSpecialization: defaultSpecialization
+    preferredSpecialization: specializationOptions && specializationOptions.length > 0 ? specializationOptions[0] : defaultSpecialization,
+    preferredUniversity: universityOptions && universityOptions.length > 0 ? universityOptions[0] : ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedSuccess, setSubmittedSuccess] = useState(false);
@@ -214,7 +231,7 @@ export function MarketingComparisonFaq({
     }
   };
 
-  const whatsappUrl = getWhatsAppURL('/mba/marketing-management');
+  const effectiveWhatsAppUrl = whatsappUrl || getWhatsAppURL('/mba/marketing-management');
 
   return (
     <div className="space-y-16 py-12">
@@ -354,26 +371,37 @@ export function MarketingComparisonFaq({
                 {ctaSubtitle || "Get details about:"}
               </p>
 
-              <div className="grid grid-cols-2 gap-3 mb-6 text-xs sm:text-sm text-gray-200">
-                <div className="flex items-center gap-2">
-                  <CheckCircle size={16} className="text-[#FF8C5A]" /> Eligibility
+              {ctaChecklist && ctaChecklist.length > 0 ? (
+                <div className="space-y-2.5 mb-6 text-xs sm:text-sm text-gray-200">
+                  {ctaChecklist.map((item, i) => (
+                    <div key={i} className="flex items-start gap-2.5">
+                      <CheckCircle size={16} className="text-[#FF8C5A] shrink-0 mt-0.5" />
+                      <span className="leading-snug">{item}</span>
+                    </div>
+                  ))}
                 </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle size={16} className="text-[#FF8C5A]" /> Fees &amp; EMI
+              ) : (
+                <div className="grid grid-cols-2 gap-3 mb-6 text-xs sm:text-sm text-gray-200">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle size={16} className="text-[#FF8C5A]" /> Eligibility
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle size={16} className="text-[#FF8C5A]" /> Fees &amp; EMI
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle size={16} className="text-[#FF8C5A]" /> Curriculum
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle size={16} className="text-[#FF8C5A]" /> Career Opportunities
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle size={16} className="text-[#FF8C5A]" /> Admission Process
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle size={16} className="text-[#FF8C5A]" /> Programme Duration
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle size={16} className="text-[#FF8C5A]" /> Curriculum
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle size={16} className="text-[#FF8C5A]" /> Career Opportunities
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle size={16} className="text-[#FF8C5A]" /> Admission Process
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle size={16} className="text-[#FF8C5A]" /> Programme Duration
-                </div>
-              </div>
+              )}
 
               {/* Mobile Alternative Quick CTA Row */}
               <div className="pt-4 border-t border-gray-700 flex flex-wrap gap-3 lg:hidden">
@@ -386,7 +414,7 @@ export function MarketingComparisonFaq({
                   <ArrowRight size={15} /> Get Details
                 </button>
                 <a
-                  href={whatsappUrl}
+                  href={effectiveWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackConversion('whatsapp_click')}
@@ -407,10 +435,10 @@ export function MarketingComparisonFaq({
             {/* Right 5-Field Lead Capture Form */}
             <div id="cta-form-section" className="lg:col-span-6 bg-white text-gray-900 rounded-2xl p-6 sm:p-8 shadow-xl">
               <h3 className="text-xl font-bold text-[#1A1A1A] mb-1">
-                Get MBA Details
+                {ctaFormTitle || "Get MBA Details"}
               </h3>
               <p className="text-xs text-gray-600 mb-5">
-                Our counsellor will provide university comparisons &amp; fee structures.
+                {ctaFormSubtitle || "Our counsellor will provide university comparisons & fee structures."}
               </p>
 
               {submittedSuccess ? (
@@ -419,8 +447,8 @@ export function MarketingComparisonFaq({
                     <CheckCircle size={24} />
                   </div>
                   <h4 className="text-base font-bold text-green-900 mb-1">Details Received</h4>
-                  <p className="text-xs text-green-700">
-                    Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with programme details, fees and next steps.
+                  <p className="text-xs text-green-700 leading-relaxed">
+                    {thankYouMessage || "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with programme details, fees and next steps."}
                   </p>
                 </div>
               ) : showOtp ? (
@@ -483,13 +511,14 @@ export function MarketingComparisonFaq({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">Highest Qualification</label>
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">Highest Qualification *</label>
                       <select
                         value={finalForm.qualification}
                         onChange={(e) => setFinalForm({ ...finalForm, qualification: e.target.value })}
                         className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none bg-white"
                       >
                         <option value="Bachelor's Degree">Bachelor's Degree</option>
+                        <option value="BCA / B.Sc (IT/CS)">BCA / B.Sc (IT/CS)</option>
                         <option value="Final Year Student">Final Year Student</option>
                         <option value="Master's Degree">Master's Degree</option>
                         <option value="Other">Other</option>
@@ -497,26 +526,50 @@ export function MarketingComparisonFaq({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">Preferred Specialization</label>
-                      <input
-                        type="text"
-                        readOnly
-                        value={finalForm.preferredSpecialization}
-                        className="w-full px-3 py-2.5 border border-gray-200 bg-gray-50 rounded-lg text-xs sm:text-sm text-gray-800 font-semibold cursor-not-allowed"
-                      />
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                        {universityOptions && universityOptions.length > 0 ? "Preferred University *" : "Preferred Specialization"}
+                      </label>
+                      {universityOptions && universityOptions.length > 0 ? (
+                        <select
+                          value={finalForm.preferredUniversity}
+                          onChange={(e) => setFinalForm({ ...finalForm, preferredUniversity: e.target.value })}
+                          className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none bg-white"
+                        >
+                          {universityOptions.map((opt, i) => (
+                            <option key={i} value={opt}>{opt}</option>
+                          ))}
+                        </select>
+                      ) : specializationOptions && specializationOptions.length > 0 ? (
+                        <select
+                          value={finalForm.preferredSpecialization}
+                          onChange={(e) => setFinalForm({ ...finalForm, preferredSpecialization: e.target.value })}
+                          className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none bg-white"
+                        >
+                          {specializationOptions.map((spec, i) => (
+                            <option key={i} value={spec}>{spec}</option>
+                          ))}
+                        </select>
+                      ) : (
+                        <input
+                          type="text"
+                          readOnly
+                          value={finalForm.preferredSpecialization}
+                          className="w-full px-3 py-2.5 border border-gray-200 bg-gray-50 rounded-lg text-xs sm:text-sm text-gray-800 font-semibold cursor-not-allowed"
+                        />
+                      )}
                     </div>
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-3 rounded-lg font-bold text-sm transition-colors shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-2 disabled:opacity-75"
+                    className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-3 rounded-lg font-bold text-sm transition-colors shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-2 disabled:opacity-75 cursor-pointer"
                   >
                     {isSubmitting ? 'Submitting...' : ctaButtonText} <ArrowRight size={16} />
                   </button>
 
                   <p className="text-[11px] text-gray-500 text-center leading-tight">
-                    Our admission counsellor will contact you with programme details, fees, eligibility and admission guidance.
+                    {ctaMicrocopy || "Our admission counsellor will contact you with programme details, fees, eligibility and admission guidance."}
                   </p>
                 </form>
               )}

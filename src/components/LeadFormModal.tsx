@@ -72,6 +72,15 @@ export function LeadFormModal() {
 
     const t = (trigger || '').toLowerCase();
     
+    // Online MCA hub page specific exit intent (Appendix A: CRO Note #8)
+    if ((t.includes('mca_overview') || t.includes('mca_hub') || (context?.course_name === 'Online MCA')) && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still comparing online MCA options?",
+        subtitle: "Get a free side-by-side breakdown of fees, specializations and placement support.",
+        submitButtonText: "Apply Online Now"
+      };
+    }
+
     // MCA Data Science specific exit intent (Appendix A: CRO Note #8)
     if ((t.includes('mca_data_science') || t.includes('mca_ds') || (t.includes('data_science') && context?.course_degree?.includes('MCA'))) && (t.includes('exit_intent') || t.includes('leave'))) {
       return {
@@ -516,7 +525,12 @@ export function LeadFormModal() {
           document.body.removeChild(link);
         }
         
-        showToast("Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with programme details, fees and next steps.");
+        const isMcaHub = finalContext.course_name === 'Online MCA' || (typeof window !== 'undefined' && window.location.pathname.startsWith('/mca'));
+        showToast(
+          isMcaHub
+            ? "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, fees and next steps."
+            : "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with programme details, fees and next steps."
+        );
       } else {
         if (popupWindow && !popupWindow.closed) {
           popupWindow.close();

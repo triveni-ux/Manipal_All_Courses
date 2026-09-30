@@ -9,6 +9,8 @@ interface MarketingFacultyTestimonialsProps {
   whoShouldChooseItems?: string[];
   learningExperienceItems?: string[];
   hiringCompanies?: string[];
+  hiringPartnersList?: Array<{ name: string; logo: string }>;
+  showVideoTestimonials?: boolean;
   hiringTitle?: string;
   hiringSubtitle?: string;
   hiringDisclaimer?: string;
@@ -51,6 +53,8 @@ export function MarketingFacultyTestimonials({
     "Tech Mahindra",
     "Spencer's Retail"
   ],
+  hiringPartnersList,
+  showVideoTestimonials = true,
   hiringTitle = "Top Hiring Companies",
   hiringSubtitle = "Organisations actively hiring for marketing management roles in India include:",
   hiringDisclaimer = "This is an illustrative list of companies known to hire for this specialization in India, based on published industry sources. It is not a confirmed placement partner list; verify current recruiter tie-ups with each partner university's placement cell before publishing as a claim.",
@@ -136,10 +140,12 @@ export function MarketingFacultyTestimonials({
 }: MarketingFacultyTestimonialsProps) {
   const { openModal } = useModal();
 
-  const row1Partners = HIRING_PARTNERS.slice(0, 6);
-  const row2Partners = HIRING_PARTNERS.slice(6);
-  const marqueeRow1 = [...row1Partners, ...row1Partners];
-  const marqueeRow2 = [...row2Partners, ...row2Partners];
+  const partnersSource = hiringPartnersList && hiringPartnersList.length > 0 ? hiringPartnersList : HIRING_PARTNERS;
+  const halfLen = Math.ceil(partnersSource.length / 2);
+  const row1Partners = partnersSource.slice(0, halfLen);
+  const row2Partners = partnersSource.slice(halfLen);
+  const marqueeRow1 = [...row1Partners, ...row1Partners, ...row1Partners];
+  const marqueeRow2 = [...row2Partners, ...row2Partners, ...row2Partners];
 
   return (
     <div className="space-y-16 py-12">
@@ -214,11 +220,13 @@ export function MarketingFacultyTestimonials({
       </section>
 
       {/* Section 11: Video Testimonials */}
-      <MarketingVideoTestimonialsSection 
-        videoPlaceholderNotice={videoPlaceholderNotice}
-        videoTitle={videoTitle}
-        videoSubtitle={videoSubtitle}
-      />
+      {showVideoTestimonials && (
+        <MarketingVideoTestimonialsSection 
+          videoPlaceholderNotice={videoPlaceholderNotice}
+          videoTitle={videoTitle}
+          videoSubtitle={videoSubtitle}
+        />
+      )}
 
       {/* Section 14: Placement & Career Support (2x2 Matrix - Requirement 6) */}
       <section className="bg-[#FAFAFA] py-14 border-y border-gray-200 cv-auto">

@@ -266,7 +266,15 @@ export function MarketingHero({
             {/* University Logo Cards - Arranged in 6 Columns Row matching screenshot */}
             <div className="overflow-x-auto no-scrollbar py-2 mb-6">
               {partnerLogos && partnerLogos.length > 1 ? (
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 max-w-7xl mx-auto">
+                <div className={`grid gap-3 sm:gap-4 max-w-7xl mx-auto ${
+                  partnerLogos.length === 2 
+                    ? 'grid-cols-2 max-w-2xl' 
+                    : partnerLogos.length === 3 
+                    ? 'grid-cols-2 sm:grid-cols-3 max-w-4xl' 
+                    : partnerLogos.length === 4 
+                    ? 'grid-cols-2 sm:grid-cols-4 max-w-5xl' 
+                    : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6'
+                }`}>
                   {partnerLogos.map((partner) => (
                     <div
                       key={partner.id}

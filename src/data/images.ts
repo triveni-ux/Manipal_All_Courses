@@ -17,6 +17,17 @@ export const HIRING_PARTNERS: HiringPartner[] = [
   { name: "PhonePe", logo: "/images/hiring-partners/phonepe.svg" },
 ];
 
+export const MCA_HIRING_PARTNERS: HiringPartner[] = [
+  { name: "TCS", logo: "/images/hiring-partners/tcs.svg" },
+  { name: "Infosys", logo: "/images/hiring-partners/infosys.svg" },
+  { name: "Wipro", logo: "/images/hiring-partners/wipro.svg" },
+  { name: "HCLTech", logo: "/images/hiring-partners/hcltech.svg" },
+  { name: "Accenture", logo: "/images/hiring-partners/accenture.svg" },
+  { name: "Cognizant", logo: "/images/hiring-partners/cognizant.svg" },
+  { name: "IBM", logo: "/images/hiring-partners/ibm.svg" },
+  { name: "Capgemini", logo: "/images/hiring-partners/capgemini.svg" },
+];
+
 export const IMAGES = {
   smuLogo: "/images/smu-logo.svg",
   mbaHeroBg: "/images/mba-marketing-hero-bg.webp",
