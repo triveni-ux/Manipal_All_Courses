@@ -39,6 +39,7 @@ const McaArtificialIntelligenceMachineLearning = lazy(() => import('./pages/McaA
 const McaDataScience = lazy(() => import('./pages/McaDataScience').then(m => ({ default: m.McaDataScience })));
 const Mca = lazy(() => import('./pages/Mca').then(m => ({ default: m.Mca })));
 const McaSmu = lazy(() => import('./pages/McaSmu').then(m => ({ default: m.McaSmu })));
+const McaManipalJaipurSikkimManipal = lazy(() => import('./pages/McaManipalJaipurSikkimManipal').then(m => ({ default: m.McaManipalJaipurSikkimManipal })));
 
 function PageLoader() {
   return (
@@ -124,6 +125,8 @@ export default function App() {
               <Route path="mca/sikkim-manipal-university/" element={<McaSmu />} />
               <Route path="mca/smu" element={<McaSmu />} />
               <Route path="mca/smu/" element={<McaSmu />} />
+              <Route path="mca/manipal-jaipur-sikkim-manipal" element={<McaManipalJaipurSikkimManipal />} />
+              <Route path="mca/manipal-jaipur-sikkim-manipal/" element={<McaManipalJaipurSikkimManipal />} />
               <Route path=":category/:slug" element={<CourseDetail />} />
             </Route>
           </Routes>

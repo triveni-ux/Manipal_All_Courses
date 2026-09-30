@@ -72,6 +72,15 @@ export function LeadFormModal() {
 
     const t = (trigger || '').toLowerCase();
     
+    // MUJ & SMU Combined Comparison MCA exit intent (Appendix A: CRO Note #8)
+    if ((t.includes('mca_manipal_compare') || t.includes('manipal_compare') || (typeof window !== 'undefined' && window.location.pathname.includes('manipal-jaipur-sikkim-manipal'))) && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still deciding between MUJ and SMU?",
+        subtitle: "Get a free side-by-side comparison of fees and specializations.",
+        submitButtonText: "Get Programme Details"
+      };
+    }
+
     // Sikkim Manipal University Online MCA specific exit intent (Appendix A: CRO Note #8)
     if ((t.includes('smu') || t.includes('sikkim') || context?.university_code === 'SMU' || (context?.university || '').toLowerCase().includes('sikkim')) && (t.includes('exit_intent') || t.includes('leave'))) {
       return {
