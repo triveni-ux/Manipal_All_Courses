@@ -251,9 +251,6 @@ export function McaMuj() {
         formButtonText="Get Programme Details"
         defaultSpecialization="Online MCA - Manipal University Jaipur"
         heroMicrocopy="Our admission counsellor will confirm UGC-DEB approval, current MUJ fees, eligibility and the right specialization for you."
-        whatsappUrl={whatsappUrl}
-        callNumber="+919986893013"
-        showHeroDirectContactButtons={true}
         highlightsTitle="Key Highlights"
         highlightsSubtitle="Everything you need to advance into high-paying software engineering, data science, cloud and cybersecurity roles."
         highlights={[
