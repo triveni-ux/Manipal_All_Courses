@@ -27,8 +27,9 @@ export default defineConfig(({mode}) => {
       cssMinify: true,
       cssCodeSplit: true,
       modulePreload: { polyfill: false },
-      chunkSizeWarningLimit: 800,
+      chunkSizeWarningLimit: 900,
       rollupOptions: {
+        treeshake: true,
         output: {
           manualChunks(id) {
             if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/react-router')) {
@@ -37,9 +38,16 @@ export default defineConfig(({mode}) => {
             if (id.includes('node_modules/lucide-react')) {
               return 'icons';
             }
+            if (id.includes('node_modules/clsx') || id.includes('node_modules/tailwind-merge')) {
+              return 'ui-utils';
+            }
           },
         },
       },
+    },
+    esbuild: {
+      legalComments: 'none',
+      drop: mode === 'production' ? ['debugger'] : [],
     },
   };
 });

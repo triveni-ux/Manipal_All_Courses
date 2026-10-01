@@ -6,7 +6,7 @@ export function CtaBanner() {
   const { openModal } = useModal();
 
   return (
-    <section className="bg-[#F26522] py-20 text-center px-4 sm:px-6 lg:px-8">
+    <section className="bg-[#F26522] py-20 text-center px-4 sm:px-6 lg:px-8 cv-auto">
       <div className="max-w-4xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-6">
           Start Exploring Online Degree Programs

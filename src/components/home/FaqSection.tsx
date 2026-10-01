@@ -11,7 +11,7 @@ export function FaqSection() {
   };
 
   return (
-    <section className="py-20 bg-[#F5F5F5]">
+    <section className="py-20 bg-[#F5F5F5] cv-auto">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-[1.5rem] md:text-[2.25rem] font-bold text-[#1A1A1A] mb-4">

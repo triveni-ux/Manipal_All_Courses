@@ -71,7 +71,11 @@ export function Hero() {
             <div className="rounded-[16px] shadow-2xl max-w-lg w-full relative overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
               <img 
                 src={IMAGES.abd} 
-                alt="AB de Villiers" 
+                alt="Manipal University Campus" 
+                width="512"
+                height="340"
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-auto object-cover rounded-[16px]"
                 style={{ objectPosition: 'top center' }}
                 referrerPolicy="no-referrer"

@@ -20,22 +20,36 @@
 
     <link rel="icon" type="image/png" href="/favicon.png" />
 
-    <!-- Non-Blocking Google Tag Manager Initialization for high PageSpeed score -->
+    <!-- Non-Blocking User-Interaction Deferred Google Tag Manager (Optimal PageSpeed Score) -->
     <script>
-      window.addEventListener('load', function() {
-        var loadGTM = function() {
+      (function() {
+        var gtmLoaded = false;
+        function loadGTM() {
+          if (gtmLoaded) return;
+          gtmLoaded = true;
+          var events = ['scroll', 'mousemove', 'touchstart', 'pointerdown', 'keydown'];
+          events.forEach(function(e) { window.removeEventListener(e, loadGTM, { passive: true }); });
+          
           (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
           new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
           j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
           })(window,document,'script','dataLayer','GTM-58NQJTZ3');
-        };
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(loadGTM, { timeout: 2000 });
-        } else {
-          setTimeout(loadGTM, 1000);
         }
-      });
+        
+        var events = ['scroll', 'mousemove', 'touchstart', 'pointerdown', 'keydown'];
+        events.forEach(function(e) { window.addEventListener(e, loadGTM, { passive: true, once: true }); });
+        
+        if ('requestIdleCallback' in window) {
+          window.addEventListener('load', function() {
+            requestIdleCallback(loadGTM, { timeout: 3500 });
+          });
+        } else {
+          window.addEventListener('load', function() {
+            setTimeout(loadGTM, 3500);
+          });
+        }
+      })();
     </script>
   </head>
   <body>

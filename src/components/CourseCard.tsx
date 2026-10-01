@@ -47,6 +47,10 @@ export function CourseCard({ course }: CourseCardProps) {
         <img 
           src={imageUrl} 
           alt={course.degree} 
+          loading="lazy"
+          decoding="async"
+          width="400"
+          height="192"
           className={`w-full h-full ${course.imageFit === 'contain' ? 'object-contain' : 'object-cover'}`}
           style={{ objectPosition: course.imagePosition || 'center 30%' }}
           referrerPolicy="no-referrer"

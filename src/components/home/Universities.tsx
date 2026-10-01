@@ -4,7 +4,7 @@ import { IMAGES } from '../../data/images';
 
 export function Universities() {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-white cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-[1.5rem] md:text-[2.25rem] font-bold text-[#1A1A1A] mb-4">
@@ -18,7 +18,7 @@ export function Universities() {
           <div className="bg-[#F5F5F5] rounded-xl p-8 border border-gray-200 flex flex-col h-full hover:shadow-lg transition-shadow duration-300">
             <div className="flex items-start gap-6 mb-6">
               <div className="w-20 h-20 bg-white rounded-lg shadow-sm flex items-center justify-center p-2 flex-shrink-0">
-                <img src={IMAGES.mujLogo} alt="MUJ Logo" className="max-w-full max-h-full object-contain" referrerPolicy="no-referrer" />
+                <img src={IMAGES.mujLogo} alt="MUJ Logo" width="80" height="80" loading="lazy" decoding="async" className="max-w-full max-h-full object-contain" referrerPolicy="no-referrer" />
               </div>
               <div>
                 <h3 className="text-2xl font-bold text-[#1A1A1A] mb-2">Manipal University Jaipur</h3>
@@ -42,7 +42,7 @@ export function Universities() {
           <div className="bg-[#F5F5F5] rounded-xl p-8 border border-gray-200 flex flex-col h-full hover:shadow-lg transition-shadow duration-300">
             <div className="flex items-start gap-6 mb-6">
               <div className="w-20 h-20 bg-white rounded-lg shadow-sm flex items-center justify-center p-2 flex-shrink-0">
-                <img src={IMAGES.smuLogo} alt="SMU Logo" className="max-w-full max-h-full object-contain" referrerPolicy="no-referrer" />
+                <img src={IMAGES.smuLogo} alt="SMU Logo" width="80" height="80" loading="lazy" decoding="async" className="max-w-full max-h-full object-contain" referrerPolicy="no-referrer" />
               </div>
               <div>
                 <h3 className="text-2xl font-bold text-[#1A1A1A] mb-2">Sikkim Manipal University</h3>

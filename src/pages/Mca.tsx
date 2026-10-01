@@ -316,7 +316,7 @@ export function Mca() {
       {/* ========================================================
           5. Is Online MCA Valid? (UGC-DEB Approval Explained)
          ======================================================== */}
-      <section className="py-12 bg-white border-b border-gray-200">
+      <section className="py-12 bg-white border-b border-gray-200 cv-auto">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-gradient-to-br from-gray-50 via-white to-emerald-50/30 rounded-2xl border border-gray-200 p-6 sm:p-9 shadow-xs">
             <div className="flex items-center gap-2 mb-2">

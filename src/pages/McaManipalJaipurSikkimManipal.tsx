@@ -297,7 +297,7 @@ export function McaManipalJaipurSikkimManipal() {
       {/* ========================================================
           4. Is Online MCA Valid? (UGC-DEB Approval Explained)
          ======================================================== */}
-      <section className="py-12 bg-white border-b border-gray-200">
+      <section className="py-12 bg-white border-b border-gray-200 cv-auto">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-gradient-to-br from-gray-50 via-white to-emerald-50/30 rounded-2xl border border-gray-200 p-6 sm:p-9 shadow-xs">
             <div className="flex items-center gap-2 mb-2">
@@ -339,7 +339,7 @@ export function McaManipalJaipurSikkimManipal() {
       {/* ========================================================
           6. Compare MUJ and SMU Online MCA (Dedicated Table Card)
          ======================================================== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 cv-auto">
         <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div className="max-w-2xl">

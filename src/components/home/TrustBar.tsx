@@ -17,7 +17,7 @@ export function TrustBar() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
           {accreditations.map((acc, index) => (
             <div key={index} className="flex flex-col items-center justify-center gap-3">
-              <img src={acc.src} alt={acc.alt} className="h-14 object-contain" referrerPolicy="no-referrer" />
+              <img src={acc.src} alt={acc.alt} width="56" height="56" loading="lazy" decoding="async" className="h-14 w-auto object-contain" referrerPolicy="no-referrer" />
               <p className="text-xs text-[#666666] font-medium leading-tight max-w-[140px]">{acc.desc}</p>
             </div>
           ))}

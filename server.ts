@@ -1,5 +1,6 @@
 import express, { Request, Response, NextFunction } from "express";
 import cors from "cors";
+import compression from "compression";
 import path from "path";
 import fs from "fs";
 import { createServer as createViteServer } from "vite";
@@ -471,6 +472,9 @@ async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
 async function startServer() {
   const app = express();
   const PORT = 3000;
+
+  // Response Compression (Gzip / Deflate) for fast PageSpeed delivery
+  app.use(compression());
 
   // Global CORS & preflight middleware for all routes
   const corsOptions = {
