@@ -1516,8 +1516,8 @@ export function MbaManipalJaipurPage() {
                 <a href="/courses" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   Amity University Online MBA
                 </a>
-                <a href="/courses" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
-                  Sikkim Manipal University (SMU)
+                <a href="/mba/sikkim-manipal-university-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                  Sikkim Manipal University Online MBA (NAAC A+)
                 </a>
                 <a href="/courses" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   LPU Online MBA (NAAC A++)

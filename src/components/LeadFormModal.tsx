@@ -81,6 +81,15 @@ export function LeadFormModal() {
       };
     }
 
+    // Sikkim Manipal University Online MBA specific exit intent
+    if ((t.includes('smu_mba') || t.includes('mba_smu') || ((context?.university_code === 'SMU' || (context?.university || '').toLowerCase().includes('sikkim')) && (context?.course_name || '').toUpperCase().includes('MBA')) || (typeof window !== 'undefined' && window.location.pathname.includes('sikkim-manipal-university-online-mba'))) && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still comparing Online MBA options?",
+        subtitle: "Get a free side-by-side breakdown of SMU fees, dual specializations and accreditation.",
+        submitButtonText: "Get MBA Details"
+      };
+    }
+
     // Manipal University Jaipur Online MCA specific exit intent
     if ((t.includes('mca_muj') || t.includes('muj_mca') || (context?.university_code === 'MUJ' && (context?.course_name || '').includes('MCA')) || (typeof window !== 'undefined' && window.location.pathname.includes('manipal-university-jaipur'))) && (t.includes('exit_intent') || t.includes('leave'))) {
       return {
@@ -573,7 +582,7 @@ export function LeadFormModal() {
         const isGlaMba = (finalContext.university_code === 'GLA' || (finalContext.university || '').toLowerCase().includes('gla')) && ((finalContext.course_name || '').toUpperCase().includes('MBA') || (finalContext.course_degree || '').toUpperCase().includes('MBA') || (typeof window !== 'undefined' && window.location.pathname.includes('gla-university')));
         const isMujMba = (finalContext.university_code === 'MUJ' || (finalContext.university || '').toLowerCase().includes('jaipur')) && ((finalContext.course_name || '').toUpperCase().includes('MBA') || (finalContext.course_degree || '').toUpperCase().includes('MBA') || (typeof window !== 'undefined' && window.location.pathname.includes('manipal-university-jaipur-online-mba')));
         const isMujMca = (finalContext.university_code === 'MUJ' || (finalContext.university || '').toLowerCase().includes('jaipur')) && ((finalContext.course_name || '').toUpperCase().includes('MCA') || (finalContext.course_degree || '').toUpperCase().includes('MCA') || (typeof window !== 'undefined' && window.location.pathname.includes('manipal-university-jaipur')));
-        const isSmuMca = (finalContext.university_code === 'SMU' || (finalContext.university || '').toLowerCase().includes('sikkim')) && ((finalContext.course_name || '').toUpperCase().includes('MCA') || (finalContext.course_degree || '').toUpperCase().includes('MCA') || (typeof window !== 'undefined' && window.location.pathname.includes('sikkim-manipal')));
+        const isSmu = finalContext.university_code === 'SMU' || (finalContext.university || '').toLowerCase().includes('sikkim') || (typeof window !== 'undefined' && window.location.pathname.includes('sikkim-manipal'));
         const isMcaHub = finalContext.course_name === 'Online MCA' || (typeof window !== 'undefined' && window.location.pathname.startsWith('/mca'));
         showToast(
           isMujMba
@@ -582,7 +591,7 @@ export function LeadFormModal() {
             ? "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, current GLA fees and next steps."
             : isMujMca
             ? "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, current MUJ fees and next steps."
-            : isSmuMca
+            : isSmu
             ? "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, current SMU fees and next steps."
             : isMcaHub
             ? "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, fees and next steps."
