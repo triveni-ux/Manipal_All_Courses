@@ -356,7 +356,7 @@ export function MbaSmuPage() {
       <MarketingHero 
         onOpenLeadModal={(trigger) => handleOpenLeadModal(trigger || 'smu_hero_cta')}
         title="Sikkim Manipal University Online MBA:"
-        highlightText="NAAC A+ and Affordable at Rs. 27,500 per Semester"
+        highlightText="NAAC A+ Accredited Online MBA"
         subtitle="Earn a UGC-entitled Online MBA from Sikkim Manipal University (SMU), a NAAC A+ accredited Manipal Group university established in 1995. Choose a dual specialization from Marketing, Finance, HRM, Systems and Operations and Supply Chain Management at one of the lowest fees in the Manipal network."
         specs={[
           "2 Years",
@@ -364,8 +364,8 @@ export function MbaSmuPage() {
           "UGC-Entitled",
           "NAAC A+",
           "Dual Specialization",
-          "From Rs. 27,500 per Semester",
-          "Easy EMI from ₹4,580/mo"
+          "Affordable Fee Structure",
+          "Easy EMI Available"
         ]}
         partnerLogos={[
           {
