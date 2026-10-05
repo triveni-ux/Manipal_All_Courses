@@ -198,9 +198,9 @@ export function McaArtificialIntelligenceMachineLearning() {
         title="Online MCA in Artificial Intelligence and Machine Learning for"
         highlightText="Future-Ready Tech Careers"
         subtitle="Build advanced expertise in AI algorithms, machine learning, deep learning, data science and computer vision with a UGC-entitled Online MCA in AI and ML from top universities in India."
-        specs={["2 Years", "100% Online", "UGC-Entitled", "Placement Assistance", "EMI Available*"]}
+        specs={["2 Years", "100% Online", "UGC-Entitled", "Placement Assistance", "Easy EMI from ₹4,080/mo"]}
         formTitle="Get MCA Details"
-        formSubtitle="Check eligibility, compare university fees and get free admission counselling"
+        formSubtitle="Check eligibility, compare university EMI plans and get free admission counselling"
         formButtonText="Get Details"
         defaultSpecialization="MCA in AI & ML"
         highlightsTitle="Key Highlights"
@@ -231,8 +231,8 @@ export function McaArtificialIntelligenceMachineLearning() {
             desc: "Dedicated placement assistance for roles in AI, machine learning, data science and software development"
           },
           {
-            title: "Transparent Fees & Flexible EMI",
-            desc: "Transparent MCA in AI and ML syllabus, fees and salary outcomes, with flexible EMI options"
+            title: "Zero-Cost Monthly EMI",
+            desc: "Transparent MCA in AI and ML syllabus, flexible monthly EMI options and salary outcomes"
           },
           {
             title: "Top Accredited Universities",

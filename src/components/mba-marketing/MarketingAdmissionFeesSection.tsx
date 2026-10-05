@@ -139,7 +139,7 @@ export function MarketingAdmissionFeesSection({
             Admissions &amp; Financial Support
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1B48] tracking-tight mb-3">
-            Simple 5-Step Admission &amp; Flexible Fee Options
+            Simple 5-Step Admission &amp; Flexible Monthly EMI Plans
           </h2>
           <div className="w-16 h-1.5 bg-[#F26522] mx-auto rounded-full mb-3.5" />
           <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
@@ -303,10 +303,10 @@ export function MarketingAdmissionFeesSection({
                   </div>
                   <div>
                     <h3 className="text-lg sm:text-xl font-extrabold text-[#0B1B48]">
-                      Fees &amp; Flexible EMI
+                      Flexible Monthly EMI &amp; Pricing
                     </h3>
                     <p className="text-xs text-gray-500">
-                      Transparent pricing with zero hidden charges
+                      Transparent monthly instalment options with zero hidden charges
                     </p>
                   </div>
                 </div>
@@ -318,15 +318,15 @@ export function MarketingAdmissionFeesSection({
 
               {/* Financial Quick Metrics */}
               <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-5">
-                <div className="bg-gray-50 p-2.5 sm:p-3 rounded-xl border border-gray-200/70 text-center">
-                  <p className="text-[10px] text-gray-500 font-semibold uppercase">Course Fee</p>
-                  <p className="text-xs sm:text-sm font-extrabold text-[#0B1B48] mt-0.5">₹1.2L - ₹2.6L</p>
-                  <p className="text-[9px] text-gray-400">Total Programme</p>
-                </div>
                 <div className="bg-orange-50/70 p-2.5 sm:p-3 rounded-xl border border-orange-200/70 text-center">
                   <p className="text-[10px] text-[#F26522] font-semibold uppercase">Monthly EMI</p>
                   <p className="text-xs sm:text-sm font-extrabold text-[#F26522] mt-0.5">₹4,999/mo</p>
                   <p className="text-[9px] text-gray-500">0% Interest</p>
+                </div>
+                <div className="bg-gray-50 p-2.5 sm:p-3 rounded-xl border border-gray-200/70 text-center">
+                  <p className="text-[10px] text-gray-500 font-semibold uppercase">Course Fee</p>
+                  <p className="text-xs sm:text-sm font-extrabold text-[#0B1B48] mt-0.5">₹1.2L - ₹2.6L</p>
+                  <p className="text-[9px] text-gray-400">Total Programme</p>
                 </div>
                 <div className="bg-emerald-50/70 p-2.5 sm:p-3 rounded-xl border border-emerald-200/70 text-center">
                   <p className="text-[10px] text-emerald-700 font-semibold uppercase">Scholarships</p>
@@ -381,11 +381,11 @@ export function MarketingAdmissionFeesSection({
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <p className="text-xs font-bold text-amber-300 uppercase tracking-wider">
-                  Instant Fee Slabs &amp; EMI Calculator
+                  Instant EMI Calculator &amp; Payment Options
                 </p>
               </div>
               <p className="text-xs text-gray-200 leading-relaxed mb-3.5">
-                Need an exact university-wise fee comparison sheet and customized instalment chart sent to your WhatsApp or Email?
+                Need an exact university-wise EMI breakdown sheet and customized monthly instalment chart sent to your WhatsApp or Email?
               </p>
 
               <div className="space-y-2">
@@ -397,7 +397,7 @@ export function MarketingAdmissionFeesSection({
                   className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white py-2.5 px-4 rounded-lg text-xs sm:text-sm font-extrabold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow group"
                 >
                   <MessageSquare size={16} className="fill-white" />
-                  <span>Request Fee Slabs on WhatsApp</span>
+                  <span>Request EMI Plans on WhatsApp</span>
                   <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </a>
 

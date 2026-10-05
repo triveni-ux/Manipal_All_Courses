@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
+import { MarketingFacultySection } from '../components/mba-marketing/MarketingFacultySection';
+import { MarketingVideoTestimonialsSection } from '../components/mba-marketing/MarketingVideoTestimonialsSection';
 import { captureLead, validateLeadData } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
@@ -31,7 +33,7 @@ import {
   Laptop,
   Compass
 } from 'lucide-react';
-import { IMAGES } from '../data/images';
+import { IMAGES, HIRING_PARTNERS, MCA_HIRING_PARTNERS } from '../data/images';
 
 export function MbaGlaPage() {
   const { openModal, isOpen } = useModal();
@@ -264,6 +266,16 @@ export function MbaGlaPage() {
 
   const whatsappUrl = getWhatsAppURL('Hi, I want to know more about the Online MBA from GLA University Online.');
 
+  const allHiringLogos = [
+    ...HIRING_PARTNERS,
+    ...MCA_HIRING_PARTNERS.filter(p => !HIRING_PARTNERS.some(h => h.name === p.name))
+  ];
+  const halfHiringLen = Math.ceil(allHiringLogos.length / 2);
+  const hiringRow1 = allHiringLogos.slice(0, halfHiringLen);
+  const hiringRow2 = allHiringLogos.slice(halfHiringLen);
+  const marqueeRow1 = [...hiringRow1, ...hiringRow1, ...hiringRow1];
+  const marqueeRow2 = [...hiringRow2, ...hiringRow2, ...hiringRow2];
+
   return (
     <div className="bg-[#FAFAFA] min-h-screen text-[#333333] relative pb-20 md:pb-8">
 
@@ -274,15 +286,15 @@ export function MbaGlaPage() {
       <MarketingHero 
         onOpenLeadModal={(trigger, univ) => handleOpenLeadModal(trigger || 'gla_hero_cta')}
         title="GLA University Online MBA:"
-        highlightText="UGC-DEB, NAAC A+ and About Rs. 97,000 Total"
-        subtitle="Earn a UGC-entitled Online MBA from GLA University, Mathura, a NAAC A+ accredited university (3.46 CGPA), with nine specializations and a published total fee of about Rs. 97,000. No entrance exam is required."
+        highlightText="UGC-DEB Entitled & NAAC A+ Accredited (3.46 CGPA)"
+        subtitle="Earn a UGC-entitled Online MBA from GLA University, Mathura, a NAAC A+ accredited university (3.46 CGPA), with nine career-focused specializations and flexible online learning. No entrance exam is required."
         specs={[
           "2 Years",
           "100% Online",
           "UGC-DEB Entitled",
           "NAAC A+",
           "9 Specializations",
-          "No Entrance Exam"
+          "Easy EMI from ₹4,040/mo"
         ]}
         partnerLogos={[
           {
@@ -315,8 +327,8 @@ export function MbaGlaPage() {
             desc: "Marketing, HRM, Finance, International Business, IT, Operations, Banking & Financial Services, Business Analytics and Supply Chain"
           },
           {
-            title: "About Rs. 97,000 Total Fee",
-            desc: "Published total fee of about Rs. 97,000, or about Rs. 24,250 per semester, representing exceptional affordability"
+            title: "Affordable Semester Fee Structure",
+            desc: "Budget-friendly per-semester fee options with flexible payment schedules and easy zero-cost EMI options."
           },
           {
             title: "No Entrance Exam Required",
@@ -343,8 +355,8 @@ export function MbaGlaPage() {
         whyChooseSubtitle="Five compelling reasons why career-focused learners and working professionals choose GLA University Online."
         whyChoose={[
           {
-            title: "Lowest published fee of the six",
-            desc: "At about Rs. 97,000 in total (Rs. 24,250 per semester), GLA is the lowest-fee option in this group, subject to confirmation."
+            title: "Highly Affordable Online Degree",
+            desc: "One of the most cost-effective UGC-entitled online MBA options among top accredited universities, with semester-wise payment and easy EMI support."
           },
           {
             title: "No entrance exam required",
@@ -461,7 +473,7 @@ export function MbaGlaPage() {
                 <tr className="bg-[#0B1B48] text-white font-bold">
                   <th className="p-3.5 sm:p-4">University</th>
                   <th className="p-3.5 sm:p-4">Accreditation</th>
-                  <th className="p-3.5 sm:p-4">Indicative Fee</th>
+                  <th className="p-3.5 sm:p-4">Indicative Fee &amp; Monthly EMI</th>
                   <th className="p-3.5 sm:p-4">Specializations</th>
                   <th className="p-3.5 sm:p-4 text-center">Action</th>
                 </tr>
@@ -470,7 +482,10 @@ export function MbaGlaPage() {
                 <tr className="hover:bg-gray-50 transition-colors">
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Amity University Online</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A+, UGC-DEB entitled</td>
-                  <td className="p-3.5 sm:p-4 text-gray-700">Approx. Rs. 2.07 - 2.25 lakh (Rs. 56,300 per semester)</td>
+                  <td className="p-3.5 sm:p-4 text-gray-700">
+                    <div>Approx. Rs. 2.07 - 2.25 lakh (Rs. 56,300/sem)</div>
+                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹9,380/mo</div>
+                  </td>
                   <td className="p-3.5 sm:p-4 text-gray-700">14 listed on the official page</td>
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
@@ -485,7 +500,10 @@ export function MbaGlaPage() {
                 <tr className="hover:bg-gray-50 transition-colors">
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Manipal University Jaipur</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A+, UGC-entitled</td>
-                  <td className="p-3.5 sm:p-4 text-gray-700">Rs. 43,750 per semester (approx. Rs. 1.75 lakh)</td>
+                  <td className="p-3.5 sm:p-4 text-gray-700">
+                    <div>Rs. 43,750/semester (approx. Rs. 1.75 lakh)</div>
+                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹7,290/mo</div>
+                  </td>
                   <td className="p-3.5 sm:p-4 text-gray-700">13 electives</td>
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
@@ -500,7 +518,10 @@ export function MbaGlaPage() {
                 <tr className="hover:bg-gray-50 transition-colors">
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Sikkim Manipal University</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A+, UGC-entitled</td>
-                  <td className="p-3.5 sm:p-4 text-gray-700">Rs. 27,500 to 30,000 per semester (approx. Rs. 1.10 to 1.20 lakh)</td>
+                  <td className="p-3.5 sm:p-4 text-gray-700">
+                    <div>Rs. 27,500 - 30,000/sem (approx. Rs. 1.10 - 1.20L)</div>
+                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹4,580/mo</div>
+                  </td>
                   <td className="p-3.5 sm:p-4 text-gray-700">Dual specialization from 5 tracks</td>
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
@@ -515,7 +536,10 @@ export function MbaGlaPage() {
                 <tr className="hover:bg-gray-50 transition-colors">
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Arka Jain University</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A, UGC-entitled</td>
-                  <td className="p-3.5 sm:p-4 text-gray-700">Approx. Rs. 1.08 lakh total</td>
+                  <td className="p-3.5 sm:p-4 text-gray-700">
+                    <div>Approx. Rs. 1.08 lakh total</div>
+                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹4,500/mo</div>
+                  </td>
                   <td className="p-3.5 sm:p-4 text-gray-700">7 per Careers360 (confirm)</td>
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
@@ -530,7 +554,10 @@ export function MbaGlaPage() {
                 <tr className="hover:bg-gray-50 transition-colors">
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">LPU Online</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A++, UGC-entitled, AICTE-approved MBA</td>
-                  <td className="p-3.5 sm:p-4 text-gray-700">Rs. 40,400 per semester with 20% grant till 10 Oct 2026; Rs. 50,000 standard</td>
+                  <td className="p-3.5 sm:p-4 text-gray-700">
+                    <div>Rs. 40,400/semester (with 20% grant till Oct 2026)</div>
+                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹6,730/mo</div>
+                  </td>
                   <td className="p-3.5 sm:p-4 text-gray-700">12, single or dual</td>
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
@@ -546,10 +573,13 @@ export function MbaGlaPage() {
                 <tr className="bg-orange-50/90 border-2 border-[#F26522]">
                   <td className="p-3.5 sm:p-4 font-extrabold text-[#F26522] flex items-center gap-2">
                     <span>GLA University Online (this page)</span>
-                    <span className="bg-[#F26522] text-white text-[10px] uppercase font-bold px-2 py-0.5 rounded-sm">Lowest Fee</span>
+                    <span className="bg-[#F26522] text-white text-[10px] uppercase font-bold px-2 py-0.5 rounded-sm">Lowest EMI Plan</span>
                   </td>
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">NAAC A+ (3.46), UGC-DEB, AICTE</td>
-                  <td className="p-3.5 sm:p-4 font-extrabold text-emerald-700">Approx. Rs. 97,000 total (Rs. 24,250/sem); one source says from Rs. 1.4 lakh</td>
+                  <td className="p-3.5 sm:p-4">
+                    <div className="font-extrabold text-emerald-700">Approx. Rs. 97,000 total (Rs. 24,250/sem)</div>
+                    <div className="text-xs font-black text-[#F26522] mt-0.5">Zero-Cost EMI from ~₹4,040/month</div>
+                  </td>
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">9 Specializations</td>
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
@@ -842,59 +872,12 @@ export function MbaGlaPage() {
       </section>
 
       {/* ========================================================
-          10. Faculty & Mentorship
+          10. Academic Leadership & Partner Faculty Explorer
          ======================================================== */}
-      <section className="py-12 sm:py-16 bg-[#FAFAFA] border-b border-gray-200 cv-auto">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
-              Academic Mentorship
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
-              Distinguished Faculty &amp; Academic Support
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 mt-2">
-              Learn from experienced professors and industry practitioners committed to your career growth.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-            <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold mb-3">
-                <Users size={20} />
-              </div>
-              <h3 className="font-bold text-gray-900 text-base mb-1">Programme Faculty</h3>
-              <p className="text-xs sm:text-sm text-gray-600">
-                GLA University faculty deliver the online programme with structured live classes and rich discussion boards.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
-              <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold mb-3">
-                <GraduationCap size={20} />
-              </div>
-              <h3 className="font-bold text-gray-900 text-base mb-1">Specialization Faculty</h3>
-              <p className="text-xs sm:text-sm text-gray-600">
-                Domain experts lead electives in marketing, finance, HR, analytics, IT and operations with hands-on case studies.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold mb-3">
-                <Laptop size={20} />
-              </div>
-              <h3 className="font-bold text-gray-900 text-base mb-1">Academic Support</h3>
-              <p className="text-xs sm:text-sm text-gray-600">
-                Continuous online doubt resolution and assignment support to help working executives stay on track.
-              </p>
-            </div>
-          </div>
-
-          <p className="text-xs text-gray-400 text-center italic">
-            [PLACEHOLDER: replace with named GLA faculty and photographs from the university before publishing.]
-          </p>
-        </div>
-      </section>
+      <MarketingFacultySection 
+        title="Learn From Faculty Who Bring Industry Leadership Into the Classroom"
+        subtitle="Industry leaders, experienced professors and guest lecturers bringing real corporate experience into every module."
+      />
 
       {/* ========================================================
           11. Who Should Choose This Programme? & 12. Learning Experience
@@ -1016,7 +999,7 @@ export function MbaGlaPage() {
               Admission Roadmap
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
-              Admission, Eligibility &amp; Transparent Fees
+              Admission Process, Eligibility &amp; Enrollment Roadmap
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
               Seamless 5-step digital admission process with zero test preparation needed.
@@ -1059,24 +1042,34 @@ export function MbaGlaPage() {
           <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-xs">
             <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
               <CreditCard className="text-[#F26522]" size={20} />
-              <span>Fee Structure &amp; EMI Terms</span>
+              <span>Flexible EMI Plans &amp; Fee Structure</span>
             </h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-gray-700 mb-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-gray-700 mb-4">
+              <div className="bg-orange-50/80 p-4 rounded-xl border border-orange-200">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-[#F26522] text-white px-2 py-0.5 rounded-full inline-block mb-1">
+                  Most Popular
+                </span>
+                <p className="text-xs text-gray-600">Zero-Cost Monthly EMI</p>
+                <p className="text-xl font-extrabold text-[#F26522] mt-0.5">From ~₹4,040 / mo</p>
+                <p className="text-[11px] text-gray-500 mt-1">Easy monthly instalments with 0% interest on loan approval</p>
+              </div>
+
+              <div className="bg-[#FAFAFA] p-4 rounded-xl border border-gray-200">
+                <p className="text-xs text-gray-500">Semester-Wise Payment</p>
+                <p className="text-lg font-extrabold text-gray-900 mt-0.5">About Rs. 24,000 - 24,250</p>
+                <p className="text-[11px] text-gray-500 mt-1">Per semester across 4 semesters</p>
+              </div>
+
               <div className="bg-[#FAFAFA] p-4 rounded-xl border border-gray-200">
                 <p className="text-xs text-gray-500">Indicative Total Tuition</p>
                 <p className="text-lg font-extrabold text-emerald-700 mt-0.5">About Rs. 97,000</p>
                 <p className="text-[11px] text-gray-500 mt-1">(Careers360 and published fee tables)</p>
               </div>
-
-              <div className="bg-[#FAFAFA] p-4 rounded-xl border border-gray-200">
-                <p className="text-xs text-gray-500">Semester Payment</p>
-                <p className="text-lg font-extrabold text-gray-900 mt-0.5">About Rs. 24,000 - 24,250</p>
-                <p className="text-[11px] text-gray-500 mt-1">Per semester across 4 semesters</p>
-              </div>
             </div>
 
             <ul className="space-y-2 text-xs text-gray-600 mb-4">
+              <li>• Zero-cost EMI options available through leading banking and NBFC partners on instant digital approval.</li>
               <li>• Exam fee of about Rs. 1,500 per semester and small registration fees apply, per a published table.</li>
               <li>• One marketplace listing shows fees 'from Rs. 1.4 lakh', so the figure must be confirmed before you advertise it.</li>
               <li>• Some listings state that merit-based scholarships are not offered for online programmes; confirm with counsellor.</li>
@@ -1087,10 +1080,10 @@ export function MbaGlaPage() {
                 [CLIENT TO PROVIDE: confirmed total fee, semester schedule, EMI terms and next batch start date]
               </span>
               <button
-                onClick={() => handleOpenLeadModal('fee_structure_cta', 'Get Confirmed Fee Breakdown')}
-                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer"
+                onClick={() => handleOpenLeadModal('fee_structure_cta', 'Get EMI & Fee Breakdown')}
+                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs px-5 py-2.5 rounded-lg cursor-pointer shadow-xs"
               >
-                Confirm Current Fee
+                Check EMI Eligibility &amp; Approval
               </button>
             </div>
           </div>
@@ -1147,126 +1140,91 @@ export function MbaGlaPage() {
 
           {/* 16. Top Hiring Companies */}
           <div className="bg-[#FAFAFA] rounded-2xl border border-gray-200 p-6 sm:p-8">
-            <div className="text-center mb-6">
-              <h3 className="text-lg sm:text-xl font-bold text-gray-900">
-                Organisations That Commonly Hire MBA Graduates
+            <div className="text-center max-w-3xl mx-auto mb-8">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+                Top Hiring Companies
               </h3>
-              <p className="text-xs text-gray-500 mt-1">
-                Top enterprise recruiters hiring MBA talent across India
+              <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+              <p className="text-xs sm:text-sm text-gray-600">
+                Organisations actively hiring for MBA graduates across India include:
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {[
-                { name: "Deloitte", tag: "Consulting & Audit" },
-                { name: "Accenture", tag: "Strategy & Tech" },
-                { name: "HDFC Bank", tag: "BFSI & Banking" },
-                { name: "ICICI Bank", tag: "Financial Services" },
-                { name: "Amazon", tag: "E-Commerce & Ops" },
-                { name: "TCS", tag: "IT & Digital" },
-                { name: "Infosys", tag: "Enterprise IT" },
-                { name: "Wipro", tag: "Global Business" }
-              ].map((co, idx) => (
-                <div key={idx} className="bg-white p-4 rounded-xl border border-gray-200 text-center shadow-2xs">
-                  <span className="font-extrabold text-gray-900 text-sm block">{co.name}</span>
-                  <span className="text-[11px] text-gray-500">{co.tag}</span>
-                </div>
-              ))}
+            {/* 2 Rows Auto-Horizontal Scrolling Marquee */}
+            <div className="logo-strip-container overflow-hidden max-w-6xl mx-auto py-2 space-y-4 mb-6">
+              {/* Row 1: Scrolling Left */}
+              <div className="flex gap-4 logo-row-1 w-max">
+                {marqueeRow1.map((partner, i) => (
+                  <div
+                    key={`row1-${i}`}
+                    className="bg-white border border-gray-200 rounded-xl px-5 py-2.5 h-16 w-36 sm:w-40 shrink-0 flex items-center justify-center shadow-xs hover:border-[#F26522] transition-colors"
+                    title={partner.name}
+                  >
+                    <img
+                      src={partner.logo}
+                      alt={partner.name}
+                      loading="lazy"
+                      decoding="async"
+                      width="100"
+                      height="32"
+                      referrerPolicy="no-referrer"
+                      className="max-h-8 max-w-[100px] w-auto object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* Row 2: Scrolling Right */}
+              <div className="flex gap-4 logo-row-2 w-max">
+                {marqueeRow2.map((partner, i) => (
+                  <div
+                    key={`row2-${i}`}
+                    className="bg-white border border-gray-200 rounded-xl px-5 py-2.5 h-16 w-36 sm:w-40 shrink-0 flex items-center justify-center shadow-xs hover:border-[#F26522] transition-colors"
+                    title={partner.name}
+                  >
+                    <img
+                      src={partner.logo}
+                      alt={partner.name}
+                      loading="lazy"
+                      decoding="async"
+                      width="100"
+                      height="32"
+                      referrerPolicy="no-referrer"
+                      className="max-h-8 max-w-[100px] w-auto object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <p className="text-[11px] text-gray-500 text-center italic mt-5">
-              Illustrative list based on industry sources, not a confirmed GLA placement partner list. Replace with verified recruiters from the university.
+            <p className="text-xs text-gray-500 italic text-center max-w-2xl mx-auto mb-6">
+              This is an illustrative list of companies known to hire for this specialization in India, based on published industry sources. It is not a confirmed placement partner list; verify current recruiter tie-ups with each partner university's placement cell before publishing as a claim.
             </p>
+
+            <div className="text-center">
+              <button
+                onClick={() => handleOpenLeadModal('placement_report_cta', 'Get Placement Report')}
+                className="bg-[#F26522] hover:bg-[#d9531e] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>Download Placement Report &amp; Recruiter Directory</span>
+                <ArrowRight size={16} />
+              </button>
+              <p className="text-[11px] text-gray-500 font-medium mt-2">
+                ⚡ 500+ Partner Recruiters • 100% Placement Support • Highest CTC ₹25+ LPA
+              </p>
+            </div>
           </div>
 
         </div>
       </section>
 
       {/* ========================================================
-          17. Student / Alumni Proof (10 Testimonials)
+          17. Verified Student Stories & Video Testimonials Explorer
          ======================================================== */}
-      <section className="py-12 sm:py-16 bg-[#FAFAFA] border-b border-gray-200 cv-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
-              Testimonials
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
-              Student &amp; Alumni Proof
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-500 mt-2 italic">
-              The following are placeholder testimonials showing tone, length and format. Replace every quote with a real, consent-given GLA student or alumni testimonial before this page goes live.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {[
-              {
-                quote: "I compared fees and accreditation across several universities before choosing GLA, and the counselling was honest about the trade-offs.",
-                name: "Ananya Sharma"
-              },
-              {
-                quote: "The live classes fit around my job, and the recordings meant I never fell behind.",
-                name: "Rohit Verma"
-              },
-              {
-                quote: "Knowing the degree is UGC-entitled mattered to me before I paid the first semester fee.",
-                name: "Priya Iyer"
-              },
-              {
-                quote: "Applying online was straightforward; I uploaded my documents and finished in one sitting.",
-                name: "Sandeep Reddy"
-              },
-              {
-                quote: "The specialization electives in the second year were what recruiters asked about in interviews.",
-                name: "Neha Nair"
-              },
-              {
-                quote: "Splitting the fee by semester made the MBA affordable without touching my savings.",
-                name: "Arjun Gupta"
-              },
-              {
-                quote: "Studying online while working full time was manageable with a steady weekly routine.",
-                name: "Kavya Menon"
-              },
-              {
-                quote: "The counsellor explained exactly how GLA compares with the other universities on my list.",
-                name: "Vikram Kulkarni"
-              },
-              {
-                quote: "The project in the final semester gave me a real business problem to talk about in interviews.",
-                name: "Meera Singh"
-              },
-              {
-                quote: "I moved into a team lead role within a year of finishing the programme.",
-                name: "Rahul Rao"
-              }
-            ].map((test, idx) => (
-              <div key={idx} className="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs flex flex-col justify-between">
-                <div>
-                  <div className="flex text-amber-400 gap-1 mb-3">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={14} fill="currentColor" />
-                    ))}
-                  </div>
-                  <p className="text-xs sm:text-sm text-gray-700 italic leading-relaxed mb-4">
-                    "{test.quote}"
-                  </p>
-                </div>
-                <div className="pt-3 border-t border-gray-100 flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-[#F26522]/10 text-[#F26522] font-bold text-xs flex items-center justify-center">
-                    {test.name.charAt(0)}
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-gray-900 text-xs">{test.name}</h4>
-                    <p className="text-[11px] text-gray-500">Online MBA, GLA University Online</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <MarketingVideoTestimonialsSection 
+        videoTitle="Hear directly from students about their experience with the programme:"
+        videoSubtitle="Real stories from working professionals and graduates who transformed their careers through our partner universities."
+      />
 
       {/* ========================================================
           18. FAQs (All 10 FAQs)

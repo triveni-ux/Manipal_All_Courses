@@ -880,14 +880,14 @@ export function MbaSmuPage() {
       {/* Fees Section */}
       <section className="py-20 bg-[#1F2937] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-3 font-serif">Flexible Fee & Scholarship Options</h2>
+          <h2 className="text-3xl lg:text-4xl font-bold mb-3 font-serif">Flexible EMI &amp; Easy Payment Options</h2>
           <p className="text-gray-300 text-sm mb-12 max-w-3xl mx-auto leading-relaxed">
-            Sikkim Manipal University provides accessible higher education with flexible payment facilities and exclusive category scholarships.
+            Sikkim Manipal University provides accessible higher education with zero-cost monthly EMI facilities and exclusive category scholarships.
           </p>
           
           <div className="max-w-2xl mx-auto bg-white rounded-2xl overflow-hidden text-left relative shadow-2xl">
             <div className="bg-green-600 text-white text-[10px] font-bold uppercase tracking-wider px-4 py-1.5 absolute top-0 right-0 rounded-bl-lg flex items-center gap-1">
-              <Sparkles size={12} /> Fee Support Available
+              <Sparkles size={12} /> Easy EMI Support Available
             </div>
             
             <div className="p-8 sm:p-10 pt-12">
@@ -914,7 +914,7 @@ export function MbaSmuPage() {
                 onClick={() => handleApplyClick('smu_fee_details')}
                 className="w-full bg-[#E67E22] hover:bg-[#D35400] text-white py-4 rounded-xl font-bold text-base sm:text-lg transition-colors shadow-lg flex items-center justify-center gap-2 cursor-pointer"
               >
-                Get Complete Fee Details <ArrowRight size={18} />
+                Get Complete EMI &amp; Programme Details <ArrowRight size={18} />
               </button>
               
               <p className="text-[11px] text-gray-500 font-medium text-center mt-4">
@@ -1052,7 +1052,7 @@ export function MbaSmuPage() {
               Unlock Complete SMU MBA Details
             </h3>
             <p className="text-xs text-gray-600 leading-relaxed mb-6">
-              Fill out the form below to download syllabus, fee structure, and check scholarship eligibility.
+              Fill out the form below to download syllabus, EMI options, and check scholarship eligibility.
             </p>
 
             {roadblockError && (

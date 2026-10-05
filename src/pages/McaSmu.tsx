@@ -232,7 +232,7 @@ export function McaSmu() {
           "UGC-DEB Entitled",
           "Part of the Manipal Group",
           "Placement Assistance",
-          "Affordable Fee Structure"
+          "Easy EMI from ₹4,080/mo"
         ]}
         partnerLogos={[
           {
@@ -243,9 +243,9 @@ export function McaSmu() {
           }
         ]}
         partnersSubtitle="Sikkim Manipal University at a Glance: Established Distance and Online Education Provider Since 1995 • Part of the Manipal Group of Institutions • 150+ Expert Faculty Across Programmes • Global Alumni Network Access for Online Learners"
-        partnerNote="Trust badges: UGC-DEB Entitled | Part of the Manipal Group | Placement Assistance | Affordable Fee Structure"
-        formTitle="Get Programme Details"
-        formSubtitle="Our admission counsellor will confirm UGC-DEB approval, current SMU fees, eligibility and the right specialization for you."
+        partnerNote="Trust badges: UGC-DEB Entitled | Part of the Manipal Group | Placement Assistance | Easy No-Cost EMI"
+        formTitle="Get Programme & EMI Details"
+        formSubtitle="Our admission counsellor will confirm UGC-DEB approval, monthly EMI plans, eligibility and the right specialization for you."
         formButtonText="Get Programme Details"
         defaultSpecialization="Online MCA - Sikkim Manipal University"
         highlightsTitle="Key Highlights"
@@ -824,15 +824,15 @@ export function McaSmu() {
         ]}
         feeHighlights={[
           {
-            title: "Total Fee: ~Rs. 98,000 - 1,10,000",
-            tag: "Affordable",
-            description: "Payable across 4 semesters at approximately Rs. 24,500 to Rs. 27,500 per semester",
+            title: "SMU Total Fee & EMI: ~Rs. 98,000 - 1,10,000",
+            tag: "Affordable • From ~₹4,080/mo",
+            description: "Payable across 4 semesters at approximately Rs. 24,500 to Rs. 27,500 per semester with easy monthly EMI",
             icon: CreditCard
           },
           {
             title: "Manipal Group Advantage",
             tag: "Value",
-            description: "Among the more affordable Online MCA options within the Manipal Group of Institutions",
+            description: "Among the most affordable Online MCA options within the prestigious Manipal Group network",
             icon: Sparkles
           },
           {
@@ -842,9 +842,9 @@ export function McaSmu() {
             icon: Star
           },
           {
-            title: "Easy EMI Options",
+            title: "Zero-Cost Monthly EMI",
             tag: "Flexible",
-            description: "Semester-wise instalment and easy financing options to ease fee payment",
+            description: "Semester-wise instalment and easy 0% interest financing options starting from ~₹4,080/mo",
             icon: ShieldCheck
           }
         ]}
@@ -865,8 +865,8 @@ export function McaSmu() {
             alt2: "Printed study material only, minimal live classes"
           },
           {
-            factor: "Fees",
-            thisSpec: "Affordable: ~Rs. 98,000 to Rs. 1,10,000 total with easy instalments",
+            factor: "Indicative Fee & EMI",
+            thisSpec: "Affordable: ~Rs. 98,000 to Rs. 1,10,000 (EMI from ~₹4,080/mo)",
             alt: "Rs. 2,00,000 to Rs. 4,50,000+ plus living costs",
             alt2: "Low cost but lacks live interaction or digital labs"
           },
@@ -882,17 +882,17 @@ export function McaSmu() {
         ctaSubtitle="Get details about:"
         ctaChecklist={[
           "Eligibility",
-          "Fees & Fee Structure",
+          "EMI Plans & Fee Structure",
           "Specializations and Curriculum",
           "Career Opportunities",
           "Admission Process",
           "UGC-DEB Validity Confirmation"
         ]}
         ctaFormTitle="Get MCA Details"
-        ctaFormSubtitle="Our admission counsellor will confirm UGC-DEB approval, current SMU fees and the right specialization for you."
+        ctaFormSubtitle="Our admission counsellor will confirm UGC-DEB approval, monthly EMI plans and the right specialization for you."
         ctaButtonText="Get MCA Details"
-        ctaMicrocopy="Our admission counsellor will confirm UGC-DEB approval, current SMU fees, eligibility and the right specialization for you."
-        thankYouMessage="Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, current SMU fees and next steps."
+        ctaMicrocopy="Our admission counsellor will confirm UGC-DEB approval, monthly EMI plans, eligibility and the right specialization for you."
+        thankYouMessage="Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, EMI options and next steps."
         whatsappUrl={whatsappUrl}
         defaultSpecialization="Online MCA - Sikkim Manipal University"
         specializationOptions={[

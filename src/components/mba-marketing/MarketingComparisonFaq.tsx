@@ -289,11 +289,11 @@ export function MarketingComparisonFaq({
               onClick={() => openModal('compare_universities_consultation')}
               className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
             >
-              <span>Compare Top Partner Universities &amp; Fees</span>
+              <span>Compare Top Partner Universities &amp; EMI Plans</span>
               <ArrowRight size={16} />
             </button>
             <p className="text-[11px] text-gray-500 font-medium mt-2">
-              ⚡ 1-on-1 Academic Counseling • Detailed Fee Comparison Chart • 100% Free Guidance
+              ⚡ 1-on-1 Academic Counseling • Detailed EMI &amp; Fee Comparison Chart • 100% Free Guidance
             </p>
           </div>
         </div>
@@ -438,7 +438,7 @@ export function MarketingComparisonFaq({
                 {ctaFormTitle || "Get MBA Details"}
               </h3>
               <p className="text-xs text-gray-600 mb-5">
-                {ctaFormSubtitle || "Our counsellor will provide university comparisons & fee structures."}
+                {ctaFormSubtitle || "Our counsellor will provide university comparisons & EMI options."}
               </p>
 
               {submittedSuccess ? (

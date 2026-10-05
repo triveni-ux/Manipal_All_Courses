@@ -190,9 +190,9 @@ export function McaCloudComputing() {
         title="Online MCA in Cloud Computing for High-Demand Careers in"
         highlightText="Cloud Architecture and DevOps"
         subtitle="Build advanced expertise in cloud architecture, AWS, Microsoft Azure, Google Cloud, virtualization and DevOps with a UGC-entitled Online MCA in Cloud Computing from top universities in India."
-        specs={["2 Years", "100% Online", "UGC-Entitled", "Placement Assistance", "EMI Available*"]}
+        specs={["2 Years", "100% Online", "UGC-Entitled", "Placement Assistance", "Easy EMI from ₹4,080/mo"]}
         formTitle="Get MCA Details"
-        formSubtitle="Check eligibility, compare university fees and get free admission counselling"
+        formSubtitle="Check eligibility, compare university EMI plans and get free admission counselling"
         formButtonText="Get Details"
         defaultSpecialization="MCA in Cloud Computing"
         highlightsTitle="Key Highlights"
@@ -223,8 +223,8 @@ export function McaCloudComputing() {
             desc: "Dedicated placement assistance for roles in cloud engineering, DevOps and IT infrastructure"
           },
           {
-            title: "Clear Syllabus & Flexible EMI",
-            desc: "Clear MCA in Cloud Computing syllabus, fees and salary outcomes, with flexible EMI options"
+            title: "Zero-Cost Monthly EMI",
+            desc: "Clear MCA in Cloud Computing syllabus, flexible monthly EMI options and salary outcomes"
           },
           {
             title: "Top Accredited Universities",

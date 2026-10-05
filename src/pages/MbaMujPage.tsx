@@ -658,19 +658,19 @@ export function MbaMujPage() {
             <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl"></div>
             
             <div className="lg:w-1/2 relative z-10 text-white">
-              <h2 className="text-3xl lg:text-4xl font-bold mb-4">Affordable & Flexible Fee Structure</h2>
+              <h2 className="text-3xl lg:text-4xl font-bold mb-4">Flexible No-Cost EMI &amp; Easy Payment Plans</h2>
               <p className="text-white/90 mb-8 text-lg">
-                Flexible payment options and scholarship benefits may be available for eligible students as per university policies.
+                Flexible monthly instalment options and scholarship benefits available for eligible candidates.
               </p>
               
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
                   <CheckCircle className="text-white" size={24} />
-                  <span className="font-semibold text-lg">No Cost EMI Available</span>
+                  <span className="font-semibold text-lg">No-Cost Zero-Interest EMI Available</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <CheckCircle className="text-white" size={24} />
-                  <span className="font-semibold text-lg">Scholarships for Defense, Differently Abled & Eligible Students</span>
+                  <span className="font-semibold text-lg">Scholarships for Defense, Differently Abled &amp; Merit Candidates</span>
                 </div>
               </div>
             </div>
@@ -679,13 +679,13 @@ export function MbaMujPage() {
               <div className="bg-white rounded-2xl p-8 text-center shadow-2xl">
                 <p className="text-gray-500 text-sm font-bold uppercase tracking-wider mb-2">STARTING AT JUST</p>
                 <h3 className="text-5xl font-extrabold text-[#F26522] mb-1">₹2,500</h3>
-                <p className="text-gray-500 text-sm mb-4">per month (EMI)</p>
+                <p className="text-gray-500 text-sm mb-4">per month (Easy EMI)</p>
                 
                 <button 
                   onClick={() => handleApplyClick('mba_fee_details')}
-                  className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-4 rounded-xl font-bold text-lg transition-colors shadow-lg"
+                  className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-4 rounded-xl font-bold text-lg transition-colors shadow-lg cursor-pointer"
                 >
-                  Get complete fee details
+                  Get Complete EMI &amp; Fee Details
                 </button>
               </div>
             </div>
@@ -766,7 +766,7 @@ export function MbaMujPage() {
               Unlock Complete MUJ MBA Details
             </h3>
             <p className="text-xs text-gray-600 leading-relaxed mb-6">
-              Fill out the form below to download syllabus, fee structure, and check scholarship eligibility.
+              Fill out the form below to download syllabus, EMI options, and check scholarship eligibility.
             </p>
 
             {roadblockError && (

@@ -190,9 +190,9 @@ export function McaCybersecurity() {
         title="Online MCA in Cybersecurity for High-Demand Careers in"
         highlightText="Information Security"
         subtitle="Build advanced expertise in ethical hacking, cryptography, network security, digital forensics and cyber law with a UGC-entitled Online MCA in Cybersecurity from top universities in India."
-        specs={["2 Years", "100% Online", "UGC-Entitled", "Placement Assistance", "EMI Available*"]}
+        specs={["2 Years", "100% Online", "UGC-Entitled", "Placement Assistance", "Easy EMI from ₹4,080/mo"]}
         formTitle="Get MCA Details"
-        formSubtitle="Check eligibility, compare university fees and get free admission counselling"
+        formSubtitle="Check eligibility, compare university EMI plans and get free admission counselling"
         formButtonText="Get Details"
         defaultSpecialization="MCA in Cybersecurity"
         highlightsTitle="Key Highlights"
@@ -223,8 +223,8 @@ export function McaCybersecurity() {
             desc: "Dedicated placement assistance for roles in information security, SOC operations and risk management"
           },
           {
-            title: "Clear Syllabus & Flexible EMI",
-            desc: "Clear MCA in Cybersecurity syllabus, fees and career outcomes, with flexible EMI options"
+            title: "Zero-Cost Monthly EMI",
+            desc: "Clear MCA in Cybersecurity syllabus, flexible monthly EMI options and career outcomes"
           },
           {
             title: "Top Accredited Universities",

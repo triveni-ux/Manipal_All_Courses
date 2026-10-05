@@ -244,16 +244,16 @@ export function McaManipalJaipurSikkimManipal() {
           "UGC-DEB Entitled",
           "NAAC A+ (MUJ)",
           "Placement Assistance",
-          "Easy EMI"
+          "Easy EMI from ₹4,080/mo"
         ]}
         partnerLogos={[
           { name: "Manipal University Jaipur", logo: IMAGES.mujLogo, id: "muj", title: "Manipal University Jaipur (NAAC A+)" },
           { name: "Sikkim Manipal University", logo: IMAGES.smuLogo, id: "smu", title: "Sikkim Manipal University (Established 1995)" }
         ]}
         partnersSubtitle="Our Featured University Partners: Part of the Manipal Group of Institutions • 150+ Expert Faculty Across Programmes • 20,000+ Active Students Guided • 4.8/5 Average Learner Rating"
-        partnerNote="Trust badges: UGC-DEB Entitled Programme | NAAC A+ Accredited (MUJ) | AICTE-Approved Institution Network | Placement Assistance | Easy EMI"
-        formTitle="Get Programme Details"
-        formSubtitle="Our admission counsellor will confirm UGC-DEB approval, fees, eligibility and the right specialization for you."
+        partnerNote="Trust badges: UGC-DEB Entitled Programme | NAAC A+ Accredited (MUJ) | AICTE-Approved Institution Network | Placement Assistance | Easy No-Cost EMI"
+        formTitle="Get Programme & EMI Details"
+        formSubtitle="Our admission counsellor will confirm UGC-DEB approval, monthly EMI plans, eligibility and the right specialization for you."
         formButtonText="Get Programme Details"
         defaultSpecialization="Online MCA"
         highlightsTitle="Key Highlights"
@@ -842,21 +842,21 @@ export function McaManipalJaipurSikkimManipal() {
         ]}
         feeHighlights={[
           {
-            title: "MUJ Total Fee: ~Rs. 1,58,000",
-            tag: "NAAC A+",
-            description: "Payable across 4 semesters (approximately Rs. 39,500 per semester)",
+            title: "MUJ Total Fee & EMI: ~Rs. 1,58,000",
+            tag: "NAAC A+ • From ~₹6,580/mo",
+            description: "Payable across 4 semesters (approximately Rs. 39,500 per semester) with zero-cost EMI options",
             icon: CreditCard
           },
           {
-            title: "SMU Total Fee: ~Rs. 98,000 - 1,10,000",
-            tag: "Affordable",
-            description: "Payable across 4 semesters (approximately Rs. 24,500 to Rs. 27,500 per semester)",
+            title: "SMU Total Fee & EMI: ~Rs. 98,000 - 1,10,000",
+            tag: "Affordable • From ~₹4,080/mo",
+            description: "Payable across 4 semesters (approximately Rs. 24,500 to Rs. 27,500 per semester) with easy monthly EMI",
             icon: Sparkles
           },
           {
-            title: "No-Cost EMI Options",
+            title: "Zero-Cost Monthly EMI",
             tag: "Flexible",
-            description: "No-cost EMI options available on both universities to ease payment",
+            description: "No-cost EMI options available on both universities with zero interest to ease payment",
             icon: ShieldCheck
           },
           {
@@ -900,17 +900,17 @@ export function McaManipalJaipurSikkimManipal() {
         ctaSubtitle="Get details about:"
         ctaChecklist={[
           "Eligibility",
-          "Fees & EMI at MUJ and SMU",
+          "EMI Plans & Fees at MUJ and SMU",
           "Specializations and Curriculum",
           "Career Opportunities",
           "Admission Process",
           "UGC-DEB Validity Confirmation"
         ]}
         ctaFormTitle="Get MCA Details"
-        ctaFormSubtitle="Our admission counsellor will confirm UGC-DEB approval, current fees and the right specialization for you."
+        ctaFormSubtitle="Our admission counsellor will confirm UGC-DEB approval, monthly EMI options and the right specialization for you."
         ctaButtonText="Get Details"
-        ctaMicrocopy="Our admission counsellor will confirm UGC-DEB approval, current fees and the right specialization for you."
-        thankYouMessage="Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, current fees and next steps."
+        ctaMicrocopy="Our admission counsellor will confirm UGC-DEB approval, monthly EMI options and the right specialization for you."
+        thankYouMessage="Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, EMI options and next steps."
         whatsappUrl={whatsappUrl}
         universityOptions={[
           "Manipal University Jaipur (MUJ)",

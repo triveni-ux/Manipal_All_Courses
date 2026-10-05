@@ -239,16 +239,16 @@ export function Mca() {
           "UGC-DEB Entitled",
           "NAAC A+ (MUJ)",
           "Placement Assistance",
-          "Easy EMI"
+          "Easy EMI from ₹4,080/mo"
         ]}
         partnerLogos={[
           { name: "Manipal University Jaipur", logo: IMAGES.mujLogo, id: "muj", title: "Manipal University Jaipur (NAAC A+)" },
           { name: "Sikkim Manipal University", logo: IMAGES.smuLogo, id: "smu", title: "Sikkim Manipal University" }
         ]}
         partnersSubtitle="Why Learners Choose Our Online MCA Programmes: Part of the Manipal Group of Institutions • 150+ Expert Faculty Across Programmes • 20,000+ Active Students Guided • 4.8/5 Average Learner Rating"
-        partnerNote="Trust Badges: UGC-DEB Entitled | NAAC A+ (MUJ) | Placement Assistance | Easy EMI"
+        partnerNote="Trust Badges: UGC-DEB Entitled | NAAC A+ (MUJ) | Placement Assistance | Easy No-Cost EMI"
         formTitle="Apply Online Now"
-        formSubtitle="Get MCA Details: Our admission counsellor will confirm UGC-DEB approval, fees, eligibility and the right university and specialization for you."
+        formSubtitle="Get MCA Details: Our admission counsellor will confirm UGC-DEB approval, monthly EMI plans, eligibility and the right university for you."
         formButtonText="Apply Online Now"
         defaultSpecialization="Online MCA"
         highlightsTitle="Key Highlights"
@@ -279,8 +279,8 @@ export function Mca() {
             desc: "Dedicated placement assistance and access to recruiter networks across top IT employers"
           },
           {
-            title: "Transparent Fees & Easy EMI",
-            desc: "Transparent, semester-wise fees starting from approximately Rs. 24,500 per semester, with EMI options"
+            title: "Zero-Cost Monthly EMI",
+            desc: "Transparent, flexible EMI options starting from approximately Rs. 4,080 per month with zero interest"
           },
           {
             title: "M.Tech Parity for PSUs",
@@ -506,14 +506,14 @@ export function Mca() {
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-3.5 px-4 font-bold text-gray-900 bg-gray-50/30">Indicative Total Fee</td>
+                  <td className="py-3.5 px-4 font-bold text-gray-900 bg-gray-50/30">Indicative Fee &amp; Monthly EMI</td>
                   <td className="py-3.5 px-4 text-gray-900">
-                    <strong>Approximately Rs. 1,58,000</strong> <br />
-                    <span className="text-xs text-gray-500">(Rs. 39,500 per semester)</span>
+                    <strong>₹1,58,000 (~₹6,580/mo)</strong> <br />
+                    <span className="text-xs text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded inline-block mt-0.5">₹39,500 / sem • Zero-Cost EMI</span>
                   </td>
                   <td className="py-3.5 px-4 text-gray-900">
-                    <strong>Approximately Rs. 98,000 to Rs. 1,10,000</strong> <br />
-                    <span className="text-xs text-gray-500">(Rs. 24,500 to Rs. 27,500 per semester)</span>
+                    <strong>₹98,000 - ₹1,10,000 (~₹4,080/mo)</strong> <br />
+                    <span className="text-xs text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded inline-block mt-0.5">₹24,500 / sem • Easy EMI</span>
                   </td>
                 </tr>
                 <tr>
@@ -801,9 +801,9 @@ export function Mca() {
         admissionSteps={[
           {
             step: '01',
-            title: 'Compare MUJ and SMU on fees, accreditation and specializations',
+            title: 'Compare MUJ and SMU on EMI plans, accreditation and specializations',
             subtitle: 'Step 1',
-            description: 'Evaluate university options with guidance from our admission counsellors.',
+            description: 'Evaluate university options and monthly instalment plans with guidance from our counsellors.',
             icon: Building2,
             badge: 'Step 1'
           },
@@ -833,30 +833,30 @@ export function Mca() {
           },
           {
             step: '05',
-            title: 'Pay the semester fee online and confirm your admission',
+            title: 'Pay the semester fee or easy EMI online to confirm admission',
             subtitle: 'Step 5',
-            description: 'Pay semester fees or opt for no-cost EMI to confirm admission and LMS access.',
+            description: 'Pay semester fee or opt for no-cost monthly EMI to receive LMS credentials.',
             icon: CreditCard,
             badge: 'Step 5'
           }
         ]}
         feeHighlights={[
           {
-            title: "MUJ Total Fee: ~Rs. 1,58,000",
-            tag: "NAAC A+",
-            description: "Payable across 4 semesters (~Rs. 39,500 per semester) with no-cost EMI options",
+            title: "MUJ Total Fee & EMI: ~Rs. 1,58,000",
+            tag: "NAAC A+ • From ~₹6,580/mo",
+            description: "Payable across 4 semesters (~Rs. 39,500 per semester) with flexible zero-cost EMI options",
             icon: CreditCard
           },
           {
-            title: "SMU Total Fee: ~Rs. 98,000 - 1,10,000",
-            tag: "Affordable",
-            description: "Payable across 4 semesters (~Rs. 24,500 to Rs. 27,500 per semester) with easy EMI",
+            title: "SMU Total Fee & EMI: ~Rs. 98,000 - 1,10,000",
+            tag: "Affordable • From ~₹4,080/mo",
+            description: "Payable across 4 semesters (~Rs. 24,500 to Rs. 27,500 per semester) with easy monthly EMI",
             icon: Sparkles
           },
           {
-            title: "No-Cost EMI Available",
+            title: "Zero-Cost Monthly EMI",
             tag: "Zero Interest",
-            description: "No-cost EMI and instalment options available across both partner universities",
+            description: "Zero-cost EMI and flexible instalment options available across both partner universities",
             icon: ShieldCheck
           },
           {
@@ -900,15 +900,15 @@ export function Mca() {
         ctaSubtitle="Compare, evaluate, and enrol in top UGC-DEB entitled online MCA programmes with guidance from our admission counsellors:"
         ctaChecklist={[
           "Compare universities: Manipal University Jaipur (NAAC A+) vs Sikkim Manipal University (affordable)",
-          "Confirm UGC-DEB entitlement, semester fees and EMI options with our counsellor",
+          "Confirm UGC-DEB entitlement, monthly EMI options and syllabus with our counsellor",
           "Choose your specialization: AI & Data Science, Cloud Computing or Cybersecurity",
           "Complete your application 100% online"
         ]}
         ctaFormTitle="Apply Online Now"
-        ctaFormSubtitle="Our admission counsellor will confirm UGC-DEB approval, current fees and the right university and specialization for you."
+        ctaFormSubtitle="Our admission counsellor will confirm UGC-DEB approval, monthly EMI plans and the right university for you."
         ctaButtonText="Apply Online Now"
-        ctaMicrocopy="Our admission counsellor will confirm UGC-DEB approval, current fees and the right university and specialization for you."
-        thankYouMessage="Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, fees and next steps."
+        ctaMicrocopy="Our admission counsellor will confirm UGC-DEB approval, monthly EMI plans and the right university for you."
+        thankYouMessage="Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, EMI plans and next steps."
         whatsappUrl={whatsappUrl}
         universityOptions={[
           "Manipal University Jaipur (NAAC A+)",

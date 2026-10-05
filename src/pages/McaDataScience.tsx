@@ -260,14 +260,14 @@ export function McaDataScience() {
         title="Online MCA in Data Science for"
         highlightText="High-Demand Careers in Data Analytics and AI"
         subtitle="Build advanced expertise in statistics, big data, machine learning and data visualization with a UGC-entitled Online MCA in Data Science from top universities in India."
-        specs={["UGC Entitled", "NAAC A+ Partner Universities", "Placement Assistance", "Easy EMI"]}
+        specs={["UGC Entitled", "NAAC A+ Partner Universities", "Placement Assistance", "Easy EMI from ₹4,080/mo"]}
         partnerLogos={[
           { name: "Manipal University Jaipur", logo: IMAGES.mujLogo, id: "muj", title: "Manipal University Jaipur" },
           { name: "LPU Online", logo: IMAGES.lpuLogo, id: "lpu", title: "LPU Online" },
           { name: "Sikkim Manipal University", logo: IMAGES.smuLogo, id: "smu", title: "Sikkim Manipal University" }
         ]}
         formTitle="Get MCA Details"
-        formSubtitle="Check eligibility, compare university fees and get free admission counselling"
+        formSubtitle="Check eligibility, compare university EMI plans and get free admission counselling"
         formButtonText="Get Details"
         defaultSpecialization="MCA in Data Science"
         highlightsTitle="Key Highlights"
@@ -298,8 +298,8 @@ export function McaDataScience() {
             desc: "Dedicated placement assistance for roles in data analytics, data engineering and applied AI"
           },
           {
-            title: "Transparent Fees & Flexible EMI",
-            desc: "Transparent MCA in Data Science syllabus, fees and salary outcomes, with flexible EMI options"
+            title: "Zero-Cost Monthly EMI",
+            desc: "Transparent MCA in Data Science syllabus, flexible monthly EMI options and salary outcomes"
           },
           {
             title: "Top Accredited Universities",

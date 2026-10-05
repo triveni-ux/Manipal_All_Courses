@@ -234,7 +234,7 @@ export function McaMuj() {
           "UGC-DEB Entitled",
           "NAAC A+ Accredited",
           "Placement Assistance",
-          "EMI Available*"
+          "Easy EMI from ₹6,580/mo"
         ]}
         partnerLogos={[
           {
@@ -245,12 +245,12 @@ export function McaMuj() {
           }
         ]}
         partnersSubtitle="Manipal University Jaipur at a Glance: NAAC A+ Accredited University • Part of the Manipal Group of Institutions • 150+ Expert Faculty Across Programmes • Approximately 86% Online MCA Placement Rate (per third-party sources; confirm current figure)"
-        partnerNote="Trust badges: UGC-DEB Entitled Programme | NAAC A+ Accredited | Placement Assistance | Easy EMI"
-        formTitle="Get Programme Details"
-        formSubtitle="Our admission counsellor will confirm UGC-DEB approval, current MUJ fees, eligibility and the right specialization for you."
+        partnerNote="Trust badges: UGC-DEB Entitled Programme | NAAC A+ Accredited | Placement Assistance | Easy No-Cost EMI"
+        formTitle="Get Programme & EMI Details"
+        formSubtitle="Our admission counsellor will confirm UGC-DEB approval, monthly EMI plans, eligibility and the right specialization for you."
         formButtonText="Get Programme Details"
         defaultSpecialization="Online MCA - Manipal University Jaipur"
-        heroMicrocopy="Our admission counsellor will confirm UGC-DEB approval, current MUJ fees, eligibility and the right specialization for you."
+        heroMicrocopy="Our admission counsellor will confirm UGC-DEB approval, monthly EMI plans, eligibility and the right specialization for you."
         highlightsTitle="Key Highlights"
         highlightsSubtitle="Everything you need to advance into high-paying software engineering, data science, cloud and cybersecurity roles."
         highlights={[
@@ -279,8 +279,8 @@ export function McaMuj() {
             desc: "Dedicated placement assistance, with approximately 86% of online MCA students reported placed (per third-party sources)"
           },
           {
-            title: "Semester Fees & No-Cost EMI",
-            desc: "Transparent, semester-wise fee structure with no-cost EMI options"
+            title: "Zero-Cost Monthly EMI",
+            desc: "Transparent payment plans with zero-cost EMI starting from approximately ₹6,580/month"
           },
           {
             title: "M.Tech Parity for PSUs",
@@ -745,9 +745,9 @@ export function McaMuj() {
         ]}
         feeHighlights={[
           {
-            title: "Total Indicative Fee: ~Rs. 1,58,000",
-            tag: "NAAC A+",
-            description: "For the full 2-year programme (payable semester-wise at ~Rs. 39,500/semester)",
+            title: "MUJ Total Fee & EMI: ~Rs. 1,58,000",
+            tag: "NAAC A+ • From ~₹6,580/mo",
+            description: "Payable across 4 semesters (~Rs. 39,500 per semester) with zero-cost EMI options",
             icon: CreditCard
           },
           {
@@ -757,9 +757,9 @@ export function McaMuj() {
             icon: Sparkles
           },
           {
-            title: "No-Cost EMI Options",
+            title: "Zero-Cost Monthly EMI",
             tag: "Zero Interest",
-            description: "No-cost EMI options available (indicatively from around Rs. 6,500 per month; confirm exact terms with our counselling team)",
+            description: "Zero-cost EMI options available starting indicatively from around Rs. 6,580 per month with flexible tenures",
             icon: ShieldCheck
           },
           {
@@ -803,17 +803,17 @@ export function McaMuj() {
         ctaSubtitle="Get details about:"
         ctaChecklist={[
           "Eligibility",
-          "Fees & EMI",
+          "EMI Plans & Fees",
           "Specializations and Curriculum",
           "Career Opportunities",
           "Admission Process",
           "UGC-DEB Validity Confirmation"
         ]}
         ctaFormTitle="Get MCA Details"
-        ctaFormSubtitle="Our admission counsellor will confirm UGC-DEB approval, current MUJ fees and the right specialization for you."
+        ctaFormSubtitle="Our admission counsellor will confirm UGC-DEB approval, monthly EMI options and the right specialization for you."
         ctaButtonText="Get MCA Details"
-        ctaMicrocopy="Our admission counsellor will confirm UGC-DEB approval, current MUJ fees and the right specialization for you."
-        thankYouMessage="Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, current MUJ fees and next steps."
+        ctaMicrocopy="Our admission counsellor will confirm UGC-DEB approval, monthly EMI options and the right specialization for you."
+        thankYouMessage="Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, EMI options and next steps."
         whatsappUrl={whatsappUrl}
         defaultSpecialization="Online MCA - Manipal University Jaipur"
         specializationOptions={[

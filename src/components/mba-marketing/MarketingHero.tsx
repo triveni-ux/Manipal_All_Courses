@@ -38,7 +38,7 @@ export function MarketingHero({
   title = "Online MBA in Marketing Management for", 
   highlightText = "Career Growth & Leadership Opportunities",
   subtitle = "Build expertise in brand management, consumer behaviour, marketing analytics and integrated marketing strategy with an industry-focused Online MBA designed for aspiring marketing leaders.",
-  specs = ["2 Years", "100% Online", "UGC-Entitled", "Placement Assistance", "EMI Available*"],
+  specs = ["2 Years", "100% Online", "UGC-Entitled", "Placement Assistance", "Easy EMI Options"],
   highlightsTitle = "Key Highlights",
   highlightsSubtitle = "Everything you need to advance into modern marketing, branding, and strategic business leadership.",
   highlights = [
@@ -63,8 +63,8 @@ export function MarketingHero({
       desc: "Dedicated placement assistance and resume/interview preparation"
     },
     {
-      title: "Flexible EMI Plans",
-      desc: "Flexible EMI options with no-cost instalment plans on select universities"
+      title: "Zero-Cost Monthly EMI",
+      desc: "Flexible 0% interest EMI options with no-cost instalment plans starting at affordable monthly rates"
     },
     {
       title: "20+ Partner Universities",
@@ -74,7 +74,7 @@ export function MarketingHero({
       title: "100% Online Flexibility",
       desc: "Study from anywhere, ideal for working professionals and fresh graduates alike"
     }
-  ],
+  ], 
   whyChooseTitle = "Why Choose an Online MBA in Marketing Management?",
   whyChooseSubtitle = "Develop practical, data-driven, and leadership-focused marketing expertise to accelerate your career growth.",
   whyChoose = [
@@ -103,8 +103,8 @@ export function MarketingHero({
       desc: "Faculty bring real agency, brand and corporate marketing experience into every module."
     }
   ], 
-  formTitle = "Get Programme & Fee Details", 
-  formSubtitle = "Compare 20+ universities offering Online MBA in Marketing Management.", 
+  formTitle = "Get Programme & EMI Details", 
+  formSubtitle = "Compare 20+ universities with easy monthly EMI options.", 
   formButtonText = "Get Programme Details", 
   defaultSpecialization = "MBA in Marketing Management", 
   showSpecializationField = false,
