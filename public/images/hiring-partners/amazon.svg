@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 40" width="150" height="40">
+  <path d="M22 24 C17 28 32 30 46 25 C47 24.5 45 23.5 44 24 C33 28 20 26 22 24 Z" fill="#FF9900"/>
+  <path d="M47 23.5 L50 25.5 L46 26.5 Z" fill="#FF9900"/>
+  <text x="12" y="22" font-family="'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="800" fill="#146EB4" letter-spacing="-0.5">amazon</text>
+</svg>

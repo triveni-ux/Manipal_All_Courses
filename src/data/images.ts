@@ -4,9 +4,15 @@ export interface HiringPartner {
 }
 
 export const HIRING_PARTNERS: HiringPartner[] = [
+  { name: "Deloitte", logo: "/images/hiring-partners/deloitte.svg" },
+  { name: "Accenture", logo: "/images/hiring-partners/accenture.svg" },
   { name: "HDFC Bank", logo: "/images/hiring-partners/hdfc-bank.svg" },
-  { name: "Tata Group", logo: "/images/hiring-partners/tata.svg" },
+  { name: "ICICI Bank", logo: "/images/hiring-partners/icici-bank.svg" },
+  { name: "Amazon", logo: "/images/hiring-partners/amazon.svg" },
+  { name: "TCS", logo: "/images/hiring-partners/tcs.svg" },
   { name: "Infosys", logo: "/images/hiring-partners/infosys.svg" },
+  { name: "Wipro", logo: "/images/hiring-partners/wipro.svg" },
+  { name: "Tata Group", logo: "/images/hiring-partners/tata.svg" },
   { name: "Flipkart", logo: "/images/hiring-partners/flipkart.svg" },
   { name: "Airtel", logo: "/images/hiring-partners/airtel.svg" },
   { name: "EY (Ernst & Young)", logo: "/images/hiring-partners/ernst.svg" },
