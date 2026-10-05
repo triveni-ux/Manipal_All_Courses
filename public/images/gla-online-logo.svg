@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 180" width="680" height="180">
+  <defs>
+    <!-- Background subtle gradient for light-grey highlighting -->
+    <linearGradient id="glaBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8F9FA"/>
+      <stop offset="50%" stop-color="#EFF2F5"/>
+      <stop offset="100%" stop-color="#E5E9EE"/>
+    </linearGradient>
+
+    <!-- Gold gradients for the crest & ribbons -->
+    <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE881"/>
+      <stop offset="35%" stop-color="#DCA123"/>
+      <stop offset="70%" stop-color="#A57313"/>
+      <stop offset="100%" stop-color="#6F4804"/>
+    </linearGradient>
+
+    <linearGradient id="shieldBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B4D20"/>
+      <stop offset="50%" stop-color="#0F3314"/>
+      <stop offset="100%" stop-color="#08200C"/>
+    </linearGradient>
+
+    <linearGradient id="leafGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#638C3B"/>
+      <stop offset="50%" stop-color="#406323"/>
+      <stop offset="100%" stop-color="#243E10"/>
+    </linearGradient>
+
+    <linearGradient id="onlinePillGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- ==================== LIGHT GREY HIGHLIGHT BACKGROUND ==================== -->
+  <rect x="4" y="4" width="672" height="172" rx="16" fill="url(#glaBgGrad)" stroke="#D0D7DE" stroke-width="1.5" filter="url(#softShadow)"/>
+
+  <!-- ==================== LEFT: GLA CREST & SEAL ==================== -->
+  <g transform="translate(18, 14)">
+    <!-- Laurel Wreath Leaves (Left Side) -->
+    <g fill="url(#leafGreen)" stroke="#1D330E" stroke-width="0.7">
+      <path d="M 45 102 C 32 94, 14 81, 16 60 C 23 65, 34 75, 45 85 Z"/>
+      <path d="M 41 89 C 26 78, 12 61, 20 42 C 29 49, 38 64, 43 75 Z"/>
+      <path d="M 42 75 C 26 60, 19 41, 32 26 C 38 36, 43 50, 45 61 Z"/>
+      <path d="M 47 60 C 37 43, 35 26, 49 15 C 52 27, 54 41, 52 51 Z"/>
+      <path d="M 30 112 C 52 98, 68 68, 68 34" fill="none" stroke="url(#crestGold)" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Laurel Wreath Leaves (Right Side - Mirrored) -->
+    <g transform="translate(142, 0) scale(-1, 1)" fill="url(#leafGreen)" stroke="#1D330E" stroke-width="0.7">
+      <path d="M 45 102 C 32 94, 14 81, 16 60 C 23 65, 34 75, 45 85 Z"/>
+      <path d="M 41 89 C 26 78, 12 61, 20 42 C 29 49, 38 64, 43 75 Z"/>
+      <path d="M 42 75 C 26 60, 19 41, 32 26 C 38 36, 43 50, 45 61 Z"/>
+      <path d="M 47 60 C 37 43, 35 26, 49 15 C 52 27, 54 41, 52 51 Z"/>
+      <path d="M 30 112 C 52 98, 68 68, 68 34" fill="none" stroke="url(#crestGold)" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Center Heraldic Shield -->
+    <g transform="translate(20, 2)">
+      <!-- Outer Gold Frame -->
+      <path d="M 51 5 C 81 5, 96 15, 98 36 C 101 67, 77 92, 51 104 C 25 92, 1 67, 4 36 C 6 15, 21 5, 51 5 Z" 
+            fill="url(#shieldBg)" stroke="url(#crestGold)" stroke-width="3.8"/>
+      
+      <!-- Inner Inset Line -->
+      <path d="M 51 12 C 77 12, 89 21, 91 38 C 93 62, 73 84, 51 94 C 29 84, 9 62, 11 38 C 13 21, 25 12, 51 12 Z" 
+            fill="none" stroke="#FCE881" stroke-width="1.2" opacity="0.85"/>
+
+      <!-- Rising Sun & Book Emblem inside shield -->
+      <path d="M 37 27 L 30 20 M 65 27 L 72 20 M 51 24 L 51 15 M 43 25 L 37 17 M 59 25 L 65 17" stroke="#FCE881" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="51" cy="31" r="7" fill="#F3C64B"/>
+
+      <!-- Golden Open Book of Knowledge -->
+      <path d="M 31 43 Q 51 36 51 50 Q 51 36 71 43 L 71 62 Q 51 55 51 68 Q 51 55 31 62 Z" 
+            fill="url(#crestGold)" stroke="#3E2601" stroke-width="1"/>
+      <line x1="36" y1="48" x2="48" y2="46" stroke="#5A3A03" stroke-width="0.8"/>
+      <line x1="36" y1="53" x2="48" y2="51" stroke="#5A3A03" stroke-width="0.8"/>
+      <line x1="54" y1="46" x2="66" y2="48" stroke="#5A3A03" stroke-width="0.8"/>
+      <line x1="54" y1="51" x2="66" y2="53" stroke="#5A3A03" stroke-width="0.8"/>
+    </g>
+
+    <!-- Main Curved Gold Ribbon "GLA UNIVERSITY" -->
+    <g transform="translate(6, 68)">
+      <path d="M 6 31 L 20 19 L 21 33 L 4 41 Z" fill="#9C6B0F"/>
+      <path d="M 132 31 L 118 19 L 117 33 L 134 41 Z" fill="#9C6B0F"/>
+      <path d="M 12 29 Q 69 41 126 29 L 128 41 Q 69 53 10 41 Z" 
+            fill="url(#crestGold)" stroke="#6F4804" stroke-width="0.9"/>
+      <text x="69" y="38" font-family="'Times New Roman', Georgia, serif" font-size="9" font-weight="900" fill="#201201" text-anchor="middle" letter-spacing="1">GLA UNIVERSITY</text>
+      
+      <!-- Sub-ribbon "MATHURA" -->
+      <path d="M 38 41 Q 69 48 100 41 L 98 50 Q 69 57 40 50 Z" fill="#DCA123" stroke="#6F4804" stroke-width="0.6"/>
+      <text x="69" y="47.5" font-family="Arial, sans-serif" font-size="5.5" font-weight="bold" fill="#2B1802" text-anchor="middle" letter-spacing="0.7">ESTD. 2010</text>
+    </g>
+  </g>
+
+  <!-- ==================== VERTICAL DIVIDER ==================== -->
+  <line x1="180" y1="24" x2="180" y2="156" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- ==================== RIGHT: BRAND NAME & ACCREDITATION ==================== -->
+  <g transform="translate(200, 24)">
+    
+    <!-- Top Row: GLA UNIVERSITY + ONLINE Pill -->
+    <g transform="translate(0, 0)">
+      <!-- Big Bold GLA Header -->
+      <text x="0" y="34" 
+            font-family="'Montserrat', 'Arial Black', -apple-system, BlinkMacSystemFont, sans-serif" 
+            font-size="34" 
+            font-weight="900" 
+            fill="#0F3314" 
+            letter-spacing="0.5">
+        GLA UNIVERSITY
+      </text>
+
+      <!-- ONLINE Pill Badge with White Letters on Vibrant Blue -->
+      <g transform="translate(328, 4)">
+        <rect x="0" y="0" width="128" height="34" rx="8" fill="url(#onlinePillGrad)" stroke="#0284C7" stroke-width="1"/>
+        <text x="64" y="23" 
+              font-family="'Montserrat', 'Arial Black', sans-serif" 
+              font-size="16" 
+              font-weight="900" 
+              fill="#FFFFFF" 
+              text-anchor="middle" 
+              letter-spacing="1.5">
+          ONLINE
+        </text>
+      </g>
+    </g>
+
+    <!-- Subtitle: Mathura, Uttar Pradesh | UGC-DEB Entitled -->
+    <text x="0" y="58" 
+          font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" 
+          font-size="12.5" 
+          font-weight="600" 
+          fill="#475569" 
+          letter-spacing="0.4">
+      MATHURA, UTTAR PRADESH • UGC-DEB ENTITLED • AICTE APPROVED
+    </text>
+
+    <!-- Accreditation Badge: NAAC A+ Pill with White Letters Box -->
+    <g transform="translate(0, 78)">
+      <!-- Golden-Yellow NAAC Bar -->
+      <rect x="0" y="0" width="456" height="46" rx="23" fill="#FFC709" stroke="#E6B100" stroke-width="1"/>
+
+      <!-- "ACCREDITED WITH" text in bold black -->
+      <text x="142" y="30" 
+            font-family="'Montserrat', 'Arial Black', sans-serif" 
+            font-size="17" 
+            font-weight="900" 
+            fill="#000000" 
+            text-anchor="end" 
+            letter-spacing="0.3">
+        ACCREDITED WITH
+      </text>
+
+      <!-- High-Contrast White Square Box for "A+" -->
+      <g transform="translate(154, 4)">
+        <rect x="0" y="0" width="38" height="38" rx="4" fill="#FFFFFF" stroke="#000000" stroke-width="0.5"/>
+        <text x="19" y="28" 
+              font-family="'Montserrat', Arial, sans-serif" 
+              font-size="24" 
+              font-weight="900" 
+              fill="#1B5E20" 
+              text-anchor="middle">
+          A+
+        </text>
+      </g>
+
+      <!-- "GRADE BY NAAC" Text -->
+      <g transform="translate(202, 30)">
+        <text x="0" y="0" 
+              font-family="'Montserrat', 'Arial Black', sans-serif" 
+              font-size="17" 
+              font-weight="900" 
+              fill="#000000" 
+              letter-spacing="0.3">
+          GRADE BY
+        </text>
+        <text x="108" y="0" 
+              font-family="'Montserrat', 'Arial Black', sans-serif" 
+              font-size="17" 
+              font-weight="900" 
+              fill="#00693E" 
+              letter-spacing="0.3">
+          NAAC
+        </text>
+        <!-- CGPA Score Tag -->
+        <text x="172" y="-1" 
+              font-family="'Montserrat', Arial, sans-serif" 
+              font-size="11.5" 
+              font-weight="800" 
+              fill="#000000">
+          (3.46 CGPA)
+        </text>
+      </g>
+    </g>
+  </g>
+</svg>

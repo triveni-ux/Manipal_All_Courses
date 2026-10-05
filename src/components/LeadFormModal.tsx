@@ -171,6 +171,15 @@ export function LeadFormModal() {
       };
     }
 
+    // GLA University Online MBA specific exit intent (Appendix A: CRO Note #11)
+    if ((t.includes('gla') || (inferredContext?.university_code === 'GLA' && (inferredContext?.course_name || '').includes('MBA')) || (typeof window !== 'undefined' && window.location.pathname.includes('gla-university'))) && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still comparing Online MBA options?",
+        subtitle: "Get a free side-by-side breakdown of GLA fees, specializations and accreditation.",
+        submitButtonText: "Get MBA Details"
+      };
+    }
+
     // Information Systems MBA specific exit intent (Appendix A: CRO Note #8)
     if ((t.includes('information_systems') || t.includes('information-systems') || t.includes('information_system')) && (t.includes('exit_intent') || t.includes('leave'))) {
       return {
@@ -552,11 +561,14 @@ export function LeadFormModal() {
           document.body.removeChild(link);
         }
         
+        const isGlaMba = (finalContext.university_code === 'GLA' || (finalContext.university || '').toLowerCase().includes('gla')) && ((finalContext.course_name || '').toUpperCase().includes('MBA') || (finalContext.course_degree || '').toUpperCase().includes('MBA') || (typeof window !== 'undefined' && window.location.pathname.includes('gla-university')));
         const isMujMca = (finalContext.university_code === 'MUJ' || (finalContext.university || '').toLowerCase().includes('jaipur')) && ((finalContext.course_name || '').toUpperCase().includes('MCA') || (finalContext.course_degree || '').toUpperCase().includes('MCA') || (typeof window !== 'undefined' && window.location.pathname.includes('manipal-university-jaipur')));
         const isSmuMca = (finalContext.university_code === 'SMU' || (finalContext.university || '').toLowerCase().includes('sikkim')) && ((finalContext.course_name || '').toUpperCase().includes('MCA') || (finalContext.course_degree || '').toUpperCase().includes('MCA') || (typeof window !== 'undefined' && window.location.pathname.includes('sikkim-manipal')));
         const isMcaHub = finalContext.course_name === 'Online MCA' || (typeof window !== 'undefined' && window.location.pathname.startsWith('/mca'));
         showToast(
-          isMujMca
+          isGlaMba
+            ? "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, current GLA fees and next steps."
+            : isMujMca
             ? "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, current MUJ fees and next steps."
             : isSmuMca
             ? "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, current SMU fees and next steps."

@@ -298,7 +298,7 @@ export function MarketingHero({
               {partnerLogos && partnerLogos.length > 0 ? (
                 <div className={`grid gap-3 sm:gap-4 max-w-7xl mx-auto ${
                   partnerLogos.length === 1
-                    ? 'grid-cols-1 max-w-xs mx-auto'
+                    ? 'grid-cols-1 max-w-lg mx-auto'
                     : partnerLogos.length === 2 
                     ? 'grid-cols-2 max-w-2xl' 
                     : partnerLogos.length === 3 
@@ -311,17 +311,17 @@ export function MarketingHero({
                     <div
                       key={partner.id}
                       id={partner.id}
-                      className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
+                      className="bg-gray-100/90 rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-4 sm:p-6 flex items-center justify-center min-h-[110px] sm:min-h-[135px] max-w-xl group cursor-pointer"
                       title={partner.title || partner.name}
                     >
                       <img 
                         src={partner.logo} 
                         alt={partner.name} 
-                        width="130"
-                        height="52"
+                        width="450"
+                        height="120"
                         decoding="async"
                         loading="lazy"
-                        className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform group-hover:scale-105"
+                        className="max-h-24 sm:max-h-28 w-auto max-w-full object-contain transition-transform group-hover:scale-102"
                       />
                     </div>
                   ))}

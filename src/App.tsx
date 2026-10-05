@@ -41,6 +41,7 @@ const Mca = lazy(() => import('./pages/Mca').then(m => ({ default: m.Mca })));
 const McaSmu = lazy(() => import('./pages/McaSmu').then(m => ({ default: m.McaSmu })));
 const McaManipalJaipurSikkimManipal = lazy(() => import('./pages/McaManipalJaipurSikkimManipal').then(m => ({ default: m.McaManipalJaipurSikkimManipal })));
 const McaMuj = lazy(() => import('./pages/McaMuj').then(m => ({ default: m.McaMuj })));
+const MbaGlaPage = lazy(() => import('./pages/MbaGlaPage').then(m => ({ default: m.MbaGlaPage })));
 
 function PageLoader() {
   return (
@@ -108,6 +109,10 @@ export default function App() {
               <Route path="mba/operations-supply-chain/" element={<MbaOperationsSupplyChain />} />
               <Route path="mba/retail-management" element={<MbaRetailManagement />} />
               <Route path="mba/retail-management/" element={<MbaRetailManagement />} />
+              <Route path="mba/gla-university-online-mba" element={<MbaGlaPage />} />
+              <Route path="mba/gla-university-online-mba/" element={<MbaGlaPage />} />
+              <Route path="mba/gla-online-mba" element={<MbaGlaPage />} />
+              <Route path="mba/gla-online-mba/" element={<MbaGlaPage />} />
               <Route path="mca" element={<Mca />} />
               <Route path="mca/" element={<Mca />} />
               <Route path="mca/cloud-computing" element={<McaCloudComputing />} />
