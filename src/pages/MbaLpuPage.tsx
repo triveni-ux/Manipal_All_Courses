@@ -334,6 +334,34 @@ export function MbaLpuPage() {
         partnerNote="Trust badges: UGC-Entitled Programme | Accreditation as stated above | Placement Assistance | Easy EMI"
         formTitle="Get Programme Details"
         showHeroDirectContactButtons={false}
+        whyChooseTitle="Why Choose LPU for Your Online MBA?"
+        whyChooseSubtitle="Top-tier accreditation, flexible specializations, and career support tailored for working professionals."
+        whyChoose={[
+          {
+            title: "Highest NAAC Grade",
+            desc: "LPU's NAAC A++ rating (3.68 out of 4) is the strongest accreditation in this partner group."
+          },
+          {
+            title: "AICTE Approval for MBA",
+            desc: "In addition to UGC entitlement, LPU states AICTE approval for its Online MBA and MCA."
+          },
+          {
+            title: "Flexible Specializations",
+            desc: "Twelve specializations with single and dual options let you build a profile around your career goal."
+          },
+          {
+            title: "Low Weekly Commitment",
+            desc: "LPU recommends 8 to 10 hours per week, with live lectures scheduled on weekends."
+          },
+          {
+            title: "Added Learning Resources",
+            desc: "LinkedIn Learning access, master classes and guest lectures add depth beyond the core syllabus."
+          },
+          {
+            title: "Flexible Financing Plans",
+            desc: "Zero-cost EMI options and semester-wise financing structures offered directly through the university."
+          }
+        ]}
       />
 
       {/* ========================================================

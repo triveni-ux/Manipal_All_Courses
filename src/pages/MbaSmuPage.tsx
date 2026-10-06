@@ -1355,40 +1355,36 @@ export function MbaSmuPage() {
       </section>
 
       {/* ========================================================
-          17. Student / Alumni Proof (All 10 Real Testimonials)
+          17. Alumni Hiring Networks & Corporate Logos
          ======================================================== */}
       <section className="py-12 sm:py-16 bg-[#FAFAFA] border-b border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
-              Student Experiences
+              Alumni Career Outcomes
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
-              What Our SMU Online MBA Learners Say
+              Where Our SMU Learners & Alumni Work
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
-              Real feedback from working professionals and graduates who completed their Online MBA through Sikkim Manipal University.
+              Graduates and online learners work across leading corporate organizations, tech leaders, and financial institutions in India and abroad.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {testimonials.map((t, idx) => (
-              <div key={idx} className="bg-white p-6 rounded-2xl border border-gray-200 shadow-2xs flex flex-col justify-between hover:border-[#F26522] transition-colors">
-                <div>
-                  <Quote className="text-[#F26522]/30 mb-3" size={28} />
-                  <p className="text-xs sm:text-sm text-gray-700 italic leading-relaxed mb-4">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                </div>
-                <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
-                  <div>
-                    <h4 className="font-bold text-gray-900 text-xs sm:text-sm">{t.author}</h4>
-                    <p className="text-[11px] text-gray-500">{t.role}</p>
-                  </div>
-                  <span className="text-[10px] font-semibold bg-orange-50 text-[#F26522] border border-orange-200 px-2 py-0.5 rounded-md">
-                    {t.batch}
-                  </span>
-                </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 max-w-6xl mx-auto">
+            {HIRING_PARTNERS.map((partner, idx) => (
+              <div
+                key={idx}
+                className="bg-white border border-gray-200 rounded-2xl p-4 flex flex-col items-center justify-center h-24 hover:border-[#F26522] hover:shadow-md transition-all group"
+              >
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="max-h-10 max-w-[110px] object-contain transition-all"
+                />
+                <span className="text-[10px] font-semibold text-gray-500 mt-2 text-center group-hover:text-[#F26522]">{partner.name}</span>
               </div>
             ))}
           </div>
