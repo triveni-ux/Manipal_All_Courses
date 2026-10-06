@@ -307,6 +307,11 @@ export function MbaAmityPage() {
     { q: "Is EMI available?", a: "Yes. A 24-month no-cost EMI is offered by Amity Online, along with one-time, annual and per-semester options." }
   ];
 
+  const hiringRow1 = HIRING_PARTNERS.slice(0, Math.ceil(HIRING_PARTNERS.length / 2));
+  const hiringRow2 = HIRING_PARTNERS.slice(Math.ceil(HIRING_PARTNERS.length / 2));
+  const marqueeRow1 = [...hiringRow1, ...hiringRow1, ...hiringRow1, ...hiringRow1];
+  const marqueeRow2 = [...hiringRow2, ...hiringRow2, ...hiringRow2, ...hiringRow2];
+
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900 font-sans selection:bg-[#F26522] selection:text-white pb-20 md:pb-8">
       {/* ========================================================
@@ -814,33 +819,64 @@ export function MbaAmityPage() {
 
 
       {/* ========================================================
-          17. Alumni Hiring Networks & Corporate Logos
+          17. Alumni Hiring Networks & Corporate Logos (Scrolling Marquee)
          ======================================================== */}
       <section className="py-16 px-4 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Alumni Career Outcomes</span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Where Our Learners & Alumni Work</h2>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Where Our Learners &amp; Alumni Work</h2>
           <p className="text-sm sm:text-base text-gray-600 mt-2">
             Graduates and online learners work across leading multinational corporations, top Indian conglomerates, and fast-growing enterprises.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 max-w-6xl mx-auto">
-          {HIRING_PARTNERS.map((partner, idx) => (
-            <div
-              key={idx}
-              className="bg-white border border-gray-200 rounded-2xl p-4 flex flex-col items-center justify-center h-24 hover:border-[#F26522] hover:shadow-md transition-all group"
-            >
-              <img
-                src={partner.logo}
-                alt={partner.name}
-                loading="lazy"
-                decoding="async"
-                className="max-h-10 max-w-[110px] object-contain transition-all"
-              />
-              <span className="text-[10px] font-semibold text-gray-500 mt-2 text-center group-hover:text-[#F26522]">{partner.name}</span>
-            </div>
-          ))}
+        {/* 2 Rows Auto-Horizontal Scrolling Marquee */}
+        <div className="logo-strip-container overflow-hidden max-w-7xl mx-auto py-3 space-y-4 mb-6">
+          {/* Row 1: Scrolling Left */}
+          <div className="flex gap-4 logo-row-1 w-max hover:[animation-play-state:paused]">
+            {marqueeRow1.map((partner, i) => (
+              <div
+                key={`row1-${i}`}
+                className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#F26522] hover:shadow-md transition-all group"
+                title={partner.name}
+              >
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  loading="lazy"
+                  decoding="async"
+                  width="110"
+                  height="36"
+                  referrerPolicy="no-referrer"
+                  className="max-h-8 max-w-[110px] w-auto object-contain transition-transform group-hover:scale-105"
+                />
+                <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#F26522] truncate max-w-full">{partner.name}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Row 2: Scrolling Right */}
+          <div className="flex gap-4 logo-row-2 w-max hover:[animation-play-state:paused]">
+            {marqueeRow2.map((partner, i) => (
+              <div
+                key={`row2-${i}`}
+                className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#F26522] hover:shadow-md transition-all group"
+                title={partner.name}
+              >
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  loading="lazy"
+                  decoding="async"
+                  width="110"
+                  height="36"
+                  referrerPolicy="no-referrer"
+                  className="max-h-8 max-w-[110px] w-auto object-contain transition-transform group-hover:scale-105"
+                />
+                <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#F26522] truncate max-w-full">{partner.name}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

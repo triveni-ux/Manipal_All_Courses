@@ -930,13 +930,14 @@ export function MbaArkaJainPage() {
               </p>
             </div>
 
-            {/* Marquee Row 1 */}
-            <div className="overflow-hidden max-w-6xl mx-auto py-2 space-y-4 mb-6">
-              <div className="flex gap-4 w-max animate-scroll-left">
+            {/* 2 Rows Auto-Horizontal Scrolling Marquee */}
+            <div className="logo-strip-container overflow-hidden max-w-7xl mx-auto py-3 space-y-4 mb-6">
+              {/* Row 1: Scrolling Left */}
+              <div className="flex gap-4 logo-row-1 w-max hover:[animation-play-state:paused]">
                 {marqueeRow1.map((partner, i) => (
                   <div
                     key={`row1-${i}`}
-                    className="bg-white border border-gray-200 rounded-xl px-5 py-2.5 h-16 w-36 sm:w-40 shrink-0 flex items-center justify-center shadow-xs hover:border-[#F26522] transition-colors"
+                    className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#F26522] hover:shadow-md transition-all group"
                     title={partner.name}
                   >
                     <img
@@ -944,21 +945,22 @@ export function MbaArkaJainPage() {
                       alt={partner.name}
                       loading="lazy"
                       decoding="async"
-                      width="100"
-                      height="32"
+                      width="110"
+                      height="36"
                       referrerPolicy="no-referrer"
-                      className="max-h-8 max-w-[100px] w-auto object-contain"
+                      className="max-h-8 max-w-[110px] w-auto object-contain transition-transform group-hover:scale-105"
                     />
+                    <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#F26522] truncate max-w-full">{partner.name}</span>
                   </div>
                 ))}
               </div>
 
-              {/* Marquee Row 2 */}
-              <div className="flex gap-4 w-max animate-scroll-right">
+              {/* Row 2: Scrolling Right */}
+              <div className="flex gap-4 logo-row-2 w-max hover:[animation-play-state:paused]">
                 {marqueeRow2.map((partner, i) => (
                   <div
                     key={`row2-${i}`}
-                    className="bg-white border border-gray-200 rounded-xl px-5 py-2.5 h-16 w-36 sm:w-40 shrink-0 flex items-center justify-center shadow-xs hover:border-[#F26522] transition-colors"
+                    className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#F26522] hover:shadow-md transition-all group"
                     title={partner.name}
                   >
                     <img
@@ -966,11 +968,12 @@ export function MbaArkaJainPage() {
                       alt={partner.name}
                       loading="lazy"
                       decoding="async"
-                      width="100"
-                      height="32"
+                      width="110"
+                      height="36"
                       referrerPolicy="no-referrer"
-                      className="max-h-8 max-w-[100px] w-auto object-contain"
+                      className="max-h-8 max-w-[110px] w-auto object-contain transition-transform group-hover:scale-105"
                     />
+                    <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#F26522] truncate max-w-full">{partner.name}</span>
                   </div>
                 ))}
               </div>
