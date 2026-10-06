@@ -483,51 +483,6 @@ export function MbaAmityPage() {
       </section>
 
       {/* ========================================================
-          6. Why Choose Amity Online for Your Online MBA?
-         ======================================================== */}
-      <section className="bg-white py-16 px-4 border-y border-gray-100">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Value Proposition</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Why Choose Amity Online for Your Online MBA?</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                title: "Broadest Specialization Menu",
-                desc: "Amity lists 14 specializations on its official MBA page, including niche tracks such as Hospital and Healthcare Management, Construction Project Management and International Finance with ACCA."
-              },
-              {
-                title: "International Recognition",
-                desc: "WASC and QAA accreditation and WES evaluation are stated by Amity Online, which matters for learners with overseas plans."
-              },
-              {
-                title: "AI Built Into the Curriculum",
-                desc: "A dedicated AI Tools and Applications course and Digital Marketing sit in the core of Semester 4, so every graduate gets exposure regardless of specialization."
-              },
-              {
-                title: "Flexible Payment",
-                desc: "One-time payment, annual, per-semester and a 24-month no-cost EMI are offered, so learners can match the fee to their cash flow."
-              },
-              {
-                title: "Career Tools Included",
-                desc: "Resume building, mock interviews, an easy-apply job platform and curated internships are part of the learner experience."
-              }
-            ].map((item, idx) => (
-              <div key={idx} className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
-                <div className="w-8 h-8 rounded-lg bg-[#F26522]/10 text-[#F26522] flex items-center justify-center font-bold text-sm mb-3">
-                  0{idx + 1}
-                </div>
-                <h3 className="text-base font-bold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================
           7. Specializations Available
          ======================================================== */}
       <section className="py-16 px-4 max-w-7xl mx-auto">

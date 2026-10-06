@@ -335,6 +335,34 @@ export function MbaLpuPage() {
         partnerNote="Trust badges: UGC-Entitled Programme | Accreditation as stated above | Placement Assistance | Easy EMI"
         formTitle="Get Programme Details"
         showHeroDirectContactButtons={false}
+        highlightsTitle="Key Highlights of LPU Online MBA"
+        highlightsSubtitle="Designed for working professionals and graduates seeking top-tier accreditation and flexibility."
+        highlights={[
+          {
+            title: "12 Career Specializations",
+            desc: "Choose single or dual specialization pathways tailored for modern corporate leadership."
+          },
+          {
+            title: "NAAC A++ & AICTE Approved",
+            desc: "Top accreditation with a 3.68 CGPA score out of 4, plus AICTE approval for the MBA programme."
+          },
+          {
+            title: "Weekend Live Lectures",
+            desc: "Interactive live weekend classes by expert faculty plus recorded video lectures for revision."
+          },
+          {
+            title: "Low Weekly Commitment",
+            desc: "Only 8 to 10 recommended hours per week, perfectly balanced for working professionals."
+          },
+          {
+            title: "LinkedIn Learning Access",
+            desc: "Complimentary access to 10,000+ professional courses and master classes by industry experts."
+          },
+          {
+            title: "Flexible Financing Plans",
+            desc: "Zero-cost EMI options and semester-wise financing structures offered directly through the university."
+          }
+        ]}
         whyChooseTitle="Why Choose LPU for Your Online MBA?"
         whyChooseSubtitle="Top-tier accreditation, flexible specializations, and career support tailored for working professionals."
         whyChoose={[
@@ -364,63 +392,6 @@ export function MbaLpuPage() {
           }
         ]}
       />
-
-      {/* ========================================================
-          3. Key Highlights
-         ======================================================== */}
-      <section className="py-16 px-4 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Program Features</span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Key Highlights of LPU Online MBA</h2>
-          <p className="text-sm sm:text-base text-gray-600 mt-2">Designed for working professionals and graduates seeking top-tier accreditation and flexibility.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            {
-              title: "12 Career Specializations",
-              desc: "Choose single or dual specialization pathways tailored for modern corporate leadership.",
-              icon: Award
-            },
-            {
-              title: "NAAC A++ & AICTE Approved",
-              desc: "Top accreditation with a 3.68 CGPA score out of 4, plus AICTE approval for the MBA programme.",
-              icon: ShieldCheck
-            },
-            {
-              title: "Weekend Live Lectures",
-              desc: "Interactive live weekend classes by expert faculty plus recorded video lectures for revision.",
-              icon: Laptop
-            },
-            {
-              title: "Low Weekly Commitment",
-              desc: "Only 8 to 10 recommended hours per week, perfectly balanced for working professionals.",
-              icon: TrendingUp
-            },
-            {
-              title: "LinkedIn Learning Access",
-              desc: "Complimentary access to 10,000+ professional courses and master classes by industry experts.",
-              icon: Sparkles
-            },
-            {
-              title: "Flexible Financing Plans",
-              desc: "Zero-cost EMI options and semester-wise financing structures offered directly through the university.",
-              icon: DollarSign
-            }
-          ].map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div key={idx} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-                <div className="w-12 h-12 rounded-xl bg-orange-50 text-[#F26522] flex items-center justify-center mb-4">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
 
       {/* ========================================================
           4. Is LPU Online MBA Valid?
@@ -520,55 +491,6 @@ export function MbaLpuPage() {
               </tr>
             </tbody>
           </table>
-        </div>
-      </section>
-
-      {/* ========================================================
-          6. Why Choose LPU for Your Online MBA?
-         ======================================================== */}
-      <section className="bg-white py-16 px-4 border-y border-gray-100">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Value Proposition</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Why Choose LPU for Your Online MBA?</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                title: "Highest NAAC Grade",
-                desc: "LPU's NAAC A++ rating (3.68 out of 4) is the strongest accreditation in this partner group."
-              },
-              {
-                title: "AICTE Approval for MBA",
-                desc: "In addition to UGC entitlement, LPU states AICTE approval for its Online MBA and MCA."
-              },
-              {
-                title: "Flexible Specializations",
-                desc: "Twelve specializations with single and dual options let you build a profile around your career goal."
-              },
-              {
-                title: "Low Weekly Commitment",
-                desc: "LPU recommends 8 to 10 hours per week, with live lectures scheduled on weekends."
-              },
-              {
-                title: "Added Learning Resources",
-                desc: "LinkedIn Learning access, master classes and guest lectures add depth beyond the core syllabus."
-              },
-              {
-                title: "Flexible Financing Plans",
-                desc: "Zero-cost EMI options and semester-wise financing structures offered directly through the university."
-              }
-            ].map((item, idx) => (
-              <div key={idx} className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
-                <div className="w-8 h-8 rounded-lg bg-[#F26522]/10 text-[#F26522] flex items-center justify-center font-bold text-sm mb-3">
-                  0{idx + 1}
-                </div>
-                <h3 className="text-base font-bold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

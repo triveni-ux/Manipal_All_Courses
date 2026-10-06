@@ -397,6 +397,62 @@ export function MbaArkaJainPage() {
         partnerNote="Trust badges: UGC-Entitled Programme | Accreditation as stated above | Placement Assistance | Easy EMI"
         formTitle="Get Programme Details"
         showHeroDirectContactButtons={false}
+        highlightsTitle="Key Highlights of Arka Jain Online MBA"
+        highlightsSubtitle="Everything you need to advance into modern corporate leadership with a UGC-entitled degree."
+        highlights={[
+          {
+            title: "2-Year UGC-Entitled MBA",
+            desc: "Structured across 4 semesters with dual focus and AI-infused core modules."
+          },
+          {
+            title: "7 Specializations Available",
+            desc: "Finance, Marketing, HRM, Data Analytics & AI, Operations & Supply Chain, Project Management, Healthcare Management."
+          },
+          {
+            title: "Flexible Financing Plans",
+            desc: "Zero-cost EMI options and flexible payment structures offered directly through the university."
+          },
+          {
+            title: "AI in Core Curriculum",
+            desc: "Generative AI for Online Learners in Sem 1 and Business Analytics & AI in Sem 2 built into core studies."
+          },
+          {
+            title: "Master's Thesis or Project",
+            desc: "Hands-on capstone project or thesis in Semester 4 to apply knowledge to real business scenarios."
+          },
+          {
+            title: "Online Proctored Exams",
+            desc: "Continuous evaluation (30%) and online proctored end-term examinations (70%) conducted twice a year."
+          }
+        ]}
+        whyChooseTitle="Why Choose Arka Jain for Your Online MBA?"
+        whyChooseSubtitle="Top-tier NAAC A accreditation, flexible specializations, and career support tailored for working professionals."
+        whyChoose={[
+          {
+            title: "Flexible Financing Options",
+            desc: "Zero-cost EMI options and semester-wise payment plans that fit working professional budgets."
+          },
+          {
+            title: "AI in Core Curriculum",
+            desc: "Generative AI for Online Learners in Semester 1 and Business Analytics and AI in Semester 2 apply to every specialization."
+          },
+          {
+            title: "Seven Specializations",
+            desc: "Choose from Finance, Marketing, HRM, Data Analytics and AI, Operations and Supply Chain, Project Management and Healthcare Management."
+          },
+          {
+            title: "Practical Close-Out",
+            desc: "A Master's Thesis or Project in Semester 4 lets you apply learning to a real business problem."
+          },
+          {
+            title: "Open to Final-Semester Students",
+            desc: "Graduating students can apply before their final results, shortening the gap to a postgraduate degree."
+          },
+          {
+            title: "JGI Group Backing",
+            desc: "Backed by the JGI Group network with robust online delivery via the SWAYAM LMS."
+          }
+        ]}
       />
 
       {/* Institutional Note / Important Clarification Banner */}
@@ -406,63 +462,6 @@ export function MbaArkaJainPage() {
           <p className="text-xs sm:text-sm text-amber-900 leading-relaxed">
             <strong>Important Institutional Note:</strong> Arka Jain University is based in Jamshedpur, Jharkhand under the JGI Group and holds NAAC A accreditation. It is <strong>not</strong> the same institution as JAIN (Deemed-to-be University) in Bengaluru (which holds NAAC A++). Please verify entitlements on the official UGC-DEB portal (<a href="https://deb.ugc.ac.in" target="_blank" rel="noopener noreferrer" className="underline font-semibold hover:text-amber-950">deb.ugc.ac.in</a>) before enrolling.
           </p>
-        </div>
-      </section>
-
-      {/* ========================================================
-          3. Key Highlights
-         ======================================================== */}
-      <section className="py-16 px-4 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Program Features</span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Key Highlights of Arka Jain Online MBA</h2>
-          <p className="text-sm sm:text-base text-gray-600 mt-2">Designed for working professionals and graduates seeking a high-value, UGC-entitled postgraduate management degree.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            {
-              title: "2-Year UGC-Entitled MBA",
-              desc: "Structured across 4 semesters with dual focus and AI-infused core modules.",
-              icon: GraduationCap
-            },
-            {
-              title: "7 Specializations Available",
-              desc: "Finance, Marketing, HRM, Data Analytics & AI, Operations & Supply Chain, Project Management, Healthcare Management.",
-              icon: Award
-            },
-            {
-              title: "Flexible Financing Plans",
-              desc: "Zero-cost EMI options and flexible payment structures offered directly through the university.",
-              icon: DollarSign
-            },
-            {
-              title: "AI in Core Curriculum",
-              desc: "Generative AI for Online Learners in Sem 1 and Business Analytics & AI in Sem 2 built into core studies.",
-              icon: Sparkles
-            },
-            {
-              title: "Master's Thesis or Project",
-              desc: "Hands-on capstone project or thesis in Semester 4 to apply knowledge to real business scenarios.",
-              icon: BookOpen
-            },
-            {
-              title: "Online Proctored Exams",
-              desc: "Continuous evaluation (30%) and online proctored end-term examinations (70%) conducted twice a year.",
-              icon: Laptop
-            }
-          ].map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div key={idx} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-                <div className="w-12 h-12 rounded-xl bg-orange-50 text-[#F26522] flex items-center justify-center mb-4">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
-              </div>
-            );
-          })}
         </div>
       </section>
 
@@ -564,55 +563,6 @@ export function MbaArkaJainPage() {
               </tr>
             </tbody>
           </table>
-        </div>
-      </section>
-
-      {/* ========================================================
-          6. Why Choose Arka Jain for Your Online MBA?
-         ======================================================== */}
-      <section className="bg-white py-16 px-4 border-y border-gray-100">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Value Proposition</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Why Choose Arka Jain for Your Online MBA?</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                title: "Flexible Financing Options",
-                desc: "Zero-cost EMI options and semester-wise payment plans that fit working professional budgets."
-              },
-              {
-                title: "AI in Core Curriculum",
-                desc: "Generative AI for Online Learners in Semester 1 and Business Analytics and AI in Semester 2 apply to every specialization."
-              },
-              {
-                title: "Seven Specializations",
-                desc: "Careers360 lists Finance, Marketing, HRM, Data Analytics and AI, Operations and Supply Chain, Project Management and Healthcare Management."
-              },
-              {
-                title: "Practical Close-Out",
-                desc: "A Master's Thesis or Project in Semester 4 lets you apply learning to a real business problem."
-              },
-              {
-                title: "Open to Final-Semester Students",
-                desc: "Graduating students can apply before their final results, shortening the gap to a postgraduate degree."
-              },
-              {
-                title: "JGI Group Backing",
-                desc: "Backed by the JGI Group network with robust online delivery via the SWAYAM LMS."
-              }
-            ].map((item, idx) => (
-              <div key={idx} className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
-                <div className="w-8 h-8 rounded-lg bg-[#F26522]/10 text-[#F26522] flex items-center justify-center font-bold text-sm mb-3">
-                  0{idx + 1}
-                </div>
-                <h3 className="text-base font-bold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
