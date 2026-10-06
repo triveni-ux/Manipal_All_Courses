@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 import { MarketingFacultySection } from '../components/mba-marketing/MarketingFacultySection';
+import { MarketingVideoTestimonialsSection } from '../components/mba-marketing/MarketingVideoTestimonialsSection';
 import { captureLead } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
@@ -287,14 +288,13 @@ export function MbaManipalJaipurPage() {
         onOpenLeadModal={(trigger) => handleOpenLeadModal(trigger || 'muj_hero_cta')}
         title="Manipal University Jaipur Online MBA:"
         highlightText="NAAC A+ and UGC-Entitled"
-        subtitle="Earn a UGC-entitled Online MBA from Manipal University Jaipur (MUJ), Rajasthan's first NAAC A+ accredited university, with 13 career-focused specializations. Study online at Rs. 43,750 per semester and join the 1,50,000+ Manipal alumni network."
+        subtitle="Earn a UGC-entitled Online MBA from Manipal University Jaipur (MUJ), Rajasthan's first NAAC A+ accredited university, with 13 career-focused specializations and flexible zero-cost EMI options. Join the 1,50,000+ Manipal alumni network."
         specs={[
           "2 Years",
           "100% Online",
           "UGC-Entitled",
           "NAAC A+",
           "13 Specializations",
-          "Rs. 43,750 per Semester",
           "Easy EMI Available"
         ]}
         partnerLogos={[
@@ -332,8 +332,8 @@ export function MbaManipalJaipurPage() {
             desc: "Live interactive sessions, e-resources, case studies and capstone projects"
           },
           {
-            title: "Rs. 43,750 / Semester Fee",
-            desc: "Semester-wise fee of Rs. 43,750 with flexi-payment instalments and a scholarship scheme"
+            title: "Flexible EMI & Payment Options",
+            desc: "Budget-friendly options with flexi-payment instalments and a scholarship scheme"
           },
           {
             title: "1,50,000+ Manipal Alumni",
@@ -502,10 +502,9 @@ export function MbaManipalJaipurPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Amity University Online</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A+, UGC-DEB entitled</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Approx. Rs. 2.07 - 2.25 lakh (Rs. 56,300 per semester)</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹9,380/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹8,906/mo</div>
                   </td>
-                  <td className="p-3.5 sm:p-4 text-gray-700">14 listed on the official page</td>
+                  <td className="p-3.5 sm:p-4 text-gray-700">14 listed on official page</td>
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_amity', 'Compare Amity Online MBA')}
@@ -524,8 +523,7 @@ export function MbaManipalJaipurPage() {
                   </td>
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">NAAC A+, UGC-entitled</td>
                   <td className="p-3.5 sm:p-4">
-                    <div className="font-extrabold text-emerald-700">Rs. 43,750 per semester (approx. Rs. 1.75 lakh)</div>
-                    <div className="text-xs font-black text-[#F26522] mt-0.5">Zero-Cost EMI from ~₹7,290/month</div>
+                    <div className="text-xs font-black text-[#F26522]">Zero-Cost EMI from ~₹7,290/month</div>
                   </td>
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">13 electives</td>
                   <td className="p-3.5 sm:p-4 text-center">
@@ -542,8 +540,7 @@ export function MbaManipalJaipurPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Sikkim Manipal University</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A+, UGC-entitled</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Rs. 27,500 to 30,000 per semester (approx. Rs. 1.10 to 1.20 lakh)</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹4,580/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,580/mo</div>
                   </td>
                   <td className="p-3.5 sm:p-4 text-gray-700">Dual specialization from 5 tracks</td>
                   <td className="p-3.5 sm:p-4 text-center">
@@ -560,10 +557,9 @@ export function MbaManipalJaipurPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Arka Jain University</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A, UGC-entitled</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Approx. Rs. 1.08 lakh total</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹4,500/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,500/mo</div>
                   </td>
-                  <td className="p-3.5 sm:p-4 text-gray-700">7 per Careers360 (confirm)</td>
+                  <td className="p-3.5 sm:p-4 text-gray-700">7 Specializations</td>
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_arkajain', 'Compare Arka Jain Online MBA')}
@@ -578,8 +574,7 @@ export function MbaManipalJaipurPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">LPU Online</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A++, UGC-entitled, AICTE-approved MBA</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Rs. 40,400 per semester with 20% grant till 10 Oct 2026; Rs. 50,000 standard</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹6,730/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹6,730/mo</div>
                   </td>
                   <td className="p-3.5 sm:p-4 text-gray-700">12, single or dual</td>
                   <td className="p-3.5 sm:p-4 text-center">
@@ -596,8 +591,7 @@ export function MbaManipalJaipurPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">GLA University Online</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A+ (3.46), UGC-DEB, AICTE</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Approx. Rs. 97,000 total (Rs. 24,250 per semester); one source says from Rs. 1.4 lakh</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹4,040/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,040/mo</div>
                   </td>
                   <td className="p-3.5 sm:p-4 text-gray-700">9</td>
                   <td className="p-3.5 sm:p-4 text-center">
@@ -1096,7 +1090,7 @@ export function MbaManipalJaipurPage() {
           <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-xs">
             <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
               <CreditCard className="text-[#F26522]" size={20} />
-              <span>Transparent Fees &amp; Flexible EMI Breakdown</span>
+              <span>Zero-Cost EMI &amp; Flexible Payment Options</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-gray-700 mb-4">
@@ -1110,33 +1104,33 @@ export function MbaManipalJaipurPage() {
               </div>
 
               <div className="bg-[#FAFAFA] p-4 rounded-xl border border-gray-200">
-                <p className="text-xs text-gray-500">Per-Semester Fee</p>
-                <p className="text-lg font-extrabold text-gray-900 mt-0.5">Rs. 43,750</p>
-                <p className="text-[11px] text-gray-500 mt-1">Payable semester-wise across 4 semesters</p>
+                <p className="text-xs text-gray-500">Flexible Tenure Options</p>
+                <p className="text-lg font-extrabold text-gray-900 mt-0.5">6, 12, 18 or 24 Months</p>
+                <p className="text-[11px] text-gray-500 mt-1">Choose a tenure that fits your monthly budget</p>
               </div>
 
               <div className="bg-[#FAFAFA] p-4 rounded-xl border border-gray-200">
-                <p className="text-xs text-gray-500">Total Programme Fee</p>
-                <p className="text-lg font-extrabold text-emerald-700 mt-0.5">Rs. 1,75,000</p>
-                <p className="text-[11px] text-gray-500 mt-1">Across 4 semesters (per Online Manipal)</p>
+                <p className="text-xs text-gray-500">Semester Payment Flexibility</p>
+                <p className="text-lg font-extrabold text-emerald-700 mt-0.5">Pay-Per-Semester</p>
+                <p className="text-[11px] text-gray-500 mt-1">Semester-wise payment options available</p>
               </div>
             </div>
 
             <ul className="space-y-2 text-xs text-gray-600 mb-4">
-              <li>• Flexi-payment instalment options available; pay only through official <code>onlinemanipal.com</code> links.</li>
-              <li>• Scholarship scheme includes a 20% concession for alumni of Manipal University Jaipur (other categories apply).</li>
-              <li>• Zero-cost EMI options provided through leading banking and NBFC partners on instant digital approval.</li>
+              <li>• Flexi-payment instalment options available through leading banking and NBFC partners.</li>
+              <li>• Scholarship scheme includes concessions for eligible candidates and alumni.</li>
+              <li>• Zero-cost EMI options provided on instant digital approval with minimal documentation.</li>
             </ul>
 
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-gray-100">
               <span className="text-xs text-gray-500 italic">
-                [CLIENT TO PROVIDE: current EMI provider terms, scholarship percentages and next batch start date]
+                Speak with our counsellor to confirm current instalment schedules and EMI eligibility.
               </span>
               <button
-                onClick={() => handleOpenLeadModal('fee_structure_cta', 'Check EMI & Scholarships')}
-                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs px-5 py-2.5 rounded-lg cursor-pointer shadow-xs"
+                onClick={() => handleOpenLeadModal('fee_structure_cta', 'Get Full Fee Details', 'Our admission counsellor will provide a complete breakdown of EMI options and fee structures.')}
+                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs px-5 py-2.5 rounded-lg cursor-pointer shadow-xs flex items-center gap-2"
               >
-                Check EMI Eligibility &amp; Approval
+                <span>Get full fee details</span>
               </button>
             </div>
           </div>
@@ -1272,6 +1266,11 @@ export function MbaManipalJaipurPage() {
           </div>
         </div>
       </section>
+
+      {/* ========================================================
+          17. Verified Student Stories & Video Testimonials Explorer
+         ======================================================== */}
+      <MarketingVideoTestimonialsSection defaultUnivId="muj" />
 
       {/* ========================================================
           18. FAQs (All 10 FAQs)

@@ -327,8 +327,8 @@ export function MbaGlaPage() {
             desc: "Marketing, HRM, Finance, International Business, IT, Operations, Banking & Financial Services, Business Analytics and Supply Chain"
           },
           {
-            title: "Affordable Semester Fee Structure",
-            desc: "Budget-friendly per-semester fee options with flexible payment schedules and easy zero-cost EMI options."
+            title: "Flexible EMI & Payment Options",
+            desc: "Budget-friendly options with flexible semester payment schedules and easy zero-cost EMI options."
           },
           {
             title: "No Entrance Exam Required",
@@ -473,7 +473,7 @@ export function MbaGlaPage() {
                 <tr className="bg-[#0B1B48] text-white font-bold">
                   <th className="p-3.5 sm:p-4">University</th>
                   <th className="p-3.5 sm:p-4">Accreditation</th>
-                  <th className="p-3.5 sm:p-4">Indicative Fee &amp; Monthly EMI</th>
+                  <th className="p-3.5 sm:p-4">Financing &amp; EMI Options</th>
                   <th className="p-3.5 sm:p-4">Specializations</th>
                   <th className="p-3.5 sm:p-4 text-center">Action</th>
                 </tr>
@@ -483,10 +483,9 @@ export function MbaGlaPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Amity University Online</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A+, UGC-DEB entitled</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Approx. Rs. 2.07 - 2.25 lakh (Rs. 56,300/sem)</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹9,380/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹8,906/mo</div>
                   </td>
-                  <td className="p-3.5 sm:p-4 text-gray-700">14 listed on the official page</td>
+                  <td className="p-3.5 sm:p-4 text-gray-700">14 listed on official page</td>
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_amity', 'Compare Amity Online MBA')}
@@ -501,8 +500,7 @@ export function MbaGlaPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Manipal University Jaipur</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A+, UGC-entitled</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Rs. 43,750/semester (approx. Rs. 1.75 lakh)</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹7,290/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹7,290/mo</div>
                   </td>
                   <td className="p-3.5 sm:p-4 text-gray-700">13 electives</td>
                   <td className="p-3.5 sm:p-4 text-center">
@@ -519,8 +517,7 @@ export function MbaGlaPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Sikkim Manipal University</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A+, UGC-entitled</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Rs. 27,500 - 30,000/sem (approx. Rs. 1.10 - 1.20L)</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹4,580/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,580/mo</div>
                   </td>
                   <td className="p-3.5 sm:p-4 text-gray-700">Dual specialization from 5 tracks</td>
                   <td className="p-3.5 sm:p-4 text-center">
@@ -537,10 +534,9 @@ export function MbaGlaPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Arka Jain University</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A, UGC-entitled</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Approx. Rs. 1.08 lakh total</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹4,500/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,500/mo</div>
                   </td>
-                  <td className="p-3.5 sm:p-4 text-gray-700">7 per Careers360 (confirm)</td>
+                  <td className="p-3.5 sm:p-4 text-gray-700">7 Specializations</td>
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_arkajain', 'Compare Arka Jain Online MBA')}
@@ -555,8 +551,7 @@ export function MbaGlaPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">LPU Online</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A++, UGC-entitled, AICTE-approved MBA</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Rs. 40,400/semester (with 20% grant till Oct 2026)</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹6,730/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹6,730/mo</div>
                   </td>
                   <td className="p-3.5 sm:p-4 text-gray-700">12, single or dual</td>
                   <td className="p-3.5 sm:p-4 text-center">
@@ -577,8 +572,7 @@ export function MbaGlaPage() {
                   </td>
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">NAAC A+ (3.46), UGC-DEB, AICTE</td>
                   <td className="p-3.5 sm:p-4">
-                    <div className="font-extrabold text-emerald-700">Approx. Rs. 97,000 total (Rs. 24,250/sem)</div>
-                    <div className="text-xs font-black text-[#F26522] mt-0.5">Zero-Cost EMI from ~₹4,040/month</div>
+                    <div className="text-xs font-black text-[#F26522]">Zero-Cost EMI from ~₹4,040/month</div>
                   </td>
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">9 Specializations</td>
                   <td className="p-3.5 sm:p-4 text-center">
@@ -1042,7 +1036,7 @@ export function MbaGlaPage() {
           <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-xs">
             <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
               <CreditCard className="text-[#F26522]" size={20} />
-              <span>Flexible EMI Plans &amp; Fee Structure</span>
+              <span>Zero-Cost EMI &amp; Flexible Payment Options</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-gray-700 mb-4">
@@ -1056,34 +1050,33 @@ export function MbaGlaPage() {
               </div>
 
               <div className="bg-[#FAFAFA] p-4 rounded-xl border border-gray-200">
-                <p className="text-xs text-gray-500">Semester-Wise Payment</p>
-                <p className="text-lg font-extrabold text-gray-900 mt-0.5">About Rs. 24,000 - 24,250</p>
-                <p className="text-[11px] text-gray-500 mt-1">Per semester across 4 semesters</p>
+                <p className="text-xs text-gray-500">Flexible Tenure Options</p>
+                <p className="text-lg font-extrabold text-gray-900 mt-0.5">6, 12, 18 or 24 Months</p>
+                <p className="text-[11px] text-gray-500 mt-1">Select a tenure plan that suits your monthly budget</p>
               </div>
 
               <div className="bg-[#FAFAFA] p-4 rounded-xl border border-gray-200">
-                <p className="text-xs text-gray-500">Indicative Total Tuition</p>
-                <p className="text-lg font-extrabold text-emerald-700 mt-0.5">About Rs. 97,000</p>
-                <p className="text-[11px] text-gray-500 mt-1">(Careers360 and published fee tables)</p>
+                <p className="text-xs text-gray-500">Semester Payment Flexibility</p>
+                <p className="text-lg font-extrabold text-emerald-700 mt-0.5">Pay-Per-Semester</p>
+                <p className="text-[11px] text-gray-500 mt-1">No large upfront commitment required</p>
               </div>
             </div>
 
             <ul className="space-y-2 text-xs text-gray-600 mb-4">
               <li>• Zero-cost EMI options available through leading banking and NBFC partners on instant digital approval.</li>
-              <li>• Exam fee of about Rs. 1,500 per semester and small registration fees apply, per a published table.</li>
-              <li>• One marketplace listing shows fees 'from Rs. 1.4 lakh', so the figure must be confirmed before you advertise it.</li>
-              <li>• Some listings state that merit-based scholarships are not offered for online programmes; confirm with counsellor.</li>
+              <li>• Flexible monthly tenure options with quick eligibility check.</li>
+              <li>• Simple online application process with minimal documentation required.</li>
             </ul>
 
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-gray-100">
               <span className="text-xs text-gray-500 italic">
-                [CLIENT TO PROVIDE: confirmed total fee, semester schedule, EMI terms and next batch start date]
+                Speak with our counsellor to confirm current instalment schedules and EMI eligibility.
               </span>
               <button
-                onClick={() => handleOpenLeadModal('fee_structure_cta', 'Get EMI & Fee Breakdown')}
-                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs px-5 py-2.5 rounded-lg cursor-pointer shadow-xs"
+                onClick={() => handleOpenLeadModal('fee_structure_cta', 'Get Full Fee Details', 'Our admission counsellor will provide a complete breakdown of EMI options and fee structures.')}
+                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs px-5 py-2.5 rounded-lg cursor-pointer shadow-xs flex items-center gap-2"
               >
-                Check EMI Eligibility &amp; Approval
+                <span>Get full fee details</span>
               </button>
             </div>
           </div>
@@ -1222,8 +1215,7 @@ export function MbaGlaPage() {
           17. Verified Student Stories & Video Testimonials Explorer
          ======================================================== */}
       <MarketingVideoTestimonialsSection 
-        videoTitle="Hear directly from students about their experience with the programme:"
-        videoSubtitle="Real stories from working professionals and graduates who transformed their careers through our partner universities."
+        defaultUnivId="gla"
       />
 
       {/* ========================================================

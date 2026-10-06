@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 import { MarketingFacultySection } from '../components/mba-marketing/MarketingFacultySection';
+import { MarketingVideoTestimonialsSection } from '../components/mba-marketing/MarketingVideoTestimonialsSection';
 import { captureLead, validateLeadData } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
@@ -484,38 +485,38 @@ export function MbaLpuPage() {
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">Amity University Online</td>
                 <td className="p-4">NAAC A+, UGC-DEB entitled</td>
-                <td className="p-4">Flexible semester-wise payment &amp; EMI</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹8,906/mo</td>
                 <td className="p-4">14 listed on official page</td>
               </tr>
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">Manipal University Jaipur</td>
                 <td className="p-4">NAAC A+, UGC-entitled</td>
-                <td className="p-4">Easy EMI options available</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹7,290/mo</td>
                 <td className="p-4">13 electives</td>
               </tr>
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">Sikkim Manipal University</td>
                 <td className="p-4">NAAC A+, UGC-entitled</td>
-                <td className="p-4">No-cost EMI starting from Rs. 150/day</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,580/mo</td>
                 <td className="p-4">Dual specialization from 5 tracks</td>
               </tr>
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">Arka Jain University</td>
                 <td className="p-4">NAAC A, UGC-entitled</td>
-                <td className="p-4">Zero-cost EMI &amp; Semester Plans</td>
-                <td className="p-4">7 per Careers360 (confirm)</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,500/mo</td>
+                <td className="p-4">7 specializations</td>
               </tr>
               <tr className="bg-orange-50/60 font-medium">
                 <td className="p-4 font-bold text-[#F26522]">LPU Online (This Page)</td>
                 <td className="p-4">NAAC A++, UGC-entitled, AICTE-approved MBA</td>
-                <td className="p-4 font-bold text-gray-900">Zero-Cost EMI &amp; Flexible Grants</td>
-                <td className="p-4">12, single or dual</td>
+                <td className="p-4 font-extrabold text-[#F26522]">Zero-Cost EMI from ~₹6,730/mo</td>
+                <td className="p-4 font-bold text-gray-900">12, single or dual</td>
               </tr>
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">GLA University Online</td>
                 <td className="p-4">NAAC A+ (3.46), UGC-DEB, AICTE</td>
-                <td className="p-4">Easy financing &amp; EMI options</td>
-                <td className="p-4">9</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,040/mo</td>
+                <td className="p-4">9 specializations</td>
               </tr>
             </tbody>
           </table>
@@ -966,6 +967,11 @@ export function MbaLpuPage() {
           </div>
         </div>
       </section>
+
+      {/* ========================================================
+          16. Verified Student Stories & Video Testimonials Explorer
+         ======================================================== */}
+      <MarketingVideoTestimonialsSection defaultUnivId="lpu" />
 
       {/* ========================================================
           17. FAQs

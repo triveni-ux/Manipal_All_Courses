@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Play, X, ShieldCheck, CheckCircle2, Video, Sparkles, ArrowRight } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { Play, X, ShieldCheck, CheckCircle2, Video, Sparkles, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useModal } from '../../context/ModalContext';
 
 export interface VideoTestimonialItem {
@@ -16,7 +16,7 @@ export interface VideoTestimonialItem {
 }
 
 export interface UniversityVideoConfig {
-  id: 'muj' | 'amity' | 'smu' | 'shoolini' | 'lpu' | 'gla';
+  id: 'muj' | 'amity' | 'smu' | 'shoolini' | 'lpu' | 'gla' | 'arkajain';
   name: string;
   badge: string;
   videos: VideoTestimonialItem[];
@@ -152,6 +152,14 @@ const UNIVERSITY_VIDEO_TESTIMONIALS: UniversityVideoConfig[] = [
     videos: [],
     isPlaceholder: true,
     placeholderNotice: 'GLA University Online video testimonials for the MBA programme are currently being updated by the university admissions board. Explore written reviews and verified alumni placement profiles above.'
+  },
+  {
+    id: 'arkajain',
+    name: 'Arka Jain University',
+    badge: 'NAAC A Accredited • JGI Group',
+    videos: [],
+    isPlaceholder: true,
+    placeholderNotice: 'Arka Jain University Online video testimonials for the MBA programme are currently being compiled. Speak with our admission counsellors for verified alumni career stories.'
   }
 ];
 
@@ -160,16 +168,31 @@ export interface MarketingVideoTestimonialsProps {
   videoPlaceholderNotice?: string;
   videoTitle?: string;
   videoSubtitle?: string;
+  defaultUnivId?: UniversityVideoConfig['id'];
 }
 
 export function MarketingVideoTestimonialsSection({
   genericVideos,
   videoPlaceholderNotice,
   videoTitle,
-  videoSubtitle
+  videoSubtitle,
+  defaultUnivId
 }: MarketingVideoTestimonialsProps = {}) {
-  const [selectedUnivId, setSelectedUnivId] = useState<UniversityVideoConfig['id']>('muj');
+  const [selectedUnivId, setSelectedUnivId] = useState<UniversityVideoConfig['id']>(defaultUnivId || 'muj');
   const [activeModalVideo, setActiveModalVideo] = useState<VideoTestimonialItem | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const handleScrollLeft = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: -360, behavior: 'smooth' });
+    }
+  };
+
+  const handleScrollRight = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: 360, behavior: 'smooth' });
+    }
+  };
 
   const { openModal } = useModal();
   const currentUniv =
@@ -180,17 +203,17 @@ export function MarketingVideoTestimonialsSection({
   const isGenericMode = !!genericVideos;
 
   return (
-    <section id="video-testimonials-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
+    <section id="video-testimonials-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto py-12">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
         <div className="inline-block bg-[#FFF0EA] border border-[#FFC8B3] text-[#F26522] text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2.5 shadow-2xs">
           VERIFIED STUDENT STORIES
         </div>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B1B48] mb-2.5 tracking-tight">
-          {videoTitle || "Video Testimonials"}
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1B48] mb-2.5 tracking-tight">
+          {videoTitle || "Hear directly from students about their experience with the programme:"}
         </h2>
         <p className="text-sm sm:text-base text-gray-600 mb-6 sm:mb-8">
-          {videoSubtitle || "Hear directly from students about their experience with the programme:"}
+          {videoSubtitle || "Real stories from working professionals and graduates who transformed their careers through our partner universities."}
         </p>
       </div>
 
@@ -285,15 +308,36 @@ export function MarketingVideoTestimonialsSection({
         </div>
       )}
 
-      {/* Mobile Swipe Guidance Notice (Requirement 3) */}
-      {!isGenericMode && !currentUniv.isPlaceholder && displayVideos.length > 1 && (
-        <div className="sm:hidden flex items-center justify-between text-[11px] text-gray-500 font-medium px-1 mb-3">
-          <span>👈 Swipe horizontally to watch more videos 👉</span>
-          <span className="font-bold text-[#F26522]">{displayVideos.length} Testimonials</span>
+      {/* Horizontal Carousel Controls & Guidance */}
+      {!currentUniv.isPlaceholder && displayVideos.length > 0 && (
+        <div className="flex items-center justify-between text-xs text-gray-500 font-medium px-1 mb-3">
+          <span className="flex items-center gap-1.5">
+            <span>Scroll student stories</span>
+            <span className="text-gray-300">•</span>
+            <span className="font-bold text-[#F26522]">{displayVideos.length} Testimonials</span>
+          </span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleScrollLeft}
+              aria-label="Scroll left"
+              className="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] hover:bg-orange-50/60 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={handleScrollRight}
+              aria-label="Scroll right"
+              className="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] hover:bg-orange-50/60 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
         </div>
       )}
 
-      {/* Content Area: Horizontally scrollable on mobile, responsive grid on desktop (Requirement 3) */}
+      {/* Content Area: Horizontally scrollable carousel across all screen sizes */}
       {(!isGenericMode && currentUniv.isPlaceholder) || displayVideos.length === 0 ? (
         <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-xs">
           <div className="w-14 h-14 rounded-2xl bg-orange-50 text-[#F26522] mx-auto flex items-center justify-center mb-4">
@@ -324,12 +368,15 @@ export function MarketingVideoTestimonialsSection({
           </div>
         </div>
       ) : (
-        /* Video cards: horizontally scrollable on mobile (flex) & responsive grid on sm+ */
-        <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible pb-4 sm:pb-0 snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+        /* Video cards: horizontally scrollable carousel row */
+        <div
+          ref={scrollContainerRef}
+          className="flex gap-4 sm:gap-6 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory hide-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0"
+        >
           {displayVideos.map((item) => (
             <div
               key={item.id}
-              className="min-w-[290px] w-[84vw] max-w-[340px] sm:min-w-0 sm:w-auto shrink-0 snap-start bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-2xs hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 flex flex-col justify-between group cursor-pointer"
+              className="min-w-[280px] w-[84vw] max-w-[340px] sm:w-[350px] shrink-0 snap-start bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-2xs hover:shadow-md hover:border-[#F26522]/50 transition-all duration-200 flex flex-col justify-between group cursor-pointer"
               onClick={() => setActiveModalVideo(item)}
             >
               <div>

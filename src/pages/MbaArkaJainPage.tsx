@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 import { MarketingFacultySection } from '../components/mba-marketing/MarketingFacultySection';
+import { MarketingVideoTestimonialsSection } from '../components/mba-marketing/MarketingVideoTestimonialsSection';
 import { captureLead, validateLeadData } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
@@ -528,37 +529,37 @@ export function MbaArkaJainPage() {
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">Amity University Online</td>
                 <td className="p-4">NAAC A+, UGC-DEB entitled</td>
-                <td className="p-4">Flexible semester-wise payment &amp; EMI</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹8,906/mo</td>
                 <td className="p-4">14 listed on official page</td>
               </tr>
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">Manipal University Jaipur</td>
                 <td className="p-4">NAAC A+, UGC-entitled</td>
-                <td className="p-4">Easy EMI options available</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹7,290/mo</td>
                 <td className="p-4">13 electives</td>
               </tr>
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">Sikkim Manipal University</td>
                 <td className="p-4">NAAC A+, UGC-entitled</td>
-                <td className="p-4">No-cost EMI starting from Rs. 150/day</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,580/mo</td>
                 <td className="p-4">Dual specialization from 5 tracks</td>
               </tr>
               <tr className="bg-orange-50/60 font-medium">
                 <td className="p-4 font-bold text-[#F26522]">Arka Jain University (This Page)</td>
                 <td className="p-4">NAAC A, UGC-entitled</td>
-                <td className="p-4 font-bold text-gray-900">Zero-Cost EMI &amp; Semester Plans</td>
-                <td className="p-4">7 specializations per Careers360</td>
+                <td className="p-4 font-extrabold text-[#F26522]">Zero-Cost EMI from ~₹4,500/mo</td>
+                <td className="p-4 font-bold text-gray-900">7 specializations</td>
               </tr>
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">LPU Online</td>
                 <td className="p-4">NAAC A++, UGC-entitled, AICTE-approved</td>
-                <td className="p-4">Special grants &amp; flexible EMI plans</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹6,730/mo</td>
                 <td className="p-4">12, single or dual</td>
               </tr>
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">GLA University Online</td>
                 <td className="p-4">NAAC A+ (3.46), UGC-DEB, AICTE</td>
-                <td className="p-4">Easy financing &amp; EMI options</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,040/mo</td>
                 <td className="p-4">9 specializations</td>
               </tr>
             </tbody>
@@ -872,8 +873,16 @@ export function MbaArkaJainPage() {
             </div>
           </div>
 
-          <div className="bg-blue-50/60 border border-blue-200 p-4 rounded-xl text-xs text-blue-900">
-            <strong>Counsellor Guidance:</strong> Confirmed semester schedules, exact EMI tenure breakdown, scholarship details and next batch start date can be confirmed directly with our admission counsellor.
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-gray-100">
+            <span className="text-xs text-gray-500 italic">
+              Speak with our counsellor to confirm current instalment schedules and EMI eligibility.
+            </span>
+            <button
+              onClick={() => handleOpenLeadModal('get_full_fee_details_cta', 'Get Full Fee Details', 'Our admission counsellor will provide a complete breakdown of EMI options and fee structures.')}
+              className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs px-5 py-2.5 rounded-lg cursor-pointer shadow-xs flex items-center gap-2"
+            >
+              <span>Get full fee details</span>
+            </button>
           </div>
         </div>
       </section>
@@ -986,6 +995,11 @@ export function MbaArkaJainPage() {
           </div>
         </div>
       </section>
+
+      {/* ========================================================
+          16. Verified Student Stories & Video Testimonials Explorer
+         ======================================================== */}
+      <MarketingVideoTestimonialsSection defaultUnivId="arkajain" />
 
       {/* ========================================================
           17. FAQs

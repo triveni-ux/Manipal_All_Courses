@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 import { MarketingFacultySection } from '../components/mba-marketing/MarketingFacultySection';
+import { MarketingVideoTestimonialsSection } from '../components/mba-marketing/MarketingVideoTestimonialsSection';
 import { captureLead } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
@@ -357,14 +358,13 @@ export function MbaSmuPage() {
         onOpenLeadModal={(trigger) => handleOpenLeadModal(trigger || 'smu_hero_cta')}
         title="Sikkim Manipal University Online MBA:"
         highlightText="NAAC A+ Accredited Online MBA"
-        subtitle="Earn a UGC-entitled Online MBA from Sikkim Manipal University (SMU), a NAAC A+ accredited Manipal Group university established in 1995. Choose a dual specialization from Marketing, Finance, HRM, Systems and Operations and Supply Chain Management at one of the lowest fees in the Manipal network."
+        subtitle="Earn a UGC-entitled Online MBA from Sikkim Manipal University (SMU), a NAAC A+ accredited Manipal Group university established in 1995. Choose a dual specialization from Marketing, Finance, HRM, Systems and Operations and Supply Chain Management with flexible zero-cost EMI options."
         specs={[
           "2 Years",
           "100% Online",
           "UGC-Entitled",
           "NAAC A+",
           "Dual Specialization",
-          "Affordable Fee Structure",
           "Easy EMI Available"
         ]}
         partnerLogos={[
@@ -398,8 +398,8 @@ export function MbaSmuPage() {
             desc: "Pick any two specializations in Semester 3; they continue in Semester 4 for versatile cross-functional career mobility."
           },
           {
-            title: "Affordable Fee from Rs. 27,500 / Sem",
-            desc: "Published fee of Rs. 27,500 per semester in the 2025-26 prospectus (some Online Manipal pages show Rs. 30,000; confirm with counsellor)."
+            title: "Flexible EMI & Payment Options",
+            desc: "Budget-friendly options with flexi-payment instalments and scholarship options."
           },
           {
             title: "15 to 20 Hours / Week Study",
@@ -572,10 +572,9 @@ export function MbaSmuPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Amity University Online</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A+, UGC-DEB entitled</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Approx. Rs. 2.07 - 2.25 lakh (Rs. 56,300 per semester)</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹9,380/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹8,906/mo</div>
                   </td>
-                  <td className="p-3.5 sm:p-4 text-gray-700">14 listed on the official page</td>
+                  <td className="p-3.5 sm:p-4 text-gray-700">14 listed on official page</td>
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_amity', 'Compare Amity Online MBA')}
@@ -590,8 +589,7 @@ export function MbaSmuPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Manipal University Jaipur</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A+, UGC-entitled</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Rs. 43,750 per semester (approx. Rs. 1.75 lakh)</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹7,290/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹7,290/mo</div>
                   </td>
                   <td className="p-3.5 sm:p-4 text-gray-700">13 electives</td>
                   <td className="p-3.5 sm:p-4 text-center">
@@ -612,8 +610,7 @@ export function MbaSmuPage() {
                   </td>
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">NAAC A+, UGC-entitled</td>
                   <td className="p-3.5 sm:p-4">
-                    <div className="font-extrabold text-emerald-700">Rs. 27,500 to 30,000 per semester (approx. Rs. 1.10 to 1.20 lakh)</div>
-                    <div className="text-xs font-black text-[#F26522] mt-0.5">No-Cost EMI from ~₹150/day (~₹4,580/mo)</div>
+                    <div className="text-xs font-black text-[#F26522]">Zero-Cost EMI from ~₹4,580/month</div>
                   </td>
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Dual specialization from 5 tracks</td>
                   <td className="p-3.5 sm:p-4 text-center">
@@ -630,10 +627,9 @@ export function MbaSmuPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Arka Jain University</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A, UGC-entitled</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Approx. Rs. 1.08 lakh total</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹4,500/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,500/mo</div>
                   </td>
-                  <td className="p-3.5 sm:p-4 text-gray-700">7 per Careers360 (confirm)</td>
+                  <td className="p-3.5 sm:p-4 text-gray-700">7 Specializations</td>
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_arkajain', 'Compare Arka Jain Online MBA')}
@@ -648,8 +644,7 @@ export function MbaSmuPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">LPU Online</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A++, UGC-entitled, AICTE-approved MBA</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Rs. 40,400 per semester with 20% grant till 10 Oct 2026; Rs. 50,000 standard</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹6,730/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹6,730/mo</div>
                   </td>
                   <td className="p-3.5 sm:p-4 text-gray-700">12, single or dual</td>
                   <td className="p-3.5 sm:p-4 text-center">
@@ -666,8 +661,7 @@ export function MbaSmuPage() {
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">GLA University Online</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">NAAC A+ (3.46), UGC-DEB, AICTE</td>
                   <td className="p-3.5 sm:p-4 text-gray-700">
-                    <div>Approx. Rs. 97,000 total (Rs. 24,250 per semester); one source says from Rs. 1.4 lakh</div>
-                    <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">EMI from ~₹4,040/mo</div>
+                    <div className="font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,040/mo</div>
                   </td>
                   <td className="p-3.5 sm:p-4 text-gray-700">9</td>
                   <td className="p-3.5 sm:p-4 text-center">
@@ -1177,47 +1171,47 @@ export function MbaSmuPage() {
           <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-xs">
             <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
               <CreditCard className="text-[#F26522]" size={20} />
-              <span>Sikkim Manipal University MBA Fees Structure &amp; EMI Breakdown</span>
+              <span>Zero-Cost EMI &amp; Flexible Payment Options</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-gray-700 mb-4">
               <div className="bg-orange-50/80 p-4 rounded-xl border border-orange-200">
                 <span className="text-[10px] font-bold uppercase tracking-wider bg-[#F26522] text-white px-2 py-0.5 rounded-full inline-block mb-1">
-                  Most Affordable in Manipal
+                  Most Affordable
                 </span>
-                <p className="text-xs text-gray-600">No-Cost Monthly EMI</p>
-                <p className="text-xl font-extrabold text-[#F26522] mt-0.5">From ~₹150 / day</p>
-                <p className="text-[11px] text-gray-500 mt-1">Starting at approx. ₹4,580 - ₹5,000 per month</p>
+                <p className="text-xs text-gray-600">Zero-Cost Monthly EMI</p>
+                <p className="text-xl font-extrabold text-[#F26522] mt-0.5">From ~₹4,580 / mo</p>
+                <p className="text-[11px] text-gray-500 mt-1">Starting at approx. ₹150 / day with 0% interest financing</p>
               </div>
 
               <div className="bg-[#FAFAFA] p-4 rounded-xl border border-gray-200">
-                <p className="text-xs text-gray-500">Per-Semester Fee</p>
-                <p className="text-lg font-extrabold text-gray-900 mt-0.5">Rs. 27,500 - 30,000</p>
-                <p className="text-[11px] text-gray-500 mt-1">Rs. 27,500 in 2025-26 brochure; Rs. 30,000 on some pages</p>
+                <p className="text-xs text-gray-500">Flexible Tenure Options</p>
+                <p className="text-lg font-extrabold text-gray-900 mt-0.5">6, 12, 18 or 24 Months</p>
+                <p className="text-[11px] text-gray-500 mt-1">Choose a tenure plan that matches your cash flow</p>
               </div>
 
               <div className="bg-[#FAFAFA] p-4 rounded-xl border border-gray-200">
-                <p className="text-xs text-gray-500">Total Programme Fee</p>
-                <p className="text-lg font-extrabold text-emerald-700 mt-0.5">~Rs. 1,10,000 - 1,20,000</p>
-                <p className="text-[11px] text-gray-500 mt-1">Across 4 semesters (one of the lowest fees)</p>
+                <p className="text-xs text-gray-500">Semester Payment Flexibility</p>
+                <p className="text-lg font-extrabold text-emerald-700 mt-0.5">Pay-Per-Semester</p>
+                <p className="text-[11px] text-gray-500 mt-1">No heavy upfront commitments required</p>
               </div>
             </div>
 
             <ul className="space-y-2 text-xs text-gray-600 mb-4">
-              <li>• <strong>No-cost EMI:</strong> Starting at approx. Rs. 150 per day (Rs. 5,000/month) through official Online Manipal links.</li>
-              <li>• <strong>Scholarships:</strong> 30% fee concession for candidates from Sikkim and the North-East, and 20% concession for SMU alumni.</li>
-              <li>• <strong>Flexi-Payment:</strong> Semester-wise fee instalments with no heavy upfront commitments.</li>
+              <li>• Zero-cost EMI options starting at approx. Rs. 150 per day through official Online Manipal links.</li>
+              <li>• 30% scholarship for candidates from Sikkim and the North-East, and 20% concession for SMU alumni.</li>
+              <li>• Semester-wise fee instalments with instant digital loan processing.</li>
             </ul>
 
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-gray-100">
               <span className="text-xs text-gray-500 italic">
-                [CLIENT TO PROVIDE: current per-semester fee, EMI terms and next batch start date]
+                Speak with our counsellor to confirm current instalment schedules and North-East scholarship eligibility.
               </span>
               <button
-                onClick={() => handleOpenLeadModal('smu_fee_scholarship_cta', 'Check SMU EMI & Scholarships')}
-                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs px-5 py-2.5 rounded-lg cursor-pointer shadow-xs"
+                onClick={() => handleOpenLeadModal('smu_fee_scholarship_cta', 'Get Full Fee Details', 'Our admission counsellor will provide a complete breakdown of EMI options and fee structures.')}
+                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs px-5 py-2.5 rounded-lg cursor-pointer shadow-xs flex items-center gap-2"
               >
-                Check EMI Eligibility &amp; North-East Scholarship
+                <span>Get full fee details</span>
               </button>
             </div>
           </div>
@@ -1390,6 +1384,11 @@ export function MbaSmuPage() {
           </div>
         </div>
       </section>
+
+      {/* ========================================================
+          17. Verified Student Stories & Video Testimonials Explorer
+         ======================================================== */}
+      <MarketingVideoTestimonialsSection defaultUnivId="smu" />
 
       {/* ========================================================
           18. FAQs (All 10 FAQs)

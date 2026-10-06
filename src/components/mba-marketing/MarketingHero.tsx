@@ -31,6 +31,7 @@ interface MarketingHeroProps {
   whatsappUrl?: string;
   callNumber?: string;
   showHeroDirectContactButtons?: boolean;
+  showFeaturedPartners?: boolean;
 }
 
 export function MarketingHero({ 
@@ -114,7 +115,8 @@ export function MarketingHero({
   heroMicrocopy,
   whatsappUrl,
   callNumber,
-  showHeroDirectContactButtons = false
+  showHeroDirectContactButtons = false,
+  showFeaturedPartners = false
 }: MarketingHeroProps) {
   const { openModal } = useModal();
   const [timeLeft, setTimeLeft] = useState("2d 14h 22m 10s");
@@ -280,7 +282,8 @@ export function MarketingHero({
           </div>
 
           {/* Featured University Partners Logo Section */}
-          <div className="pt-2">
+          {showFeaturedPartners && (
+            <div className="pt-2">
             <div className="text-center max-w-3xl mx-auto mb-6">
               <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
                 TRUSTED UNIVERSITY PARTNERS
@@ -441,6 +444,8 @@ export function MarketingHero({
                 )}
               </p>
             </div>
+          </div>
+        )}
 
             {/* Accreditations & Recognitions - Horizontal Auto-Scrolling Marquee */}
             <div className="pt-6 pb-2">
@@ -516,8 +521,7 @@ export function MarketingHero({
                 </p>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
       {/* Section 3: Key Highlights */}
       <section className="py-14 bg-[#FAFAFA] cv-auto">

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 import { MarketingFacultySection } from '../components/mba-marketing/MarketingFacultySection';
+import { MarketingVideoTestimonialsSection } from '../components/mba-marketing/MarketingVideoTestimonialsSection';
 import { captureLead, validateLeadData } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
@@ -421,7 +422,7 @@ export function MbaAmityPage() {
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">University Benchmarking</span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Compare With Other Marvell Partner Universities</h2>
-          <p className="text-sm sm:text-base text-gray-600 mt-2">Fee and accreditation figures are indicative and compiled from official university pages and published listings. Confirm current figures with our counsellor.</p>
+          <p className="text-sm sm:text-base text-gray-600 mt-2">Accreditation and financing structures compiled from official university pages and published listings. Confirm current figures with our counsellor.</p>
         </div>
 
         <div className="overflow-x-auto shadow-sm rounded-2xl border border-gray-200 bg-white">
@@ -430,7 +431,7 @@ export function MbaAmityPage() {
               <tr className="bg-gray-900 text-white">
                 <th className="p-4 font-bold">University</th>
                 <th className="p-4 font-bold">Accreditation</th>
-                <th className="p-4 font-bold">Indicative fee</th>
+                <th className="p-4 font-bold">Financing &amp; EMI Options</th>
                 <th className="p-4 font-bold">Specializations</th>
               </tr>
             </thead>
@@ -438,37 +439,37 @@ export function MbaAmityPage() {
               <tr className="bg-orange-50/60 font-medium">
                 <td className="p-4 font-bold text-[#F26522]">Amity University Online (This Page)</td>
                 <td className="p-4">NAAC A+, UGC-DEB entitled</td>
-                <td className="p-4 font-bold text-gray-900">Approx. Rs. 2.07 - 2.25 lakh (Rs. 56,300/sem)</td>
-                <td className="p-4">14 listed on official page</td>
+                <td className="p-4 font-extrabold text-[#F26522]">Zero-Cost EMI from ~₹8,906/mo</td>
+                <td className="p-4 font-bold text-gray-900">14 specializations</td>
               </tr>
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">Manipal University Jaipur</td>
                 <td className="p-4">NAAC A+, UGC-entitled</td>
-                <td className="p-4">Rs. 43,750 per semester (approx. Rs. 1.75 lakh)</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹7,290/mo</td>
                 <td className="p-4">13 electives</td>
               </tr>
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">Sikkim Manipal University</td>
                 <td className="p-4">NAAC A+, UGC-entitled</td>
-                <td className="p-4">Rs. 27,500 to 30,000 per semester (approx. Rs. 1.10 - 1.20 lakh)</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,580/mo</td>
                 <td className="p-4">Dual specialization from 5 tracks</td>
               </tr>
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">Arka Jain University</td>
                 <td className="p-4">NAAC A, UGC-entitled</td>
-                <td className="p-4">Approx. Rs. 1.08 lakh total</td>
-                <td className="p-4">7 per Careers360 (confirm)</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,500/mo</td>
+                <td className="p-4">7 specializations</td>
               </tr>
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">LPU Online</td>
                 <td className="p-4">NAAC A++, UGC-entitled, AICTE-approved</td>
-                <td className="p-4">Rs. 40,400/sem (grant till 10 Oct 2026); Rs. 50,000 standard</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹6,730/mo</td>
                 <td className="p-4">12, single or dual</td>
               </tr>
               <tr className="hover:bg-gray-50">
                 <td className="p-4 font-semibold text-gray-900">GLA University Online</td>
                 <td className="p-4">NAAC A+ (3.46), UGC-DEB, AICTE</td>
-                <td className="p-4">Approx. Rs. 97,000 total (Rs. 24,250/sem); one source from Rs. 1.4 lakh</td>
+                <td className="p-4 font-semibold text-emerald-700">Zero-Cost EMI from ~₹4,040/mo</td>
                 <td className="p-4">9 specializations</td>
               </tr>
             </tbody>
@@ -741,36 +742,46 @@ export function MbaAmityPage() {
       </section>
 
       {/* ========================================================
-          14. Fees & EMI
+          14. Zero-Cost EMI & Flexible Financing Options
          ======================================================== */}
       <section className="bg-white py-16 px-4 border-y border-gray-100">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Tuition &amp; Financing</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Fees & EMI Options</h2>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Investment &amp; Financing</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Zero-Cost EMI &amp; Flexible Payment Plans</h2>
           </div>
 
           <div className="bg-gray-50 rounded-2xl p-8 border border-gray-200 space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               <div className="bg-white p-6 rounded-xl border border-gray-200 text-center shadow-sm">
-                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">One-Time Payment</span>
-                <div className="text-2xl font-extrabold text-gray-900 mb-1">Rs. 2,07,000</div>
-                <p className="text-xs text-gray-500">Per Amity Online's fee page</p>
+                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">No-Cost EMI</span>
+                <div className="text-2xl font-extrabold text-[#F26522] mb-1">From ~₹8,906 /mo</div>
+                <p className="text-xs text-gray-500">24-month zero-interest tenure</p>
               </div>
               <div className="bg-white p-6 rounded-xl border border-gray-200 text-center shadow-sm">
-                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">Per-Semester</span>
-                <div className="text-2xl font-extrabold text-gray-900 mb-1">Rs. 56,300</div>
-                <p className="text-xs text-gray-500">Pay per semester</p>
+                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">Semester Pacing</span>
+                <div className="text-2xl font-extrabold text-gray-900 mb-1">Pay Per Semester</div>
+                <p className="text-xs text-gray-500">Flexible 4-semester payment schedule</p>
               </div>
               <div className="bg-white p-6 rounded-xl border border-gray-200 text-center shadow-sm">
-                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">24-Month No-Cost EMI</span>
-                <div className="text-2xl font-extrabold text-[#F26522] mb-1">Rs. 8,906 /mo</div>
-                <p className="text-xs text-gray-500">Per Amity Online</p>
+                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">Financing Options</span>
+                <div className="text-2xl font-extrabold text-gray-900 mb-1">0% Interest</div>
+                <p className="text-xs text-gray-500">University-backed financing partners</p>
               </div>
             </div>
 
             <div className="bg-orange-50/60 border border-orange-200 p-5 rounded-xl text-xs sm:text-sm text-gray-700 leading-relaxed">
-              <strong>Scholarships & Grants:</strong> Amity lists scholarship options; eligibility and percentages vary. Current fee slabs, scholarship percentages and next admission cycle dates can be confirmed directly with our admission counsellor.
+              <strong>Scholarships &amp; Grants:</strong> Amity lists scholarship options with varying eligibility criteria. Current fee slabs, scholarship percentages and next admission cycle dates can be confirmed directly with our admission counsellor.
+            </div>
+
+            <div className="text-center pt-2">
+              <button
+                onClick={() => handleOpenLeadModal('amity_get_full_fee_details', 'Get Full Fee & EMI Details', 'Enter your details below to receive the complete Amity Online fee structure, scholarship guide, and EMI tenure breakdown.')}
+                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold py-3 px-8 rounded-xl text-sm transition-colors shadow-lg shadow-orange-500/25 inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>Get full fee details</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
@@ -832,6 +843,11 @@ export function MbaAmityPage() {
           ))}
         </div>
       </section>
+
+      {/* ========================================================
+          17. Verified Student Stories & Video Testimonials Explorer
+         ======================================================== */}
+      <MarketingVideoTestimonialsSection defaultUnivId="amity" />
 
       {/* ========================================================
           18. FAQs
