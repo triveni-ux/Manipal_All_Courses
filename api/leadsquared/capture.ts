@@ -331,11 +331,15 @@ export default async function handler(req: any, res: any) {
     const stage = "Live";
     const endpoint = `https://${endpointHost}/executebylapptoken?name=${lappName}&stage=${stage}&xapikey=${encodeURIComponent(xapikey)}`;
 
+    // For UNext LAPP, map "paid" or empty source to "Agents" (the strict dropdown value supported by UNext LAPP)
+    // The actual marketing attribution (utm_source=paid, utm_medium, utm_campaign, etc.) is preserved in mx_utm_source and trackingAttributes
+    const lappSourceValue = (sourceValue.toLowerCase() === "paid" || !sourceValue) ? "Agents" : sourceValue;
+
     const payload: { Attribute: string; Value: string }[] = [
       { Attribute: "FirstName", Value: (body.fullName || "").trim() },
       { Attribute: "Phone", Value: formattedPhone },
       { Attribute: "mx_course_applying_for", Value: courseApplyingFor },
-      { Attribute: "Source", Value: sourceValue },
+      { Attribute: "Source", Value: lappSourceValue },
       { Attribute: "SourceMedium", Value: sourceMediumValue },
       { Attribute: "mx_Mobile", Value: formattedPhone },
       { Attribute: "mx_Enquired_University", Value: university },
