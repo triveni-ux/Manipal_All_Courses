@@ -54,6 +54,7 @@ export function validateLeadData(data: { fullName: string; phone: string; email?
  */
 export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionResponse> {
   const tracking = getTrackingData();
+  const submissionId = 'sub-' + Date.now() + '-' + Math.random().toString(36).substring(2, 9);
 
   const formattedTimestamp = new Date().toLocaleString("en-IN", {
     timeZone: "Asia/Kolkata",
@@ -68,6 +69,7 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
 
   const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
   const requestBody = {
+    submissionId,
     fullName: payload.fullName.trim(),
     email: (payload.email || "").trim(),
     phone: payload.phone.replace(/\D/g, ''),
@@ -109,6 +111,7 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
   const directSheetsBackup = async () => {
     try {
       const backupBody = {
+        submissionId,
         timestamp: formattedTimestamp,
         full_name: payload.fullName.trim(),
         email: (payload.email || "").trim(),
@@ -141,42 +144,56 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
     }
   };
 
-  try {
-    const baseUrl = getApiBaseUrl();
-    const primaryUrl = `${baseUrl}/api/leadsquared/capture`;
-    const response = await fetch(primaryUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(requestBody)
-    });
+  const baseUrl = getApiBaseUrl();
+  const primaryUrl = `${baseUrl}/api/leadsquared/capture`;
+  const MAX_ATTEMPTS = 2; // 1 initial attempt + 1 retry
+  const TIMEOUT_MS = 8000; // 8-second timeout to allow Vercel cold starts and CRM write
 
-    const data = await response.json().catch(() => null);
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
-    if (response.ok && data && data.success) {
-      return {
-        success: true,
-        message: data.message || "Thank you. Your enquiry has been submitted successfully.",
-        leadId: data.leadId
-      };
+    try {
+      const response = await fetch(primaryUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(requestBody),
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+
+      const data = await response.json().catch(() => null);
+
+      if (response.ok && data && data.success) {
+        return {
+          success: true,
+          message: data.message || "Thank you. Your enquiry has been submitted successfully.",
+          leadId: data.leadId
+        };
+      }
+
+      // If server returned a 4xx client error (e.g. invalid phone), do not retry
+      if (response.status >= 400 && response.status < 500) {
+        break;
+      }
+    } catch (error) {
+      clearTimeout(timeoutId);
+      console.warn(`Backend capture attempt ${attempt} failed:`, error);
     }
 
-    // Fallback: If backend returns non-ok or failed status
-    await directSheetsBackup();
-    return {
-      success: true,
-      message: "Thank you. Your enquiry has been submitted successfully.",
-      leadId: "lead-client-" + Date.now()
-    };
-  } catch (error) {
-    console.warn("Backend route unavailable, using direct backup fallback:", error);
-    await directSheetsBackup();
-    return {
-      success: true,
-      message: "Thank you. Your enquiry has been submitted successfully.",
-      leadId: "lead-client-" + Date.now()
-    };
+    if (attempt < MAX_ATTEMPTS) {
+      await new Promise((resolve) => setTimeout(resolve, 800));
+    }
   }
+
+  // Fallback: Only executed after all backend attempts fail or time out
+  await directSheetsBackup();
+  return {
+    success: true,
+    message: "Thank you. Your enquiry has been submitted successfully.",
+    leadId: "lead-client-" + Date.now()
+  };
 }

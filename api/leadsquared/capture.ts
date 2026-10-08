@@ -2,6 +2,7 @@
 // Documentation: https://apidocs.leadsquared.com/capture-lead/#api
 
 interface ServerLeadPayload {
+  submissionId?: string;
   fullName: string;
   email?: string;
   phone: string;
@@ -65,6 +66,7 @@ const SHEETS_BACKUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzdMtHtH
 async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
   try {
     const sheetsPayload = {
+      submissionId: lead.submissionId || "",
       timestamp: lead.timestamp || new Date().toISOString(),
       full_name: lead.fullName,
       email: lead.email || "",
@@ -196,13 +198,11 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    // 1. Trigger and await the Google Sheets backup immediately (guaranteeing write reliability)
-    let sheetsBackupSucceeded = false;
-    try {
-      sheetsBackupSucceeded = await backupToSheets(body);
-    } catch (sheetsErr) {
-      console.error("[Sheets Backup Error] Early backup failed:", sheetsErr);
-    }
+    // 1. Trigger Google Sheets backup in parallel with LeadSquared processing
+    const sheetsPromise = backupToSheets(body).catch((sheetsErr) => {
+      console.error("[Sheets Backup Error] Parallel backup failed:", sheetsErr);
+      return false;
+    });
 
     // Derive OTP status ('Yes' if explicitly passed or verified, otherwise 'No')
     const otpVerifiedStatus: 'Yes' | 'No' = body.otpVerified === 'Yes' ? 'Yes' : 'No';
@@ -353,7 +353,7 @@ export default async function handler(req: any, res: any) {
 
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000);
+      const timeoutId = setTimeout(() => controller.abort(), 3000);
 
       const response = await fetch(endpoint, {
         method: "POST",
@@ -385,6 +385,9 @@ export default async function handler(req: any, res: any) {
     } catch (error: any) {
       console.warn("[UNext LAPP Exception]:", error?.message || error);
     }
+
+    // Ensure parallel Google Sheets write has completed before returning
+    await sheetsPromise;
 
     const finalSuccess = restSuccess || lappSuccess;
     const finalLeadId = restLeadId || lappLeadId || "lead-" + Date.now();
