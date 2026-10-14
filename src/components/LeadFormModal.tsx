@@ -21,8 +21,8 @@ export function LeadFormModal() {
   const [step, setStep] = useState(1);
   const [verificationToken, setVerificationToken] = useState('');
   const [studentOrWorking, setStudentOrWorking] = useState<'Student' | 'Working Professional' | ''>('');
-  const [workExperienceYears, setWorkExperienceYears] = useState<'0-2 yrs' | '3-5 yrs' | '5+ yrs' | ''>('');
-  const [studentStatus, setStudentStatus] = useState<'Undergraduate' | 'Postgraduate' | 'Final Yr UG' | 'Final Yr PG' | ''>('');
+  const [workExperienceYears, setWorkExperienceYears] = useState<'0-2 Yrs' | '2-5 Yrs' | '5+ Yrs' | ''>('');
+  const [studentStatus, setStudentStatus] = useState<'Undergraduate' | 'Postgraduate' | 'Final Yr UG' | ''>('');
 
   useEffect(() => {
     if (isOpen) {
@@ -828,7 +828,7 @@ export function LeadFormModal() {
                               const val = e.target.value as 'Student' | 'Working Professional' | '';
                               setStudentOrWorking(val);
                               if (val === 'Working Professional' && !workExperienceYears) {
-                                setWorkExperienceYears('0-2 yrs');
+                                setWorkExperienceYears('0-2 Yrs');
                               } else if (val === 'Student' && !studentStatus) {
                                 setStudentStatus('Final Yr UG');
                               }
@@ -851,9 +851,9 @@ export function LeadFormModal() {
                               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
                             >
                               <option value="">Select experience</option>
-                              <option value="0-2 yrs">0-2 yrs</option>
-                              <option value="3-5 yrs">3-5 yrs</option>
-                              <option value="5+ yrs">5+ yrs</option>
+                              <option value="0-2 Yrs">0-2 Yrs</option>
+                              <option value="2-5 Yrs">2-5 Yrs</option>
+                              <option value="5+ Yrs">5+ Yrs</option>
                             </select>
                           </div>
                         )}
@@ -871,7 +871,6 @@ export function LeadFormModal() {
                               <option value="Undergraduate">Undergraduate</option>
                               <option value="Postgraduate">Postgraduate</option>
                               <option value="Final Yr UG">Final Yr UG</option>
-                              <option value="Final Yr PG">Final Yr PG</option>
                             </select>
                           </div>
                         )}

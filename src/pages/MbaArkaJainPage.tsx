@@ -48,7 +48,7 @@ export function MbaArkaJainPage() {
     phone: '',
     email: '',
     studentOrWorking: 'Working Professional',
-    workExperienceYears: '0-2 yrs',
+    workExperienceYears: '0-2 Yrs',
     studentStatus: 'Final Yr UG',
     specialization: 'Finance'
   });
@@ -214,7 +214,7 @@ export function MbaArkaJainPage() {
     }
 
     const workExpValue = finalForm.studentOrWorking === 'Working Professional'
-      ? `Working Professional (${finalForm.workExperienceYears || '0-2 yrs'})`
+      ? `Working Professional (${finalForm.workExperienceYears || '0-2 Yrs'})`
       : `Student (${finalForm.studentStatus || 'Final Yr UG'})`;
 
     setFinalSubmitting(true);

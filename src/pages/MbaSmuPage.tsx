@@ -43,7 +43,7 @@ export function MbaSmuPage() {
     phone: '',
     email: '',
     studentOrWorking: 'Working Professional',
-    workExperienceYears: '0-2 yrs',
+    workExperienceYears: '0-2 Yrs',
     studentStatus: 'Final Yr UG',
     specialization: 'Marketing & Finance (Dual Track)'
   });
@@ -221,7 +221,7 @@ export function MbaSmuPage() {
     }
     setFinalSubmitting(true);
     const workExpValue = finalForm.studentOrWorking === 'Working Professional'
-      ? `Working Professional (${finalForm.workExperienceYears || '0-2 yrs'})`
+      ? `Working Professional (${finalForm.workExperienceYears || '0-2 Yrs'})`
       : `Student (${finalForm.studentStatus || 'Final Yr UG'})`;
 
     try {
@@ -1573,9 +1573,9 @@ export function MbaSmuPage() {
                             onChange={(e) => setFinalForm({ ...finalForm, workExperienceYears: e.target.value })}
                             className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F26522] bg-white"
                           >
-                            <option value="0-2 yrs">0-2 yrs</option>
-                            <option value="3-5 yrs">3-5 yrs</option>
-                            <option value="5+ yrs">5+ yrs</option>
+                            <option value="0-2 Yrs">0-2 Yrs</option>
+                            <option value="2-5 Yrs">2-5 Yrs</option>
+                            <option value="5+ Yrs">5+ Yrs</option>
                           </select>
                         </div>
                       ) : (
@@ -1589,7 +1589,6 @@ export function MbaSmuPage() {
                             <option value="Undergraduate">Undergraduate</option>
                             <option value="Postgraduate">Postgraduate</option>
                             <option value="Final Yr UG">Final Yr UG</option>
-                            <option value="Final Yr PG">Final Yr PG</option>
                           </select>
                         </div>
                       )}
