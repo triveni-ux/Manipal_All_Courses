@@ -44,7 +44,9 @@ export function MbaManipalJaipurPage() {
     fullName: '',
     phone: '',
     email: '',
-    highestQualification: "Bachelor's Degree",
+    studentOrWorking: 'Working Professional',
+    workExperienceYears: '0-2 yrs',
+    studentStatus: 'Final Yr UG',
     specialization: 'Finance'
   });
   const [finalSubmitting, setFinalSubmitting] = useState(false);
@@ -223,19 +225,24 @@ export function MbaManipalJaipurPage() {
       return;
     }
     setFinalSubmitting(true);
+    const workExpValue = finalForm.studentOrWorking === 'Working Professional'
+      ? `Working Professional (${finalForm.workExperienceYears || '0-2 yrs'})`
+      : `Student (${finalForm.studentStatus || 'Final Yr UG'})`;
+
     try {
       const res = await captureLead({
         fullName: finalForm.fullName,
         phone: finalForm.phone,
         email: finalForm.email,
-        workExperience: finalForm.highestQualification,
+        workExperience: workExpValue,
         specialization: finalForm.specialization,
         courseName: 'Online MBA',
         courseDegree: 'Master of Business Administration',
         university: 'Manipal University Jaipur',
         universityCode: 'MUJ',
         formTrigger: 'muj_mba_final_form',
-        pageUrl: window.location.href
+        pageUrl: window.location.href,
+        otpVerified: 'No'
       });
       if (res.success) {
         setFinalSuccess(true);
@@ -1378,6 +1385,11 @@ export function MbaManipalJaipurPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleFinalSubmit} className="space-y-4">
+                    <div className="bg-orange-50 border border-orange-200/80 rounded-lg p-2.5 text-[11px] sm:text-xs text-[#9A3412] flex items-center gap-1.5 leading-snug">
+                      <span className="font-bold text-[#F26522] shrink-0">Eligibility:</span>
+                      <span>3–4 yr UG degree (min. 50%) • Final year students eligible provisionally • Open to freshers & working pros</span>
+                    </div>
+
                     {finalError && (
                       <div className="bg-red-50 text-red-600 text-xs p-3 rounded-lg border border-red-200">
                         {finalError}
@@ -1424,20 +1436,46 @@ export function MbaManipalJaipurPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-semibold text-gray-700 mb-1">Highest Qualification *</label>
+                        <label className="block text-xs font-semibold text-gray-700 mb-1">Student or Working *</label>
                         <select
-                          value={finalForm.highestQualification}
-                          onChange={(e) => setFinalForm({ ...finalForm, highestQualification: e.target.value })}
+                          value={finalForm.studentOrWorking}
+                          onChange={(e) => setFinalForm({ ...finalForm, studentOrWorking: e.target.value })}
                           className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F26522] bg-white"
                         >
-                          <option value="Bachelor's Degree">Bachelor's Degree</option>
-                          <option value="B.Com / BBA / BBM">B.Com / BBA / BBM</option>
-                          <option value="B.Tech / B.E. / BCA">B.Tech / B.E. / BCA</option>
-                          <option value="Final Year Student">Final Year Student</option>
-                          <option value="Master's Degree">Master's Degree</option>
-                          <option value="Other">Other</option>
+                          <option value="Working Professional">Working Professional</option>
+                          <option value="Student">Student</option>
                         </select>
                       </div>
+
+                      {finalForm.studentOrWorking === 'Working Professional' ? (
+                        <div>
+                          <label className="block text-xs font-semibold text-gray-700 mb-1">Work Experience *</label>
+                          <select
+                            value={finalForm.workExperienceYears}
+                            onChange={(e) => setFinalForm({ ...finalForm, workExperienceYears: e.target.value })}
+                            className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F26522] bg-white"
+                          >
+                            <option value="0-2 yrs">0-2 yrs</option>
+                            <option value="3-5 yrs">3-5 yrs</option>
+                            <option value="5+ yrs">5+ yrs</option>
+                          </select>
+                        </div>
+                      ) : (
+                        <div>
+                          <label className="block text-xs font-semibold text-gray-700 mb-1">Academic Status *</label>
+                          <select
+                            value={finalForm.studentStatus}
+                            onChange={(e) => setFinalForm({ ...finalForm, studentStatus: e.target.value })}
+                            className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F26522] bg-white"
+                          >
+                            <option value="Undergraduate">Undergraduate</option>
+                            <option value="Postgraduate">Postgraduate</option>
+                            <option value="Final Yr UG">Final Yr UG</option>
+                            <option value="Final Yr PG">Final Yr PG</option>
+                          </select>
+                        </div>
+                      )}
+                    </div>
 
                       <div>
                         <label className="block text-xs font-semibold text-gray-700 mb-1">Preferred Specialization *</label>
@@ -1463,7 +1501,6 @@ export function MbaManipalJaipurPage() {
                           <option value="Not Decided Yet">Not Decided Yet</option>
                         </select>
                       </div>
-                    </div>
 
                     <button
                       type="submit"

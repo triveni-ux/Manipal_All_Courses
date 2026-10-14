@@ -71,7 +71,7 @@ function checkCrmCooldown(phone: string): { limited: boolean; reason?: string } 
 }
 
 // Google Sheets optional secondary backup webhook
-const SHEETS_BACKUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzdMtHtHBxODvlsmuu3hhxT1sBVK-SXOBcwyoKfRBeJxOcwxQxlC60aPdot1NslsL8e/exec";
+const SHEETS_BACKUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyLB3GtX0OT1IdY08K5JDgUHCMNy9WGPkUjkc3KZ8Fsu7Zg8X7-gpBygpqTeFbd_NrB/exec";
 
 interface ServerLeadPayload {
   fullName?: string;
@@ -428,10 +428,13 @@ async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
     });
 
     const sheetData = {
+      submissionId: (lead as any).submissionId || "",
       timestamp: formattedTimestamp,
       full_name: lead.fullName || "",
       email: lead.email || "",
       phone: lead.phone || "",
+      gclid: lead.gclid || "",
+      otp_verified: lead.otpVerified === 'Yes' ? 'Yes' : 'No',
       work_experience: lead.workExperience || "",
       specialization: lead.specialization || "Marketing Management",
       course_name: lead.courseName || "Online MBA in Marketing Management",

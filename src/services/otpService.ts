@@ -17,8 +17,8 @@ export interface OtpResponse {
  * Executes a POST request to the backend OTP endpoint
  */
 async function postOtpRequest(endpoint: string, payload: any, defaultErrorMsg: string): Promise<OtpResponse> {
-const baseUrl = getApiBaseUrl().replace(/\/+$/, '');
-const targetUrl = `${baseUrl}${endpoint}`;
+  const baseUrl = getApiBaseUrl().replace(/\/+$/, '');
+  const targetUrl = baseUrl ? `${baseUrl}${endpoint}` : endpoint;
 
   const requestOptions: RequestInit = {
     method: 'POST',
@@ -29,8 +29,8 @@ const targetUrl = `${baseUrl}${endpoint}`;
     body: JSON.stringify(payload)
   };
 
-  try {
-    const response = await fetch(targetUrl, requestOptions);
+  const doRequest = async (url: string): Promise<OtpResponse> => {
+    const response = await fetch(url, requestOptions);
     const contentType = response.headers.get('content-type') || '';
 
     if (contentType.includes('application/json')) {
@@ -66,8 +66,22 @@ const targetUrl = `${baseUrl}${endpoint}`;
       success: false,
       message: defaultErrorMsg
     };
+  };
+
+  try {
+    return await doRequest(targetUrl);
   } catch (err: any) {
-    console.error(`[OTP Service] Network/CORS error requesting ${targetUrl}:`, err);
+    // If targetUrl was absolute and failed (e.g., CORS/cross-origin network failure), retry with relative endpoint
+    if (targetUrl !== endpoint) {
+      console.warn(`[OTP Service] Failed to reach ${targetUrl}. Falling back to same-origin endpoint ${endpoint}...`);
+      try {
+        return await doRequest(endpoint);
+      } catch (fallbackErr: any) {
+        console.error(`[OTP Service] Fallback error requesting ${endpoint}:`, fallbackErr);
+      }
+    } else {
+      console.error(`[OTP Service] Network error requesting ${targetUrl}:`, err);
+    }
     return {
       success: false,
       message: "Unable to connect to verification server. Please check your internet connection."

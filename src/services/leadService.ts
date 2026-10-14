@@ -106,7 +106,7 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
     referrer: tracking.referrer
   };
 
-  const SHEETS_DIRECT_BACKUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzdMtHtHBxODvlsmuu3hhxT1sBVK-SXOBcwyoKfRBeJxOcwxQxlC60aPdot1NslsL8e/exec";
+  const SHEETS_DIRECT_BACKUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyLB3GtX0OT1IdY08K5JDgUHCMNy9WGPkUjkc3KZ8Fsu7Zg8X7-gpBygpqTeFbd_NrB/exec";
 
   const directSheetsBackup = async () => {
     try {
@@ -116,6 +116,8 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
         full_name: payload.fullName.trim(),
         email: (payload.email || "").trim(),
         phone: payload.phone.replace(/\D/g, ''),
+        gclid: tracking.gclid || "",
+        otp_verified: (payload.otpVerified === 'Yes' || (!payload.otpVerified && Boolean(payload.verificationToken))) ? 'Yes' : 'No',
         work_experience: payload.workExperience || "",
         specialization: payload.specialization || "General / None",
         course_name: payload.courseName || "General",
@@ -144,8 +146,8 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
     }
   };
 
-  const baseUrl = getApiBaseUrl();
-  const primaryUrl = `${baseUrl}/api/leadsquared/capture`;
+  const baseUrl = getApiBaseUrl().replace(/\/+$/, '');
+  const primaryUrl = baseUrl ? `${baseUrl}/api/leadsquared/capture` : '/api/leadsquared/capture';
   const MAX_ATTEMPTS = 2; // 1 initial attempt + 1 retry
   const TIMEOUT_MS = 8000; // 8-second timeout to allow Vercel cold starts and CRM write
 

@@ -47,7 +47,9 @@ export function MbaGlaPage() {
     fullName: '',
     phone: '',
     email: '',
-    highestQualification: "Bachelor's Degree",
+    studentOrWorking: 'Working Professional',
+    workExperienceYears: '0-2 yrs',
+    studentStatus: 'Final Yr UG',
     specialization: 'Marketing'
   });
   const [finalSubmitting, setFinalSubmitting] = useState(false);
@@ -237,19 +239,24 @@ export function MbaGlaPage() {
       return;
     }
     setFinalSubmitting(true);
+    const workExpValue = finalForm.studentOrWorking === 'Working Professional'
+      ? `Working Professional (${finalForm.workExperienceYears || '0-2 yrs'})`
+      : `Student (${finalForm.studentStatus || 'Final Yr UG'})`;
+
     try {
       const res = await captureLead({
         fullName: finalForm.fullName,
         phone: finalForm.phone,
         email: finalForm.email,
-        workExperience: finalForm.highestQualification,
+        workExperience: workExpValue,
         specialization: finalForm.specialization,
         courseName: 'Online MBA',
         courseDegree: 'Master of Business Administration',
         university: 'GLA University Online',
         universityCode: 'GLA',
         formTrigger: 'gla_mba_final_form',
-        pageUrl: window.location.href
+        pageUrl: window.location.href,
+        otpVerified: 'No'
       });
       if (res.success) {
         setFinalSuccess(true);
@@ -1348,6 +1355,11 @@ export function MbaGlaPage() {
                       </div>
                     )}
 
+                    <div className="bg-orange-50 border border-orange-200/80 rounded-lg p-2.5 text-[11px] text-[#9A3412] leading-tight flex items-center gap-1.5">
+                      <span className="font-bold text-[#F26522] shrink-0">Eligibility:</span>
+                      <span>3–4 yr UG degree (min. 50%) • Final year students eligible provisionally • Open to freshers & working pros</span>
+                    </div>
+
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 mb-1">Full Name *</label>
                       <input
@@ -1386,26 +1398,54 @@ export function MbaGlaPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
-                        <label className="block text-xs font-semibold text-gray-700 mb-1">Highest Qualification</label>
+                        <label className="block text-xs font-semibold text-gray-700 mb-1">Student or Working *</label>
                         <select
-                          value={finalForm.highestQualification}
-                          onChange={e => setFinalForm({ ...finalForm, highestQualification: e.target.value })}
+                          value={finalForm.studentOrWorking}
+                          onChange={e => setFinalForm({ ...finalForm, studentOrWorking: e.target.value })}
                           className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F26522]"
                         >
-                          <option value="Bachelor's Degree">Bachelor's Degree</option>
-                          <option value="Final Year Student">Final Year Student</option>
-                          <option value="Master's Degree">Master's Degree</option>
-                          <option value="Diploma / Other">Diploma / Other</option>
+                          <option value="Working Professional">Working Professional</option>
+                          <option value="Student">Student</option>
                         </select>
                       </div>
 
-                      <div>
-                        <label className="block text-xs font-semibold text-gray-700 mb-1">Preferred Specialization</label>
-                        <select
-                          value={finalForm.specialization}
-                          onChange={e => setFinalForm({ ...finalForm, specialization: e.target.value })}
-                          className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F26522]"
-                        >
+                      {finalForm.studentOrWorking === 'Working Professional' ? (
+                        <div>
+                          <label className="block text-xs font-semibold text-gray-700 mb-1">Work Experience *</label>
+                          <select
+                            value={finalForm.workExperienceYears}
+                            onChange={e => setFinalForm({ ...finalForm, workExperienceYears: e.target.value })}
+                            className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                          >
+                            <option value="0-2 yrs">0-2 yrs</option>
+                            <option value="3-5 yrs">3-5 yrs</option>
+                            <option value="5+ yrs">5+ yrs</option>
+                          </select>
+                        </div>
+                      ) : (
+                        <div>
+                          <label className="block text-xs font-semibold text-gray-700 mb-1">Academic Status *</label>
+                          <select
+                            value={finalForm.studentStatus}
+                            onChange={e => setFinalForm({ ...finalForm, studentStatus: e.target.value })}
+                            className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                          >
+                            <option value="Undergraduate">Undergraduate</option>
+                            <option value="Postgraduate">Postgraduate</option>
+                            <option value="Final Yr UG">Final Yr UG</option>
+                            <option value="Final Yr PG">Final Yr PG</option>
+                          </select>
+                        </div>
+                      )}
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">Preferred Specialization</label>
+                      <select
+                        value={finalForm.specialization}
+                        onChange={e => setFinalForm({ ...finalForm, specialization: e.target.value })}
+                        className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                      >
                           <option value="Marketing">Marketing</option>
                           <option value="Finance">Finance</option>
                           <option value="Human Resource Management">HRM</option>
@@ -1417,7 +1457,6 @@ export function MbaGlaPage() {
                           <option value="Supply Chain Management">Supply Chain</option>
                         </select>
                       </div>
-                    </div>
 
                     <button
                       type="submit"

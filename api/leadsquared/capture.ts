@@ -61,7 +61,7 @@ const LEADSQUARED_FIELD_MAPPING = {
 };
 
 // Google Sheets secondary backup webhook
-const SHEETS_BACKUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzdMtHtHBxODvlsmuu3hhxT1sBVK-SXOBcwyoKfRBeJxOcwxQxlC60aPdot1NslsL8e/exec";
+const SHEETS_BACKUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyLB3GtX0OT1IdY08K5JDgUHCMNy9WGPkUjkc3KZ8Fsu7Zg8X7-gpBygpqTeFbd_NrB/exec";
 
 async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
   try {
@@ -71,6 +71,8 @@ async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
       full_name: lead.fullName,
       email: lead.email || "",
       phone: lead.phone,
+      gclid: lead.gclid || "",
+      otp_verified: lead.otpVerified === 'Yes' ? 'Yes' : 'No',
       work_experience: lead.workExperience || "",
       specialization: lead.specialization || "General / None",
       course_name: lead.courseName || "General",

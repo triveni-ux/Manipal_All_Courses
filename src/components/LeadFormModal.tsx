@@ -20,6 +20,9 @@ export function LeadFormModal() {
   const [formError, setFormError] = useState('');
   const [step, setStep] = useState(1);
   const [verificationToken, setVerificationToken] = useState('');
+  const [studentOrWorking, setStudentOrWorking] = useState<'Student' | 'Working Professional' | ''>('');
+  const [workExperienceYears, setWorkExperienceYears] = useState<'0-2 yrs' | '3-5 yrs' | '5+ yrs' | ''>('');
+  const [studentStatus, setStudentStatus] = useState<'Undergraduate' | 'Postgraduate' | 'Final Yr UG' | 'Final Yr PG' | ''>('');
 
   useEffect(() => {
     if (isOpen) {
@@ -32,6 +35,9 @@ export function LeadFormModal() {
       setFormError('');
       setStep(1);
       setVerificationToken('');
+      setStudentOrWorking('');
+      setWorkExperienceYears('');
+      setStudentStatus('');
     }
   }, [isOpen]);
 
@@ -59,6 +65,9 @@ export function LeadFormModal() {
 
   const specializations = currentCourseId ? COURSE_SPECIALIZATIONS[currentCourseId] || [] : [];
   const showSpecialization = specializations.length > 0;
+  const isMba = (inferredContext?.course_name || '').toUpperCase().includes('MBA') ||
+                (inferredContext?.course_degree || '').toUpperCase().includes('MBA') ||
+                (typeof window !== 'undefined' && window.location.pathname.includes('/mba/'));
 
   const getFormCopy = (trigger: string, context?: FormContext | null): { title: string; subtitle: string; submitButtonText: string } => {
     // 1. Direct explicit title/subtitle override from context if provided
@@ -413,6 +422,30 @@ export function LeadFormModal() {
       return;
     }
 
+    let finalWorkExperience = workExperience;
+    if (isMba) {
+      if (!studentOrWorking) {
+        setFormError("Please select Student or Working Professional.");
+        showToast("Please select Student or Working Professional.", "error");
+        return;
+      }
+      if (studentOrWorking === 'Working Professional') {
+        if (!workExperienceYears) {
+          setFormError("Please select your work experience.");
+          showToast("Please select your work experience.", "error");
+          return;
+        }
+        finalWorkExperience = `Working Professional (${workExperienceYears})`;
+      } else if (studentOrWorking === 'Student') {
+        if (!studentStatus) {
+          setFormError("Please select your current academic status.");
+          showToast("Please select your current academic status.", "error");
+          return;
+        }
+        finalWorkExperience = `Student (${studentStatus})`;
+      }
+    }
+
     setIsSubmitting(true);
 
     let finalContext = { ...inferredContext };
@@ -504,7 +537,7 @@ export function LeadFormModal() {
         fullName,
         email,
         phone,
-        workExperience,
+        workExperience: finalWorkExperience,
         specialization,
         courseName: finalContext.course_name,
         courseDegree: finalContext.course_degree,
@@ -644,7 +677,14 @@ export function LeadFormModal() {
             
             <div className="p-6">
               <h2 className="text-2xl font-bold text-[#1A1A1A] mb-2">{formCopy.title}</h2>
-              <p className="text-[#666666] mb-4 text-sm">{formCopy.subtitle}</p>
+              <p className="text-[#666666] mb-3 text-sm">{formCopy.subtitle}</p>
+              
+              {isMba && (
+                <div className="mb-4 bg-orange-50 border border-orange-200/80 rounded-lg p-2.5 text-[11px] sm:text-xs text-[#9A3412] flex items-center gap-1.5 leading-snug">
+                  <span className="font-bold text-[#F26522] shrink-0">Eligibility:</span>
+                  <span>3–4 yr UG degree (min. 50%) • Final year students eligible provisionally • Open to freshers & working pros</span>
+                </div>
+              )}
               
               {formError && (
                 <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg">
@@ -777,22 +817,83 @@ export function LeadFormModal() {
                       </div>
                     )}
                     
-                    <div>
-                      <label className="block text-sm font-medium text-[#333333] mb-1">Highest Qualification *</label>
-                      <select 
-                        required
-                        value={workExperience}
-                        onChange={e => setWorkExperience(e.target.value)}
-                        className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
-                      >
-                        <option value="">Select qualification</option>
-                        <option value="Graduation / Bachelor's Degree">Graduation / Bachelor's Degree</option>
-                        <option value="Post Graduation / Master's Degree">Post Graduation / Master's Degree</option>
-                        <option value="Diploma Holder">Diploma Holder</option>
-                        <option value="12th / Higher Secondary">12th / Higher Secondary</option>
-                        <option value="Other / Professional">Other / Professional</option>
-                      </select>
-                    </div>
+                    {isMba ? (
+                      <div className="space-y-3">
+                        <div>
+                          <label className="block text-sm font-medium text-[#333333] mb-1">Student or Working *</label>
+                          <select 
+                            required
+                            value={studentOrWorking}
+                            onChange={e => {
+                              const val = e.target.value as 'Student' | 'Working Professional' | '';
+                              setStudentOrWorking(val);
+                              if (val === 'Working Professional' && !workExperienceYears) {
+                                setWorkExperienceYears('0-2 yrs');
+                              } else if (val === 'Student' && !studentStatus) {
+                                setStudentStatus('Final Yr UG');
+                              }
+                            }}
+                            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                          >
+                            <option value="">Select Student or Working Professional</option>
+                            <option value="Student">Student</option>
+                            <option value="Working Professional">Working Professional</option>
+                          </select>
+                        </div>
+
+                        {studentOrWorking === 'Working Professional' && (
+                          <div>
+                            <label className="block text-sm font-medium text-[#333333] mb-1">Work Experience *</label>
+                            <select 
+                              required
+                              value={workExperienceYears}
+                              onChange={e => setWorkExperienceYears(e.target.value as any)}
+                              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                            >
+                              <option value="">Select experience</option>
+                              <option value="0-2 yrs">0-2 yrs</option>
+                              <option value="3-5 yrs">3-5 yrs</option>
+                              <option value="5+ yrs">5+ yrs</option>
+                            </select>
+                          </div>
+                        )}
+
+                        {studentOrWorking === 'Student' && (
+                          <div>
+                            <label className="block text-sm font-medium text-[#333333] mb-1">Academic Status *</label>
+                            <select 
+                              required
+                              value={studentStatus}
+                              onChange={e => setStudentStatus(e.target.value as any)}
+                              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                            >
+                              <option value="">Select status</option>
+                              <option value="Undergraduate">Undergraduate</option>
+                              <option value="Postgraduate">Postgraduate</option>
+                              <option value="Final Yr UG">Final Yr UG</option>
+                              <option value="Final Yr PG">Final Yr PG</option>
+                            </select>
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div>
+                        <label className="block text-sm font-medium text-[#333333] mb-1">Highest Qualification *</label>
+                        <select 
+                          required
+                          value={workExperience}
+                          onChange={e => setWorkExperience(e.target.value)}
+                          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                        >
+                          <option value="">Select qualification</option>
+                          <option value="Graduation / Bachelor's Degree">Graduation / Bachelor's Degree</option>
+                          <option value="Post Graduation / Master's Degree">Post Graduation / Master's Degree</option>
+                          <option value="Diploma Holder">Diploma Holder</option>
+                          <option value="12th / Higher Secondary">12th / Higher Secondary</option>
+                          <option value="Other / Professional">Other / Professional</option>
+                        </select>
+                      </div>
+                    )}
 
                     {showSpecialization && (
                       <div>

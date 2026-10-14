@@ -46,7 +46,9 @@ export function MbaLpuPage() {
     fullName: '',
     phone: '',
     email: '',
-    highestQualification: "Bachelor's Degree",
+    studentOrWorking: 'Working Professional',
+    workExperienceYears: '0-2 yrs',
+    studentStatus: 'Final Yr UG',
     specialization: 'Marketing'
   });
   const [finalSubmitting, setFinalSubmitting] = useState(false);
@@ -210,18 +212,23 @@ export function MbaLpuPage() {
       return;
     }
 
+    const workExpValue = finalForm.studentOrWorking === 'Working Professional'
+      ? `Working Professional (${finalForm.workExperienceYears || '0-2 yrs'})`
+      : `Student (${finalForm.studentStatus || 'Final Yr UG'})`;
+
     setFinalSubmitting(true);
     try {
       await captureLead({
         fullName: finalForm.fullName,
         phone: finalForm.phone,
         email: finalForm.email,
-        workExperience: finalForm.highestQualification,
+        workExperience: workExpValue,
         specialization: finalForm.specialization,
         courseName: 'LPU Online MBA',
         university: 'LPU Online',
         universityCode: 'LPU',
-        formTrigger: 'lpu_bottom_lead_form'
+        formTrigger: 'lpu_bottom_lead_form',
+        otpVerified: 'No'
       });
       trackConversion('form_submit', { form_trigger: 'lpu_bottom_lead_form', course: 'LPU Online MBA', university: 'LPU Online' });
       setFinalSubmitting(false);
@@ -976,6 +983,11 @@ export function MbaLpuPage() {
                 </div>
               ) : (
                 <form onSubmit={handleFinalSubmit} className="space-y-4">
+                  <div className="bg-orange-50 border border-orange-200/80 rounded-lg p-2.5 text-[11px] sm:text-xs text-[#9A3412] flex items-center gap-1.5 leading-snug">
+                    <span className="font-bold text-[#F26522] shrink-0">Eligibility:</span>
+                    <span>3–4 yr UG degree (min. 50%) • Final year students eligible provisionally • Open to freshers & working pros</span>
+                  </div>
+
                   <div>
                     <label className="block text-xs font-bold text-gray-700 mb-1">Full Name *</label>
                     <input
@@ -1009,20 +1021,48 @@ export function MbaLpuPage() {
                       required
                     />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-gray-700 mb-1">Highest Qualification</label>
+                      <label className="block text-xs font-bold text-gray-700 mb-1">Student or Working *</label>
                       <select
-                        value={finalForm.highestQualification}
-                        onChange={(e) => setFinalForm({ ...finalForm, highestQualification: e.target.value })}
-                        className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#F26522]"
+                        value={finalForm.studentOrWorking}
+                        onChange={(e) => setFinalForm({ ...finalForm, studentOrWorking: e.target.value })}
+                        className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#F26522] bg-white"
                       >
-                        <option value="Bachelor's Degree">Bachelor's Degree</option>
-                        <option value="Master's Degree">Master's Degree</option>
                         <option value="Working Professional">Working Professional</option>
-                        <option value="Final Year Student">Final Year Student</option>
+                        <option value="Student">Student</option>
                       </select>
                     </div>
+
+                    {finalForm.studentOrWorking === 'Working Professional' ? (
+                      <div>
+                        <label className="block text-xs font-bold text-gray-700 mb-1">Work Experience *</label>
+                        <select
+                          value={finalForm.workExperienceYears}
+                          onChange={(e) => setFinalForm({ ...finalForm, workExperienceYears: e.target.value })}
+                          className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#F26522] bg-white"
+                        >
+                          <option value="0-2 yrs">0-2 yrs</option>
+                          <option value="3-5 yrs">3-5 yrs</option>
+                          <option value="5+ yrs">5+ yrs</option>
+                        </select>
+                      </div>
+                    ) : (
+                      <div>
+                        <label className="block text-xs font-bold text-gray-700 mb-1">Academic Status *</label>
+                        <select
+                          value={finalForm.studentStatus}
+                          onChange={(e) => setFinalForm({ ...finalForm, studentStatus: e.target.value })}
+                          className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#F26522] bg-white"
+                        >
+                          <option value="Undergraduate">Undergraduate</option>
+                          <option value="Postgraduate">Postgraduate</option>
+                          <option value="Final Yr UG">Final Yr UG</option>
+                          <option value="Final Yr PG">Final Yr PG</option>
+                        </select>
+                      </div>
+                    )}
+                  </div>
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1">Preferred Specialization</label>
                       <select
@@ -1035,7 +1075,6 @@ export function MbaLpuPage() {
                         ))}
                       </select>
                     </div>
-                  </div>
 
                   {finalError && <p className="text-xs text-red-600 font-medium">{finalError}</p>}
 
