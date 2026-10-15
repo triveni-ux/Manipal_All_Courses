@@ -48,6 +48,7 @@ const LEADSQUARED_FIELD_MAPPING = {
   lastName: "LastName",
   email: "EmailAddress",
   phone: "Phone",
+  mobile: "Mobile",
   notes: "Notes",
   leadSource: "Source",
   utm_medium: "SourceMedium",
@@ -57,8 +58,47 @@ const LEADSQUARED_FIELD_MAPPING = {
   university: "mx_University",
   universityName: "mx_UNIVERSITYNAME",
   specialization: "mx_Preferred_Specialization",
-  workExperience: "mx_Work_Experience"
+  workExperience: "mx_Work_Experience",
+  qualification: "mx_Qualification"
 };
+
+// Verified exact dropdown options from Marvell LeadSquared Schema (LeadsMetaData.Get)
+const ALLOWED_WORK_EXPERIENCE = new Set<string>([
+  "10+ years",
+  "1-3 Years",
+  "Less than 1 year",
+  "Fresher (0 years)",
+  "1–2 years",
+  "5–10 years",
+  "2–5 years",
+  "5+ Years",
+  "3-5 Years",
+  "Post Graduation / Master's Degree",
+  "Diploma Holder",
+  "Graduation / Bachelor's Degree",
+  "12th / Higher Secondary",
+  "Student (Postgraduate)",
+  "Student (Undergraduate)",
+  "Student (Final Yr UG)"
+]);
+
+const ALLOWED_PREFERRED_SPECIALIZATIONS = new Set<string>([
+  "Marketing",
+  "General / None",
+  "Finance",
+  "Healthcare Management",
+  "English + Political Science + Sociology",
+  "Retail Management",
+  "Logistics & Supply Chain",
+  "Operations Management",
+  "Project Management",
+  "Marketing Management",
+  "Human Resources",
+  "MBA in Marketing Management",
+  "Software Engineering",
+  "IT Management",
+  "Human Resource Management"
+]);
 
 // Google Sheets secondary backup webhook
 const SHEETS_BACKUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyLB3GtX0OT1IdY08K5JDgUHCMNy9WGPkUjkc3KZ8Fsu7Zg8X7-gpBygpqTeFbd_NrB/exec";
@@ -272,8 +312,8 @@ export default async function handler(req: any, res: any) {
         const directPayload: { Attribute: string; Value: string }[] = [
           { Attribute: "SearchBy", Value: "Phone" },
           { Attribute: "FirstName", Value: (body.fullName || "").trim() },
-          { Attribute: "Phone", Value: cleanPhone },
-          { Attribute: "mx_Mobile", Value: formattedPhone },
+          { Attribute: "Phone", Value: formattedPhone },
+          { Attribute: "Mobile", Value: formattedPhone },
           { Attribute: "Source", Value: sourceValue },
           { Attribute: "SourceMedium", Value: sourceMediumValue },
           { Attribute: "mx_Course", Value: courseApplyingFor },
@@ -287,12 +327,49 @@ export default async function handler(req: any, res: any) {
         if (body.email && body.email.trim()) {
           directPayload.push({ Attribute: "EmailAddress", Value: body.email.trim() });
         }
-        if (body.workExperience && body.workExperience.trim()) {
-          directPayload.push({ Attribute: "mx_Work_Experience", Value: body.workExperience.trim() });
-          directPayload.push({ Attribute: "mx_Qualification", Value: body.workExperience.trim() });
+
+        const notesParts: string[] = [];
+        if (body.submissionId) {
+          notesParts.push(`Submission ID: ${body.submissionId.trim()}`);
         }
+
+        // Handle Work Experience:
+        // 1. Always preserve original selection in open text field mx_Qualification
+        // 2. Validate against exact CRM dropdown options for mx_Work_Experience; omit if no accurate match
+        // 3. Preserve in Notes
+        if (body.workExperience && body.workExperience.trim()) {
+          const rawWorkExp = body.workExperience.trim();
+          directPayload.push({ Attribute: "mx_Qualification", Value: rawWorkExp });
+          notesParts.push(`Work Experience: ${rawWorkExp}`);
+
+          if (ALLOWED_WORK_EXPERIENCE.has(rawWorkExp)) {
+            directPayload.push({ Attribute: "mx_Work_Experience", Value: rawWorkExp });
+          } else {
+            console.info(`[LeadSquared REST] Omitted optional mx_Work_Experience dropdown (unmatched value: "${rawWorkExp}"). Preserved in mx_Qualification and Notes.`);
+          }
+        }
+
+        // Handle Specialization:
+        // 1. Validate against exact CRM options for mx_Preferred_Specialization
+        // 2. Use "General / None" as fallback for unsupported options
+        // 3. Preserve original selection in Notes
         if (body.specialization && body.specialization.trim()) {
-          directPayload.push({ Attribute: "mx_Preferred_Specialization", Value: body.specialization.trim() });
+          const rawSpec = body.specialization.trim();
+          if (ALLOWED_PREFERRED_SPECIALIZATIONS.has(rawSpec)) {
+            directPayload.push({ Attribute: "mx_Preferred_Specialization", Value: rawSpec });
+          } else {
+            directPayload.push({ Attribute: "mx_Preferred_Specialization", Value: "General / None" });
+            notesParts.push(`Specialization: ${rawSpec}`);
+            console.info(`[LeadSquared REST] Mapped unsupported specialization "${rawSpec}" to "General / None". Preserved original in Notes.`);
+          }
+        }
+
+        if (body.formTrigger && body.formTrigger.trim()) {
+          notesParts.push(`Trigger: ${body.formTrigger.trim()}`);
+        }
+
+        if (notesParts.length > 0) {
+          directPayload.push({ Attribute: "Notes", Value: notesParts.join(" | ") });
         }
 
         const directRes = await fetch(directApiUrl, {
@@ -310,12 +387,15 @@ export default async function handler(req: any, res: any) {
         let directData: any = null;
         try { directData = JSON.parse(directText); } catch { directData = {}; }
 
-        if (directRes.ok && directData?.Status === "Success") {
-          restLeadId = directData?.Message?.Id || directData?.Message?.RelatedId;
+        const extractedLeadId = directData?.Message?.Id || directData?.Message?.RelatedId;
+        const hasValidLeadId = typeof extractedLeadId === 'string' && extractedLeadId.trim().length > 0;
+
+        if (directRes.ok && directData?.Status === "Success" && hasValidLeadId) {
+          restLeadId = extractedLeadId.trim();
           restSuccess = true;
           console.info(`[LeadSquared REST] Lead captured successfully: ${restLeadId}`);
         } else {
-          console.warn(`[LeadSquared REST Error] Lead.Capture failed with status ${directStatus}: ${directText}`);
+          console.warn(`[LeadSquared REST Error] Lead.Capture failed or returned invalid response (status ${directStatus}): ${directText}`);
         }
       } catch (directErr: any) {
         console.warn("[LeadSquared REST Exception]:", directErr?.message || directErr);
@@ -343,7 +423,7 @@ export default async function handler(req: any, res: any) {
       { Attribute: "mx_course_applying_for", Value: courseApplyingFor },
       { Attribute: "Source", Value: lappSourceValue },
       { Attribute: "SourceMedium", Value: sourceMediumValue },
-      { Attribute: "mx_Mobile", Value: formattedPhone },
+      { Attribute: "Mobile", Value: formattedPhone },
       { Attribute: "mx_Enquired_University", Value: university },
       { Attribute: "mx_OTP_Verified", Value: otpVerifiedStatus },
       ...trackingAttributes
@@ -391,14 +471,15 @@ export default async function handler(req: any, res: any) {
     // Ensure parallel Google Sheets write has completed before returning
     await sheetsPromise;
 
-    const finalSuccess = restSuccess || lappSuccess;
-    const finalLeadId = restLeadId || lappLeadId || "lead-" + Date.now();
+    // UNext LAPP response must never be treated as proof of capture in Marvell CRM.
+    // Only direct Marvell REST success sets crmStatus to "CapturedInCRM".
+    const finalLeadId = restLeadId || (lappSuccess ? lappLeadId : undefined) || ("lead-" + Date.now());
 
     return res.status(200).json({
       success: true,
       message: "Thank you. Your enquiry has been submitted successfully.",
       leadId: finalLeadId,
-      crmStatus: finalSuccess ? "CapturedInCRM" : "SavedToBackup"
+      crmStatus: restSuccess ? "CapturedInCRM" : "SavedToBackup"
     });
   } catch (error: any) {
     console.error("[Vercel Lead Capture Exception]:", error);
