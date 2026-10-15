@@ -308,7 +308,7 @@ export default async function handler(req: any, res: any) {
     if (accessKey && secretKey) {
       try {
         console.info(`[LeadSquared REST] Request started for phone: ${cleanPhone}`);
-        const directApiUrl = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.Capture?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
+        const directApiUrl = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.CreateOrUpdate?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
         const directPayload: { Attribute: string; Value: string }[] = [
           { Attribute: "SearchBy", Value: "Phone" },
           { Attribute: "FirstName", Value: (body.fullName || "").trim() },
@@ -395,7 +395,7 @@ export default async function handler(req: any, res: any) {
           restSuccess = true;
           console.info(`[LeadSquared REST] Lead captured successfully: ${restLeadId}`);
         } else {
-          console.warn(`[LeadSquared REST Error] Lead.Capture failed or returned invalid response (status ${directStatus}): ${directText}`);
+          console.warn(`[LeadSquared REST Error] Lead.CreateOrUpdate failed or returned invalid response (status ${directStatus}): ${directText}`);
         }
       } catch (directErr: any) {
         console.warn("[LeadSquared REST Exception]:", directErr?.message || directErr);
