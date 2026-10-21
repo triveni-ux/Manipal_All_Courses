@@ -32,6 +32,8 @@ interface MarketingHeroProps {
   callNumber?: string;
   showHeroDirectContactButtons?: boolean;
   showFeaturedPartners?: boolean;
+  trustBadgesAboveFold?: string[];
+  trustBadgesBar?: string[];
 }
 
 export function MarketingHero({ 
@@ -116,7 +118,9 @@ export function MarketingHero({
   whatsappUrl,
   callNumber,
   showHeroDirectContactButtons = false,
-  showFeaturedPartners = false
+  showFeaturedPartners = false,
+  trustBadgesAboveFold,
+  trustBadgesBar
 }: MarketingHeroProps) {
   const { openModal } = useModal();
   const [timeLeft, setTimeLeft] = useState("2d 14h 22m 10s");
@@ -194,6 +198,21 @@ export function MarketingHero({
                 ))}
               </div>
             </div>
+
+            {/* Trust Badges Above the Fold (CRO & Google Ads Delivery Note #11) */}
+            {trustBadgesAboveFold && trustBadgesAboveFold.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 mb-6">
+                {trustBadgesAboveFold.map((badge, idx) => (
+                  <span
+                    key={idx}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/20 backdrop-blur-xs"
+                  >
+                    <ShieldCheck size={13} className="text-emerald-400 shrink-0" />
+                    <span>{badge}</span>
+                  </span>
+                ))}
+              </div>
+            )}
 
             {/* Action Buttons with High-CTR Microtext */}
             <div className="mb-6">
@@ -279,6 +298,24 @@ export function MarketingHero({
               </p>
               <p className="text-xs sm:text-sm font-semibold text-gray-700">Average Learner Rating</p>
             </div>
+          </div>
+
+          {/* Section 2 Trust Badges Strip (Requirement 2 & Appendix A Note #11) */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-6 py-3 px-4 bg-orange-50/70 border border-orange-200/80 rounded-xl mb-8 text-xs sm:text-sm font-semibold text-gray-800 shadow-xs">
+            {(trustBadgesBar || [
+              "UGC Entitled Programme",
+              "NAAC A+ Accredited Partner Universities",
+              "Placement Assistance",
+              "Easy EMI"
+            ]).map((badge, idx, arr) => (
+              <React.Fragment key={idx}>
+                <span className="flex items-center gap-1.5 text-gray-800">
+                  <CheckCircle size={15} className="text-[#F26522] shrink-0" />
+                  <span>{badge}</span>
+                </span>
+                {idx < arr.length - 1 && <span className="hidden sm:inline text-gray-300">•</span>}
+              </React.Fragment>
+            ))}
           </div>
 
           {/* Featured University Partners Logo Section */}

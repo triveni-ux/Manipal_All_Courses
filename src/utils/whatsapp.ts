@@ -34,13 +34,20 @@ export const WHATSAPP_MESSAGES: Record<string, string> = {
   "/mba/information-systems-management": "Hi, I want to know more about the MBA in Information Systems programme.",
   "/mba/bfsi": "Hi, I want to know more about the MBA in BFSI programme.",
   "/mba/bfsi/": "Hi, I want to know more about the MBA in BFSI programme.",
-  "/mba/it-fintech": "Hi, I want to know more about the MBA in IT and FinTech programme.",
-  "/mba/it-fintech/": "Hi, I want to know more about the MBA in IT and FinTech programme.",
+  "/mba/human-resource": "Hi, I want to know more about the MBA in Human Resource Management programme.",
+  "/mba/human-resource/": "Hi, I want to know more about the MBA in Human Resource Management programme.",
+  "/mba/human-resource-management": "Hi, I want to know more about the MBA in Human Resource Management programme.",
+  "/mba/human-resource-management/": "Hi, I want to know more about the MBA in Human Resource Management programme.",
+  "/mba/hr": "Hi, I want to know more about the MBA in Human Resource Management programme.",
+  "/mba/hr/": "Hi, I want to know more about the MBA in Human Resource Management programme.",
   "default": "Hi! I am interested in Online Manipal courses. Want to know more."
 };
 
-export function getWhatsAppURL(pathname: string) {
-  const normalized = pathname.endsWith('/') && pathname.length > 1 ? pathname.slice(0, -1) : pathname;
-  const msg = WHATSAPP_MESSAGES[pathname] || WHATSAPP_MESSAGES[normalized] || WHATSAPP_MESSAGES["default"];
+export function getWhatsAppURL(pathnameOrMsg: string) {
+  if (pathnameOrMsg.startsWith('Hi')) {
+    return `https://wa.me/919986893013?text=${encodeURIComponent(pathnameOrMsg)}`;
+  }
+  const normalized = pathnameOrMsg.endsWith('/') && pathnameOrMsg.length > 1 ? pathnameOrMsg.slice(0, -1) : pathnameOrMsg;
+  const msg = WHATSAPP_MESSAGES[pathnameOrMsg] || WHATSAPP_MESSAGES[normalized] || WHATSAPP_MESSAGES["default"];
   return `https://wa.me/919986893013?text=${encodeURIComponent(msg)}`;
 }

@@ -33,6 +33,7 @@ const MbaBfsi = lazy(() => import('./pages/MbaBfsi').then(m => ({ default: m.Mba
 const MbaItFintech = lazy(() => import('./pages/MbaItFintech').then(m => ({ default: m.MbaItFintech })));
 const MbaOperationsSupplyChain = lazy(() => import('./pages/MbaOperationsSupplyChain').then(m => ({ default: m.MbaOperationsSupplyChain })));
 const MbaRetailManagement = lazy(() => import('./pages/MbaRetailManagement').then(m => ({ default: m.MbaRetailManagement })));
+const MbaHumanResource = lazy(() => import('./pages/MbaHumanResource').then(m => ({ default: m.MbaHumanResource })));
 const McaCloudComputing = lazy(() => import('./pages/McaCloudComputing').then(m => ({ default: m.McaCloudComputing })));
 const McaCybersecurity = lazy(() => import('./pages/McaCybersecurity').then(m => ({ default: m.McaCybersecurity })));
 const McaArtificialIntelligenceMachineLearning = lazy(() => import('./pages/McaArtificialIntelligenceMachineLearning').then(m => ({ default: m.McaArtificialIntelligenceMachineLearning })));
@@ -114,6 +115,12 @@ export default function App() {
               <Route path="mba/operations-supply-chain/" element={<MbaOperationsSupplyChain />} />
               <Route path="mba/retail-management" element={<MbaRetailManagement />} />
               <Route path="mba/retail-management/" element={<MbaRetailManagement />} />
+              <Route path="mba/human-resource" element={<MbaHumanResource />} />
+              <Route path="mba/human-resource/" element={<MbaHumanResource />} />
+              <Route path="mba/human-resource-management" element={<MbaHumanResource />} />
+              <Route path="mba/human-resource-management/" element={<MbaHumanResource />} />
+              <Route path="mba/hr" element={<MbaHumanResource />} />
+              <Route path="mba/hr/" element={<MbaHumanResource />} />
               <Route path="mba/gla-university-online-mba" element={<MbaGlaPage />} />
               <Route path="mba/gla-university-online-mba/" element={<MbaGlaPage />} />
               <Route path="mba/gla-online-mba" element={<MbaGlaPage />} />

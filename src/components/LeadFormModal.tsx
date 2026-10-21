@@ -234,6 +234,15 @@ export function LeadFormModal() {
       };
     }
 
+    // Human Resource MBA specific exit intent (Appendix A: CRO Note #8)
+    if ((t.includes('hr') || t.includes('human_resource') || t.includes('human-resource')) && (t.includes('exit_intent') || t.includes('leave'))) {
+      return {
+        title: "Still Exploring MBA in Human Resource Management Options?",
+        subtitle: "Get a free comparison of fees, specialization depth and placement support across 20+ universities.",
+        submitButtonText: "Get Programme Details"
+      };
+    }
+
     // Exit intent & scholarship triggers
     if (t.includes('exit_intent') || t.includes('scholarship')) {
       const isMba = inferredContext?.course_name?.toUpperCase().includes('MBA');
