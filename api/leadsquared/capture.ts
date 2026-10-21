@@ -59,7 +59,8 @@ const LEADSQUARED_FIELD_MAPPING = {
   universityName: "mx_UNIVERSITYNAME",
   specialization: "mx_Preferred_Specialization",
   workExperience: "mx_Work_Experience",
-  qualification: "mx_Qualification"
+  qualification: "mx_Qualification",
+  gclid: "mx_gclid"
 };
 
 // Verified exact dropdown options from Marvell LeadSquared Schema (LeadsMetaData.Get)
@@ -294,6 +295,9 @@ export default async function handler(req: any, res: any) {
     }
     if (body.utm_term && String(body.utm_term).trim()) {
       trackingAttributes.push({ Attribute: "mx_utm_term", Value: String(body.utm_term).trim() });
+    }
+    if (body.gclid && String(body.gclid).trim()) {
+      trackingAttributes.push({ Attribute: "mx_gclid", Value: String(body.gclid).trim() });
     }
 
     console.info(`[LeadSquared Mapping Diagnostic] Phone: ${cleanPhone}, OTP Verified: ${otpVerifiedStatus}, Source: "${sourceValue}", SourceMedium: "${sourceMediumValue}"`);
