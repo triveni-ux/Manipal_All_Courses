@@ -19,7 +19,6 @@ import {
   ShieldCheck, 
   Sparkles, 
   Star,
-  Quote,
   CheckCircle,
   Users,
   Award
@@ -269,69 +268,6 @@ export function MbaHumanResource() {
   };
 
   const whatsappUrl = getWhatsAppURL('/mba/human-resource');
-
-  const alumniTestimonials = [
-    {
-      name: "Ananya Sharma",
-      role: "Talent Acquisition Manager",
-      university: "Manipal University Jaipur",
-      quote: "The live classes fit perfectly around my job, and the MBA in Human Resource Management specialization gave me the exact skills I needed to move into a Talent Acquisition Manager role."
-    },
-    {
-      name: "Rohit Reddy",
-      role: "HR Professional",
-      university: "Amity University Online",
-      quote: "I compared multiple universities through Marvell Education before choosing mine. The counselling made the decision so much easier."
-    },
-    {
-      name: "Priya Menon",
-      role: "HR Generalist",
-      university: "Arka Jain University",
-      quote: "The capstone project and case studies felt real, not just theory. It helped me speak confidently about my specialization in interviews."
-    },
-    {
-      name: "Sandeep Rao",
-      role: "People Operations Lead",
-      university: "LPU Online",
-      quote: "Studying online while working full-time was tough at first, but the recorded sessions and faculty support made it manageable."
-    },
-    {
-      name: "Neha Sharma",
-      role: "L&D Manager",
-      university: "Sikkim Manipal University",
-      quote: "The placement assistance team helped me rework my resume and prepare for interviews. I landed a L&D Manager role within months of graduating."
-    },
-    {
-      name: "Arjun Reddy",
-      role: "HR Business Partner",
-      university: "Manipal University Jaipur",
-      quote: "I chose this specialization because the curriculum matched exactly what recruiters were asking for in interviews."
-    },
-    {
-      name: "Kavya Menon",
-      role: "Corporate HR Specialist",
-      university: "Amity University Online",
-      quote: "The EMI option made a UGC-entitled MBA affordable without disrupting my monthly budget."
-    },
-    {
-      name: "Vikram Rao",
-      role: "Talent Specialist",
-      university: "Arka Jain University",
-      quote: "Marvell Education's counsellors were honest about which university suited my background and location, not just the one paying them the most."
-    },
-    {
-      name: "Meera Sharma",
-      role: "HR Associate Director",
-      university: "LPU Online",
-      quote: "Two years, a full-time job and a growing family. This programme was the only realistic way for me to complete my MBA."
-    },
-    {
-      name: "Rahul Reddy",
-      role: "HR Manager",
-      university: "Sikkim Manipal University",
-      quote: "The specialization subjects in the final two semesters made all the difference when I moved from a generalist role into HR Manager."
-    }
-  ];
 
   return (
     <div className="bg-white min-h-screen">
@@ -668,76 +604,6 @@ export function MbaHumanResource() {
         ]}
         hiringDisclaimer="This is an illustrative list of companies known to hire for this specialization in India, based on published industry sources. It is not a confirmed placement partner list; verify current recruiter tie-ups with each partner university's placement cell before publishing as a claim."
       />
-
-      {/* 16. Student / Alumni Proof Section */}
-      <section className="bg-slate-50/80 py-16 border-y border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-orange-100 text-[#F26522] rounded-full text-xs font-bold uppercase tracking-wider mb-3">
-              <Star size={14} className="fill-[#F26522]" /> Verified Student &amp; Alumni Proof
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] tracking-tight mb-3">
-              Hear From Professionals Who Transformed Their Careers in HR
-            </h2>
-            <p className="text-sm sm:text-base text-gray-600">
-              Read authentic feedback from learners who balanced work, family, and studies to earn a UGC-entitled Online MBA in Human Resource Management.
-            </p>
-          </div>
-
-          {/* Social Proof Trust Metrics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-            <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm text-center">
-              <div className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-1">20,000+</div>
-              <div className="text-xs text-gray-600 font-medium">Active Students Guided</div>
-            </div>
-            <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm text-center">
-              <div className="text-2xl sm:text-3xl font-extrabold text-[#F26522] mb-1 flex items-center justify-center gap-1">
-                4.8/5 <Star size={18} className="fill-[#F26522] inline" />
-              </div>
-              <div className="text-xs text-gray-600 font-medium">Average Learner Rating</div>
-            </div>
-            <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm text-center">
-              <div className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-1">20+</div>
-              <div className="text-xs text-gray-600 font-medium">Partner Universities</div>
-            </div>
-            <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm text-center">
-              <div className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-1">100%</div>
-              <div className="text-xs text-gray-600 font-medium">Online &amp; UGC-Entitled</div>
-            </div>
-          </div>
-
-          {/* Testimonial Cards Grid (10 Testimonials) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {alumniTestimonials.map((item, index) => (
-              <div 
-                key={index} 
-                className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center gap-1 text-[#F26522] mb-3">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={14} className="fill-[#F26522]" />
-                    ))}
-                  </div>
-                  <Quote size={20} className="text-gray-300 mb-2" />
-                  <p className="text-xs sm:text-sm text-gray-700 italic leading-relaxed mb-4">
-                    &ldquo;{item.quote}&rdquo;
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-gray-100">
-                  <div className="font-bold text-sm text-gray-900">{item.name}</div>
-                  <div className="text-xs text-[#F26522] font-semibold">{item.role}</div>
-                  <div className="text-xs text-gray-500 mt-0.5">Online MBA in HR, {item.university}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <p className="text-center text-xs text-gray-500 mt-8 italic">
-            Testimonials reflect individual student experiences across partner university cohorts. Results and career outcomes vary based on prior background and experience.
-          </p>
-        </div>
-      </section>
 
       {/* Internal Linking & Navigation */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
