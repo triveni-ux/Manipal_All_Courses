@@ -88,11 +88,11 @@ export function McaSmu() {
     // Canonical link tag
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (canonicalLink) {
-      canonicalLink.setAttribute('href', 'https://marvelleducation.com/mca/sikkim-manipal-university/');
+      canonicalLink.setAttribute('href', 'https://marvelleducation.com/online-mca/sikkim-manipal-university/');
     } else {
       canonicalLink = document.createElement('link');
       canonicalLink.setAttribute('rel', 'canonical');
-      canonicalLink.setAttribute('href', 'https://marvelleducation.com/mca/sikkim-manipal-university/');
+      canonicalLink.setAttribute('href', 'https://marvelleducation.com/online-mca/sikkim-manipal-university/');
       document.head.appendChild(canonicalLink);
     }
 
@@ -452,7 +452,7 @@ export function McaSmu() {
               <p className="text-xs text-gray-600 leading-relaxed mb-3">
                 SMU&apos;s Online MCA fee is meaningfully lower than Manipal University Jaipur&apos;s, making it a strong choice for cost-conscious learners who still want Manipal Group recognition.
               </p>
-              <Link to="/mca/" className="text-xs font-bold text-[#F26522] hover:underline inline-flex items-center gap-1">
+              <Link to="/online-mca/" className="text-xs font-bold text-[#F26522] hover:underline inline-flex items-center gap-1">
                 Compare MUJ vs SMU Online MCA →
               </Link>
             </div>
@@ -515,7 +515,7 @@ export function McaSmu() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             <Link
-              to="/mca/artificial-intelligence-machine-learning"
+              to="/online-mca/artificial-intelligence-machine-learning/"
               className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#F26522] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
@@ -533,7 +533,7 @@ export function McaSmu() {
             </Link>
 
             <Link
-              to="/mca/data-science"
+              to="/online-mca/data-science/"
               className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#F26522] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
@@ -551,7 +551,7 @@ export function McaSmu() {
             </Link>
 
             <Link
-              to="/mca/cloud-computing"
+              to="/online-mca/cloud-computing/"
               className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#F26522] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
@@ -569,7 +569,7 @@ export function McaSmu() {
             </Link>
 
             <Link
-              to="/mca/cybersecurity"
+              to="/online-mca/cybersecurity/"
               className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#F26522] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
@@ -604,7 +604,7 @@ export function McaSmu() {
               </p>
             </div>
             <Link
-              to="/mca/"
+              to="/online-mca/"
               className="shrink-0 bg-[#F26522] hover:bg-[#D4551A] text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-sm hover:shadow-md inline-flex items-center gap-2 cursor-pointer"
             >
               Compare MUJ vs SMU <ArrowRight size={15} />
@@ -977,7 +977,7 @@ const faqsData = [
   },
   {
     q: "Q7. How does SMU's fee compare to Manipal University Jaipur's?",
-    a: "SMU is generally the more affordable option, with an indicative total fee of Rs. 98,000 to Rs. 1,10,000 compared to MUJ's approximately Rs. 1,58,000, while both remain part of the same Manipal Group and carry UGC-DEB entitlement. See our combined MUJ vs SMU comparison page (/mca/) for full details."
+    a: "SMU is generally the more affordable option, with an indicative total fee of Rs. 98,000 to Rs. 1,10,000 compared to MUJ's approximately Rs. 1,58,000, while both remain part of the same Manipal Group and carry UGC-DEB entitlement. See our combined MUJ vs SMU comparison page (/online-mca/) for full details."
   },
   {
     q: "Q8. Can I get a government job with an SMU online MCA?",

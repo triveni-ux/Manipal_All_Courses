@@ -14,38 +14,38 @@ interface SpecializationItem {
 }
 
 const MBA_SPECIALIZATIONS: SpecializationItem[] = [
-  { name: 'Human Resource Management', slug: '/mba/human-resource/', tag: 'High Demand', isPopular: true },
-  { name: 'Marketing Management', slug: '/mba/marketing-management/', tag: 'Trending', isPopular: true },
-  { name: 'Digital Marketing', slug: '/mba/digital-marketing/', tag: 'Popular', isPopular: true },
-  { name: 'Finance', slug: '/mba/finance/', tag: 'Top Ranked', isPopular: true },
-  { name: 'Data Science & Analytics', slug: '/mba/data-science/', tag: 'High Salary' },
-  { name: 'Healthcare Management', slug: '/mba/healthcare-management/', tag: 'Healthcare' },
-  { name: 'Operations & Supply Chain', slug: '/mba/operations-supply-chain/', tag: 'Logistics' },
-  { name: 'Operations Management', slug: '/mba/operations/' },
-  { name: 'International Business', slug: '/mba/international-business/', tag: 'Global' },
-  { name: 'Information Systems', slug: '/mba/information-systems/', tag: 'Tech MBA' },
-  { name: 'BFSI', slug: '/mba/bfsi/', tag: 'Banking' },
-  { name: 'IT & FinTech', slug: '/mba/it-fintech/', tag: 'FinTech' },
-  { name: 'Retail Management', slug: '/mba/retail-management/' }
+  { name: 'Human Resource Management', slug: '/online-mba/human-resource/', tag: 'High Demand', isPopular: true },
+  { name: 'Marketing Management', slug: '/online-mba/marketing-management/', tag: 'Trending', isPopular: true },
+  { name: 'Digital Marketing', slug: '/online-mba/digital-marketing/', tag: 'Popular', isPopular: true },
+  { name: 'Finance', slug: '/online-mba/finance/', tag: 'Top Ranked', isPopular: true },
+  { name: 'Data Science & Analytics', slug: '/online-mba/data-science/', tag: 'High Salary' },
+  { name: 'Healthcare Management', slug: '/online-mba/healthcare-management/', tag: 'Healthcare' },
+  { name: 'Operations & Supply Chain', slug: '/online-mba/operations-supply-chain/', tag: 'Logistics' },
+  { name: 'Operations Management', slug: '/online-mba/operations/' },
+  { name: 'International Business', slug: '/online-mba/international-business/', tag: 'Global' },
+  { name: 'Information Systems', slug: '/online-mba/information-systems/', tag: 'Tech MBA' },
+  { name: 'BFSI', slug: '/online-mba/bfsi/', tag: 'Banking' },
+  { name: 'IT & FinTech', slug: '/online-mba/it-fintech/', tag: 'FinTech' },
+  { name: 'Retail Management', slug: '/online-mba/retail-management/' }
 ];
 
 const MBA_UNIVERSITY_PAGES = [
-  { name: 'Manipal University Jaipur', slug: '/mba/manipal-university-jaipur-online-mba/' },
-  { name: 'Amity University Online', slug: '/mba/amity-university-online-mba/' },
-  { name: 'Sikkim Manipal University', slug: '/mba/sikkim-manipal-university-online-mba/' },
-  { name: 'LPU Online', slug: '/mba/lpu-online-mba/' },
-  { name: 'Arka Jain University', slug: '/mba/arka-jain-university-online-mba/' }
+  { name: 'Manipal University Jaipur', slug: '/online-mba/manipal-university-jaipur-online-mba/' },
+  { name: 'Amity University Online', slug: '/online-mba/amity-university-online-mba/' },
+  { name: 'Sikkim Manipal University', slug: '/online-mba/sikkim-manipal-university-online-mba/' },
+  { name: 'LPU Online', slug: '/online-mba/lpu-online-mba/' },
+  { name: 'Arka Jain University', slug: '/online-mba/arka-jain-university-online-mba/' }
 ];
 
 const MCA_SPECIALIZATIONS: SpecializationItem[] = [
-  { name: 'AI & Machine Learning', slug: '/mca/ai-ml/', tag: 'Hot Career', isPopular: true },
-  { name: 'Cloud Computing', slug: '/mca/cloud-computing/', tag: 'In Demand', isPopular: true },
-  { name: 'Cybersecurity', slug: '/mca/cybersecurity/', tag: 'High Growth', isPopular: true },
-  { name: 'Data Science', slug: '/mca/data-science/', tag: 'Analytics', isPopular: true },
-  { name: 'Manipal University Jaipur MCA', slug: '/mca/muj/', tag: 'NAAC A+' },
-  { name: 'Sikkim Manipal University MCA', slug: '/mca/smu/', tag: 'Affordable' },
-  { name: 'MUJ vs SMU MCA Comparison', slug: '/mca/manipal-jaipur-sikkim-manipal/' },
-  { name: 'Online MCA Overview Hub', slug: '/mca/', tag: 'All Tracks' }
+  { name: 'AI & Machine Learning', slug: '/online-mca/artificial-intelligence-machine-learning/', tag: 'Hot Career', isPopular: true },
+  { name: 'Cloud Computing', slug: '/online-mca/cloud-computing/', tag: 'In Demand', isPopular: true },
+  { name: 'Cybersecurity', slug: '/online-mca/cybersecurity/', tag: 'High Growth', isPopular: true },
+  { name: 'Data Science', slug: '/online-mca/data-science/', tag: 'Analytics', isPopular: true },
+  { name: 'Manipal University Jaipur MCA', slug: '/online-mca/manipal-university-jaipur/', tag: 'NAAC A+' },
+  { name: 'Sikkim Manipal University MCA', slug: '/online-mca/sikkim-manipal-university/', tag: 'Affordable' },
+  { name: 'MUJ vs SMU MCA Comparison', slug: '/online-mca/manipal-jaipur-sikkim-manipal/' },
+  { name: 'Online MCA Overview Hub', slug: '/online-mca/', tag: 'All Tracks' }
 ];
 
 const BCA_PROGRAMS = [
@@ -483,7 +483,7 @@ export function Navbar() {
                               </p>
                             </div>
                             <Link
-                              to="/mca"
+                              to="/online-mca/"
                               onClick={() => setIsProgramsOpen(false)}
                               className="text-xs font-bold text-[#F26522] hover:underline flex items-center gap-1 shrink-0"
                             >

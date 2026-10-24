@@ -1,4 +1,216 @@
 {
+  "redirects": [
+    {
+      "source": "/mba/marketing",
+      "destination": "/online-mba/marketing-management/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/marketing/",
+      "destination": "/online-mba/marketing-management/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/operations-management",
+      "destination": "/online-mba/operations/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/operations-management/",
+      "destination": "/online-mba/operations/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/data-science-analytics",
+      "destination": "/online-mba/data-science/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/data-science-analytics/",
+      "destination": "/online-mba/data-science/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/business-analytics",
+      "destination": "/online-mba/data-science/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/business-analytics/",
+      "destination": "/online-mba/data-science/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/information-systems-management",
+      "destination": "/online-mba/information-systems/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/information-systems-management/",
+      "destination": "/online-mba/information-systems/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/human-resource-management",
+      "destination": "/online-mba/human-resource/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/human-resource-management/",
+      "destination": "/online-mba/human-resource/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/hr",
+      "destination": "/online-mba/human-resource/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/hr/",
+      "destination": "/online-mba/human-resource/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/:path+",
+      "destination": "/online-mba/:path+/",
+      "permanent": true
+    },
+    {
+      "source": "/mba",
+      "destination": "/online-mba/",
+      "permanent": true
+    },
+    {
+      "source": "/mba/",
+      "destination": "/online-mba/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/cloud-computing",
+      "destination": "/online-mca/cloud-computing/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/cloud-computing/",
+      "destination": "/online-mca/cloud-computing/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/cybersecurity",
+      "destination": "/online-mca/cybersecurity/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/cybersecurity/",
+      "destination": "/online-mca/cybersecurity/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/cyber-security",
+      "destination": "/online-mca/cybersecurity/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/cyber-security/",
+      "destination": "/online-mca/cybersecurity/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/artificial-intelligence-machine-learning",
+      "destination": "/online-mca/artificial-intelligence-machine-learning/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/artificial-intelligence-machine-learning/",
+      "destination": "/online-mca/artificial-intelligence-machine-learning/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/ai-ml",
+      "destination": "/online-mca/artificial-intelligence-machine-learning/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/ai-ml/",
+      "destination": "/online-mca/artificial-intelligence-machine-learning/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/data-science",
+      "destination": "/online-mca/data-science/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/data-science/",
+      "destination": "/online-mca/data-science/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/manipal-university-jaipur",
+      "destination": "/online-mca/manipal-university-jaipur/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/manipal-university-jaipur/",
+      "destination": "/online-mca/manipal-university-jaipur/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/muj",
+      "destination": "/online-mca/manipal-university-jaipur/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/muj/",
+      "destination": "/online-mca/manipal-university-jaipur/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/manipal-jaipur-sikkim-manipal",
+      "destination": "/online-mca/manipal-jaipur-sikkim-manipal/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/manipal-jaipur-sikkim-manipal/",
+      "destination": "/online-mca/manipal-jaipur-sikkim-manipal/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/sikkim-manipal-university",
+      "destination": "/online-mca/sikkim-manipal-university/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/sikkim-manipal-university/",
+      "destination": "/online-mca/sikkim-manipal-university/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/smu",
+      "destination": "/online-mca/sikkim-manipal-university/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/smu/",
+      "destination": "/online-mca/sikkim-manipal-university/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/:path+",
+      "destination": "/online-mca/:path+/",
+      "permanent": true
+    },
+    {
+      "source": "/mca",
+      "destination": "/online-mca/",
+      "permanent": true
+    },
+    {
+      "source": "/mca/",
+      "destination": "/online-mca/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/).*)",

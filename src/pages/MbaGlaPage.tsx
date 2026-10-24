@@ -1511,13 +1511,13 @@ export function MbaGlaPage() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/mca/manipal-university-jaipur/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mca/manipal-university-jaipur/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>Manipal University Jaipur (MUJ)</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/mca/sikkim-manipal-university/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mca/sikkim-manipal-university/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>Sikkim Manipal University (SMU)</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>

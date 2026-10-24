@@ -2,6 +2,14 @@
   RewriteEngine On
   RewriteBase /
 
+  # 301 Redirects for all MBA pages
+  RewriteRule ^mba/(.*)$ /online-mba/$1 [R=301,L]
+  RewriteRule ^mba/?$ /online-mba/ [R=301,L]
+
+  # 301 Redirects for all MCA pages
+  RewriteRule ^mca/(.*)$ /online-mca/$1 [R=301,L]
+  RewriteRule ^mca/?$ /online-mca/ [R=301,L]
+
   # SPA fallback for static routes
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

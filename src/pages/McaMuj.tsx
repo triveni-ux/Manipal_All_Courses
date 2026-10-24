@@ -89,11 +89,11 @@ export function McaMuj() {
     // Canonical link tag
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (canonicalLink) {
-      canonicalLink.setAttribute('href', 'https://marvelleducation.com/mca/manipal-university-jaipur/');
+      canonicalLink.setAttribute('href', 'https://marvelleducation.com/online-mca/manipal-university-jaipur/');
     } else {
       canonicalLink = document.createElement('link');
       canonicalLink.setAttribute('rel', 'canonical');
-      canonicalLink.setAttribute('href', 'https://marvelleducation.com/mca/manipal-university-jaipur/');
+      canonicalLink.setAttribute('href', 'https://marvelleducation.com/online-mca/manipal-university-jaipur/');
       document.head.appendChild(canonicalLink);
     }
 
@@ -408,7 +408,7 @@ export function McaMuj() {
               <p className="text-xs text-gray-600 leading-relaxed mb-3">
                 Access to Coursera courses and Microsoft Certifications alongside your core degree, at no extra cost on top of the programme fee.
               </p>
-              <Link to="/mca/manipal-jaipur-sikkim-manipal/" className="text-xs font-bold text-[#F26522] hover:underline inline-flex items-center gap-1">
+              <Link to="/online-mca/manipal-jaipur-sikkim-manipal/" className="text-xs font-bold text-[#F26522] hover:underline inline-flex items-center gap-1">
                 Compare MUJ vs SMU Online MCA →
               </Link>
             </div>
@@ -435,7 +435,7 @@ export function McaMuj() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             <Link
-              to="/mca/artificial-intelligence-machine-learning"
+              to="/online-mca/artificial-intelligence-machine-learning/"
               className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#F26522] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
@@ -453,7 +453,7 @@ export function McaMuj() {
             </Link>
 
             <Link
-              to="/mca/cloud-computing"
+              to="/online-mca/cloud-computing/"
               className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#F26522] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
@@ -471,7 +471,7 @@ export function McaMuj() {
             </Link>
 
             <Link
-              to="/mca/cybersecurity"
+              to="/online-mca/cybersecurity/"
               className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#F26522] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
@@ -524,7 +524,7 @@ export function McaMuj() {
               </p>
             </div>
             <Link
-              to="/mca/manipal-jaipur-sikkim-manipal/"
+              to="/online-mca/manipal-jaipur-sikkim-manipal/"
               className="shrink-0 bg-[#F26522] hover:bg-[#D4551A] text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-sm hover:shadow-md inline-flex items-center gap-2 cursor-pointer"
             >
               Compare MUJ vs SMU <ArrowRight size={15} />

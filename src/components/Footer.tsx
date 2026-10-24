@@ -50,7 +50,7 @@ export function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4 text-white">IT Programs</h3>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li><Link to="/mca" className="hover:text-[#F26522] transition-colors">Online MCA (Overview)</Link></li>
+              <li><Link to="/online-mca/" className="hover:text-[#F26522] transition-colors">Online MCA (Overview)</Link></li>
               <li><Link to="/it/online-mca-muj" className="hover:text-[#F26522] transition-colors">Online MCA (MUJ)</Link></li>
               <li><Link to="/it/online-mca-smu" className="hover:text-[#F26522] transition-colors">Online MCA (SMU)</Link></li>
               <li><Link to="/it/online-bca-muj" className="hover:text-[#F26522] transition-colors">Online BCA (MUJ)</Link></li>

@@ -4,7 +4,7 @@
  */
 
 import React, { useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ModalProvider } from './context/ModalContext';
 import { Layout } from './components/Layout';
 import { captureUTMParams } from './utils/utm';
@@ -60,6 +60,12 @@ function PageLoader() {
   );
 }
 
+function NavigateToOnlineMba() {
+  const location = useLocation();
+  const newPath = location.pathname.replace(/^\/mba/, '/online-mba');
+  return <Navigate to={newPath.endsWith('/') ? newPath : `${newPath}/`} replace />;
+}
+
 export default function App() {
   useEffect(() => {
     captureUTMParams();
@@ -81,96 +87,221 @@ export default function App() {
               <Route path="terms-conditions" element={<TermsConditions />} />
               <Route path="privacy-policy" element={<PrivacyPolicy />} />
               <Route path="about" element={<About />} />
-              <Route path="mba/marketing-management" element={<MbaMarketingManagement />} />
-              <Route path="mba/marketing-management/" element={<MbaMarketingManagement />} />
-              <Route path="mba/marketing" element={<MbaMarketingManagement />} />
-              <Route path="mba/marketing/" element={<MbaMarketingManagement />} />
-              <Route path="mba/digital-marketing" element={<MbaDigitalMarketing />} />
-              <Route path="mba/digital-marketing/" element={<MbaDigitalMarketing />} />
-              <Route path="mba/finance" element={<MbaFinance />} />
-              <Route path="mba/finance/" element={<MbaFinance />} />
-              <Route path="mba/healthcare-management" element={<MbaHealthcareManagement />} />
-              <Route path="mba/healthcare-management/" element={<MbaHealthcareManagement />} />
-              <Route path="mba/operations" element={<MbaOperations />} />
-              <Route path="mba/operations/" element={<MbaOperations />} />
-              <Route path="mba/operations-management" element={<MbaOperations />} />
-              <Route path="mba/operations-management/" element={<MbaOperations />} />
-              <Route path="mba/data-science" element={<MbaDataScience />} />
-              <Route path="mba/data-science/" element={<MbaDataScience />} />
-              <Route path="mba/data-science-analytics" element={<MbaDataScience />} />
-              <Route path="mba/data-science-analytics/" element={<MbaDataScience />} />
-              <Route path="mba/business-analytics" element={<MbaDataScience />} />
-              <Route path="mba/business-analytics/" element={<MbaDataScience />} />
-              <Route path="mba/international-business" element={<MbaInternationalBusiness />} />
-              <Route path="mba/international-business/" element={<MbaInternationalBusiness />} />
-              <Route path="mba/information-systems" element={<MbaInformationSystems />} />
-              <Route path="mba/information-systems/" element={<MbaInformationSystems />} />
-              <Route path="mba/information-systems-management" element={<MbaInformationSystems />} />
-              <Route path="mba/information-systems-management/" element={<MbaInformationSystems />} />
-              <Route path="mba/bfsi" element={<MbaBfsi />} />
-              <Route path="mba/bfsi/" element={<MbaBfsi />} />
-              <Route path="mba/it-fintech" element={<MbaItFintech />} />
-              <Route path="mba/it-fintech/" element={<MbaItFintech />} />
-              <Route path="mba/operations-supply-chain" element={<MbaOperationsSupplyChain />} />
-              <Route path="mba/operations-supply-chain/" element={<MbaOperationsSupplyChain />} />
-              <Route path="mba/retail-management" element={<MbaRetailManagement />} />
-              <Route path="mba/retail-management/" element={<MbaRetailManagement />} />
-              <Route path="mba/human-resource" element={<MbaHumanResource />} />
-              <Route path="mba/human-resource/" element={<MbaHumanResource />} />
-              <Route path="mba/human-resource-management" element={<MbaHumanResource />} />
-              <Route path="mba/human-resource-management/" element={<MbaHumanResource />} />
-              <Route path="mba/hr" element={<MbaHumanResource />} />
-              <Route path="mba/hr/" element={<MbaHumanResource />} />
-              <Route path="mba/gla-university-online-mba" element={<MbaGlaPage />} />
-              <Route path="mba/gla-university-online-mba/" element={<MbaGlaPage />} />
-              <Route path="mba/gla-online-mba" element={<MbaGlaPage />} />
-              <Route path="mba/gla-online-mba/" element={<MbaGlaPage />} />
-              <Route path="mba/manipal-university-jaipur-online-mba" element={<MbaManipalJaipurPage />} />
-              <Route path="mba/manipal-university-jaipur-online-mba/" element={<MbaManipalJaipurPage />} />
-              <Route path="mba/manipal-jaipur-online-mba" element={<MbaManipalJaipurPage />} />
-              <Route path="mba/manipal-jaipur-online-mba/" element={<MbaManipalJaipurPage />} />
-              <Route path="mba/sikkim-manipal-university-online-mba" element={<MbaSmuPage />} />
-              <Route path="mba/sikkim-manipal-university-online-mba/" element={<MbaSmuPage />} />
-              <Route path="mba/sikkim-manipal-online-mba" element={<MbaSmuPage />} />
-              <Route path="mba/sikkim-manipal-online-mba/" element={<MbaSmuPage />} />
-              <Route path="mba/smu-online-mba" element={<MbaSmuPage />} />
-              <Route path="mba/smu-online-mba/" element={<MbaSmuPage />} />
-              <Route path="mba/arka-jain-university-online-mba" element={<MbaArkaJainPage />} />
-              <Route path="mba/arka-jain-university-online-mba/" element={<MbaArkaJainPage />} />
-              <Route path="mba/arka-jain-online-mba" element={<MbaArkaJainPage />} />
-              <Route path="mba/arka-jain-online-mba/" element={<MbaArkaJainPage />} />
-              <Route path="mba/lpu-online-mba" element={<MbaLpuPage />} />
-              <Route path="mba/lpu-online-mba/" element={<MbaLpuPage />} />
-              <Route path="mba/lovely-professional-university-online-mba" element={<MbaLpuPage />} />
-              <Route path="mba/lovely-professional-university-online-mba/" element={<MbaLpuPage />} />
-              <Route path="mba/amity-university-online-mba" element={<MbaAmityPage />} />
-              <Route path="mba/amity-university-online-mba/" element={<MbaAmityPage />} />
-              <Route path="mba/amity-online-mba" element={<MbaAmityPage />} />
-              <Route path="mba/amity-online-mba/" element={<MbaAmityPage />} />
-              <Route path="mca" element={<Mca />} />
-              <Route path="mca/" element={<Mca />} />
-              <Route path="mca/cloud-computing" element={<McaCloudComputing />} />
-              <Route path="mca/cloud-computing/" element={<McaCloudComputing />} />
-              <Route path="mca/cybersecurity" element={<McaCybersecurity />} />
-              <Route path="mca/cybersecurity/" element={<McaCybersecurity />} />
-              <Route path="mca/cyber-security" element={<McaCybersecurity />} />
-              <Route path="mca/cyber-security/" element={<McaCybersecurity />} />
-              <Route path="mca/artificial-intelligence-machine-learning" element={<McaArtificialIntelligenceMachineLearning />} />
-              <Route path="mca/artificial-intelligence-machine-learning/" element={<McaArtificialIntelligenceMachineLearning />} />
-              <Route path="mca/ai-ml" element={<McaArtificialIntelligenceMachineLearning />} />
-              <Route path="mca/ai-ml/" element={<McaArtificialIntelligenceMachineLearning />} />
-              <Route path="mca/data-science" element={<McaDataScience />} />
-              <Route path="mca/data-science/" element={<McaDataScience />} />
-              <Route path="mca/sikkim-manipal-university" element={<McaSmu />} />
-              <Route path="mca/sikkim-manipal-university/" element={<McaSmu />} />
-              <Route path="mca/smu" element={<McaSmu />} />
-              <Route path="mca/smu/" element={<McaSmu />} />
-              <Route path="mca/manipal-jaipur-sikkim-manipal" element={<McaManipalJaipurSikkimManipal />} />
-              <Route path="mca/manipal-jaipur-sikkim-manipal/" element={<McaManipalJaipurSikkimManipal />} />
-              <Route path="mca/manipal-university-jaipur" element={<McaMuj />} />
-              <Route path="mca/manipal-university-jaipur/" element={<McaMuj />} />
-              <Route path="mca/muj" element={<McaMuj />} />
-              <Route path="mca/muj/" element={<McaMuj />} />
+              <Route path="online-mba/marketing-management" element={<MbaMarketingManagement />} />
+              <Route path="online-mba/marketing-management/" element={<MbaMarketingManagement />} />
+              <Route path="online-mba/marketing" element={<MbaMarketingManagement />} />
+              <Route path="online-mba/marketing/" element={<MbaMarketingManagement />} />
+              <Route path="mba/marketing-management" element={<Navigate to="/online-mba/marketing-management/" replace />} />
+              <Route path="mba/marketing-management/" element={<Navigate to="/online-mba/marketing-management/" replace />} />
+              <Route path="mba/marketing" element={<Navigate to="/online-mba/marketing-management/" replace />} />
+              <Route path="mba/marketing/" element={<Navigate to="/online-mba/marketing-management/" replace />} />
+
+              <Route path="online-mba/digital-marketing" element={<MbaDigitalMarketing />} />
+              <Route path="online-mba/digital-marketing/" element={<MbaDigitalMarketing />} />
+              <Route path="mba/digital-marketing" element={<Navigate to="/online-mba/digital-marketing/" replace />} />
+              <Route path="mba/digital-marketing/" element={<Navigate to="/online-mba/digital-marketing/" replace />} />
+
+              <Route path="online-mba/finance" element={<MbaFinance />} />
+              <Route path="online-mba/finance/" element={<MbaFinance />} />
+              <Route path="mba/finance" element={<Navigate to="/online-mba/finance/" replace />} />
+              <Route path="mba/finance/" element={<Navigate to="/online-mba/finance/" replace />} />
+
+              <Route path="online-mba/healthcare-management" element={<MbaHealthcareManagement />} />
+              <Route path="online-mba/healthcare-management/" element={<MbaHealthcareManagement />} />
+              <Route path="mba/healthcare-management" element={<Navigate to="/online-mba/healthcare-management/" replace />} />
+              <Route path="mba/healthcare-management/" element={<Navigate to="/online-mba/healthcare-management/" replace />} />
+
+              <Route path="online-mba/operations" element={<MbaOperations />} />
+              <Route path="online-mba/operations/" element={<MbaOperations />} />
+              <Route path="online-mba/operations-management" element={<MbaOperations />} />
+              <Route path="online-mba/operations-management/" element={<MbaOperations />} />
+              <Route path="mba/operations" element={<Navigate to="/online-mba/operations/" replace />} />
+              <Route path="mba/operations/" element={<Navigate to="/online-mba/operations/" replace />} />
+              <Route path="mba/operations-management" element={<Navigate to="/online-mba/operations/" replace />} />
+              <Route path="mba/operations-management/" element={<Navigate to="/online-mba/operations/" replace />} />
+
+              <Route path="online-mba/data-science" element={<MbaDataScience />} />
+              <Route path="online-mba/data-science/" element={<MbaDataScience />} />
+              <Route path="online-mba/data-science-analytics" element={<MbaDataScience />} />
+              <Route path="online-mba/data-science-analytics/" element={<MbaDataScience />} />
+              <Route path="online-mba/business-analytics" element={<MbaDataScience />} />
+              <Route path="online-mba/business-analytics/" element={<MbaDataScience />} />
+              <Route path="mba/data-science" element={<Navigate to="/online-mba/data-science/" replace />} />
+              <Route path="mba/data-science/" element={<Navigate to="/online-mba/data-science/" replace />} />
+              <Route path="mba/data-science-analytics" element={<Navigate to="/online-mba/data-science/" replace />} />
+              <Route path="mba/data-science-analytics/" element={<Navigate to="/online-mba/data-science/" replace />} />
+              <Route path="mba/business-analytics" element={<Navigate to="/online-mba/data-science/" replace />} />
+              <Route path="mba/business-analytics/" element={<Navigate to="/online-mba/data-science/" replace />} />
+
+              <Route path="online-mba/international-business" element={<MbaInternationalBusiness />} />
+              <Route path="online-mba/international-business/" element={<MbaInternationalBusiness />} />
+              <Route path="mba/international-business" element={<Navigate to="/online-mba/international-business/" replace />} />
+              <Route path="mba/international-business/" element={<Navigate to="/online-mba/international-business/" replace />} />
+
+              <Route path="online-mba/information-systems" element={<MbaInformationSystems />} />
+              <Route path="online-mba/information-systems/" element={<MbaInformationSystems />} />
+              <Route path="online-mba/information-systems-management" element={<MbaInformationSystems />} />
+              <Route path="online-mba/information-systems-management/" element={<MbaInformationSystems />} />
+              <Route path="mba/information-systems" element={<Navigate to="/online-mba/information-systems/" replace />} />
+              <Route path="mba/information-systems/" element={<Navigate to="/online-mba/information-systems/" replace />} />
+              <Route path="mba/information-systems-management" element={<Navigate to="/online-mba/information-systems/" replace />} />
+              <Route path="mba/information-systems-management/" element={<Navigate to="/online-mba/information-systems/" replace />} />
+
+              <Route path="online-mba/bfsi" element={<MbaBfsi />} />
+              <Route path="online-mba/bfsi/" element={<MbaBfsi />} />
+              <Route path="mba/bfsi" element={<Navigate to="/online-mba/bfsi/" replace />} />
+              <Route path="mba/bfsi/" element={<Navigate to="/online-mba/bfsi/" replace />} />
+
+              <Route path="online-mba/it-fintech" element={<MbaItFintech />} />
+              <Route path="online-mba/it-fintech/" element={<MbaItFintech />} />
+              <Route path="mba/it-fintech" element={<Navigate to="/online-mba/it-fintech/" replace />} />
+              <Route path="mba/it-fintech/" element={<Navigate to="/online-mba/it-fintech/" replace />} />
+
+              <Route path="online-mba/operations-supply-chain" element={<MbaOperationsSupplyChain />} />
+              <Route path="online-mba/operations-supply-chain/" element={<MbaOperationsSupplyChain />} />
+              <Route path="mba/operations-supply-chain" element={<Navigate to="/online-mba/operations-supply-chain/" replace />} />
+              <Route path="mba/operations-supply-chain/" element={<Navigate to="/online-mba/operations-supply-chain/" replace />} />
+
+              <Route path="online-mba/retail-management" element={<MbaRetailManagement />} />
+              <Route path="online-mba/retail-management/" element={<MbaRetailManagement />} />
+              <Route path="mba/retail-management" element={<Navigate to="/online-mba/retail-management/" replace />} />
+              <Route path="mba/retail-management/" element={<Navigate to="/online-mba/retail-management/" replace />} />
+
+              <Route path="online-mba/human-resource" element={<MbaHumanResource />} />
+              <Route path="online-mba/human-resource/" element={<MbaHumanResource />} />
+              <Route path="online-mba/human-resource-management" element={<MbaHumanResource />} />
+              <Route path="online-mba/human-resource-management/" element={<MbaHumanResource />} />
+              <Route path="online-mba/hr" element={<MbaHumanResource />} />
+              <Route path="online-mba/hr/" element={<MbaHumanResource />} />
+              <Route path="mba/human-resource" element={<Navigate to="/online-mba/human-resource/" replace />} />
+              <Route path="mba/human-resource/" element={<Navigate to="/online-mba/human-resource/" replace />} />
+              <Route path="mba/human-resource-management" element={<Navigate to="/online-mba/human-resource/" replace />} />
+              <Route path="mba/human-resource-management/" element={<Navigate to="/online-mba/human-resource/" replace />} />
+              <Route path="mba/hr" element={<Navigate to="/online-mba/human-resource/" replace />} />
+              <Route path="mba/hr/" element={<Navigate to="/online-mba/human-resource/" replace />} />
+
+              <Route path="online-mba/gla-university-online-mba" element={<MbaGlaPage />} />
+              <Route path="online-mba/gla-university-online-mba/" element={<MbaGlaPage />} />
+              <Route path="online-mba/gla-online-mba" element={<MbaGlaPage />} />
+              <Route path="online-mba/gla-online-mba/" element={<MbaGlaPage />} />
+              <Route path="mba/gla-university-online-mba" element={<Navigate to="/online-mba/gla-university-online-mba/" replace />} />
+              <Route path="mba/gla-university-online-mba/" element={<Navigate to="/online-mba/gla-university-online-mba/" replace />} />
+              <Route path="mba/gla-online-mba" element={<Navigate to="/online-mba/gla-university-online-mba/" replace />} />
+              <Route path="mba/gla-online-mba/" element={<Navigate to="/online-mba/gla-university-online-mba/" replace />} />
+
+              <Route path="online-mba/manipal-university-jaipur-online-mba" element={<MbaManipalJaipurPage />} />
+              <Route path="online-mba/manipal-university-jaipur-online-mba/" element={<MbaManipalJaipurPage />} />
+              <Route path="online-mba/manipal-jaipur-online-mba" element={<MbaManipalJaipurPage />} />
+              <Route path="online-mba/manipal-jaipur-online-mba/" element={<MbaManipalJaipurPage />} />
+              <Route path="mba/manipal-university-jaipur-online-mba" element={<Navigate to="/online-mba/manipal-university-jaipur-online-mba/" replace />} />
+              <Route path="mba/manipal-university-jaipur-online-mba/" element={<Navigate to="/online-mba/manipal-university-jaipur-online-mba/" replace />} />
+              <Route path="mba/manipal-jaipur-online-mba" element={<Navigate to="/online-mba/manipal-university-jaipur-online-mba/" replace />} />
+              <Route path="mba/manipal-jaipur-online-mba/" element={<Navigate to="/online-mba/manipal-university-jaipur-online-mba/" replace />} />
+
+              <Route path="online-mba/sikkim-manipal-university-online-mba" element={<MbaSmuPage />} />
+              <Route path="online-mba/sikkim-manipal-university-online-mba/" element={<MbaSmuPage />} />
+              <Route path="online-mba/sikkim-manipal-online-mba" element={<MbaSmuPage />} />
+              <Route path="online-mba/sikkim-manipal-online-mba/" element={<MbaSmuPage />} />
+              <Route path="online-mba/smu-online-mba" element={<MbaSmuPage />} />
+              <Route path="online-mba/smu-online-mba/" element={<MbaSmuPage />} />
+              <Route path="mba/sikkim-manipal-university-online-mba" element={<Navigate to="/online-mba/sikkim-manipal-university-online-mba/" replace />} />
+              <Route path="mba/sikkim-manipal-university-online-mba/" element={<Navigate to="/online-mba/sikkim-manipal-university-online-mba/" replace />} />
+              <Route path="mba/sikkim-manipal-online-mba" element={<Navigate to="/online-mba/sikkim-manipal-university-online-mba/" replace />} />
+              <Route path="mba/sikkim-manipal-online-mba/" element={<Navigate to="/online-mba/sikkim-manipal-university-online-mba/" replace />} />
+              <Route path="mba/smu-online-mba" element={<Navigate to="/online-mba/sikkim-manipal-university-online-mba/" replace />} />
+              <Route path="mba/smu-online-mba/" element={<Navigate to="/online-mba/sikkim-manipal-university-online-mba/" replace />} />
+
+              <Route path="online-mba/arka-jain-university-online-mba" element={<MbaArkaJainPage />} />
+              <Route path="online-mba/arka-jain-university-online-mba/" element={<MbaArkaJainPage />} />
+              <Route path="online-mba/arka-jain-online-mba" element={<MbaArkaJainPage />} />
+              <Route path="online-mba/arka-jain-online-mba/" element={<MbaArkaJainPage />} />
+              <Route path="mba/arka-jain-university-online-mba" element={<Navigate to="/online-mba/arka-jain-university-online-mba/" replace />} />
+              <Route path="mba/arka-jain-university-online-mba/" element={<Navigate to="/online-mba/arka-jain-university-online-mba/" replace />} />
+              <Route path="mba/arka-jain-online-mba" element={<Navigate to="/online-mba/arka-jain-university-online-mba/" replace />} />
+              <Route path="mba/arka-jain-online-mba/" element={<Navigate to="/online-mba/arka-jain-university-online-mba/" replace />} />
+
+              <Route path="online-mba/lpu-online-mba" element={<MbaLpuPage />} />
+              <Route path="online-mba/lpu-online-mba/" element={<MbaLpuPage />} />
+              <Route path="online-mba/lovely-professional-university-online-mba" element={<MbaLpuPage />} />
+              <Route path="online-mba/lovely-professional-university-online-mba/" element={<MbaLpuPage />} />
+              <Route path="mba/lpu-online-mba" element={<Navigate to="/online-mba/lpu-online-mba/" replace />} />
+              <Route path="mba/lpu-online-mba/" element={<Navigate to="/online-mba/lpu-online-mba/" replace />} />
+              <Route path="mba/lovely-professional-university-online-mba" element={<Navigate to="/online-mba/lpu-online-mba/" replace />} />
+              <Route path="mba/lovely-professional-university-online-mba/" element={<Navigate to="/online-mba/lpu-online-mba/" replace />} />
+
+              <Route path="online-mba/amity-university-online-mba" element={<MbaAmityPage />} />
+              <Route path="online-mba/amity-university-online-mba/" element={<MbaAmityPage />} />
+              <Route path="online-mba/amity-online-mba" element={<MbaAmityPage />} />
+              <Route path="mba/amity-university-online-mba" element={<Navigate to="/online-mba/amity-university-online-mba/" replace />} />
+              <Route path="mba/amity-university-online-mba/" element={<Navigate to="/online-mba/amity-university-online-mba/" replace />} />
+              <Route path="mba/amity-online-mba" element={<Navigate to="/online-mba/amity-university-online-mba/" replace />} />
+
+              <Route path="mba/:subpath*" element={<NavigateToOnlineMba />} />
+              <Route path="mba" element={<Navigate to="/online-mba/" replace />} />
+              <Route path="mba/" element={<Navigate to="/online-mba/" replace />} />
+              {/* Online MCA Hub */}
+              <Route path="online-mca" element={<Mca />} />
+              <Route path="online-mca/" element={<Mca />} />
+              <Route path="mca" element={<Navigate to="/online-mca/" replace />} />
+              <Route path="mca/" element={<Navigate to="/online-mca/" replace />} />
+
+              {/* MCA Cloud Computing */}
+              <Route path="online-mca/cloud-computing" element={<McaCloudComputing />} />
+              <Route path="online-mca/cloud-computing/" element={<McaCloudComputing />} />
+              <Route path="mca/cloud-computing" element={<Navigate to="/online-mca/cloud-computing/" replace />} />
+              <Route path="mca/cloud-computing/" element={<Navigate to="/online-mca/cloud-computing/" replace />} />
+
+              {/* MCA Cybersecurity */}
+              <Route path="online-mca/cybersecurity" element={<McaCybersecurity />} />
+              <Route path="online-mca/cybersecurity/" element={<McaCybersecurity />} />
+              <Route path="online-mca/cyber-security" element={<McaCybersecurity />} />
+              <Route path="online-mca/cyber-security/" element={<McaCybersecurity />} />
+              <Route path="mca/cybersecurity" element={<Navigate to="/online-mca/cybersecurity/" replace />} />
+              <Route path="mca/cybersecurity/" element={<Navigate to="/online-mca/cybersecurity/" replace />} />
+              <Route path="mca/cyber-security" element={<Navigate to="/online-mca/cybersecurity/" replace />} />
+              <Route path="mca/cyber-security/" element={<Navigate to="/online-mca/cybersecurity/" replace />} />
+
+              {/* MCA Artificial Intelligence & Machine Learning */}
+              <Route path="online-mca/artificial-intelligence-machine-learning" element={<McaArtificialIntelligenceMachineLearning />} />
+              <Route path="online-mca/artificial-intelligence-machine-learning/" element={<McaArtificialIntelligenceMachineLearning />} />
+              <Route path="online-mca/ai-ml" element={<McaArtificialIntelligenceMachineLearning />} />
+              <Route path="online-mca/ai-ml/" element={<McaArtificialIntelligenceMachineLearning />} />
+              <Route path="mca/artificial-intelligence-machine-learning" element={<Navigate to="/online-mca/artificial-intelligence-machine-learning/" replace />} />
+              <Route path="mca/artificial-intelligence-machine-learning/" element={<Navigate to="/online-mca/artificial-intelligence-machine-learning/" replace />} />
+              <Route path="mca/ai-ml" element={<Navigate to="/online-mca/artificial-intelligence-machine-learning/" replace />} />
+              <Route path="mca/ai-ml/" element={<Navigate to="/online-mca/artificial-intelligence-machine-learning/" replace />} />
+
+              {/* MCA Data Science */}
+              <Route path="online-mca/data-science" element={<McaDataScience />} />
+              <Route path="online-mca/data-science/" element={<McaDataScience />} />
+              <Route path="mca/data-science" element={<Navigate to="/online-mca/data-science/" replace />} />
+              <Route path="mca/data-science/" element={<Navigate to="/online-mca/data-science/" replace />} />
+
+              {/* Sikkim Manipal University Online MCA */}
+              <Route path="online-mca/sikkim-manipal-university" element={<McaSmu />} />
+              <Route path="online-mca/sikkim-manipal-university/" element={<McaSmu />} />
+              <Route path="online-mca/smu" element={<McaSmu />} />
+              <Route path="online-mca/smu/" element={<McaSmu />} />
+              <Route path="mca/sikkim-manipal-university" element={<Navigate to="/online-mca/sikkim-manipal-university/" replace />} />
+              <Route path="mca/sikkim-manipal-university/" element={<Navigate to="/online-mca/sikkim-manipal-university/" replace />} />
+              <Route path="mca/smu" element={<Navigate to="/online-mca/sikkim-manipal-university/" replace />} />
+              <Route path="mca/smu/" element={<Navigate to="/online-mca/sikkim-manipal-university/" replace />} />
+
+              {/* Manipal Jaipur vs Sikkim Manipal MCA Comparison */}
+              <Route path="online-mca/manipal-jaipur-sikkim-manipal" element={<McaManipalJaipurSikkimManipal />} />
+              <Route path="online-mca/manipal-jaipur-sikkim-manipal/" element={<McaManipalJaipurSikkimManipal />} />
+              <Route path="mca/manipal-jaipur-sikkim-manipal" element={<Navigate to="/online-mca/manipal-jaipur-sikkim-manipal/" replace />} />
+              <Route path="mca/manipal-jaipur-sikkim-manipal/" element={<Navigate to="/online-mca/manipal-jaipur-sikkim-manipal/" replace />} />
+
+              {/* Manipal University Jaipur Online MCA */}
+              <Route path="online-mca/manipal-university-jaipur" element={<McaMuj />} />
+              <Route path="online-mca/manipal-university-jaipur/" element={<McaMuj />} />
+              <Route path="online-mca/muj" element={<McaMuj />} />
+              <Route path="online-mca/muj/" element={<McaMuj />} />
+              <Route path="mca/manipal-university-jaipur" element={<Navigate to="/online-mca/manipal-university-jaipur/" replace />} />
+              <Route path="mca/manipal-university-jaipur/" element={<Navigate to="/online-mca/manipal-university-jaipur/" replace />} />
+              <Route path="mca/muj" element={<Navigate to="/online-mca/manipal-university-jaipur/" replace />} />
+              <Route path="mca/muj/" element={<Navigate to="/online-mca/manipal-university-jaipur/" replace />} />
               <Route path=":category/:slug" element={<CourseDetail />} />
             </Route>
           </Routes>

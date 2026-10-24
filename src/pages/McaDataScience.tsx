@@ -65,11 +65,11 @@ export function McaDataScience() {
     // Canonical link tag
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (canonicalLink) {
-      canonicalLink.setAttribute('href', 'https://marvelleducation.com/mca/data-science/');
+      canonicalLink.setAttribute('href', 'https://marvelleducation.com/online-mca/data-science/');
     } else {
       canonicalLink = document.createElement('link');
       canonicalLink.setAttribute('rel', 'canonical');
-      canonicalLink.setAttribute('href', 'https://marvelleducation.com/mca/data-science/');
+      canonicalLink.setAttribute('href', 'https://marvelleducation.com/online-mca/data-science/');
       document.head.appendChild(canonicalLink);
     }
 
@@ -675,19 +675,19 @@ export function McaDataScience() {
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <Link
-                  to="/mca/artificial-intelligence-machine-learning"
+                  to="/online-mca/artificial-intelligence-machine-learning/"
                   className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:bg-orange-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MCA in AI &amp; ML →
                 </Link>
                 <Link
-                  to="/mca/cloud-computing"
+                  to="/online-mca/cloud-computing/"
                   className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:bg-orange-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MCA in Cloud Computing →
                 </Link>
                 <Link
-                  to="/mca/cybersecurity"
+                  to="/online-mca/cybersecurity/"
                   className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:bg-orange-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MCA in Cybersecurity →

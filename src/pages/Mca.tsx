@@ -86,11 +86,11 @@ export function Mca() {
     // Canonical link tag
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (canonicalLink) {
-      canonicalLink.setAttribute('href', 'https://marvelleducation.com/mca/');
+      canonicalLink.setAttribute('href', 'https://marvelleducation.com/online-mca/');
     } else {
       canonicalLink = document.createElement('link');
       canonicalLink.setAttribute('rel', 'canonical');
-      canonicalLink.setAttribute('href', 'https://marvelleducation.com/mca/');
+      canonicalLink.setAttribute('href', 'https://marvelleducation.com/online-mca/');
       document.head.appendChild(canonicalLink);
     }
 
@@ -563,7 +563,7 @@ export function Mca() {
                         <ArrowRight size={13} />
                       </button>
                       <Link
-                        to="/mca/sikkim-manipal-university/"
+                        to="/online-mca/sikkim-manipal-university/"
                         className="text-xs font-semibold text-[#F26522] hover:text-[#0B1B48] hover:underline whitespace-nowrap"
                       >
                         SMU MCA Page →
@@ -592,7 +592,7 @@ export function Mca() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               <Link
-                to="/mca/artificial-intelligence-machine-learning"
+                to="/online-mca/artificial-intelligence-machine-learning/"
                 className="p-4 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between"
               >
                 <div>
@@ -607,7 +607,7 @@ export function Mca() {
               </Link>
 
               <Link
-                to="/mca/cloud-computing"
+                to="/online-mca/cloud-computing/"
                 className="p-4 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between"
               >
                 <div>
@@ -622,7 +622,7 @@ export function Mca() {
               </Link>
 
               <Link
-                to="/mca/cybersecurity"
+                to="/online-mca/cybersecurity/"
                 className="p-4 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between"
               >
                 <div>
@@ -637,7 +637,7 @@ export function Mca() {
               </Link>
 
               <Link
-                to="/mca/data-science"
+                to="/online-mca/data-science/"
                 className="p-4 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between"
               >
                 <div>
@@ -721,7 +721,7 @@ export function Mca() {
                     <ArrowRight size={13} />
                   </button>
                   <Link
-                    to="/mca/sikkim-manipal-university/"
+                    to="/online-mca/sikkim-manipal-university/"
                     className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:underline"
                   >
                     Explore SMU MCA Page →

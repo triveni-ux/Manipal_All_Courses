@@ -64,11 +64,11 @@ export function McaCloudComputing() {
     // Canonical link tag
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (canonicalLink) {
-      canonicalLink.setAttribute('href', 'https://marvelleducation.com/mca/cloud-computing/');
+      canonicalLink.setAttribute('href', 'https://marvelleducation.com/online-mca/cloud-computing/');
     } else {
       canonicalLink = document.createElement('link');
       canonicalLink.setAttribute('rel', 'canonical');
-      canonicalLink.setAttribute('href', 'https://marvelleducation.com/mca/cloud-computing/');
+      canonicalLink.setAttribute('href', 'https://marvelleducation.com/online-mca/cloud-computing/');
       document.head.appendChild(canonicalLink);
     }
 

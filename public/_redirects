@@ -1,2 +1,48 @@
+# 301 Redirects for all MBA pages
+/mba/marketing  /online-mba/marketing-management/  301
+/mba/marketing/  /online-mba/marketing-management/  301
+/mba/operations-management  /online-mba/operations/  301
+/mba/operations-management/  /online-mba/operations/  301
+/mba/data-science-analytics  /online-mba/data-science/  301
+/mba/data-science-analytics/  /online-mba/data-science/  301
+/mba/business-analytics  /online-mba/data-science/  301
+/mba/business-analytics/  /online-mba/data-science/  301
+/mba/information-systems-management  /online-mba/information-systems/  301
+/mba/information-systems-management/  /online-mba/information-systems/  301
+/mba/human-resource-management  /online-mba/human-resource/  301
+/mba/human-resource-management/  /online-mba/human-resource/  301
+/mba/hr  /online-mba/human-resource/  301
+/mba/hr/  /online-mba/human-resource/  301
+/mba/*  /online-mba/:splat/  301
+/mba  /online-mba/  301
+/mba/  /online-mba/  301
+
+# 301 Redirects for all MCA pages
+/mca/cloud-computing  /online-mca/cloud-computing/  301
+/mca/cloud-computing/  /online-mca/cloud-computing/  301
+/mca/cybersecurity  /online-mca/cybersecurity/  301
+/mca/cybersecurity/  /online-mca/cybersecurity/  301
+/mca/cyber-security  /online-mca/cybersecurity/  301
+/mca/cyber-security/  /online-mca/cybersecurity/  301
+/mca/artificial-intelligence-machine-learning  /online-mca/artificial-intelligence-machine-learning/  301
+/mca/artificial-intelligence-machine-learning/  /online-mca/artificial-intelligence-machine-learning/  301
+/mca/ai-ml  /online-mca/artificial-intelligence-machine-learning/  301
+/mca/ai-ml/  /online-mca/artificial-intelligence-machine-learning/  301
+/mca/data-science  /online-mca/data-science/  301
+/mca/data-science/  /online-mca/data-science/  301
+/mca/manipal-university-jaipur  /online-mca/manipal-university-jaipur/  301
+/mca/manipal-university-jaipur/  /online-mca/manipal-university-jaipur/  301
+/mca/muj  /online-mca/manipal-university-jaipur/  301
+/mca/muj/  /online-mca/manipal-university-jaipur/  301
+/mca/manipal-jaipur-sikkim-manipal  /online-mca/manipal-jaipur-sikkim-manipal/  301
+/mca/manipal-jaipur-sikkim-manipal/  /online-mca/manipal-jaipur-sikkim-manipal/  301
+/mca/sikkim-manipal-university  /online-mca/sikkim-manipal-university/  301
+/mca/sikkim-manipal-university/  /online-mca/sikkim-manipal-university/  301
+/mca/smu  /online-mca/sikkim-manipal-university/  301
+/mca/smu/  /online-mca/sikkim-manipal-university/  301
+/mca/*  /online-mca/:splat/  301
+/mca  /online-mca/  301
+/mca/  /online-mca/  301
+
 # Cloudflare Pages / Netlify fallback
 /* /index.html 200

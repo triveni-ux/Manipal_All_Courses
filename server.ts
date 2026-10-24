@@ -814,6 +814,53 @@ async function startServer() {
     next();
   });
 
+  // 301 Permanent Redirects for all MBA pages
+  app.get(['/mba/marketing', '/mba/marketing/'], (req: Request, res: Response) => {
+    res.redirect(301, '/online-mba/marketing-management/');
+  });
+  app.get(['/mba/operations-management', '/mba/operations-management/'], (req: Request, res: Response) => {
+    res.redirect(301, '/online-mba/operations/');
+  });
+  app.get(['/mba/data-science-analytics', '/mba/data-science-analytics/', '/mba/business-analytics', '/mba/business-analytics/'], (req: Request, res: Response) => {
+    res.redirect(301, '/online-mba/data-science/');
+  });
+  app.get(['/mba/information-systems-management', '/mba/information-systems-management/'], (req: Request, res: Response) => {
+    res.redirect(301, '/online-mba/information-systems/');
+  });
+  app.get(['/mba/human-resource-management', '/mba/human-resource-management/', '/mba/hr', '/mba/hr/'], (req: Request, res: Response) => {
+    res.redirect(301, '/online-mba/human-resource/');
+  });
+  app.get('/mba/:subpath*', (req: Request, res: Response) => {
+    const rawSubpath = req.params.subpath ? `${req.params.subpath}${req.params[0] || ''}` : '';
+    const cleanSubpath = rawSubpath.replace(/^\/+|\/+$/g, '');
+    res.redirect(301, cleanSubpath ? `/online-mba/${cleanSubpath}/` : '/online-mba/');
+  });
+  app.get(['/mba', '/mba/'], (req: Request, res: Response) => {
+    res.redirect(301, '/online-mba/');
+  });
+
+  // 301 Permanent Redirects for all MCA pages
+  app.get(['/mca/cyber-security', '/mca/cyber-security/'], (req: Request, res: Response) => {
+    res.redirect(301, '/online-mca/cybersecurity/');
+  });
+  app.get(['/mca/ai-ml', '/mca/ai-ml/'], (req: Request, res: Response) => {
+    res.redirect(301, '/online-mca/artificial-intelligence-machine-learning/');
+  });
+  app.get(['/mca/muj', '/mca/muj/'], (req: Request, res: Response) => {
+    res.redirect(301, '/online-mca/manipal-university-jaipur/');
+  });
+  app.get(['/mca/smu', '/mca/smu/'], (req: Request, res: Response) => {
+    res.redirect(301, '/online-mca/sikkim-manipal-university/');
+  });
+  app.get('/mca/:subpath*', (req: Request, res: Response) => {
+    const rawSubpath = req.params.subpath ? `${req.params.subpath}${req.params[0] || ''}` : '';
+    const cleanSubpath = rawSubpath.replace(/^\/+|\/+$/g, '');
+    res.redirect(301, cleanSubpath ? `/online-mca/${cleanSubpath}/` : '/online-mca/');
+  });
+  app.get(['/mca', '/mca/'], (req: Request, res: Response) => {
+    res.redirect(301, '/online-mca/');
+  });
+
   // Vite Middleware Setup for Dev & Production
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
