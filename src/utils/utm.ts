@@ -61,88 +61,47 @@ export function captureUTMParams(): UTMTrackingData {
   }
 
   const urlParams = new URLSearchParams(window.location.search);
-  const data: Record<string, string> = {};
+  const urlData: Record<string, string> = {};
 
   UTM_PARAMS.forEach(param => {
-    data[param] = urlParams.get(param) || "";
+    urlData[param] = urlParams.get(param) || "";
   });
 
-  const hasUrlUtms = Object.values(data).some(val => val.trim() !== "");
+  const hasUrlUtms = Object.values(urlData).some(val => val.trim() !== "");
 
-  if (hasUrlUtms) {
-    const trackingData: UTMTrackingData = {
-      utm_source: data.utm_source || "",
-      utm_medium: data.utm_medium || "",
-      utm_campaign: data.utm_campaign || "",
-      utm_content: data.utm_content || "",
-      utm_term: data.utm_term || "",
-      placement: data.placement || "",
-      utm_adgroup: data.utm_adgroup || "",
-      matchtype: data.matchtype || "",
-      utm_device: data.utm_device || "",
-      gclid: data.gclid || "",
-      gad_campaignid: data.gad_campaignid || "",
-      gad_source: data.gad_source || "",
-      gbraid: data.gbraid || "",
-      fbclid: data.fbclid || "",
-      landing_page_url: window.location.href,
-      referrer: typeof document !== "undefined" ? document.referrer || "" : ""
-    };
-
-    cachedTrackingData = trackingData;
-
-    try {
-      const serialized = JSON.stringify(trackingData);
-      sessionStorage.setItem(STORAGE_KEY, serialized);
-      localStorage.setItem(STORAGE_KEY, serialized);
-    } catch (e) {
-      // Ignore storage errors
-    }
-
-    return trackingData;
-  }
-
-  if (cachedTrackingData) {
-    return cachedTrackingData;
-  }
-
-  // Check if we already stored attribution in sessionStorage or localStorage from previous page in session
+  // Load existing saved attribution from session/local storage if available
+  let savedData: Partial<UTMTrackingData> = {};
   try {
     const saved = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
     if (saved) {
-      const parsed = JSON.parse(saved);
-      const hasSavedUtms = UTM_PARAMS.some(param => parsed[param] && parsed[param].trim() !== "");
-      if (hasSavedUtms) {
-        cachedTrackingData = parsed;
-        return parsed;
-      }
+      savedData = JSON.parse(saved);
     }
   } catch (e) {
-    // Ignore storage read errors
+    // Ignore read errors
   }
 
+  // Combine: URL params take precedence if present, otherwise fall back to saved storage data
   const trackingData: UTMTrackingData = {
-    utm_source: data.utm_source || "",
-    utm_medium: data.utm_medium || "",
-    utm_campaign: data.utm_campaign || "",
-    utm_content: data.utm_content || "",
-    utm_term: data.utm_term || "",
-    placement: data.placement || "",
-    utm_adgroup: data.utm_adgroup || "",
-    matchtype: data.matchtype || "",
-    utm_device: data.utm_device || "",
-    gclid: data.gclid || "",
-    gad_campaignid: data.gad_campaignid || "",
-    gad_source: data.gad_source || "",
-    gbraid: data.gbraid || "",
-    fbclid: data.fbclid || "",
-    landing_page_url: window.location.href,
-    referrer: typeof document !== "undefined" ? document.referrer || "" : ""
+    utm_source: urlData.utm_source || savedData.utm_source || "",
+    utm_medium: urlData.utm_medium || savedData.utm_medium || "",
+    utm_campaign: urlData.utm_campaign || savedData.utm_campaign || "",
+    utm_content: urlData.utm_content || savedData.utm_content || "",
+    utm_term: urlData.utm_term || savedData.utm_term || "",
+    placement: urlData.placement || savedData.placement || "",
+    utm_adgroup: urlData.utm_adgroup || savedData.utm_adgroup || "",
+    matchtype: urlData.matchtype || savedData.matchtype || "",
+    utm_device: urlData.utm_device || savedData.utm_device || "",
+    gclid: urlData.gclid || savedData.gclid || "",
+    gad_campaignid: urlData.gad_campaignid || savedData.gad_campaignid || "",
+    gad_source: urlData.gad_source || savedData.gad_source || "",
+    gbraid: urlData.gbraid || savedData.gbraid || "",
+    fbclid: urlData.fbclid || savedData.fbclid || "",
+    landing_page_url: hasUrlUtms ? window.location.href : (savedData.landing_page_url || window.location.href),
+    referrer: typeof document !== "undefined" ? (document.referrer || savedData.referrer || "") : ""
   };
 
   cachedTrackingData = trackingData;
 
-  // Persist so subsequent page navigations keep original campaign attribution
   try {
     const serialized = JSON.stringify(trackingData);
     sessionStorage.setItem(STORAGE_KEY, serialized);

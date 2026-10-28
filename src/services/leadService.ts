@@ -1,4 +1,4 @@
-import { getTrackingData } from '../utils/utm';
+import { captureUTMParams } from '../utils/utm';
 import { getApiBaseUrl } from '../utils/apiConfig';
 
 export interface LeadPayload {
@@ -53,7 +53,7 @@ export function validateLeadData(data: { fullName: string; phone: string; email?
  * which communicates with LeadSquared Lead Capture API server-side.
  */
 export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionResponse> {
-  const tracking = getTrackingData();
+  const tracking = captureUTMParams();
   const submissionId = 'sub-' + Date.now() + '-' + Math.random().toString(36).substring(2, 9);
 
   const formattedTimestamp = new Date().toLocaleString("en-IN", {

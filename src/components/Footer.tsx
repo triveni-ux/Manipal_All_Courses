@@ -40,8 +40,8 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-gray-400">
               <li><Link to="/management/online-mba-muj" className="hover:text-[#F26522] transition-colors">Online MBA (MUJ)</Link></li>
               <li><Link to="/management/online-mba-smu" className="hover:text-[#F26522] transition-colors">Online MBA (SMU)</Link></li>
-              <li><Link to="/mba/it-fintech" className="hover:text-[#F26522] transition-colors">Online MBA in IT &amp; FinTech</Link></li>
-              <li><Link to="/mba/bfsi" className="hover:text-[#F26522] transition-colors">Online MBA in BFSI</Link></li>
+              <li><Link to="/online-mba/it-fintech/" className="hover:text-[#F26522] transition-colors">Online MBA in IT &amp; FinTech</Link></li>
+              <li><Link to="/online-mba/bfsi/" className="hover:text-[#F26522] transition-colors">Online MBA in BFSI</Link></li>
               <li><Link to="/management/online-bba-muj" className="hover:text-[#F26522] transition-colors">Online BBA (MUJ)</Link></li>
             </ul>
           </div>

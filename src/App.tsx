@@ -48,6 +48,7 @@ const MbaSmuPage = lazy(() => import('./pages/MbaSmuPage').then(m => ({ default:
 const MbaArkaJainPage = lazy(() => import('./pages/MbaArkaJainPage').then(m => ({ default: m.MbaArkaJainPage })));
 const MbaLpuPage = lazy(() => import('./pages/MbaLpuPage').then(m => ({ default: m.MbaLpuPage })));
 const MbaAmityPage = lazy(() => import('./pages/MbaAmityPage').then(m => ({ default: m.MbaAmityPage })));
+const BcaArkaJainPage = lazy(() => import('./pages/BcaArkaJainPage').then(m => ({ default: m.BcaArkaJainPage })));
 
 function PageLoader() {
   return (
@@ -239,6 +240,11 @@ export default function App() {
               <Route path="mba/:subpath*" element={<NavigateToOnlineMba />} />
               <Route path="mba" element={<Navigate to="/online-mba/" replace />} />
               <Route path="mba/" element={<Navigate to="/online-mba/" replace />} />
+
+              {/* Arka Jain University Online BCA */}
+              <Route path="arka-jain-university/online-bachelor-of-computer-applications" element={<BcaArkaJainPage />} />
+              <Route path="arka-jain-university/online-bachelor-of-computer-applications/" element={<BcaArkaJainPage />} />
+
               {/* Online MCA Hub */}
               <Route path="online-mca" element={<Mca />} />
               <Route path="online-mca/" element={<Mca />} />
