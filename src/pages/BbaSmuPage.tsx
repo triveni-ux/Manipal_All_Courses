@@ -1274,7 +1274,7 @@ export function BbaSmuPage() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/university/muj" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/manipal-university-jaipur/online-bachelor-of-business-administration/" className="hover:text-[#F26522] transition-colors flex items-center justify-between font-semibold text-gray-900">
                     <span>Manipal University Jaipur (MUJ) Online BBA</span>
                     <ArrowRight className="w-3 h-3 text-gray-400" />
                   </Link>

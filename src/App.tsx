@@ -53,6 +53,7 @@ const BcaGlaPage = lazy(() => import('./pages/BcaGlaPage').then(m => ({ default:
 const BcaLpuPage = lazy(() => import('./pages/BcaLpuPage').then(m => ({ default: m.BcaLpuPage })));
 const BcaAmityPage = lazy(() => import('./pages/BcaAmityPage').then(m => ({ default: m.BcaAmityPage })));
 const BbaSmuPage = lazy(() => import('./pages/BbaSmuPage').then(m => ({ default: m.BbaSmuPage })));
+const BbaMujPage = lazy(() => import('./pages/BbaMujPage').then(m => ({ default: m.BbaMujPage })));
 
 function PageLoader() {
   return (
@@ -276,6 +277,28 @@ export default function App() {
               <Route path="bba/sikkim-manipal-university/" element={<Navigate to="/sikkim-manipal-university/online-bachelor-of-business-administration/" replace />} />
               <Route path="bba/smu" element={<Navigate to="/sikkim-manipal-university/online-bachelor-of-business-administration/" replace />} />
               <Route path="bba/smu/" element={<Navigate to="/sikkim-manipal-university/online-bachelor-of-business-administration/" replace />} />
+
+              {/* Manipal University Jaipur Online BBA */}
+              <Route path="manipal-university-jaipur/online-bachelor-of-business-administration" element={<BbaMujPage />} />
+              <Route path="manipal-university-jaipur/online-bachelor-of-business-administration/" element={<BbaMujPage />} />
+              <Route path="online-bba/manipal-university-jaipur" element={<Navigate to="/manipal-university-jaipur/online-bachelor-of-business-administration/" replace />} />
+              <Route path="online-bba/manipal-university-jaipur/" element={<Navigate to="/manipal-university-jaipur/online-bachelor-of-business-administration/" replace />} />
+              <Route path="online-bba/muj" element={<Navigate to="/manipal-university-jaipur/online-bachelor-of-business-administration/" replace />} />
+              <Route path="online-bba/muj/" element={<Navigate to="/manipal-university-jaipur/online-bachelor-of-business-administration/" replace />} />
+              <Route path="bba/manipal-university-jaipur" element={<Navigate to="/manipal-university-jaipur/online-bachelor-of-business-administration/" replace />} />
+              <Route path="bba/manipal-university-jaipur/" element={<Navigate to="/manipal-university-jaipur/online-bachelor-of-business-administration/" replace />} />
+              <Route path="bba/muj" element={<Navigate to="/manipal-university-jaipur/online-bachelor-of-business-administration/" replace />} />
+              <Route path="bba/muj/" element={<Navigate to="/manipal-university-jaipur/online-bachelor-of-business-administration/" replace />} />
+              <Route path="management/online-bba-muj" element={<Navigate to="/manipal-university-jaipur/online-bachelor-of-business-administration/" replace />} />
+              <Route path="management/online-bba-muj/" element={<Navigate to="/manipal-university-jaipur/online-bachelor-of-business-administration/" replace />} />
+              <Route path="manipal-university-jaipur/online-mba" element={<Navigate to="/online-mba/manipal-university-jaipur-online-mba/" replace />} />
+              <Route path="manipal-university-jaipur/online-mba/" element={<Navigate to="/online-mba/manipal-university-jaipur-online-mba/" replace />} />
+              <Route path="manipal-university-jaipur/online-mca" element={<Navigate to="/online-mca/manipal-university-jaipur/" replace />} />
+              <Route path="manipal-university-jaipur/online-mca/" element={<Navigate to="/online-mca/manipal-university-jaipur/" replace />} />
+              <Route path="sikkim-manipal-university/online-mba" element={<Navigate to="/online-mba/sikkim-manipal-university-online-mba/" replace />} />
+              <Route path="sikkim-manipal-university/online-mba/" element={<Navigate to="/online-mba/sikkim-manipal-university-online-mba/" replace />} />
+              <Route path="sikkim-manipal-university/online-mca" element={<Navigate to="/online-mca/sikkim-manipal-university/" replace />} />
+              <Route path="sikkim-manipal-university/online-mca/" element={<Navigate to="/online-mca/sikkim-manipal-university/" replace />} />
 
               {/* Online MCA Hub */}
               <Route path="online-mca" element={<Mca />} />
