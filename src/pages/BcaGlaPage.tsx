@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 import { MarketingCurriculumSection } from '../components/mba-marketing/MarketingCurriculumSection';
-import { MarketingFacultyTestimonials } from '../components/mba-marketing/MarketingFacultyTestimonials';
 import { MarketingComparisonFaq } from '../components/mba-marketing/MarketingComparisonFaq';
 import { captureLead, validateLeadData } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
@@ -203,7 +202,7 @@ export function BcaGlaPage() {
 
       if (res.success) {
         setFinalSuccess(true);
-        trackConversion('lead_submit_success', { university: 'GLA University Online', course: 'BCA' });
+        trackConversion('form_submit', { university: 'GLA University Online', course: 'BCA' });
       } else {
         setFinalError(res.message || 'Submission failed. Please try again.');
       }
@@ -635,12 +634,52 @@ export function BcaGlaPage() {
       </section>
 
 
-      {/* 14. Student Proof (Testimonials) */}
-      <MarketingFacultyTestimonials
-        testimonials={testimonialsData}
-        title="What Our Students Say"
-        subtitle="Real experiences from learners who chose GLA University Online."
-      />
+      {/* 14. Student Proof (10 Testimonials) */}
+      <section className="py-16 bg-gray-50 border-t border-gray-200 cv-auto">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+              Verified Student Feedback
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
+              What Our Students Say
+            </h2>
+            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+            <p className="text-sm text-gray-600">
+              Real experiences from learners who chose GLA University Online.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {testimonialsData.map((t, index) => (
+              <div 
+                key={index} 
+                className="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
+              >
+                <div>
+                  <div className="flex items-center gap-1 text-amber-400 mb-3">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} size={16} fill="currentColor" />
+                    ))}
+                  </div>
+                  <p className="text-sm text-gray-700 italic leading-relaxed mb-4">
+                    "{t.quote}"
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
+                  <div>
+                    <h4 className="font-bold text-gray-900 text-sm">{t.name}</h4>
+                    <p className="text-xs text-gray-500">{t.program}</p>
+                  </div>
+                  <div className="w-8 h-8 rounded-full bg-[#F26522]/10 text-[#F26522] font-bold text-xs flex items-center justify-center shrink-0">
+                    {t.name.charAt(0)}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 15. FAQs & 16. Final CTA */}
       <MarketingComparisonFaq

@@ -6,6 +6,8 @@ export interface LeadPayload {
   email: string;
   phone: string;
   workExperience?: string;
+  qualification?: string;
+  highestQualification?: string;
   specialization?: string;
   courseName?: string;
   courseDegree?: string;

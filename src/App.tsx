@@ -4,7 +4,7 @@
  */
 
 import React, { useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ModalProvider } from './context/ModalContext';
 import { Layout } from './components/Layout';
 import { captureUTMParams } from './utils/utm';
@@ -52,6 +52,7 @@ const BcaArkaJainPage = lazy(() => import('./pages/BcaArkaJainPage').then(m => (
 const BcaGlaPage = lazy(() => import('./pages/BcaGlaPage').then(m => ({ default: m.BcaGlaPage })));
 const BcaLpuPage = lazy(() => import('./pages/BcaLpuPage').then(m => ({ default: m.BcaLpuPage })));
 const BcaAmityPage = lazy(() => import('./pages/BcaAmityPage').then(m => ({ default: m.BcaAmityPage })));
+const BbaSmuPage = lazy(() => import('./pages/BbaSmuPage').then(m => ({ default: m.BbaSmuPage })));
 
 function PageLoader() {
   return (
@@ -259,6 +260,22 @@ export default function App() {
               {/* Amity University Online BCA */}
               <Route path="amity-university-online/online-bachelor-of-computer-applications" element={<BcaAmityPage />} />
               <Route path="amity-university-online/online-bachelor-of-computer-applications/" element={<BcaAmityPage />} />
+
+              {/* Sikkim Manipal University Online BBA */}
+              <Route path="sikkim-manipal-university/online-bachelor-of-business-administration" element={<BbaSmuPage />} />
+              <Route path="sikkim-manipal-university/online-bachelor-of-business-administration/" element={<BbaSmuPage />} />
+              <Route path="online-bba" element={<Navigate to="/courses" replace />} />
+              <Route path="online-bba/" element={<Navigate to="/courses" replace />} />
+              <Route path="bba" element={<Navigate to="/courses" replace />} />
+              <Route path="bba/" element={<Navigate to="/courses" replace />} />
+              <Route path="online-bba/sikkim-manipal-university" element={<Navigate to="/sikkim-manipal-university/online-bachelor-of-business-administration/" replace />} />
+              <Route path="online-bba/sikkim-manipal-university/" element={<Navigate to="/sikkim-manipal-university/online-bachelor-of-business-administration/" replace />} />
+              <Route path="online-bba/smu" element={<Navigate to="/sikkim-manipal-university/online-bachelor-of-business-administration/" replace />} />
+              <Route path="online-bba/smu/" element={<Navigate to="/sikkim-manipal-university/online-bachelor-of-business-administration/" replace />} />
+              <Route path="bba/sikkim-manipal-university" element={<Navigate to="/sikkim-manipal-university/online-bachelor-of-business-administration/" replace />} />
+              <Route path="bba/sikkim-manipal-university/" element={<Navigate to="/sikkim-manipal-university/online-bachelor-of-business-administration/" replace />} />
+              <Route path="bba/smu" element={<Navigate to="/sikkim-manipal-university/online-bachelor-of-business-administration/" replace />} />
+              <Route path="bba/smu/" element={<Navigate to="/sikkim-manipal-university/online-bachelor-of-business-administration/" replace />} />
 
               {/* Online MCA Hub */}
               <Route path="online-mca" element={<Mca />} />

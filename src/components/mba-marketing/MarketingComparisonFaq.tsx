@@ -8,6 +8,8 @@ import { MarketingAdmissionFeesSection } from './MarketingAdmissionFeesSection';
 import { OtpVerification } from '../OtpVerification';
 
 export interface MarketingComparisonFaqProps {
+  title?: string;
+  subtitle?: string;
   admissionEligibility?: {
     title: string;
     description: string;

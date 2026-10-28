@@ -47,6 +47,9 @@ export function MarketingCurriculumSection({
   onDownloadCurriculum,
   hideCareerOpportunities = false,
   specializationName,
+  title,
+  subtitle,
+  curriculum,
   careerTitle = "Career Opportunities: What Can You Do After an Online MBA in Marketing?",
   careerSubtitle = "Graduates can access high-impact corporate, digital agency, FMCG, and tech leadership paths across India and internationally.",
   careerRoles = [
