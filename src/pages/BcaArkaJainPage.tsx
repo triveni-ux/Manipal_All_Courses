@@ -658,7 +658,7 @@ export function BcaArkaJainPage() {
 
       {/* 15. FAQs & 16. Final CTA */}
       <MarketingComparisonFaq
-        faqs={faqsData}
+        faqsData={faqsData}
         title="Frequently Asked Questions"
         subtitle="Got questions about Arka Jain University Online BCA? Find answers here."
       />
