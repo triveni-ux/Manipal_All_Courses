@@ -202,7 +202,12 @@ export function BcaArkaJainPage() {
 
       if (res.success) {
         setFinalSuccess(true);
-        trackConversion('form_submit', { university: 'Arka Jain University', course: 'BCA' });
+        trackConversion('form_submit', {
+          university: 'Arka Jain University',
+          course: 'BCA',
+          email: finalForm.email,
+          phone: finalForm.phone
+        });
       } else {
         setFinalError(res.message || 'Submission failed. Please try again.');
       }

@@ -32,8 +32,7 @@ import {
   Sparkles,
   HelpCircle,
   UserCheck,
-  Star,
-  Quote
+  Star
 } from 'lucide-react';
 import { IMAGES } from '../data/images';
 
@@ -278,7 +277,13 @@ export function BbaMujPage() {
       });
       if (res.success) {
         setFinalSuccess(true);
-        trackConversion('form_submit', { form_trigger: 'muj_bba_final_form', university: 'Manipal University Jaipur', course: 'Online BBA' });
+        trackConversion('form_submit', {
+          form_trigger: 'muj_bba_final_form',
+          university: 'Manipal University Jaipur',
+          course: 'Online BBA',
+          email: finalForm.email,
+          phone: finalForm.phone
+        });
       } else {
         setFinalError(res.message || 'Submission failed. Please try again.');
       }
@@ -466,69 +471,6 @@ export function BbaMujPage() {
     }
   ];
 
-  // 14. Student Proof (10 Testimonials)
-  const testimonialsData = [
-    {
-      name: "Aarav Sharma",
-      programme: "Online BBA, Manipal University Jaipur",
-      role: "Business Development Associate at Zomato",
-      quote: "The weekend live class format made it completely feasible to manage my family business while earning a prestigious Manipal degree. The faculty explain case studies with immense practical clarity."
-    },
-    {
-      name: "Rhea Sen",
-      programme: "Online BBA, Manipal University Jaipur",
-      role: "Digital Marketing Executive at Performics",
-      quote: "Choosing the Digital Marketing elective was the best career decision. Learning SEO, performance ads, and analytics hands-on helped me land a high-growth marketing role even before finishing my final semester."
-    },
-    {
-      name: "Vikramaditya Nair",
-      programme: "Online BBA, Manipal University Jaipur",
-      role: "Financial Analyst Trainee at S&P Global",
-      quote: "The Finance and Accounting elective curriculum is thoroughly aligned with corporate expectations. The balance between theory and financial spreadsheet modeling was exceptional."
-    },
-    {
-      name: "Pooja Deshmukh",
-      programme: "Online BBA, Manipal University Jaipur",
-      role: "HR Operations Associate at Infosys",
-      quote: "I was hesitant about an online degree, but MUJ's UGC entitlement and NAAC A+ accreditation gave me total confidence. During campus drives, recruiters treated my degree with the exact same respect as regular college degrees."
-    },
-    {
-      name: "Karan Patel",
-      programme: "Online BBA, Manipal University Jaipur",
-      role: "Co-Founder at GreenKart Logistics",
-      quote: "The Entrepreneurship elective provided direct mentorship for my startup. The capstone project helped me structure my unit economics and seed investment pitch effectively."
-    },
-    {
-      name: "Ananya Mukherjee",
-      programme: "Online BBA, Manipal University Jaipur",
-      role: "Operations Coordinator at Delhivery",
-      quote: "The LMS is very smooth, and weekend live classes allowed me to work without taking a gap year. The semester fee of Rs. 24,000 with zero-cost EMI made this degree extremely affordable."
-    },
-    {
-      name: "Rohan Verma",
-      programme: "Online BBA, Manipal University Jaipur",
-      role: "E-Commerce Associate at Nykaa",
-      quote: "Studying Retail and E-commerce directly taught me catalog operations, demand forecasting, and inventory flow. The faculty are always available on discussion forums to resolve questions."
-    },
-    {
-      name: "Simran Kaur",
-      programme: "Online BBA, Manipal University Jaipur",
-      role: "Management Trainee at HDFC Bank",
-      quote: "From mock interviews to automated resume checks, the placement portal gave me a strong edge. I successfully cleared three rounds of banking interviews with ease."
-    },
-    {
-      name: "Devendra Rathore",
-      programme: "Online BBA, Manipal University Jaipur",
-      role: "Business Analyst Trainee at EXL Service",
-      quote: "The Data Analytics elective combined with business statistics gave me hands-on confidence with dashboards and decision science. Great curriculum for freshers looking for tech-enabled business roles."
-    },
-    {
-      name: "Meera Krishnan",
-      programme: "Online BBA, Manipal University Jaipur",
-      role: "Pursuing Online MBA at Manipal University Jaipur",
-      quote: "Completing my BBA from MUJ gave me seamless lateral transition into the MUJ Online MBA. The brand prestige, faculty standard, and 1,50,000+ alumni network are unmatched."
-    }
-  ];
 
   return (
     <div className="bg-[#FAFAFA] min-h-screen text-[#333333] relative pb-20 md:pb-8">
@@ -1194,55 +1136,6 @@ export function BbaMujPage() {
         </p>
       </section>
 
-      {/* 14. Student Proof (10 Testimonials) */}
-      <section className="py-16 bg-white border-t border-gray-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
-              Learner Experiences
-            </div>
-            <h2 className="text-3xl font-extrabold text-gray-900">
-              What Our Students Say (10 Testimonials)
-            </h2>
-            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full my-3"></div>
-            <p className="text-gray-600">
-              Discover how learners accelerated their careers, balanced work with weekend classes, and achieved success with MUJ Online BBA.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {testimonialsData.map((item, idx) => (
-              <div 
-                key={idx}
-                className="bg-gray-50 border border-gray-200 rounded-3xl p-6 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center gap-1 text-amber-400 mb-3">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={15} fill="currentColor" />
-                    ))}
-                  </div>
-                  <Quote className="w-8 h-8 text-[#F26522]/20 mb-2" />
-                  <p className="text-xs sm:text-sm text-gray-700 leading-relaxed italic mb-6">
-                    "{item.quote}"
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-gray-200 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#0C2340] text-white font-bold text-sm flex items-center justify-center shrink-0">
-                    {item.name.charAt(0)}
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-gray-900 text-sm">{item.name}</h4>
-                    <p className="text-[11px] font-semibold text-[#F26522]">{item.role}</p>
-                    <p className="text-[10px] text-gray-500">{item.programme}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* 15. FAQs */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 cv-auto">
@@ -1548,95 +1441,7 @@ export function BbaMujPage() {
         </div>
       </section>
 
-      {/* Appendix A: CRO and Google Ads Delivery Notes */}
-      <section className="py-10 bg-slate-50 border-t border-slate-200 text-slate-800">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200">
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#F26522]">Marketing &amp; Campaign Reference</span>
-                <h3 className="text-lg sm:text-xl font-extrabold text-[#0C2340]">Appendix A: CRO and Google Ads Delivery Notes</h3>
-              </div>
-              <span className="bg-emerald-50 text-emerald-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-200">
-                Verified Spec
-              </span>
-            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600">
-              <div className="space-y-3">
-                <div>
-                  <strong className="text-slate-900 block font-bold">1. Meta Title</strong>
-                  <p className="font-mono text-[11px] bg-slate-50 p-2 rounded border border-slate-200 text-slate-800">
-                    Online Bachelor of Business Administration (BBA) from Manipal University Jaipur | Marvell
-                  </p>
-                </div>
-                <div>
-                  <strong className="text-slate-900 block font-bold">2. Meta Description</strong>
-                  <p className="bg-slate-50 p-2 rounded border border-slate-200 text-slate-800">
-                    Explore the UGC-entitled Online Bachelor of Business Administration (BBA) from Manipal University Jaipur. Check fees, eligibility and specializations. Free counselling from Marvell Education.
-                  </p>
-                </div>
-                <div>
-                  <strong className="text-slate-900 block font-bold">3. URL Slug</strong>
-                  <p className="font-mono text-[11px] text-blue-600 font-semibold">/manipal-university-jaipur/online-bachelor-of-business-administration/</p>
-                </div>
-                <div>
-                  <strong className="text-slate-900 block font-bold">4. Primary Keywords (Monthly Searches, India)</strong>
-                  <ul className="list-disc pl-4 space-y-0.5 mt-1 text-slate-700">
-                    <li><span className="font-semibold text-slate-900">manipal university jaipur online bba</span> (60)</li>
-                    <li><span className="font-semibold text-slate-900">muj online bba</span> (50)</li>
-                    <li><span className="font-semibold text-slate-900">manipal university online bba</span> (100)</li>
-                    <li><span className="font-semibold text-slate-900">manipal online bba</span> (400)</li>
-                    <li className="font-bold text-[#F26522] mt-1">Total Primary Demand: 610/month</li>
-                  </ul>
-                </div>
-                <div>
-                  <strong className="text-slate-900 block font-bold">5. Secondary Keywords</strong>
-                  <ul className="list-disc pl-4 space-y-0.5 mt-1 text-slate-700">
-                    <li>manipal university jaipur online bba fees (70)</li>
-                    <li>manipal university online bba fees (100)</li>
-                    <li>manipal online bba fees (100)</li>
-                    <li>muj online bba fees (10)</li>
-                    <li className="font-bold text-[#F26522] mt-1">Total Secondary Demand: 280/month</li>
-                  </ul>
-                </div>
-                <div>
-                  <strong className="text-slate-900 block font-bold">6. LSI Keywords</strong>
-                  <p className="text-slate-500">None above the 10-search floor in Ahrefs India.</p>
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                <div>
-                  <strong className="text-slate-900 block font-bold">7. Full-Name Semantic Terms (Entity Clarity)</strong>
-                  <p className="bg-slate-50 p-2 rounded border border-slate-200 text-slate-800 leading-relaxed">
-                    <span className="italic font-medium">"online bachelor of business administration manipal university jaipur"</span> and <span className="italic font-medium">"manipal university jaipur bachelor of business administration online"</span> — systematically utilized in H1, section headings, and FAQs for entity clarity. Abbreviations carry organic traffic due to search volume.
-                  </p>
-                </div>
-                <div>
-                  <strong className="text-slate-900 block font-bold">8. Routing &amp; Risk Notes (Google Ads Negative Keywords)</strong>
-                  <div className="bg-amber-50 border border-amber-200 p-2.5 rounded-lg text-amber-900 text-[11px] leading-relaxed">
-                    <span className="font-bold block mb-1">⚠️ Paid Search Negative Keyword Warning:</span>
-                    "manipal online bba" (400) and "manipal online bba fees" (100) are ambiguous with MAHE's BBA (Honours). The hero clearly names MUJ. Add <strong>'MAHE'</strong> and <strong>'honours'</strong> as negative keywords in Google Ads campaigns. Direct MUJ-branded demand is small (~120 searches), so most traffic funnels from the hub page and generic terms.
-                  </div>
-                </div>
-                <div>
-                  <strong className="text-slate-900 block font-bold">9. Lead Form Fields (5 Fields Verified)</strong>
-                  <p className="text-slate-700">Full Name, Mobile Number, Email, Highest Qualification, Preferred Specialization.</p>
-                </div>
-                <div>
-                  <strong className="text-slate-900 block font-bold">10. Structured Data Schema</strong>
-                  <p className="text-slate-700">Course schema with provider set to Manipal University Jaipur, plus FAQPage schema.</p>
-                </div>
-                <div>
-                  <strong className="text-slate-900 block font-bold">11. Internal Linking Matrix</strong>
-                  <p className="text-slate-700">Links configured to Online BBA Hub, peer universities (SMU BBA), and Manipal University Jaipur Online MBA &amp; MCA.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Required Advisory Disclaimer Footer Note */}
       <div className="bg-gray-900 text-gray-400 text-xs py-8 px-4 text-center border-t border-gray-800">

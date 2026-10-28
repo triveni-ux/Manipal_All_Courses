@@ -215,7 +215,9 @@ export function MarketingComparisonFaq({
           trackConversion('form_submit', {
             event_category: 'lead',
             event_label: 'marketing_mba_final_cta_form',
-            course: defaultSpecialization
+            course: defaultSpecialization,
+            email: finalForm.email,
+            phone: finalForm.phone
           });
           (window as any).dataLayer.push({
             event: 'success_formsubmit_mba_marketing',

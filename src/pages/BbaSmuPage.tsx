@@ -232,7 +232,13 @@ export function BbaSmuPage() {
       });
       if (res.success) {
         setFinalSuccess(true);
-        trackConversion('form_submit', { form_trigger: 'smu_bba_final_form', university: 'Sikkim Manipal University', course: 'Online BBA' });
+        trackConversion('form_submit', {
+          form_trigger: 'smu_bba_final_form',
+          university: 'Sikkim Manipal University',
+          course: 'Online BBA',
+          email: finalForm.email,
+          phone: finalForm.phone
+        });
       } else {
         setFinalError(res.message || 'Submission failed. Please try again.');
       }

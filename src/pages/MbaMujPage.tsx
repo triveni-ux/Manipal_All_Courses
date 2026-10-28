@@ -4,6 +4,7 @@ import { captureLead, validateLeadData } from '../services/leadService';
 import { CheckCircle, CheckCircle2, Download, FileText, Briefcase, GraduationCap, ChevronDown, ChevronUp, Clock, Lock, ArrowRight } from 'lucide-react';
 import { IMAGES } from '../data/images';
 import { OtpVerification } from '../components/OtpVerification';
+import { trackConversion } from '../utils/conversionTracking';
 
 export function MbaMujPage() {
   const { openModal, isOpen } = useModal();
@@ -245,6 +246,14 @@ export function MbaMujPage() {
             form_trigger: 'muj_roadblock_popup',
             course: 'MBA',
             university: 'MUJ',
+            leadId: response.leadId
+          });
+          trackConversion('form_submit', {
+            form_trigger: 'muj_roadblock_popup',
+            course: 'MBA',
+            university: 'MUJ',
+            email: roadblockForm.email,
+            phone: roadblockForm.phone,
             leadId: response.leadId
           });
         }

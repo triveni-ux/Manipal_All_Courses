@@ -216,7 +216,11 @@ export function MbaAmityPage() {
         otpVerified: 'No'
       });
 
-      trackConversion('form_submit', { source: 'amity_final_cta_form' });
+      trackConversion('form_submit', {
+        source: 'amity_final_cta_form',
+        email: finalForm.email,
+        phone: finalForm.phone
+      });
       setFinalSuccess(true);
     } catch (err) {
       setFinalError('Failed to submit details. Please try again or contact via WhatsApp.');

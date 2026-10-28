@@ -231,7 +231,13 @@ export function MbaArkaJainPage() {
         formTrigger: 'arka_jain_bottom_lead_form',
         otpVerified: 'No'
       });
-      trackConversion('form_submit', { form_trigger: 'arka_jain_bottom_lead_form', course: 'Arka Jain Online MBA', university: 'Arka Jain University' });
+      trackConversion('form_submit', {
+        form_trigger: 'arka_jain_bottom_lead_form',
+        course: 'Arka Jain Online MBA',
+        university: 'Arka Jain University',
+        email: finalForm.email,
+        phone: finalForm.phone
+      });
       setFinalSubmitting(false);
       setFinalSuccess(true);
     } catch (err) {

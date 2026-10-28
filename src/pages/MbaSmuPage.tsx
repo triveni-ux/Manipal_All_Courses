@@ -241,7 +241,13 @@ export function MbaSmuPage() {
       });
       if (res.success) {
         setFinalSuccess(true);
-        trackConversion('form_submit', { form_trigger: 'smu_mba_final_form', university: 'Sikkim Manipal University', course: 'Online MBA' });
+        trackConversion('form_submit', {
+          form_trigger: 'smu_mba_final_form',
+          university: 'Sikkim Manipal University',
+          course: 'Online MBA',
+          email: finalForm.email,
+          phone: finalForm.phone
+        });
       } else {
         setFinalError(res.message || 'Submission failed. Please try again.');
       }

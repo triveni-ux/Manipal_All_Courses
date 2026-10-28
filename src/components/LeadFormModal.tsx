@@ -601,7 +601,9 @@ export function LeadFormModal() {
             course: finalContext.course_name || 'MBA in Marketing Management',
             university: finalContext.university_code || finalContext.university || '20+ Partner Universities',
             form_trigger: finalContext.form_trigger,
-            leadId: response.leadId
+            leadId: response.leadId,
+            email,
+            phone
           });
         }
 

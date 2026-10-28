@@ -260,7 +260,13 @@ export function MbaGlaPage() {
       });
       if (res.success) {
         setFinalSuccess(true);
-        trackConversion('form_submit', { form_trigger: 'gla_mba_final_form', university: 'GLA University Online', course: 'Online MBA' });
+        trackConversion('form_submit', {
+          form_trigger: 'gla_mba_final_form',
+          university: 'GLA University Online',
+          course: 'Online MBA',
+          email: finalForm.email,
+          phone: finalForm.phone
+        });
       } else {
         setFinalError(res.message || 'Submission failed. Please try again.');
       }

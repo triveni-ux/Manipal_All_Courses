@@ -230,7 +230,13 @@ export function MbaLpuPage() {
         formTrigger: 'lpu_bottom_lead_form',
         otpVerified: 'No'
       });
-      trackConversion('form_submit', { form_trigger: 'lpu_bottom_lead_form', course: 'LPU Online MBA', university: 'LPU Online' });
+      trackConversion('form_submit', {
+        form_trigger: 'lpu_bottom_lead_form',
+        course: 'LPU Online MBA',
+        university: 'LPU Online',
+        email: finalForm.email,
+        phone: finalForm.phone
+      });
       setFinalSubmitting(false);
       setFinalSuccess(true);
     } catch (err) {

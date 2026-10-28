@@ -246,7 +246,13 @@ export function MbaManipalJaipurPage() {
       });
       if (res.success) {
         setFinalSuccess(true);
-        trackConversion('form_submit', { form_trigger: 'muj_mba_final_form', university: 'Manipal University Jaipur', course: 'Online MBA' });
+        trackConversion('form_submit', {
+          form_trigger: 'muj_mba_final_form',
+          university: 'Manipal University Jaipur',
+          course: 'Online MBA',
+          email: finalForm.email,
+          phone: finalForm.phone
+        });
       } else {
         setFinalError(res.message || 'Submission failed. Please try again.');
       }
