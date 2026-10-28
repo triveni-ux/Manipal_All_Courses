@@ -186,7 +186,6 @@ export function McaMuj() {
   }, [hasTriggeredExitIntent, isOpen, openModal]);
 
   const handleOpenLeadModal = (trigger: string) => {
-    trackConversion('form_submit', { form_trigger: trigger, university: 'Manipal University Jaipur', course: 'Online MCA' });
     openModal({
       form_trigger: trigger,
       course_name: 'Online MCA',
@@ -201,7 +200,6 @@ export function McaMuj() {
   };
 
   const handleDownloadCurriculum = () => {
-    trackConversion('form_submit', { form_trigger: 'download_curriculum_muj', university: 'Manipal University Jaipur', course: 'Online MCA' });
     openModal({
       form_trigger: 'download_curriculum_muj',
       course_name: 'Online MCA',

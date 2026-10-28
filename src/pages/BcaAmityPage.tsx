@@ -160,7 +160,6 @@ export function BcaAmityPage() {
   }, []);
 
   const handleOpenLeadModal = (trigger: string, title?: string, subtitle?: string) => {
-    trackConversion('form_submit', { form_trigger: trigger, university: 'Amity University Online', course: 'Amity Online BCA' });
     openModal({
       title: title || "Get Programme Details",
       subtitle: subtitle || "Our admission counsellor will confirm UGC-DEB approval, current Amity fees, eligibility and 24-month zero-cost EMI options for you.",

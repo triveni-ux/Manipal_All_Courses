@@ -161,7 +161,6 @@ export function BcaGlaPage() {
   }, []);
 
   const handleOpenLeadModal = (trigger: string, title?: string, subtitle?: string) => {
-    trackConversion('form_submit', { form_trigger: trigger, university: 'GLA University Online', course: 'GLA Online BCA' });
     openModal({
       title: title || "Get Programme Details",
       subtitle: subtitle || "Our admission counsellor will confirm UGC-DEB approval, current GLA fees, eligibility and EMI options for you.",

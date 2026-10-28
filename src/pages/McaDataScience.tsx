@@ -222,7 +222,6 @@ export function McaDataScience() {
   }, [hasTriggeredExitIntent, isOpen, openModal]);
 
   const handleOpenLeadModal = (trigger: string, universityName?: string) => {
-    trackConversion('form_submit', { form_trigger: trigger, university: universityName, course: 'MCA in Data Science' });
     openModal({
       form_trigger: trigger,
       course_name: 'Online MCA in Data Science',
@@ -236,7 +235,6 @@ export function McaDataScience() {
   };
 
   const handleDownloadCurriculum = (universityName: string) => {
-    trackConversion('form_submit', { form_trigger: 'curriculum_download', university: universityName, course: 'MCA in Data Science' });
     openModal({
       form_trigger: `download_curriculum_${universityName.toLowerCase().replace(/\s+/g, '_')}`,
       course_name: 'Online MCA in Data Science',

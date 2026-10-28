@@ -174,7 +174,6 @@ export function MbaArkaJainPage() {
     const handleMouseLeave = (e: MouseEvent) => {
       if (e.clientY <= 10 && !hasTriggeredExitIntent) {
         setHasTriggeredExitIntent(true);
-        trackConversion('form_submit', { form_trigger: 'exit_intent_arka_jain', university: 'Arka Jain University', course: 'Arka Jain Online MBA' });
         openModal({
           title: "Still comparing Online MBA options?",
           subtitle: "Still comparing Online MBA options? Get a free side-by-side breakdown of Arka Jain EMI options, specializations and accreditation.",
@@ -189,7 +188,6 @@ export function MbaArkaJainPage() {
   }, [hasTriggeredExitIntent, openModal]);
 
   const handleOpenLeadModal = (trigger: string, title?: string, subtitle?: string) => {
-    trackConversion('form_submit', { form_trigger: trigger, university: 'Arka Jain University', course: 'Arka Jain Online MBA' });
     openModal({
       title: title || "Get Programme Details",
       subtitle: subtitle || "Our admission counsellor will confirm UGC-DEB approval, current Arka Jain EMI options, eligibility and the right specialization for you.",

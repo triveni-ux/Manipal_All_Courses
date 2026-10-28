@@ -49,7 +49,23 @@ export function pushEnhancedLeadConversion(email?: string, phone?: string) {
   const emailValue = (email || '').trim().toLowerCase();
   const phoneValue = formatE164Phone(phone || '');
 
-  if (!emailValue && !phoneValue) return;
+  // Safe debugging: verify whether email & phone are available without logging actual PII
+  console.log('[Enhanced Conversions Audit]', {
+    event: 'form submitted',
+    hasEmail: Boolean(emailValue),
+    emailCharCount: emailValue.length,
+    hasPhone: Boolean(phoneValue),
+    phoneCharCount: phoneValue.length
+  });
+
+  // Ensure both email and phone are present before pushing event
+  if (!emailValue || !phoneValue) {
+    console.warn('[Enhanced Conversions] Push skipped because email or phone is missing.', {
+      hasEmail: Boolean(emailValue),
+      hasPhone: Boolean(phoneValue)
+    });
+    return;
+  }
 
   const dataLayer = ((window as any).dataLayer = (window as any).dataLayer || []);
 
@@ -63,9 +79,7 @@ export function pushEnhancedLeadConversion(email?: string, phone?: string) {
 
   dataLayer.push(enhancedPayload);
 
-  if (process.env.NODE_ENV !== 'production') {
-    console.log('[Enhanced Conversions] Pushed form submitted event:', enhancedPayload);
-  }
+  console.log('[Enhanced Conversions] Successfully pushed "form submitted" event to window.dataLayer.');
 }
 
 export function trackConversion(action: ConversionAction, details: ConversionDetails = {}) {
@@ -108,8 +122,9 @@ export function trackConversion(action: ConversionAction, details: ConversionDet
   }
 
   // 3. Trigger Google Ads Enhanced Conversions for Leads if action === 'form_submit'
-  const userEmail = email || '';
-  const userPhone = phone || phone_number || '';
+  const userEmail = (email || details.email || (details as any).emailValue || '').toString();
+  const userPhone = (phone || phone_number || details.phone || details.phone_number || '').toString();
+
   if (action === 'form_submit' && (userEmail || userPhone)) {
     pushEnhancedLeadConversion(userEmail, userPhone);
   }

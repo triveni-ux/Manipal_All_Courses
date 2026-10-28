@@ -201,7 +201,6 @@ export function MbaGlaPage() {
   }, [hasTriggeredExitIntent, isOpen, openModal]);
 
   const handleOpenLeadModal = (trigger: string, title?: string, subtitle?: string, submitButtonText?: string) => {
-    trackConversion('form_submit', { form_trigger: trigger, university: 'GLA University Online', course: 'Online MBA' });
     openModal({
       form_trigger: trigger,
       course_name: 'Online MBA',
@@ -216,7 +215,6 @@ export function MbaGlaPage() {
   };
 
   const handleDownloadBrochure = () => {
-    trackConversion('form_submit', { form_trigger: 'download_brochure_gla_mba', university: 'GLA University Online', course: 'Online MBA' });
     openModal({
       form_trigger: 'download_brochure_gla_mba',
       course_name: 'Online MBA',
