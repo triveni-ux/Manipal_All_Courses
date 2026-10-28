@@ -11,6 +11,9 @@ import { McaMujOverview } from '../components/McaMujOverview';
 import { McaMujCurriculum } from '../components/McaMujCurriculum';
 import { MbaMujPage } from './MbaMujPage';
 import { MbaSmuPage } from './MbaSmuPage';
+import { BcaArkaJainPage } from './BcaArkaJainPage';
+import { BcaGlaPage } from './BcaGlaPage';
+import { BcaLpuPage } from './BcaLpuPage';
 import { useAutoPopup } from '../hooks/useAutoPopup';
 
 export function CourseDetail() {
@@ -18,6 +21,16 @@ export function CourseDetail() {
   const navigate = useNavigate();
   const { openModal } = useModal();
   const [activeTab, setActiveTab] = useState('Overview');
+
+  if (category === 'arka-jain-university' && slug === 'online-bachelor-of-computer-applications') {
+    return <BcaArkaJainPage />;
+  }
+  if (category === 'gla-university-online' && slug === 'online-bachelor-of-computer-applications') {
+    return <BcaGlaPage />;
+  }
+  if (category === 'lpu-online' && slug === 'online-bachelor-of-computer-applications') {
+    return <BcaLpuPage />;
+  }
 
   const course = COURSES.find(c => c.slug === `/${category}/${slug}`);
 
