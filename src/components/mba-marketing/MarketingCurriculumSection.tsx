@@ -4,13 +4,22 @@ import { IMAGES } from '../../data/images';
 import { getUniversityEmi, getUniversityMcaEmi, getNextUpcomingMonday, getUniversityMcaConfig } from '../../data/universityEmiConfig';
 
 interface MarketingCurriculumProps {
-  onDownloadCurriculum: (universityName: string) => void;
+  onDownloadCurriculum?: (universityName: string) => void;
+  hideCareerOpportunities?: boolean;
   careerTitle?: string;
   careerSubtitle?: string;
   careerRoles?: Array<{ path: string; role: string; salary: string }>;
   salaryDisclaimer?: string;
   curriculumTitle?: string;
   curriculumSubtitle?: string;
+  title?: string;
+  subtitle?: string;
+  curriculum?: Array<{
+    sem: number;
+    title: string;
+    isSpecialization?: boolean;
+    subjects: string[];
+  }>;
   semesterData?: Array<{
     sem: number;
     title: string;
@@ -36,6 +45,7 @@ interface MarketingCurriculumProps {
 
 export function MarketingCurriculumSection({ 
   onDownloadCurriculum,
+  hideCareerOpportunities = false,
   specializationName,
   careerTitle = "Career Opportunities: What Can You Do After an Online MBA in Marketing?",
   careerSubtitle = "Graduates can access high-impact corporate, digital agency, FMCG, and tech leadership paths across India and internationally.",
@@ -166,6 +176,10 @@ export function MarketingCurriculumSection({
 }: MarketingCurriculumProps) {
   const [activeSemester, setActiveSemester] = useState(1);
 
+  const effectiveCurriculumTitle = curriculumTitle || title || "Comprehensive Semester-Wise Curriculum";
+  const effectiveCurriculumSubtitle = curriculumSubtitle || subtitle || "Semester-wise structure designed by industry experts (indicative; may vary slightly by university).";
+  const effectiveSemesterData = semesterData || curriculum || [];
+
   const isMcaProgram = (specializationName || '').toLowerCase().includes('mca') ||
     (downloadSubtitle || '').toLowerCase().includes('mca') ||
     (downloadTitle || '').toLowerCase().includes('mca');
@@ -173,58 +187,60 @@ export function MarketingCurriculumSection({
   return (
     <div className="space-y-16 py-12">
       {/* Section 5: Career Opportunities */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
-            {careerTitle}
-          </h2>
-          <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
-          <p className="text-sm sm:text-base text-gray-600">
-            {careerSubtitle}
-          </p>
-        </div>
+      {!hideCareerOpportunities && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+              {careerTitle}
+            </h2>
+            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+            <p className="text-sm sm:text-base text-gray-600">
+              {careerSubtitle}
+            </p>
+          </div>
 
-        <div className="overflow-x-auto bg-white rounded-xl shadow-sm border border-gray-200">
-          <table className="min-w-full divide-y divide-gray-200 text-left text-sm">
-            <thead className="bg-[#F8F9FA]">
-              <tr>
-                <th scope="col" className="px-6 py-4 font-bold text-[#1A1A1A] text-xs uppercase tracking-wider">Career Path</th>
-                <th scope="col" className="px-6 py-4 font-bold text-[#1A1A1A] text-xs uppercase tracking-wider">Example Role</th>
-                <th scope="col" className="px-6 py-4 font-bold text-[#F26522] text-xs uppercase tracking-wider">Indicative Salary Range (p.a.)</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100 bg-white">
-              {careerRoles.map((item, i) => (
-                <tr key={i} className="hover:bg-orange-50/40 transition-colors">
-                  <td className="px-6 py-4 font-semibold text-gray-900 flex items-center gap-2">
-                    <ChevronRight size={14} className="text-[#F26522]" /> {item.path}
-                  </td>
-                  <td className="px-6 py-4 text-gray-700 font-medium">{item.role}</td>
-                  <td className="px-6 py-4 font-bold text-[#F26522] whitespace-nowrap">{item.salary}</td>
+          <div className="overflow-x-auto bg-white rounded-xl shadow-sm border border-gray-200">
+            <table className="min-w-full divide-y divide-gray-200 text-left text-sm">
+              <thead className="bg-[#F8F9FA]">
+                <tr>
+                  <th scope="col" className="px-6 py-4 font-bold text-[#1A1A1A] text-xs uppercase tracking-wider">Career Path</th>
+                  <th scope="col" className="px-6 py-4 font-bold text-[#1A1A1A] text-xs uppercase tracking-wider">Example Role</th>
+                  <th scope="col" className="px-6 py-4 font-bold text-[#F26522] text-xs uppercase tracking-wider">Indicative Salary Range (p.a.)</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-gray-100 bg-white">
+                {careerRoles.map((item, i) => (
+                  <tr key={i} className="hover:bg-orange-50/40 transition-colors">
+                    <td className="px-6 py-4 font-semibold text-gray-900 flex items-center gap-2">
+                      <ChevronRight size={14} className="text-[#F26522]" /> {item.path}
+                    </td>
+                    <td className="px-6 py-4 text-gray-700 font-medium">{item.role}</td>
+                    <td className="px-6 py-4 font-bold text-[#F26522] whitespace-nowrap">{item.salary}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-        <p className="mt-4 text-xs text-gray-500 italic text-center">
-          {salaryDisclaimer}
-        </p>
-
-        {/* Relevant CTA with Microtext after Career Opportunities (Requirement 4) */}
-        <div className="mt-8 text-center">
-          <button
-            onClick={() => onDownloadCurriculum('Career Opportunities Counselling')}
-            className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
-          >
-            <span>Explore High-Growth Roles for Your Profile</span>
-            <ChevronRight size={16} />
-          </button>
-          <p className="text-[11px] text-gray-500 font-medium mt-2">
-            💼 Free profile evaluation • Salary hike benchmark reports • Unbiased career advice
+          <p className="mt-4 text-xs text-gray-500 italic text-center">
+            {salaryDisclaimer}
           </p>
-        </div>
-      </section>
+
+          {/* Relevant CTA with Microtext after Career Opportunities */}
+          <div className="mt-8 text-center">
+            <button
+              onClick={() => onDownloadCurriculum ? onDownloadCurriculum('Career Opportunities Counselling') : undefined}
+              className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+            >
+              <span>Explore High-Growth Roles for Your Profile</span>
+              <ChevronRight size={16} />
+            </button>
+            <p className="text-[11px] text-gray-500 font-medium mt-2">
+              💼 Free profile evaluation • Salary hike benchmark reports • Unbiased career advice
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Section 6: Curriculum */}
       <section className="bg-[#FAFAFA] py-14 border-y border-gray-200 cv-auto">
@@ -234,17 +250,17 @@ export function MarketingCurriculumSection({
               Industry-Aligned Syllabus
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
-              {curriculumTitle}
+              {effectiveCurriculumTitle}
             </h2>
             <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
             <p className="text-sm sm:text-base text-gray-600">
-              {curriculumSubtitle}
+              {effectiveCurriculumSubtitle}
             </p>
           </div>
 
           {/* Semester Selector Tabs */}
           <div className="flex flex-wrap justify-center gap-2 mb-8">
-            {semesterData.map((s) => (
+            {effectiveSemesterData.map((s) => (
               <button
                 key={s.sem}
                 onClick={() => setActiveSemester(s.sem)}

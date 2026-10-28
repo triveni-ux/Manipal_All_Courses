@@ -50,6 +50,38 @@ const MCA_SPECIALIZATIONS: SpecializationItem[] = [
 
 const BCA_PROGRAMS = [
   {
+    title: 'Online BCA - Amity University Online',
+    slug: '/amity-university-online/online-bachelor-of-computer-applications/',
+    duration: '3 Years (6 Semesters)',
+    eligibility: '10+2 from recognized board',
+    fee: '₹1.5L - ₹2.25L (EMI ₹6,250/mo)',
+    desc: '6 specializations including Fintech & AI, Data Engineering, Software Engineering, and Cloud & Security.'
+  },
+  {
+    title: 'Online BCA - LPU Online',
+    slug: '/lpu-online/online-bachelor-of-computer-applications/',
+    duration: '3 Years (6 Semesters)',
+    eligibility: '10+2 in any stream',
+    fee: '₹1.33L - ₹1.5L total',
+    desc: 'NAAC A++ accredited university with 12+ hours live instruction per course.'
+  },
+  {
+    title: 'Online BCA - GLA University Online',
+    slug: '/gla-university-online/online-bachelor-of-computer-applications/',
+    duration: '3 Years (6 Semesters)',
+    eligibility: '10+2 or equivalent',
+    fee: 'Approx. ₹99,500 total',
+    desc: 'Low-fee NAAC A+ accredited degree with online proctored exams.'
+  },
+  {
+    title: 'Online BCA - Arka Jain University',
+    slug: '/arka-jain-university/online-bachelor-of-computer-applications/',
+    duration: '3 Years (6 Semesters)',
+    eligibility: '10+2 from recognized board',
+    fee: 'Approx. ₹78,500 total',
+    desc: 'Affordable NAAC A accredited IT programme from JGI Group.'
+  },
+  {
     title: 'Online BCA - Manipal University Jaipur',
     slug: '/it/online-bca-muj',
     duration: '3 Years (6 Semesters)',

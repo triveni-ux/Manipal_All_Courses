@@ -519,6 +519,7 @@ export function BcaLpuPage() {
 
       {/* 8. Curriculum */}
       <MarketingCurriculumSection 
+        hideCareerOpportunities={true}
         curriculum={curriculumData}
         title="LPU Online BCA Curriculum"
         subtitle="Structured across 3 academic years to build strong software engineering fundamentals."
@@ -633,23 +634,6 @@ export function BcaLpuPage() {
         </div>
       </section>
 
-      {/* 13. Top Hiring Companies */}
-      <section className="py-16 bg-white border-t border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl font-extrabold text-gray-900 mb-2">Top Hiring Companies in India</h2>
-          <p className="text-gray-600 text-sm mb-8">Organisations that commonly hire IT & BCA graduates across India:</p>
-          <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6">
-            {['Accenture', 'TCS', 'Infosys', 'Wipro', 'HDFC Bank', 'Amazon', 'Deloitte', 'Cognizant'].map((company, idx) => (
-              <div key={idx} className="bg-gray-50 px-6 py-3 rounded-xl shadow-sm border border-gray-200 text-gray-800 font-bold text-sm">
-                {company}
-              </div>
-            ))}
-          </div>
-          <p className="text-xs text-gray-400 mt-6 italic">
-            * Illustrative list of prominent recruiters in India, not a confirmed LPU placement partner list.
-          </p>
-        </div>
-      </section>
 
       {/* 14. Student Proof (Testimonials) */}
       <MarketingFacultyTestimonials

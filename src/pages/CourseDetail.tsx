@@ -14,6 +14,7 @@ import { MbaSmuPage } from './MbaSmuPage';
 import { BcaArkaJainPage } from './BcaArkaJainPage';
 import { BcaGlaPage } from './BcaGlaPage';
 import { BcaLpuPage } from './BcaLpuPage';
+import { BcaAmityPage } from './BcaAmityPage';
 import { useAutoPopup } from '../hooks/useAutoPopup';
 
 export function CourseDetail() {
@@ -30,6 +31,9 @@ export function CourseDetail() {
   }
   if (category === 'lpu-online' && slug === 'online-bachelor-of-computer-applications') {
     return <BcaLpuPage />;
+  }
+  if (category === 'amity-university-online' && slug === 'online-bachelor-of-computer-applications') {
+    return <BcaAmityPage />;
   }
 
   const course = COURSES.find(c => c.slug === `/${category}/${slug}`);
