@@ -278,30 +278,50 @@ const FACULTY_DATA: UniversityFacultyConfig[] = [
     faculty: [
       {
         name: 'Prof. (Dr.) Anoop Kumar Gupta',
-        designation: 'Director & Professor',
+        designation: 'Vice-Chancellor & Academic Director',
         experience: '22+ years of experience; PhD',
-        background: 'Director at CDOE GLA University with extensive expertise in strategic management, corporate governance, and managerial economics.',
+        image: '/images/faculty/gla_anoop.webp',
+        background: 'Vice-Chancellor and Chairperson of Academic Council at GLA University, leading online & distance management learning frameworks with extensive expertise in strategic management and corporate governance.',
         university: 'GLA University'
       },
       {
         name: 'Dr. Somesh Dhamija',
         designation: 'Professor & Dean',
         experience: '20+ years of experience; PhD',
+        image: '/images/faculty/gla_somesh.webp',
         background: 'Dean and Professor of Management at GLA University, specializing in marketing analytics, consumer decision models, and strategic brand management.',
         university: 'GLA University'
       },
       {
-        name: 'Dr. Vikas Kumar Tripathi',
-        designation: 'Associate Professor',
-        experience: '15+ years of experience; PhD',
-        background: 'Associate Professor at GLA University specializing in digital marketing, retail management, and integrated brand communication.',
+        name: 'Prof. Anurag Singh',
+        designation: 'Director & Professor, Management',
+        experience: '24+ years of experience; PhD',
+        image: '/images/faculty/gla_anurag.png',
+        background: 'Director at Institute of Business Management (IBM), GLA University with over two decades of experience in strategic management, institutional development, and corporate leadership.',
         university: 'GLA University'
       },
       {
-        name: 'Dr. Kusha Tiwari',
-        designation: 'Assistant Professor',
-        experience: '10+ years of experience; PhD',
-        background: 'Assistant Professor specializing in organizational behavior, human resource management, and strategic talent development.',
+        name: 'Dr. Utkal Khandelwal',
+        designation: 'Professor & Head of Department',
+        experience: '18+ years of experience; PhD',
+        image: '/images/faculty/gla_utkal.jpg',
+        background: 'Professor & Head at Institute of Business Management (IBM), GLA University, leading marketing management, consumer behavior research, and corporate strategy modules.',
+        university: 'GLA University'
+      },
+      {
+        name: 'Dr. Sucheta Agarwal',
+        designation: 'Associate Professor, Management',
+        experience: '15+ years of experience; PhD (IIT Roorkee)',
+        image: '/images/faculty/gla_sucheta.png',
+        background: 'Associate Professor of Management specializing in Human Resource Management, Organizational Behavior, and Entrepreneurial Development with PhD from IIT Roorkee.',
+        university: 'GLA University'
+      },
+      {
+        name: 'Dr. Vikas Kumar Tripathi',
+        designation: 'Professor, Marketing & Consumer Behavior',
+        experience: '25+ years of experience; PhD',
+        image: '/images/faculty/gla_vikas.jpg',
+        background: 'Senior Professor specializing in digital marketing, consumer decision making, and service quality with over 70 research publications in premier indexed journals.',
         university: 'GLA University'
       }
     ]
@@ -313,8 +333,9 @@ function FacultyAvatar({ src, alt, name }: { src?: string; alt: string; name: st
 
   // Extract cleaned initials from name
   const initials = name
+    .replace(/[()]/g, '')
     .split(' ')
-    .filter((n) => !['Dr.', 'Prof', 'Prof.', 'Mr.', 'Ms.', 'Mrs.'].includes(n))
+    .filter((n) => !['Dr.', 'Dr', 'Prof', 'Prof.', 'Mr.', 'Ms.', 'Mrs.'].includes(n))
     .map((n) => n[0])
     .filter(Boolean)
     .slice(0, 2)
