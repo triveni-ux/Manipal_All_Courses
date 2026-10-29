@@ -408,10 +408,10 @@ export function MbaGlaPage() {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-              <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-2xs">
+                <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-2xs">
                 <Check className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900">Private-Sector Employment</h4>
+                  <h3 className="text-sm font-bold text-gray-900">Private-Sector Employment</h3>
                   <p className="text-xs text-gray-600 mt-0.5">
                     Valid for private-sector employment across India in leading corporations, startups and MNCs.
                   </p>
@@ -421,7 +421,7 @@ export function MbaGlaPage() {
               <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-2xs">
                 <Check className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900">Government &amp; PSU Applications</h4>
+                  <h3 className="text-sm font-bold text-gray-900">Government &amp; PSU Applications</h3>
                   <p className="text-xs text-gray-600 mt-0.5">
                     Valid for government and PSU applications that accept UGC-entitled online postgraduate degrees.
                   </p>
@@ -431,7 +431,7 @@ export function MbaGlaPage() {
               <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-2xs">
                 <Check className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900">Further Academic Study</h4>
+                  <h3 className="text-sm font-bold text-gray-900">Further Academic Study</h3>
                   <p className="text-xs text-gray-600 mt-0.5">
                     Valid for higher academic research, including doctoral / Ph.D. degree admissions.
                   </p>
@@ -441,7 +441,7 @@ export function MbaGlaPage() {
               <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-2xs">
                 <Check className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900">Not a Correspondence Certificate</h4>
+                  <h3 className="text-sm font-bold text-gray-900">Not a Correspondence Certificate</h3>
                   <p className="text-xs text-gray-600 mt-0.5">
                     Delivery is online with interactive live &amp; recorded classes, assignments, and online exams.
                   </p>

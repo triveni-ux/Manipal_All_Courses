@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { LeadFormModal } from './LeadFormModal';
@@ -34,18 +33,11 @@ export function Layout() {
   return (
     <div className="min-h-screen flex flex-col font-sans text-[#333333] bg-white pb-[72px] md:pb-0">
       <Navbar />
-      <AnimatePresence mode="wait">
-        <motion.main 
-          key={location.pathname}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.3 }}
-          className={`flex-grow ${isNoBannerPage ? 'pt-[72px]' : 'pt-[100px]'}`}
-        >
-          <Outlet />
-        </motion.main>
-      </AnimatePresence>
+      <main 
+        className={`flex-grow ${isNoBannerPage ? 'pt-[72px]' : 'pt-[100px]'}`}
+      >
+        <Outlet />
+      </main>
       <Footer />
       <LeadFormModal />
       <Toast />

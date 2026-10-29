@@ -814,6 +814,7 @@ export function LeadFormModal() {
                         <select 
                           required
                           value={selectedCourseId}
+                          aria-label="Select course"
                           onChange={(e) => {
                             setSelectedCourseId(e.target.value);
                             setSpecialization('');
@@ -835,6 +836,7 @@ export function LeadFormModal() {
                           <select 
                             required
                             value={studentOrWorking}
+                            aria-label="Student or working status"
                             onChange={e => {
                               const val = e.target.value as 'Student' | 'Working Professional' | '';
                               setStudentOrWorking(val);
@@ -858,6 +860,7 @@ export function LeadFormModal() {
                             <select 
                               required
                               value={workExperienceYears}
+                              aria-label="Work experience"
                               onChange={e => setWorkExperienceYears(e.target.value as any)}
                               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
                             >
@@ -875,6 +878,7 @@ export function LeadFormModal() {
                             <select 
                               required
                               value={studentStatus}
+                              aria-label="Academic status"
                               onChange={e => setStudentStatus(e.target.value as any)}
                               className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
                             >
@@ -892,6 +896,7 @@ export function LeadFormModal() {
                         <select 
                           required
                           value={workExperience}
+                          aria-label="Highest qualification"
                           onChange={e => setWorkExperience(e.target.value)}
                           className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
                         >
