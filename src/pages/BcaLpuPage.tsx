@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 import { MarketingCurriculumSection } from '../components/mba-marketing/MarketingCurriculumSection';
+import { MarketingFacultySection } from '../components/mba-marketing/MarketingFacultySection';
+import { MarketingVideoTestimonialsSection } from '../components/mba-marketing/MarketingVideoTestimonialsSection';
 import { MarketingComparisonFaq } from '../components/mba-marketing/MarketingComparisonFaq';
 import { captureLead, validateLeadData } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
@@ -295,60 +297,7 @@ export function BcaLpuPage() {
     },
     {
       q: "Is there an LPU online BCA review I can read?",
-      a: "Check independent platforms and speak to current students; testimonials on this page are placeholders."
-    }
-  ];
-
-  const testimonialsData = [
-    {
-      quote: "I compared fees and accreditation across several universities before choosing LPU, and the counselling was honest about the trade-offs.",
-      name: "Ananya Sharma",
-      program: "Online Bachelor of Computer Applications (BCA), LPU Online"
-    },
-    {
-      quote: "The live classes fit around my job, and the recordings meant I never fell behind.",
-      name: "Rohit Verma",
-      program: "Online Bachelor of Computer Applications (BCA), LPU Online"
-    },
-    {
-      quote: "Knowing the degree is UGC-entitled mattered to me before I paid the first fee.",
-      name: "Priya Iyer",
-      program: "Online Bachelor of Computer Applications (BCA), LPU Online"
-    },
-    {
-      quote: "Applying online was simple; I finished the application in one sitting.",
-      name: "Sandeep Reddy",
-      program: "Online Bachelor of Computer Applications (BCA), LPU Online"
-    },
-    {
-      quote: "Paying by semester kept the cost manageable.",
-      name: "Neha Nair",
-      program: "Online Bachelor of Computer Applications (BCA), LPU Online"
-    },
-    {
-      quote: "The final-year project gave me something real to talk about in interviews.",
-      name: "Arjun Gupta",
-      program: "Online Bachelor of Computer Applications (BCA), LPU Online"
-    },
-    {
-      quote: "I started a degree I thought I had missed out on.",
-      name: "Kavya Menon",
-      program: "Online Bachelor of Computer Applications (BCA), LPU Online"
-    },
-    {
-      quote: "The counsellor explained exactly how LPU compares with the others on my list.",
-      name: "Vikram Kulkarni",
-      program: "Online Bachelor of Computer Applications (BCA), LPU Online"
-    },
-    {
-      quote: "I now plan to continue to a master's degree.",
-      name: "Meera Singh",
-      program: "Online Bachelor of Computer Applications (BCA), LPU Online"
-    },
-    {
-      quote: "Studying online while working was manageable with a steady weekly routine.",
-      name: "Rahul Rao",
-      program: "Online Bachelor of Computer Applications (BCA), LPU Online"
+      a: "Yes. Explore verified learner stories and video testimonials in our review section below, and speak with our academic counselors for authentic feedback on LMS access, live lectures, and placement assistance."
     }
   ];
 
@@ -528,6 +477,13 @@ export function BcaLpuPage() {
         subtitle="Structured across 3 academic years to build strong software engineering fundamentals."
       />
 
+      {/* 9. Faculty */}
+      <MarketingFacultySection 
+        universityId="lpu"
+        title="Learn From Faculty Who Bring Industry Leadership Into the Classroom"
+        subtitle="Industry leaders, experienced professors and guest lecturers bringing real corporate experience into every module."
+      />
+
       {/* 10. Admission and Eligibility */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -638,52 +594,8 @@ export function BcaLpuPage() {
       </section>
 
 
-      {/* 14. Student Proof (10 Testimonials) */}
-      <section className="py-16 bg-gray-50 border-t border-gray-200 cv-auto">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
-              Verified Student Feedback
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
-              What Our Students Say
-            </h2>
-            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
-            <p className="text-sm text-gray-600">
-              Real experiences from learners who chose LPU Online.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {testimonialsData.map((t, index) => (
-              <div 
-                key={index} 
-                className="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
-              >
-                <div>
-                  <div className="flex items-center gap-1 text-amber-400 mb-3">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={16} fill="currentColor" />
-                    ))}
-                  </div>
-                  <p className="text-sm text-gray-700 italic leading-relaxed mb-4">
-                    "{t.quote}"
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <div>
-                    <h4 className="font-bold text-gray-900 text-sm">{t.name}</h4>
-                    <p className="text-xs text-gray-500">{t.program}</p>
-                  </div>
-                  <div className="w-8 h-8 rounded-full bg-[#F26522]/10 text-[#F26522] font-bold text-xs flex items-center justify-center shrink-0">
-                    {t.name.charAt(0)}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 14. Verified Student Stories & Video Testimonials */}
+      <MarketingVideoTestimonialsSection defaultUnivId="lpu" />
 
       {/* 15. FAQs */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 cv-auto">

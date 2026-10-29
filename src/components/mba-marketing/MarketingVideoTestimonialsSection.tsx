@@ -140,10 +140,39 @@ const UNIVERSITY_VIDEO_TESTIMONIALS: UniversityVideoConfig[] = [
   {
     id: 'lpu',
     name: 'LPU Online',
-    badge: 'NAAC A++ Accredited • UGC-Entitled',
-    videos: [],
-    isPlaceholder: true,
-    placeholderNotice: 'Lovely Professional University Online learner video reviews for the current academic session are being published to the official student portal. Detailed placement records are available on request.'
+    badge: 'NAAC A++ • Verified Student Stories',
+    videos: [
+      {
+        id: 'lpu-jagannath',
+        studentName: 'Jagannath Ojha',
+        programme: 'Online MCA / Computer Applications',
+        university: 'LPU Online',
+        thumbnail: 'https://img.youtube.com/vi/psuUn0zVf4U/hqdefault.jpg',
+        youtubeId: 'psuUn0zVf4U',
+        batchOrPlacement: 'Computer Applications Cohort',
+        context: 'Shares his journey with LPU Online, the intuitive LMS interface, interactive weekend sessions, and how the computing curriculum elevated his practical coding and career prospects.'
+      },
+      {
+        id: 'lpu-aaliya',
+        studentName: 'Aaliya',
+        programme: 'LPU Online Degree Learner',
+        university: 'LPU Online',
+        thumbnail: 'https://img.youtube.com/vi/Ph-a5actVWE/hqdefault.jpg',
+        youtubeId: 'Ph-a5actVWE',
+        batchOrPlacement: 'Degree Graduate',
+        context: 'Reflects on whether studying an online degree at LPU was worth it, discussing flexible self-paced study, semester exam scheduling, and mentor responsiveness.'
+      },
+      {
+        id: 'lpu-sarita',
+        studentName: 'Sarita Sainik',
+        programme: 'LPU Online Postgraduate Program',
+        university: 'LPU Online',
+        thumbnail: 'https://img.youtube.com/vi/Aj81mGAC-_M/hqdefault.jpg',
+        youtubeId: 'Aj81mGAC-_M',
+        batchOrPlacement: 'Online Learner',
+        context: 'Explains how the flexible digital campus and recorded lectures allowed her to achieve an accredited university degree from home without compromising daily commitments.'
+      }
+    ]
   },
   {
     id: 'gla',
@@ -195,11 +224,13 @@ export function MarketingVideoTestimonialsSection({
   };
 
   const { openModal } = useModal();
+  const isLocked = Boolean(defaultUnivId);
+  const activeId = isLocked ? defaultUnivId! : selectedUnivId;
   const availableUniversities = UNIVERSITY_VIDEO_TESTIMONIALS.filter((u) => u.videos && u.videos.length > 0);
   const currentUniv =
-    availableUniversities.find((u) => u.id === selectedUnivId) ||
-    availableUniversities[0] ||
-    UNIVERSITY_VIDEO_TESTIMONIALS[0];
+    availableUniversities.find((u) => u.id === activeId) ||
+    (isLocked ? null : availableUniversities[0]) ||
+    null;
 
   const displayVideos = genericVideos || currentUniv?.videos || [];
   const isGenericMode = !!genericVideos;
@@ -223,8 +254,8 @@ export function MarketingVideoTestimonialsSection({
         </p>
       </div>
 
-      {/* Intrusive University Discovery Card */}
-      {!isGenericMode && availableUniversities.length > 1 && (
+      {/* Intrusive University Discovery Card (Hidden when locked to a single university) */}
+      {!isGenericMode && !isLocked && availableUniversities.length > 1 && (
         <div className="bg-[#FFF6F2] border-2 border-[#FFC8B3] rounded-2xl p-4 sm:p-6 mb-7 shadow-2xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-3">

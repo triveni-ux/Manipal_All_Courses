@@ -265,10 +265,57 @@ const FACULTY_DATA: UniversityFacultyConfig[] = [
     id: 'lpu',
     name: 'LPU Online',
     badge: 'NAAC A++ Accredited • UGC-Entitled',
-    summary: 'Lovely Professional University Online features live weekend lectures by top university faculty and masterclasses by industry practitioners.',
-    faculty: [],
-    isPlaceholder: true,
-    placeholderNotice: 'Lovely Professional University Online conducts live weekend lectures with senior management faculty and masterclasses by industry experts.'
+    summary: 'Distinguished computer science academicians, software researchers, and technology mentors at Lovely Professional University.',
+    faculty: [
+      {
+        name: 'Dr. Pawan Kumar',
+        designation: 'Associate Professor & HOD',
+        experience: '16+ years of experience; PhD',
+        image: '/images/faculty/lpu_pawan.jpg',
+        background: 'Head of Department at School of Computer Applications, leading cloud computing, machine learning, and enterprise software engineering modules.',
+        university: 'LPU Online'
+      },
+      {
+        name: 'Dr. Harpreet Kaur',
+        designation: 'Professor, Computer Science',
+        experience: '18+ years of experience; PhD',
+        image: '/images/faculty/lpu_harpreet.jpg',
+        background: 'Professor in Computer Science & Engineering, mentoring students in algorithms, data structures, and advanced software engineering methodologies.',
+        university: 'LPU Online'
+      },
+      {
+        name: 'Dr. Rahul Saha',
+        designation: 'Associate Professor, Cybersecurity & Networks',
+        experience: '14+ years of experience; PhD',
+        image: '/images/faculty/lpu_rahul.jpg',
+        background: 'Associate Professor specializing in network security, cryptographic protocols, cloud security architectures, and distributed systems.',
+        university: 'LPU Online'
+      },
+      {
+        name: 'Dr. Sangeeta Rai',
+        designation: 'Assistant Professor, Computer Science',
+        experience: '10+ years of experience; PhD',
+        image: '/images/faculty/lpu_sangeeta.jpg',
+        background: 'Assistant Professor specializing in web application architecture, object-oriented programming with Java/Python, and full-stack development.',
+        university: 'LPU Online'
+      },
+      {
+        name: 'Dr. Lokesh Jasrai',
+        designation: 'Professor, Analytics & Technology',
+        experience: '20+ years of experience; PhD',
+        image: '/images/faculty/lpu_lokesh.jpg',
+        background: 'Professor and textbook author on data analysis, specializing in predictive modeling, business analytics, and technology adoption.',
+        university: 'LPU Online'
+      },
+      {
+        name: 'Dr. Rajesh Verma',
+        designation: 'Senior Dean & Professor',
+        experience: '22+ years of experience; PhD',
+        image: '/images/faculty/lpu_rajesh.jpg',
+        background: 'Senior academic leader guiding interdisciplinary technology management, corporate internships, and industry placement linkages at LPU.',
+        university: 'LPU Online'
+      }
+    ]
   },
   {
     id: 'gla',
