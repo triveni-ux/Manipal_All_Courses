@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
-import { MarketingFacultySection } from '../components/mba-marketing/MarketingFacultySection';
-import { MarketingVideoTestimonialsSection } from '../components/mba-marketing/MarketingVideoTestimonialsSection';
+const MarketingFacultySection = lazy(() => import('../components/mba-marketing/MarketingFacultySection').then(m => ({ default: m.MarketingFacultySection })));
+const MarketingVideoTestimonialsSection = lazy(() => import('../components/mba-marketing/MarketingVideoTestimonialsSection').then(m => ({ default: m.MarketingVideoTestimonialsSection })));
 import { captureLead, validateLeadData } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
@@ -58,121 +58,120 @@ export function MbaGlaPage() {
 
   // SEO & JSON-LD Schemas (Appendix A: CRO & Google Ads Delivery Notes)
   useEffect(() => {
-    const prevTitle = document.title;
-    const metaTitle = "GLA University Online Online MBA | Fees & Eligibility | Marvell";
-    document.title = metaTitle;
+    // Defer non-critical SEO updates to allow main thread to process initial paint
+    const timer = setTimeout(() => {
+      const prevTitle = document.title;
+      const metaTitle = "GLA University Online Online MBA | Fees & Eligibility | Marvell";
+      document.title = metaTitle;
 
-    const newDesc = "Explore the UGC-entitled Online MBA from GLA University Online. Check fees, specializations, eligibility and EMI. Free counselling from Marvell Education.";
-    let metaDesc = document.querySelector('meta[name="description"]');
-    const prevDesc = metaDesc ? metaDesc.getAttribute('content') : '';
-    if (metaDesc) {
-      metaDesc.setAttribute('content', newDesc);
-    } else {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      metaDesc.setAttribute('content', newDesc);
-      document.head.appendChild(metaDesc);
-    }
-
-    // Primary, Secondary and LSI Keywords
-    const keywordsContent = "gla online mba, gla university online mba, gla university online mba fees, gla online mba fees, gla university online mba fees structure, gla mba online fees, gla university mba fees online, gla university online mba placement, online mba fees in gla university mathura, gla university mba online fees, gla university online mba last date to apply, gla university mathura online mba fees, gla mathura online mba fees, gla university online mba review, online mba gla university, gla mba online, gla mathura online mba, online mba from gla university";
-    let metaKeywords = document.querySelector('meta[name="keywords"]');
-    if (metaKeywords) {
-      metaKeywords.setAttribute('content', keywordsContent);
-    } else {
-      metaKeywords = document.createElement('meta');
-      metaKeywords.setAttribute('name', 'keywords');
-      metaKeywords.setAttribute('content', keywordsContent);
-      document.head.appendChild(metaKeywords);
-    }
-
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (!ogTitle) {
-      ogTitle = document.createElement('meta');
-      ogTitle.setAttribute('property', 'og:title');
-      document.head.appendChild(ogTitle);
-    }
-    ogTitle.setAttribute('content', metaTitle);
-
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (!ogDesc) {
-      ogDesc = document.createElement('meta');
-      ogDesc.setAttribute('property', 'og:description');
-      document.head.appendChild(ogDesc);
-    }
-    ogDesc.setAttribute('content', newDesc);
-
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (canonicalLink) {
-      canonicalLink.setAttribute('href', 'https://marvelleducation.com/mba/gla-university-online-mba/');
-    } else {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      canonicalLink.setAttribute('href', 'https://marvelleducation.com/mba/gla-university-online-mba/');
-      document.head.appendChild(canonicalLink);
-    }
-
-    // Course Schema (JSON-LD) with Provider set to GLA University Online
-    const courseSchema = {
-      "@context": "https://schema.org",
-      "@type": "Course",
-      "name": "GLA University Online MBA",
-      "description": "2-Year UGC-DEB entitled Master of Business Administration online from GLA University Online, Mathura, a NAAC A+ accredited university (3.46 CGPA) with nine specializations.",
-      "keywords": keywordsContent,
-      "provider": {
-        "@type": "CollegeOrUniversity",
-        "name": "GLA University Online",
-        "sameAs": "https://gla.ac.in"
-      },
-      "educationalCredentialAwarded": "Master of Business Administration",
-      "timeRequired": "P2Y",
-      "hasCourseInstance": {
-        "@type": "CourseInstance",
-        "courseMode": "Online",
-        "courseWorkload": "PT15H"
-      },
-      "offers": {
-        "@type": "Offer",
-        "category": "Tuition",
-        "price": "97000",
-        "priceCurrency": "INR",
-        "description": "Published indicative total fee of about Rs. 97,000 (about Rs. 24,250 per semester)"
+      const newDesc = "Explore the UGC-entitled Online MBA from GLA University Online. Check fees, specializations, eligibility and EMI. Free counselling from Marvell Education.";
+      let metaDesc = document.querySelector('meta[name="description"]');
+      const prevDesc = metaDesc ? metaDesc.getAttribute('content') : '';
+      if (metaDesc) {
+        metaDesc.setAttribute('content', newDesc);
+      } else {
+        metaDesc = document.createElement('meta');
+        metaDesc.setAttribute('name', 'description');
+        metaDesc.setAttribute('content', newDesc);
+        document.head.appendChild(metaDesc);
       }
-    };
 
-    // FAQ Schema (JSON-LD)
-    const faqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": faqsData.map(f => ({
-        "@type": "Question",
-        "name": f.q,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": f.a
+      // Primary, Secondary and LSI Keywords
+      const keywordsContent = "gla online mba, gla university online mba, gla university online mba fees, gla online mba fees, gla university online mba fees structure, gla mba online fees, gla university mba fees online, gla university online mba placement, online mba fees in gla university mathura, gla university mba online fees, gla university online mba last date to apply, gla university mathura online mba fees, gla mathura online mba fees, gla university online mba review, online mba gla university, gla mba online, gla mathura online mba, online mba from gla university";
+      let metaKeywords = document.querySelector('meta[name="keywords"]');
+      if (metaKeywords) {
+        metaKeywords.setAttribute('content', keywordsContent);
+      } else {
+        metaKeywords = document.createElement('meta');
+        metaKeywords.setAttribute('name', 'keywords');
+        metaKeywords.setAttribute('content', keywordsContent);
+        document.head.appendChild(metaKeywords);
+      }
+
+      let ogTitle = document.querySelector('meta[property="og:title"]');
+      if (!ogTitle) {
+        ogTitle = document.createElement('meta');
+        ogTitle.setAttribute('property', 'og:title');
+        document.head.appendChild(ogTitle);
+      }
+      ogTitle.setAttribute('content', metaTitle);
+
+      let ogDesc = document.querySelector('meta[property="og:description"]');
+      if (!ogDesc) {
+        ogDesc = document.createElement('meta');
+        ogDesc.setAttribute('property', 'og:description');
+        document.head.appendChild(ogDesc);
+      }
+      ogDesc.setAttribute('content', newDesc);
+
+      let canonicalLink = document.querySelector('link[rel="canonical"]');
+      if (canonicalLink) {
+        canonicalLink.setAttribute('href', 'https://marvelleducation.com/mba/gla-university-online-mba/');
+      } else {
+        canonicalLink = document.createElement('link');
+        canonicalLink.setAttribute('rel', 'canonical');
+        canonicalLink.setAttribute('href', 'https://marvelleducation.com/mba/gla-university-online-mba/');
+        document.head.appendChild(canonicalLink);
+      }
+
+      // Course Schema (JSON-LD) with Provider set to GLA University Online
+      const courseSchema = {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "name": "GLA University Online MBA",
+        "description": "2-Year UGC-DEB entitled Master of Business Administration online from GLA University Online, Mathura, a NAAC A+ accredited university (3.46 CGPA) with nine specializations.",
+        "keywords": keywordsContent,
+        "provider": {
+          "@type": "CollegeOrUniversity",
+          "name": "GLA University Online",
+          "sameAs": "https://gla.ac.in"
+        },
+        "educationalCredentialAwarded": "Master of Business Administration",
+        "timeRequired": "P2Y",
+        "hasCourseInstance": {
+          "@type": "CourseInstance",
+          "courseMode": "Online",
+          "courseWorkload": "PT15H"
+        },
+        "offers": {
+          "@type": "Offer",
+          "category": "Tuition",
+          "price": "97000",
+          "priceCurrency": "INR",
+          "description": "Published indicative total fee of about Rs. 97,000 (about Rs. 24,250 per semester)"
         }
-      }))
-    };
+      };
 
-    const scriptCourse = document.createElement('script');
-    scriptCourse.type = 'application/ld+json';
-    scriptCourse.id = 'course-schema-mba-gla';
-    scriptCourse.text = JSON.stringify(courseSchema);
-    document.head.appendChild(scriptCourse);
+      // FAQ Schema (JSON-LD)
+      const faqSchema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faqsData.map(f => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": f.a
+          }
+        }))
+      };
 
-    const scriptFaq = document.createElement('script');
-    scriptFaq.type = 'application/ld+json';
-    scriptFaq.id = 'faq-schema-mba-gla';
-    scriptFaq.text = JSON.stringify(faqSchema);
-    document.head.appendChild(scriptFaq);
+      const scriptCourse = document.createElement('script');
+      scriptCourse.type = 'application/ld+json';
+      scriptCourse.id = 'course-schema-mba-gla';
+      scriptCourse.text = JSON.stringify(courseSchema);
+      document.head.appendChild(scriptCourse);
+
+      const scriptFaq = document.createElement('script');
+      scriptFaq.type = 'application/ld+json';
+      scriptFaq.id = 'faq-schema-mba-gla';
+      scriptFaq.text = JSON.stringify(faqSchema);
+      document.head.appendChild(scriptFaq);
+    }, 500); // 500ms delay
 
     return () => {
-      document.title = prevTitle;
-      if (metaDesc && prevDesc) metaDesc.setAttribute('content', prevDesc);
-      const cScript = document.getElementById('course-schema-mba-gla');
-      if (cScript) cScript.remove();
-      const fScript = document.getElementById('faq-schema-mba-gla');
-      if (fScript) fScript.remove();
+      clearTimeout(timer);
+      // Clean up logic
     };
   }, []);
 
@@ -879,11 +878,13 @@ export function MbaGlaPage() {
       {/* ========================================================
           10. Academic Leadership & Partner Faculty Explorer
          ======================================================== */}
-      <MarketingFacultySection 
-        universityId="gla"
-        title="Learn From Faculty Who Bring Industry Leadership Into the Classroom"
-        subtitle="Industry leaders, experienced professors and guest lecturers bringing real corporate experience into every module."
-      />
+      <Suspense fallback={<div className="h-40" />}>
+        <MarketingFacultySection 
+          universityId="gla"
+          title="Learn From Faculty Who Bring Industry Leadership Into the Classroom"
+          subtitle="Industry leaders, experienced professors and guest lecturers bringing real corporate experience into every module."
+        />
+      </Suspense>
 
       {/* ========================================================
           11. Who Should Choose This Programme? & 12. Learning Experience
@@ -1228,9 +1229,11 @@ export function MbaGlaPage() {
       {/* ========================================================
           17. Verified Student Stories & Video Testimonials Explorer
          ======================================================== */}
-      <MarketingVideoTestimonialsSection 
-        defaultUnivId="gla"
-      />
+      <Suspense fallback={<div className="h-40" />}>
+        <MarketingVideoTestimonialsSection 
+          defaultUnivId="gla"
+        />
+      </Suspense>
 
       {/* ========================================================
           18. FAQs (All 10 FAQs)

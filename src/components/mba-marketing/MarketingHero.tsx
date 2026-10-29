@@ -133,8 +133,6 @@ export function MarketingHero({
   universityCode
 }: MarketingHeroProps) {
   const { showToast } = useModal();
-  const [timeLeft, setTimeLeft] = useState("2d 14h 22m 10s");
-
   // Hero Lead Form State
   const [heroFullName, setHeroFullName] = useState('');
   const [heroPhone, setHeroPhone] = useState('');
@@ -152,37 +150,6 @@ export function MarketingHero({
   const [heroStudentStatus, setHeroStudentStatus] = useState<'Undergraduate' | 'Postgraduate' | 'Final Yr UG' | ''>('');
 
   const isMba = (courseName || title || '').toUpperCase().includes('MBA') || (courseDegree || '').toUpperCase().includes('MBA');
-
-  // 2-day countdown timer
-  useEffect(() => {
-    const storageKey = 'marketing_mba_timer';
-    let target = localStorage.getItem(storageKey);
-    const setTarget = () => {
-      const t = Date.now() + 2 * 24 * 60 * 60 * 1000 + 14 * 3600 * 1000;
-      localStorage.setItem(storageKey, t.toString());
-      return t;
-    };
-    let targetNum = target ? parseInt(target, 10) : setTarget();
-    if (isNaN(targetNum) || targetNum <= Date.now()) {
-      targetNum = setTarget();
-    }
-
-    const interval = setInterval(() => {
-      const now = Date.now();
-      let diff = targetNum - now;
-      if (diff <= 0) {
-        targetNum = setTarget();
-        diff = targetNum - now;
-      }
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const s = Math.floor((diff % (1000 * 60)) / 1000);
-      setTimeLeft(`${d}d ${h}h ${m}m ${s}s`);
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
 
   const handleHeroNextStep = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -431,11 +398,7 @@ export function MarketingHero({
 
               {/* Urgency Counter Strip */}
               <div className="inline-flex flex-wrap items-center gap-4 bg-black/40 border border-white/10 px-4 py-2.5 rounded-xl backdrop-blur-sm">
-                <div className="flex items-center gap-2 text-xs text-gray-200">
-                  <Clock size={16} className="text-[#FF8C5A]" />
-                  <span>Next Batch Intake Closing In: <span className="font-mono text-[#FF8C5A] font-bold">{timeLeft}</span></span>
-                </div>
-                <div className="hidden sm:flex items-center gap-2 text-xs text-gray-300 border-l border-white/20 pl-3">
+                <div className="hidden sm:flex items-center gap-2 text-xs text-gray-300">
                   <div className="w-16 h-2 bg-white/20 rounded-full overflow-hidden">
                     <div className="h-full bg-[#FF8C5A] rounded-full" style={{ width: '92%' }}></div>
                   </div>
