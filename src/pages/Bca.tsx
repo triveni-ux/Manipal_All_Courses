@@ -1022,19 +1022,21 @@ export function Bca() {
           }
         ]}
         faqsData={faqsData}
-        ctaTitle="Apply for Your Online BCA Course Today"
-        ctaSubtitle="Compare, evaluate, and enrol in top UGC-DEB entitled online BCA programmes with guidance from our admission counsellors:"
+        ctaTitle="Apply for Your Online Bachelor of Computer Applications (BCA) Today"
+        ctaSubtitle="Get details about:"
         ctaChecklist={[
-          "Compare partner universities: MUJ (NAAC A+), Amity, LPU, GLA, and Arka Jain",
-          "Confirm UGC-DEB entitlement, monthly EMI options and syllabus with our counsellor",
-          "Choose your track: Cloud Computing, Data Science, Cybersecurity, or Software Engineering",
-          "Complete your application 100% online"
+          "Eligibility",
+          "Fees and EMI",
+          "Specializations and Curriculum",
+          "Career Opportunities",
+          "How to Apply Online",
+          "UGC-DEB Validity Confirmation"
         ]}
-        ctaFormTitle="Get Programme Details"
-        ctaFormSubtitle="Our admission counsellor will confirm UGC-DEB approval, monthly EMI plans and the right university for you."
-        ctaButtonText="Get Programme Details"
-        ctaMicrocopy="Our admission counsellor will confirm UGC-DEB approval, monthly EMI plans and the right university for you."
-        thankYouMessage="Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, EMI plans and next steps."
+        ctaFormTitle="Get Bachelor of Computer Applications (BCA) Details"
+        ctaFormSubtitle="Our counsellor will confirm UGC-DEB approval, current fees, eligibility and the best-fit university for you."
+        ctaButtonText="Get Details"
+        ctaMicrocopy="Our counsellor will confirm UGC-DEB approval, current fees, eligibility and the best-fit university for you."
+        thankYouMessage="Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with UGC-DEB validity confirmation, fee plans and next steps."
         whatsappUrl={whatsappUrl}
         universityOptions={[
           "Manipal University Jaipur (NAAC A+)",
@@ -1060,7 +1062,7 @@ export function Bca() {
       <section className="bg-gray-50 border-t border-gray-200 py-6 mb-16 md:mb-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-xs text-gray-500 leading-relaxed max-w-4xl mx-auto">
-            Marvell Education is a higher education services and admission guidance company. We provide independent counselling support for select university programmes and are not an official university website. All university names, logos and trademarks belong to their respective owners.
+            Marvell Education is a higher education services and admission guidance company. We provide independent counselling support for select university programmes and are not an official university website. University names and trademarks belong to their owners.
           </p>
         </div>
       </section>
@@ -1085,14 +1087,14 @@ export function Bca() {
           onClick={() => trackConversion('whatsapp_click', { course: 'Online BCA' })}
           className="flex-1 bg-[#25D366] text-white py-2.5 px-2 rounded-lg font-bold text-xs text-center flex items-center justify-center gap-1 shadow-sm cursor-pointer"
         >
-          <MessageSquare size={14} /> WhatsApp
+          <MessageSquare size={14} /> WhatsApp Us
         </a>
         <a
           href="tel:+919986893013"
           onClick={() => trackConversion('call_click', { course: 'Online BCA' })}
           className="flex-1 bg-gray-800 text-white py-2.5 px-2 rounded-lg font-bold text-xs text-center flex items-center justify-center gap-1 shadow-sm font-sans cursor-pointer"
         >
-          <Phone size={14} /> Call
+          <Phone size={14} /> Call Now
         </a>
       </div>
     </div>
@@ -1102,43 +1104,43 @@ export function Bca() {
 // 10 Detailed FAQs data array
 const faqsData = [
   {
-    q: "Q1. Is an online BCA degree valid for IT jobs in India?",
-    a: "Yes. An Online BCA awarded by a UGC-DEB entitled university (such as Manipal University Jaipur, Amity, LPU, GLA, or Arka Jain) holds equal legal validity to a regular on-campus BCA under UGC Gazette Notifications for IT employment and higher education."
+    q: "Q1. What is the online BCA course fee?",
+    a: "Online BCA course fees run from about Rs. 78,500 at Arka Jain to Rs. 1.5 to 2.25 lakh at Amity. Manipal University Jaipur is about Rs. 1.35 to 1.40 lakh. See the comparison table."
   },
   {
-    q: "Q2. What is the eligibility criteria for Online BCA admission?",
-    a: "Candidates must have passed 10+2 (Higher Secondary) from a recognized board or a 3-year diploma in CS/IT/Engineering. Manipal University Jaipur requires a minimum of 40% aggregate marks in 10+2."
+    q: "Q2. Online BCA degree is valid or not: is it recognised in India?",
+    a: "It is valid when the university holds UGC-DEB entitlement for that programme and session. Verify on the UGC-DEB portal before enrolling."
   },
   {
-    q: "Q3. What are the online BCA course fees?",
-    a: "Fees range from approximately ₹78,500 (Arka Jain University) and ₹99,500 (GLA University) up to ₹1.35L-1.40L (Manipal University Jaipur) and ₹1.50L-2.25L (Amity University Online), payable in easy semester installments."
+    q: "Q3. Is there an online BCA course with low fees?",
+    a: "Yes. Arka Jain (about Rs. 78,500) and GLA (about Rs. 99,500) are the lowest-fee options we reviewed. Confirm current fees with our counsellor."
   },
   {
-    q: "Q4. Can I apply for Online MCA or MBA after completing an Online BCA?",
-    a: "Yes! A UGC-entitled Online BCA satisfies all prerequisite undergraduate degree requirements for direct entry into Online MCA, Regular MCA, MBA, or M.Sc IT programmes."
+    q: "Q4. How do I get online BCA admission?",
+    a: "Fill in the online application, upload your documents, complete your DEB-ID and pay the fee. Most programmes reviewed are merit-based with no entrance exam."
   },
   {
-    q: "Q5. Does Sikkim Manipal University (SMU) offer an Online BCA?",
-    a: "No. Sikkim Manipal University offers Online MCA, Online MBA, Online BBA, Online BCom, and Online MCom on Online Manipal, but does not offer Online BCA. For an Online BCA in the Manipal group, Manipal University Jaipur (MUJ) is the entitled university."
+    q: "Q5. What is the eligibility for an online BCA program?",
+    a: "10+2 or equivalent. MUJ lists 40% marks. Most universities reviewed accept any stream."
   },
   {
-    q: "Q6. Are there any entrance exams required for Online BCA admission?",
-    a: "No entrance exam is required for most partner universities. Admissions are merit-based based on your 10+2 or diploma marks."
+    q: "Q6. What is the online BCA syllabus?",
+    a: "Year 1 covers programming, computer organisation and databases; Year 2 data structures, object-oriented programming, networks and software engineering; Year 3 specialization electives and a project."
   },
   {
-    q: "Q7. What is DEB-ID and why is it mandatory?",
-    a: "DEB-ID is a unique digital identifier created on the official UGC-DEB portal (deb.ugc.ac.in). It verifies your student credentials and ensures your online degree is officially registered with the University Grants Commission."
+    q: "Q7. Is there an online BCA in cyber security?",
+    a: "Yes. Manipal University Jaipur offers Cybersecurity in Semesters 5 and 6, and Amity offers Cloud and Security."
   },
   {
-    q: "Q8. How are examinations conducted in an Online BCA?",
-    a: "Examinations are conducted online at the end of each semester using secure AI-proctored web platforms, allowing you to take exams safely from your computer at home."
+    q: "Q8. Is there an online BCA in data science or data science and analytics?",
+    a: "Yes. MUJ offers Data Science and Analytics and Amity offers Data Science and Data Analytics tracks."
   },
   {
-    q: "Q9. Is no-cost EMI available for Online BCA tuition fees?",
-    a: "Yes, flexible zero-interest monthly EMI plans are available across partner universities through leading banking and NBFC partners."
+    q: "Q9. Is there an online BCA in cloud computing?",
+    a: "Yes. Manipal University Jaipur offers Cloud Computing as an elective, and Amity offers Cloud and Security."
   },
   {
-    q: "Q10. Do partner universities offer placement assistance for Online BCA students?",
-    a: "Yes, partner universities provide dedicated career portals, resume profiling, technical mock interviews, and recruitment connections with top IT employers like TCS, Infosys, Wipro, Accenture, and HCLTech."
+    q: "Q10. Can I do an online MCA after an online BCA degree?",
+    a: "Yes. BCA is the standard route to MCA. See our Online MCA pages."
   }
 ];
