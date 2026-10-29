@@ -268,6 +268,8 @@ export default function App() {
               {/* Online Bachelor of Computer Applications (BCA) Category Hub Page */}
               <Route path="online-bachelor-of-computer-applications" element={<Bca />} />
               <Route path="online-bachelor-of-computer-applications/" element={<Bca />} />
+              <Route path="Online-bca-bachelor-of-computer-application" element={<Bca />} />
+              <Route path="Online-bca-bachelor-of-computer-application/" element={<Bca />} />
               <Route path="online-bca" element={<Bca />} />
               <Route path="online-bca/" element={<Bca />} />
               <Route path="bca" element={<Bca />} />
@@ -276,6 +278,8 @@ export default function App() {
               {/* Online Bachelor of Business Administration (BBA) Category Hub Page */}
               <Route path="online-bachelor-of-business-administration" element={<BbaHubPage />} />
               <Route path="online-bachelor-of-business-administration/" element={<BbaHubPage />} />
+              <Route path="Online-bba-bachelor-of-business-administration" element={<BbaHubPage />} />
+              <Route path="Online-bba-bachelor-of-business-administration/" element={<BbaHubPage />} />
               <Route path="online-bba" element={<BbaHubPage />} />
               <Route path="online-bba/" element={<BbaHubPage />} />
               <Route path="bba" element={<BbaHubPage />} />
@@ -284,6 +288,8 @@ export default function App() {
               {/* Bachelor of Business Management (BBM) Category Hub Page */}
               <Route path="bachelor-of-business-management" element={<BbmHubPage />} />
               <Route path="bachelor-of-business-management/" element={<BbmHubPage />} />
+              <Route path="Bbm-bachelor-of-business-management" element={<BbmHubPage />} />
+              <Route path="Bbm-bachelor-of-business-management/" element={<BbmHubPage />} />
               <Route path="online-bachelor-of-business-management" element={<BbmHubPage />} />
               <Route path="online-bachelor-of-business-management/" element={<BbmHubPage />} />
               <Route path="bbm" element={<BbmHubPage />} />
