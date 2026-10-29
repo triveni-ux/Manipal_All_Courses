@@ -54,6 +54,7 @@ const BcaLpuPage = lazy(() => import('./pages/BcaLpuPage').then(m => ({ default:
 const BcaAmityPage = lazy(() => import('./pages/BcaAmityPage').then(m => ({ default: m.BcaAmityPage })));
 const BbaSmuPage = lazy(() => import('./pages/BbaSmuPage').then(m => ({ default: m.BbaSmuPage })));
 const BbaMujPage = lazy(() => import('./pages/BbaMujPage').then(m => ({ default: m.BbaMujPage })));
+const Bca = lazy(() => import('./pages/Bca').then(m => ({ default: m.Bca })));
 
 function PageLoader() {
   return (
@@ -261,6 +262,14 @@ export default function App() {
               {/* Amity University Online BCA */}
               <Route path="amity-university-online/online-bachelor-of-computer-applications" element={<BcaAmityPage />} />
               <Route path="amity-university-online/online-bachelor-of-computer-applications/" element={<BcaAmityPage />} />
+
+              {/* Online Bachelor of Computer Applications (BCA) Category Hub Page */}
+              <Route path="online-bachelor-of-computer-applications" element={<Bca />} />
+              <Route path="online-bachelor-of-computer-applications/" element={<Bca />} />
+              <Route path="online-bca" element={<Bca />} />
+              <Route path="online-bca/" element={<Bca />} />
+              <Route path="bca" element={<Bca />} />
+              <Route path="bca/" element={<Bca />} />
 
               {/* Sikkim Manipal University Online BBA */}
               <Route path="sikkim-manipal-university/online-bachelor-of-business-administration" element={<BbaSmuPage />} />
