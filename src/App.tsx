@@ -55,6 +55,7 @@ const BcaAmityPage = lazy(() => import('./pages/BcaAmityPage').then(m => ({ defa
 const BbaSmuPage = lazy(() => import('./pages/BbaSmuPage').then(m => ({ default: m.BbaSmuPage })));
 const BbaMujPage = lazy(() => import('./pages/BbaMujPage').then(m => ({ default: m.BbaMujPage })));
 const Bca = lazy(() => import('./pages/Bca').then(m => ({ default: m.Bca })));
+const BbaHubPage = lazy(() => import('./pages/BbaHubPage').then(m => ({ default: m.BbaHubPage })));
 
 function PageLoader() {
   return (
@@ -271,13 +272,17 @@ export default function App() {
               <Route path="bca" element={<Bca />} />
               <Route path="bca/" element={<Bca />} />
 
+              {/* Online Bachelor of Business Administration (BBA) Category Hub Page */}
+              <Route path="online-bachelor-of-business-administration" element={<BbaHubPage />} />
+              <Route path="online-bachelor-of-business-administration/" element={<BbaHubPage />} />
+              <Route path="online-bba" element={<BbaHubPage />} />
+              <Route path="online-bba/" element={<BbaHubPage />} />
+              <Route path="bba" element={<BbaHubPage />} />
+              <Route path="bba/" element={<BbaHubPage />} />
+
               {/* Sikkim Manipal University Online BBA */}
               <Route path="sikkim-manipal-university/online-bachelor-of-business-administration" element={<BbaSmuPage />} />
               <Route path="sikkim-manipal-university/online-bachelor-of-business-administration/" element={<BbaSmuPage />} />
-              <Route path="online-bba" element={<Navigate to="/courses" replace />} />
-              <Route path="online-bba/" element={<Navigate to="/courses" replace />} />
-              <Route path="bba" element={<Navigate to="/courses" replace />} />
-              <Route path="bba/" element={<Navigate to="/courses" replace />} />
               <Route path="online-bba/sikkim-manipal-university" element={<Navigate to="/sikkim-manipal-university/online-bachelor-of-business-administration/" replace />} />
               <Route path="online-bba/sikkim-manipal-university/" element={<Navigate to="/sikkim-manipal-university/online-bachelor-of-business-administration/" replace />} />
               <Route path="online-bba/smu" element={<Navigate to="/sikkim-manipal-university/online-bachelor-of-business-administration/" replace />} />
