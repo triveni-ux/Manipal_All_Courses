@@ -56,6 +56,7 @@ const BbaSmuPage = lazy(() => import('./pages/BbaSmuPage').then(m => ({ default:
 const BbaMujPage = lazy(() => import('./pages/BbaMujPage').then(m => ({ default: m.BbaMujPage })));
 const Bca = lazy(() => import('./pages/Bca').then(m => ({ default: m.Bca })));
 const BbaHubPage = lazy(() => import('./pages/BbaHubPage').then(m => ({ default: m.BbaHubPage })));
+const BbmHubPage = lazy(() => import('./pages/BbmHubPage').then(m => ({ default: m.BbmHubPage })));
 
 function PageLoader() {
   return (
@@ -279,6 +280,14 @@ export default function App() {
               <Route path="online-bba/" element={<BbaHubPage />} />
               <Route path="bba" element={<BbaHubPage />} />
               <Route path="bba/" element={<BbaHubPage />} />
+
+              {/* Bachelor of Business Management (BBM) Category Hub Page */}
+              <Route path="bachelor-of-business-management" element={<BbmHubPage />} />
+              <Route path="bachelor-of-business-management/" element={<BbmHubPage />} />
+              <Route path="online-bachelor-of-business-management" element={<BbmHubPage />} />
+              <Route path="online-bachelor-of-business-management/" element={<BbmHubPage />} />
+              <Route path="bbm" element={<BbmHubPage />} />
+              <Route path="bbm/" element={<BbmHubPage />} />
 
               {/* Sikkim Manipal University Online BBA */}
               <Route path="sikkim-manipal-university/online-bachelor-of-business-administration" element={<BbaSmuPage />} />
