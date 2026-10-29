@@ -644,6 +644,7 @@ export function MbaLpuPage() {
           10. Faculty
          ======================================================== */}
       <MarketingFacultySection 
+        universityId="lpu"
         title="Learn From Faculty Who Bring Industry Leadership Into the Classroom"
         subtitle="Industry leaders, experienced professors and guest lecturers bringing real corporate experience into every module."
       />
@@ -1110,14 +1111,14 @@ export function MbaLpuPage() {
             <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Explore Online MBA Hub & Partner Universities</h3>
             <div className="flex flex-wrap gap-2 text-xs">
               <Link to="/courses" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Online MBA Hub</Link>
-              <Link to="/mba/lpu-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">LPU Online MBA</Link>
-              <Link to="/mba/arka-jain-university-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Arka Jain Online MBA</Link>
-              <Link to="/mba/gla-university-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">GLA University Online MBA</Link>
-              <Link to="/mba/manipal-university-jaipur-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Manipal University Jaipur Online MBA</Link>
-              <Link to="/mba/sikkim-manipal-university-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Sikkim Manipal University Online MBA</Link>
-              <Link to="/mba/marketing-management/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Marketing Specialization</Link>
-              <Link to="/mba/finance/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Finance Specialization</Link>
-              <Link to="/mba/operations/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Operations Specialization</Link>
+              <Link to="/online-mba/lpu-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">LPU Online MBA</Link>
+              <Link to="/online-mba/arka-jain-university-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Arka Jain Online MBA</Link>
+              <Link to="/online-mba/gla-university-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">GLA University Online MBA</Link>
+              <Link to="/online-mba/manipal-university-jaipur-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Manipal University Jaipur Online MBA</Link>
+              <Link to="/online-mba/sikkim-manipal-university-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Sikkim Manipal University Online MBA</Link>
+              <Link to="/online-mba/marketing-management/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Marketing Specialization</Link>
+              <Link to="/online-mba/finance/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Finance Specialization</Link>
+              <Link to="/online-mba/operations/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Operations Specialization</Link>
             </div>
           </div>
 

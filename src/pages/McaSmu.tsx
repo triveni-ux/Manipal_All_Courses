@@ -225,6 +225,10 @@ export function McaSmu() {
          ======================================================== */}
       <MarketingHero 
         onOpenLeadModal={() => handleOpenLeadModal('smu_hero_cta')}
+        courseName="Online MCA"
+        courseDegree="Master of Computer Applications"
+        universityName="Sikkim Manipal University"
+        universityCode="SMU"
         title="Sikkim Manipal University (SMU) Online MCA,"
         highlightText="UGC-DEB Entitled and Affordable"
         subtitle="Earn a valid, UGC-DEB entitled Master of Computer Applications online from Sikkim Manipal University, part of the Manipal Group and one of India's most established distance and online education providers since 1995. Specialize in AI & Machine Learning, Data Science, Cloud Technology or Cyber Security while you continue to work."

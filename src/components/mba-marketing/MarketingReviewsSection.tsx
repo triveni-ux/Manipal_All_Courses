@@ -334,11 +334,16 @@ export function MarketingReviewsSection({
   const [selectedUnivId, setSelectedUnivId] = useState<UniversityReviewsConfig['id']>('muj');
   const [expandedReviewId, setExpandedReviewId] = useState<string | null>(null);
 
+  const availableUniversities = UNIVERSITY_REVIEWS_DATA.filter((u) => u.reviews && u.reviews.length > 0);
   const currentUniv =
-    UNIVERSITY_REVIEWS_DATA.find((u) => u.id === selectedUnivId) || UNIVERSITY_REVIEWS_DATA[0];
+    availableUniversities.find((u) => u.id === selectedUnivId) || availableUniversities[0] || UNIVERSITY_REVIEWS_DATA[0];
 
-  const displayReviews = genericReviews || currentUniv.reviews;
+  const displayReviews = genericReviews || currentUniv?.reviews || [];
   const isGenericMode = !!genericReviews;
+
+  if (!displayReviews || displayReviews.length === 0) {
+    return null;
+  }
 
   const displayStats = stats || [
     { value: '20,000+', label: 'Active Students Guided' },
@@ -390,7 +395,7 @@ export function MarketingReviewsSection({
               role="tablist"
               aria-label="University Student Reviews Selection"
             >
-              {UNIVERSITY_REVIEWS_DATA.map((univ) => {
+              {availableUniversities.map((univ) => {
                 const isActive = selectedUnivId === univ.id;
                 return (
                   <button
@@ -451,38 +456,8 @@ export function MarketingReviewsSection({
         </div>
         )}
 
-        {/* Content Area: Verified Review Cards OR Clean Placeholder */}
-        {(!isGenericMode && currentUniv.isPlaceholder) || displayReviews.length === 0 ? (
-          <div className="bg-gray-800/60 border border-dashed border-gray-700 rounded-2xl p-8 sm:p-12 text-center max-w-2xl mx-auto">
-            <div className="w-14 h-14 rounded-2xl bg-gray-700/70 text-[#F26522] mx-auto flex items-center justify-center mb-4">
-              <MessageSquare size={26} />
-            </div>
-            <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-400 bg-amber-950/40 border border-amber-800/50 px-3 py-1 rounded-full mb-3">
-              Official University Repository
-            </span>
-            <h3 className="text-xl font-bold text-white mb-2">
-              Reviews Coming Soon
-            </h3>
-            <p className="text-xs sm:text-sm text-gray-400 leading-relaxed mb-6">
-              {reviewsPlaceholderNotice || currentUniv.placeholderNotice ||
-                'Student & alumni reviews for this university are currently being compiled from official university sources. Check back soon or contact an admission advisor.'}
-            </p>
-            <div className="inline-flex flex-wrap items-center justify-center gap-3 text-xs text-gray-300 font-medium bg-gray-900/60 p-3.5 rounded-xl border border-gray-700">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-green-400" /> UGC-Entitled Curriculum
-              </span>
-              <span className="text-gray-600">•</span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-green-400" /> Verified Career Outcomes
-              </span>
-              <span className="text-gray-600">•</span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-green-400" /> Authentic Student Experiences
-              </span>
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Content Area: Verified Review Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {displayReviews.map((t) => {
               const isLong = t.reviewText.length > 220;
               const isExpanded = expandedReviewId === t.id;
@@ -549,7 +524,6 @@ export function MarketingReviewsSection({
               );
             })}
           </div>
-        )}
       </div>
     </section>
   );

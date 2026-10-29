@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 import { MarketingCurriculumSection } from '../components/mba-marketing/MarketingCurriculumSection';
+import { MarketingFacultySection } from '../components/mba-marketing/MarketingFacultySection';
 import { captureLead, validateLeadData } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
@@ -551,18 +552,7 @@ export function BcaAmityPage() {
       />
 
       {/* 9. Faculty */}
-      <section className="py-16 bg-white border-t border-gray-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="bg-gray-50 p-8 rounded-3xl border border-gray-200 shadow-sm">
-            <Users className="w-10 h-10 text-[#F26522] mx-auto mb-3" />
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Faculty</h2>
-            <p className="text-xs text-gray-500 italic mb-3">[PLACEHOLDER: replace with named Amity Online BCA faculty from the university.]</p>
-            <p className="text-sm text-gray-700 max-w-xl mx-auto">
-              No named BCA faculty were verified for this page. Instruction is delivered by qualified Amity faculty members and experienced industry practitioners.
-            </p>
-          </div>
-        </div>
-      </section>
+      <MarketingFacultySection universityId="amity" />
 
       {/* 10. Admission and Eligibility */}
       <section className="py-16 bg-gray-50">

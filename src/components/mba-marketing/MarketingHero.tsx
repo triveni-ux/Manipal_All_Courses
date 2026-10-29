@@ -24,6 +24,7 @@ interface MarketingHeroProps {
   formButtonText?: string;
   defaultSpecialization?: string;
   showSpecializationField?: boolean;
+  specializationOptions?: string[];
   partnerLogos?: Array<{ name: string; logo: string; id: string; title: string }>;
   partnersSubtitle?: string;
   partnerNote?: string;
@@ -34,6 +35,10 @@ interface MarketingHeroProps {
   showFeaturedPartners?: boolean;
   trustBadgesAboveFold?: string[];
   trustBadgesBar?: string[];
+  courseName?: string;
+  courseDegree?: string;
+  universityName?: string;
+  universityCode?: string;
 }
 
 export function MarketingHero({ 
@@ -106,11 +111,12 @@ export function MarketingHero({
       desc: "Faculty bring real agency, brand and corporate marketing experience into every module."
     }
   ], 
-  formTitle = "Get Programme & EMI Details", 
-  formSubtitle = "Compare 20+ universities with easy monthly EMI options.", 
+  formTitle = "Get Free Programme Guidance & Fees", 
+  formSubtitle = "Compare 20+ partner universities with easy 0% interest EMI options.", 
   formButtonText = "Get Programme Details", 
   defaultSpecialization = "MBA in Marketing Management", 
   showSpecializationField = false,
+  specializationOptions,
   partnerLogos,
   partnersSubtitle = "Study with recognized universities offering flexible, career-focused online MBA programs designed for working professionals and fresh graduates.",
   partnerNote,
@@ -120,10 +126,32 @@ export function MarketingHero({
   showHeroDirectContactButtons = false,
   showFeaturedPartners = false,
   trustBadgesAboveFold,
-  trustBadgesBar
+  trustBadgesBar,
+  courseName,
+  courseDegree,
+  universityName,
+  universityCode
 }: MarketingHeroProps) {
-  const { openModal } = useModal();
+  const { showToast } = useModal();
   const [timeLeft, setTimeLeft] = useState("2d 14h 22m 10s");
+
+  // Hero Lead Form State
+  const [heroFullName, setHeroFullName] = useState('');
+  const [heroPhone, setHeroPhone] = useState('');
+  const [heroEmail, setHeroEmail] = useState('');
+  const [heroWorkExp, setHeroWorkExp] = useState('');
+  const [heroSpecialization, setHeroSpecialization] = useState(defaultSpecialization || '');
+  const [heroStep, setHeroStep] = useState(1);
+  const [heroToken, setHeroToken] = useState('');
+  const [heroSubmitting, setHeroSubmitting] = useState(false);
+  const [heroFormError, setHeroFormError] = useState('');
+  const [heroSubmitted, setHeroSubmitted] = useState(false);
+
+  const [heroStudentOrWorking, setHeroStudentOrWorking] = useState<'Student' | 'Working Professional' | ''>('');
+  const [heroWorkExpYears, setHeroWorkExpYears] = useState<'0-2 Yrs' | '2-5 Yrs' | '5+ Yrs' | ''>('');
+  const [heroStudentStatus, setHeroStudentStatus] = useState<'Undergraduate' | 'Postgraduate' | 'Final Yr UG' | ''>('');
+
+  const isMba = (courseName || title || '').toUpperCase().includes('MBA') || (courseDegree || '').toUpperCase().includes('MBA');
 
   // 2-day countdown timer
   useEffect(() => {
@@ -156,13 +184,153 @@ export function MarketingHero({
     return () => clearInterval(interval);
   }, []);
 
+  const handleHeroNextStep = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setHeroFormError('');
+
+    const validation = validateLeadData({ fullName: heroFullName, phone: heroPhone });
+    if (!validation.valid) {
+      setHeroFormError(validation.error || "Please enter valid details");
+      return;
+    }
+
+    setHeroStep(2);
+
+    // Track Step 1 Event and dispatch background lead
+    if (typeof window !== 'undefined') {
+      (window as any).dataLayer = (window as any).dataLayer || [];
+      (window as any).dataLayer.push({
+        event: 'form_step1_submit_hero',
+        step: 1,
+        form_trigger: 'hero_inline_form',
+        course: courseName || 'General',
+        university: universityCode || universityName || 'General'
+      });
+    }
+
+    try {
+      captureLead({
+        fullName: heroFullName,
+        email: '',
+        phone: heroPhone,
+        workExperience: '',
+        specialization: heroSpecialization || defaultSpecialization || 'General',
+        courseName: courseName || 'General',
+        courseDegree: courseDegree || '',
+        university: universityName || 'N/A',
+        universityCode: universityCode || 'N/A',
+        formTrigger: 'hero_inline_form_step1',
+        pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+        otpVerified: 'No'
+      }).catch(err => console.warn("Hero step1 notice:", err));
+    } catch (err) {
+      console.warn("Hero step1 error:", err);
+    }
+  };
+
+  const handleHeroSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (heroSubmitting) return;
+
+    setHeroFormError('');
+    const validation = validateLeadData({ fullName: heroFullName, phone: heroPhone, email: heroEmail });
+    if (!validation.valid) {
+      setHeroFormError(validation.error || "Please enter valid details");
+      return;
+    }
+
+    if (!heroToken) {
+      setHeroFormError("Please verify your mobile number via OTP first.");
+      setHeroStep(2);
+      return;
+    }
+
+    let finalWorkExp = heroWorkExp;
+    if (isMba) {
+      if (!heroStudentOrWorking) {
+        setHeroFormError("Please select Student or Working Professional.");
+        return;
+      }
+      if (heroStudentOrWorking === 'Working Professional') {
+        if (!heroWorkExpYears) {
+          setHeroFormError("Please select your work experience.");
+          return;
+        }
+        finalWorkExp = `Working Professional (${heroWorkExpYears})`;
+      } else {
+        if (!heroStudentStatus) {
+          setHeroFormError("Please select your academic status.");
+          return;
+        }
+        finalWorkExp = `Student (${heroStudentStatus})`;
+      }
+    } else {
+      if (!heroWorkExp) {
+        setHeroFormError("Please select your highest qualification.");
+        return;
+      }
+    }
+
+    setHeroSubmitting(true);
+
+    try {
+      const response = await captureLead({
+        fullName: heroFullName,
+        email: heroEmail,
+        phone: heroPhone,
+        workExperience: finalWorkExp,
+        specialization: heroSpecialization || defaultSpecialization || 'General',
+        courseName: courseName || 'General',
+        courseDegree: courseDegree || '',
+        university: universityName || 'N/A',
+        universityCode: universityCode || 'N/A',
+        formTrigger: 'hero_inline_form',
+        pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+        verificationToken: heroToken,
+        otpVerified: 'Yes'
+      });
+
+      if (response.success) {
+        setHeroSubmitted(true);
+        if (typeof window !== 'undefined') {
+          localStorage.setItem('formSubmitted', 'true');
+          (window as any).dataLayer = (window as any).dataLayer || [];
+          (window as any).dataLayer.push({
+            event: 'success_formsubmit_hero',
+            form_trigger: 'hero_inline_form',
+            course: courseName || 'General',
+            university: universityCode || universityName || '',
+            leadId: response.leadId
+          });
+
+          trackConversion('form_submit', {
+            course: courseName || 'General',
+            university: universityCode || universityName || '20+ Partner Universities',
+            form_trigger: 'hero_inline_form',
+            leadId: response.leadId,
+            email: heroEmail,
+            phone: heroPhone
+          });
+        }
+        showToast("Thank you! Your details have been submitted. An academic counsellor will contact you within 24 hours.");
+      } else {
+        setHeroFormError(response.message || "Unable to submit enquiry. Please try again.");
+      }
+    } catch (err) {
+      console.error("Hero form submission error:", err);
+      setHeroFormError("Unable to submit enquiry. Please try again.");
+    } finally {
+      setHeroSubmitting(false);
+    }
+  };
+
   return (
     <div>
       {/* Hero Banner Section */}
       <section 
         className="relative bg-[#111827] text-white py-12 lg:py-16 overflow-hidden"
         style={{
-          backgroundImage: `linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(26, 26, 26, 0.88) 50%, rgba(242, 101, 34, 0.12) 100%), url('${IMAGES.mbaHeroBg}')`,
+          backgroundImage: `linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(26, 26, 26, 0.90) 50%, rgba(242, 101, 34, 0.15) 100%), url('${IMAGES.mbaHeroBg}')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
@@ -176,100 +344,327 @@ export function MarketingHero({
             </span>
           </div>
 
-          <div className="max-w-4xl">
-            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white leading-tight mb-4">
-              {title} <br className="hidden sm:inline" />
-              <span className="text-[#FF8C5A]">{highlightText}</span>
-            </h1>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Column: Hero Copy & CTA Buttons */}
+            <div className="lg:col-span-7">
+              <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-white leading-tight mb-4">
+                {title} <br className="hidden sm:inline" />
+                <span className="text-[#FF8C5A]">{highlightText}</span>
+              </h1>
 
-            <p className="text-base sm:text-lg text-gray-200 leading-relaxed mb-6 max-w-2xl font-normal">
-              {subtitle}
-            </p>
-
-            {/* Key Specs & Trust Highlights (Informational Strip - Non-Button Appearance) */}
-            <div className="py-2.5 px-3.5 sm:px-4 bg-black/35 backdrop-blur-sm border-l-4 border-[#FF8C5A] rounded-r-xl max-w-2xl mb-6 shadow-inner">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-[13px] font-medium text-gray-200">
-                {specs.map((spec, i) => (
-                  <span key={i} className="inline-flex items-center gap-1.5 text-gray-200">
-                    <CheckCircle size={14} className="text-[#FF8C5A] shrink-0" />
-                    <span className="font-semibold text-white tracking-wide">{spec}</span>
-                    {i < specs.length - 1 && <span className="hidden sm:inline text-white/30 ml-2.5">•</span>}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Trust Badges Above the Fold (CRO & Google Ads Delivery Note #11) */}
-            {trustBadgesAboveFold && trustBadgesAboveFold.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 mb-6">
-                {trustBadgesAboveFold.map((badge, idx) => (
-                  <span
-                    key={idx}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/20 backdrop-blur-xs"
-                  >
-                    <ShieldCheck size={13} className="text-emerald-400 shrink-0" />
-                    <span>{badge}</span>
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {/* Action Buttons with High-CTR Microtext */}
-            <div className="mb-6">
-              <div className="flex flex-wrap items-center gap-3 mb-2">
-                <button
-                  onClick={() => onOpenLeadModal('marketing_hero_primary_cta')}
-                  className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-3 rounded-lg font-bold text-sm sm:text-base transition-all shadow-lg hover:shadow-xl flex items-center gap-2 hover:-translate-y-0.5 cursor-pointer"
-                >
-                  Get Programme Details <ArrowRight size={18} />
-                </button>
-
-                <button
-                  onClick={() => onOpenLeadModal('marketing_hero_brochure')}
-                  className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-4 py-3 rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 cursor-pointer"
-                >
-                  <Download size={16} /> Download Brochure
-                </button>
-
-                {showHeroDirectContactButtons && whatsappUrl && (
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackConversion('whatsapp_click', { trigger: 'hero_whatsapp_click' })}
-                    className="bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/50 text-[#4ADE80] px-3.5 py-3 rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <MessageSquare size={15} /> WhatsApp Us
-                  </a>
-                )}
-
-                {showHeroDirectContactButtons && (
-                  <a
-                    href={`tel:${callNumber || '+919986893013'}`}
-                    onClick={() => trackConversion('call_click', { trigger: 'hero_call_click' })}
-                    className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-3.5 py-3 rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <Phone size={15} /> Call Now
-                  </a>
-                )}
-              </div>
-              <p className="text-xs text-gray-300 flex items-center gap-1.5 mt-2">
-                <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
-                {heroMicrocopy || "Our admission counsellor will contact you with programme details, fees, eligibility and admission guidance."}
+              <p className="text-base sm:text-lg text-gray-200 leading-relaxed mb-6 max-w-2xl font-normal">
+                {subtitle}
               </p>
+
+              {/* Key Specs & Trust Highlights */}
+              <div className="py-2.5 px-3.5 sm:px-4 bg-black/35 backdrop-blur-sm border-l-4 border-[#FF8C5A] rounded-r-xl max-w-2xl mb-6 shadow-inner">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-[13px] font-medium text-gray-200">
+                  {specs.map((spec, i) => (
+                    <span key={i} className="inline-flex items-center gap-1.5 text-gray-200">
+                      <CheckCircle size={14} className="text-[#FF8C5A] shrink-0" />
+                      <span className="font-semibold text-white tracking-wide">{spec}</span>
+                      {i < specs.length - 1 && <span className="hidden sm:inline text-white/30 ml-2.5">•</span>}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Trust Badges Above the Fold */}
+              {trustBadgesAboveFold && trustBadgesAboveFold.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2 mb-6">
+                  {trustBadgesAboveFold.map((badge, idx) => (
+                    <span
+                      key={idx}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/20 backdrop-blur-xs"
+                    >
+                      <ShieldCheck size={13} className="text-emerald-400 shrink-0" />
+                      <span>{badge}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* Action Buttons */}
+              <div className="mb-6">
+                <div className="flex flex-wrap items-center gap-3 mb-2">
+                  <button
+                    onClick={() => onOpenLeadModal('marketing_hero_primary_cta')}
+                    className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-3 rounded-lg font-bold text-sm sm:text-base transition-all shadow-lg hover:shadow-xl flex items-center gap-2 hover:-translate-y-0.5 cursor-pointer"
+                  >
+                    Get Programme Details <ArrowRight size={18} />
+                  </button>
+
+                  <button
+                    onClick={() => onOpenLeadModal('marketing_hero_brochure')}
+                    className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-4 py-3 rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 cursor-pointer"
+                  >
+                    <Download size={16} /> Download Brochure
+                  </button>
+
+                  {showHeroDirectContactButtons && whatsappUrl && (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackConversion('whatsapp_click', { trigger: 'hero_whatsapp_click' })}
+                      className="bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/50 text-[#4ADE80] px-3.5 py-3 rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <MessageSquare size={15} /> WhatsApp Us
+                    </a>
+                  )}
+
+                  {showHeroDirectContactButtons && (
+                    <a
+                      href={`tel:${callNumber || '+919986893013'}`}
+                      onClick={() => trackConversion('call_click', { trigger: 'hero_call_click' })}
+                      className="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-3.5 py-3 rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Phone size={15} /> Call Now
+                    </a>
+                  )}
+                </div>
+                <p className="text-xs text-gray-300 flex items-center gap-1.5 mt-2">
+                  <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
+                  {heroMicrocopy || "Our admission counsellor will contact you with programme details, fees, eligibility and admission guidance."}
+                </p>
+              </div>
+
+              {/* Urgency Counter Strip */}
+              <div className="inline-flex flex-wrap items-center gap-4 bg-black/40 border border-white/10 px-4 py-2.5 rounded-xl backdrop-blur-sm">
+                <div className="flex items-center gap-2 text-xs text-gray-200">
+                  <Clock size={16} className="text-[#FF8C5A]" />
+                  <span>Next Batch Intake Closing In: <span className="font-mono text-[#FF8C5A] font-bold">{timeLeft}</span></span>
+                </div>
+                <div className="hidden sm:flex items-center gap-2 text-xs text-gray-300 border-l border-white/20 pl-3">
+                  <div className="w-16 h-2 bg-white/20 rounded-full overflow-hidden">
+                    <div className="h-full bg-[#FF8C5A] rounded-full" style={{ width: '92%' }}></div>
+                  </div>
+                  <span className="font-bold text-white">92% Seats Reserved</span>
+                </div>
+              </div>
             </div>
 
-            {/* Urgency Counter Strip */}
-            <div className="inline-flex flex-wrap items-center gap-4 bg-black/40 border border-white/10 px-4 py-2.5 rounded-xl backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-xs text-gray-200">
-                <Clock size={16} className="text-[#FF8C5A]" />
-                <span>Next Batch Intake Closing In: <span className="font-mono text-[#FF8C5A] font-bold">{timeLeft}</span></span>
-              </div>
-              <div className="hidden sm:flex items-center gap-2 text-xs text-gray-300 border-l border-white/20 pl-3">
-                <div className="w-16 h-2 bg-white/20 rounded-full overflow-hidden">
-                  <div className="h-full bg-[#FF8C5A] rounded-full" style={{ width: '92%' }}></div>
+            {/* Right Column: Hero Inline Lead Form Card */}
+            <div className="lg:col-span-5 w-full">
+              <div className="bg-white text-gray-900 rounded-2xl p-5 sm:p-6 shadow-2xl border border-gray-100 relative">
+                <div className="border-b border-gray-100 pb-3 mb-4">
+                  <span className="inline-block bg-orange-50 border border-orange-200 text-[#F26522] text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1">
+                    ⚡ Free Counselling &amp; Fee Details
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#0B1B48]">
+                    {formTitle}
+                  </h3>
+                  <p className="text-xs text-gray-500 mt-1">
+                    {formSubtitle}
+                  </p>
                 </div>
-                <span className="font-bold text-white">92% Seats Reserved</span>
+
+                {heroSubmitted ? (
+                  <div className="py-6 text-center space-y-3">
+                    <div className="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto">
+                      <CheckCircle size={28} />
+                    </div>
+                    <h4 className="text-lg font-bold text-[#0B1B48]">Enquiry Submitted Successfully!</h4>
+                    <p className="text-xs text-gray-600">
+                      An academic counsellor will contact you within 24 hours with UGC-DEB validity, fees structure, and admission details.
+                    </p>
+                  </div>
+                ) : (
+                  <div>
+                    {heroFormError && (
+                      <div className="mb-3 p-2.5 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg">
+                        {heroFormError}
+                      </div>
+                    )}
+
+                    {heroStep === 1 && (
+                      <form onSubmit={handleHeroNextStep} className="space-y-3">
+                        <div>
+                          <label className="block text-xs font-semibold text-gray-700 mb-1">Full Name *</label>
+                          <input 
+                            type="text" 
+                            required
+                            value={heroFullName}
+                            onChange={e => setHeroFullName(e.target.value)}
+                            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                            placeholder="Your First & Last Name"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold text-gray-700 mb-1">Mobile Number *</label>
+                          <div className="flex">
+                            <span className="inline-flex items-center px-2.5 rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-xs">
+                              +91
+                            </span>
+                            <input 
+                              type="tel" 
+                              required
+                              pattern="[0-9]{10}"
+                              value={heroPhone}
+                              onChange={e => setHeroPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                              className="flex-1 border border-gray-300 rounded-r-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                              placeholder="9876543210"
+                            />
+                          </div>
+                        </div>
+
+                        <button 
+                          type="submit" 
+                          className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-bold py-2.5 rounded-lg text-xs transition-colors cursor-pointer shadow-md mt-2 flex items-center justify-center gap-1.5"
+                        >
+                          Verify &amp; Get Details →
+                        </button>
+                        <p className="text-[10px] text-gray-400 text-center">
+                          🔒 Your contact info is 100% safe. No spam.
+                        </p>
+                      </form>
+                    )}
+
+                    {heroStep === 2 && (
+                      <div className="space-y-3">
+                        <OtpVerification
+                          phone={heroPhone}
+                          primaryColor="#F26522"
+                          onVerified={(token) => {
+                            setHeroToken(token);
+                            setHeroStep(3);
+                          }}
+                          onCancelChangePhone={() => setHeroStep(1)}
+                        />
+                      </div>
+                    )}
+
+                    {heroStep === 3 && (
+                      <form onSubmit={handleHeroSubmit} className="space-y-3">
+                        <div className="flex items-center justify-between bg-green-50 border border-green-200 px-2.5 py-1.5 rounded-lg text-xs text-green-800">
+                          <div className="flex items-center gap-1.5 font-semibold text-[11px]">
+                            <CheckCircle size={14} className="text-green-600" />
+                            <span>+91 {heroPhone} (Verified)</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setHeroToken('');
+                              setHeroStep(1);
+                            }}
+                            className="text-[10px] text-green-700 hover:underline cursor-pointer"
+                          >
+                            Change
+                          </button>
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-semibold text-gray-700 mb-1">Email Address *</label>
+                          <input 
+                            type="email" 
+                            required
+                            value={heroEmail}
+                            onChange={e => setHeroEmail(e.target.value)}
+                            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                            placeholder="name@example.com"
+                          />
+                        </div>
+
+                        {isMba ? (
+                          <div className="space-y-2">
+                            <div>
+                              <label className="block text-xs font-semibold text-gray-700 mb-1">Student or Working *</label>
+                              <select 
+                                required
+                                value={heroStudentOrWorking}
+                                onChange={e => {
+                                  const val = e.target.value as any;
+                                  setHeroStudentOrWorking(val);
+                                  if (val === 'Working Professional' && !heroWorkExpYears) setHeroWorkExpYears('0-2 Yrs');
+                                  if (val === 'Student' && !heroStudentStatus) setHeroStudentStatus('Final Yr UG');
+                                }}
+                                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                              >
+                                <option value="">Select Student or Working Professional</option>
+                                <option value="Student">Student</option>
+                                <option value="Working Professional">Working Professional</option>
+                              </select>
+                            </div>
+
+                            {heroStudentOrWorking === 'Working Professional' && (
+                              <div>
+                                <label className="block text-xs font-semibold text-gray-700 mb-1">Work Experience *</label>
+                                <select 
+                                  required
+                                  value={heroWorkExpYears}
+                                  onChange={e => setHeroWorkExpYears(e.target.value as any)}
+                                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                                >
+                                  <option value="">Select experience</option>
+                                  <option value="0-2 Yrs">0-2 Yrs</option>
+                                  <option value="2-5 Yrs">2-5 Yrs</option>
+                                  <option value="5+ Yrs">5+ Yrs</option>
+                                </select>
+                              </div>
+                            )}
+
+                            {heroStudentOrWorking === 'Student' && (
+                              <div>
+                                <label className="block text-xs font-semibold text-gray-700 mb-1">Academic Status *</label>
+                                <select 
+                                  required
+                                  value={heroStudentStatus}
+                                  onChange={e => setHeroStudentStatus(e.target.value as any)}
+                                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                                >
+                                  <option value="">Select status</option>
+                                  <option value="Undergraduate">Undergraduate</option>
+                                  <option value="Postgraduate">Postgraduate</option>
+                                  <option value="Final Yr UG">Final Yr UG</option>
+                                </select>
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <div>
+                            <label className="block text-xs font-semibold text-gray-700 mb-1">Highest Qualification *</label>
+                            <select 
+                              required
+                              value={heroWorkExp}
+                              onChange={e => setHeroWorkExp(e.target.value)}
+                              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                            >
+                              <option value="">Select qualification</option>
+                              <option value="12th / Higher Secondary">12th / Higher Secondary</option>
+                              <option value="Graduation / Bachelor's Degree">Graduation / Bachelor's Degree</option>
+                              <option value="Post Graduation / Master's Degree">Post Graduation / Master's Degree</option>
+                              <option value="Diploma Holder">Diploma Holder</option>
+                            </select>
+                          </div>
+                        )}
+
+                        {showSpecializationField && specializationOptions && specializationOptions.length > 0 && (
+                          <div>
+                            <label className="block text-xs font-semibold text-gray-700 mb-1">Preferred Specialization</label>
+                            <select 
+                              value={heroSpecialization}
+                              onChange={e => setHeroSpecialization(e.target.value)}
+                              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                            >
+                              {specializationOptions.map((opt, i) => (
+                                <option key={i} value={opt}>{opt}</option>
+                              ))}
+                            </select>
+                          </div>
+                        )}
+
+                        <button 
+                          type="submit" 
+                          disabled={heroSubmitting}
+                          className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-bold py-2.5 rounded-lg text-xs transition-colors cursor-pointer shadow-md mt-2 flex items-center justify-center gap-1.5 disabled:opacity-60"
+                        >
+                          {heroSubmitting ? 'Submitting...' : formButtonText}
+                        </button>
+                      </form>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </div>

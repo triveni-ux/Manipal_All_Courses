@@ -928,15 +928,12 @@ export function MbaManipalJaipurPage() {
               </p>
             </div>
           </div>
-
-          <p className="text-xs text-gray-400 text-center italic">
-            [PLACEHOLDER: replace with named MUJ faculty, designations and photographs from the university before publishing.]
-          </p>
         </div>
       </section>
 
       {/* Shared Interactive Faculty Section */}
       <MarketingFacultySection 
+        universityId="muj"
         title="Learn From Faculty Who Bring Industry Leadership Into the Classroom"
         subtitle="Industry leaders, experienced professors and guest lecturers bringing real corporate experience into every module."
       />
@@ -1553,22 +1550,22 @@ export function MbaManipalJaipurPage() {
                 <span>Marvell Partner Universities (Online MBA)</span>
               </h4>
               <div className="flex flex-wrap gap-2 text-xs font-semibold">
-                <a href="/mba/gla-university-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/gla-university-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   GLA University Online MBA (NAAC A+)
                 </a>
-                <a href="/courses" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/amity-university-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   Amity University Online MBA
                 </a>
-                <a href="/mba/sikkim-manipal-university-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/sikkim-manipal-university-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   Sikkim Manipal University Online MBA (NAAC A+)
                 </a>
-                <a href="/courses" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/lpu-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   LPU Online MBA (NAAC A++)
                 </a>
-                <a href="/courses" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/arka-jain-university-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   Arka Jain University Online MBA
                 </a>
-                <a href="/courses" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-[#0B1B48] border border-blue-200 font-bold transition-colors">
+                <a href="/online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-[#0B1B48] border border-blue-200 font-bold transition-colors">
                   Browse All 20+ Universities &rarr;
                 </a>
               </div>
@@ -1581,37 +1578,37 @@ export function MbaManipalJaipurPage() {
                 <span>Popular MBA Specializations</span>
               </h4>
               <div className="flex flex-wrap gap-2 text-xs font-semibold">
-                <a href="/mba/marketing-management/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/marketing-management/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   Marketing Management
                 </a>
-                <a href="/mba/finance/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/finance/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   Finance
                 </a>
-                <a href="/mba/data-science/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/data-science/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   Analytics &amp; Data Science
                 </a>
-                <a href="/mba/it-fintech/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/it-fintech/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   IT and FinTech
                 </a>
-                <a href="/mba/operations-supply-chain/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/operations-supply-chain/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   Operations &amp; Supply Chain
                 </a>
-                <a href="/mba/digital-marketing/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/digital-marketing/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   Digital Marketing
                 </a>
-                <a href="/mba/international-business/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/international-business/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   International Business
                 </a>
-                <a href="/mba/bfsi/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/bfsi/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   BFSI Management
                 </a>
-                <a href="/mba/information-systems/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/information-systems/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   Information Systems
                 </a>
-                <a href="/mba/retail-management/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/retail-management/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   Retail Management
                 </a>
-                <a href="/mba/healthcare-management/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/healthcare-management/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
                   Healthcare Management
                 </a>
               </div>

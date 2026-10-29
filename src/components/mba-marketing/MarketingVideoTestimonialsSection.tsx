@@ -195,12 +195,18 @@ export function MarketingVideoTestimonialsSection({
   };
 
   const { openModal } = useModal();
+  const availableUniversities = UNIVERSITY_VIDEO_TESTIMONIALS.filter((u) => u.videos && u.videos.length > 0);
   const currentUniv =
-    UNIVERSITY_VIDEO_TESTIMONIALS.find((u) => u.id === selectedUnivId) ||
+    availableUniversities.find((u) => u.id === selectedUnivId) ||
+    availableUniversities[0] ||
     UNIVERSITY_VIDEO_TESTIMONIALS[0];
 
-  const displayVideos = genericVideos || currentUniv.videos;
+  const displayVideos = genericVideos || currentUniv?.videos || [];
   const isGenericMode = !!genericVideos;
+
+  if (!displayVideos || displayVideos.length === 0) {
+    return null;
+  }
 
   return (
     <section id="video-testimonials-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto py-12">
@@ -218,7 +224,7 @@ export function MarketingVideoTestimonialsSection({
       </div>
 
       {/* Intrusive University Discovery Card */}
-      {!isGenericMode && (
+      {!isGenericMode && availableUniversities.length > 1 && (
         <div className="bg-[#FFF6F2] border-2 border-[#FFC8B3] rounded-2xl p-4 sm:p-6 mb-7 shadow-2xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-3">
@@ -235,7 +241,7 @@ export function MarketingVideoTestimonialsSection({
               </div>
             </div>
             <span className="text-xs font-bold text-[#F26522] bg-[#FFF0EA] border border-[#FFC8B3] px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-2xs self-start sm:self-auto">
-              {UNIVERSITY_VIDEO_TESTIMONIALS.length} Partner Universities Available
+              {availableUniversities.length} Partner Universities Available
             </span>
           </div>
 
@@ -245,7 +251,7 @@ export function MarketingVideoTestimonialsSection({
             role="tablist"
             aria-label="University Video Testimonials Selection"
           >
-            {UNIVERSITY_VIDEO_TESTIMONIALS.map((univ) => {
+            {availableUniversities.map((univ) => {
               const isActive = selectedUnivId === univ.id;
               const videoCount = univ.videos.length;
               return (
@@ -338,41 +344,10 @@ export function MarketingVideoTestimonialsSection({
       )}
 
       {/* Content Area: Horizontally scrollable carousel across all screen sizes */}
-      {(!isGenericMode && currentUniv.isPlaceholder) || displayVideos.length === 0 ? (
-        <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-xs">
-          <div className="w-14 h-14 rounded-2xl bg-orange-50 text-[#F26522] mx-auto flex items-center justify-center mb-4">
-            <Video size={28} />
-          </div>
-          <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#C87A18] bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mb-3">
-            Source Directory Update
-          </span>
-          <h3 className="text-xl font-bold text-[#0B1B48] mb-2">
-            Video Testimonials Coming Soon
-          </h3>
-          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6">
-            {videoPlaceholderNotice || currentUniv.placeholderNotice ||
-              'Official student video testimonials for this university are currently being compiled. Check back soon for updated learner stories.'}
-          </p>
-          <div className="inline-flex flex-wrap items-center justify-center gap-3 text-xs text-gray-600 font-medium bg-gray-50 p-3.5 rounded-xl border border-gray-200">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-green-600" /> UGC-Entitled Online Degree
-            </span>
-            <span className="text-gray-300">•</span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-green-600" /> Real Industry Outcomes
-            </span>
-            <span className="text-gray-300">•</span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-green-600" /> 100% Verifiable Credentials
-            </span>
-          </div>
-        </div>
-      ) : (
-        /* Video cards: horizontally scrollable carousel row */
-        <div
-          ref={scrollContainerRef}
-          className="flex gap-4 sm:gap-6 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory hide-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0"
-        >
+      <div
+        ref={scrollContainerRef}
+        className="flex gap-4 sm:gap-6 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory hide-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0"
+      >
           {displayVideos.map((item) => (
             <div
               key={item.id}
@@ -445,7 +420,6 @@ export function MarketingVideoTestimonialsSection({
             </div>
           ))}
         </div>
-      )}
 
       {/* Relevant CTA with Microtext after Video Testimonials (Requirement 4) */}
       <div className="mt-8 text-center">

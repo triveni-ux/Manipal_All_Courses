@@ -223,6 +223,10 @@ export function McaMuj() {
          ======================================================== */}
       <MarketingHero 
         onOpenLeadModal={() => handleOpenLeadModal('muj_hero_cta')}
+        courseName="Online MCA"
+        courseDegree="Master of Computer Applications"
+        universityName="Manipal University Jaipur"
+        universityCode="MUJ"
         title="Manipal University Jaipur (MUJ) Online MCA,"
         highlightText="UGC-Approved and NAAC A+ Accredited"
         subtitle="Earn a valid, UGC-DEB entitled Master of Computer Applications online from Manipal University Jaipur, a NAAC A+ accredited institution within the Manipal Group. Specialize in AI & Data Science, Cloud Computing or Cybersecurity while you continue to work."

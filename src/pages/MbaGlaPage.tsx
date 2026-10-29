@@ -880,6 +880,7 @@ export function MbaGlaPage() {
           10. Academic Leadership & Partner Faculty Explorer
          ======================================================== */}
       <MarketingFacultySection 
+        universityId="gla"
         title="Learn From Faculty Who Bring Industry Leadership Into the Classroom"
         subtitle="Industry leaders, experienced professors and guest lecturers bringing real corporate experience into every module."
       />
@@ -1503,37 +1504,37 @@ export function MbaGlaPage() {
               </h4>
               <ul className="space-y-2 text-gray-700">
                 <li>
-                  <Link to="/courses" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>Online MBA Hub (All 20+ Universities)</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/courses" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/amity-university-online-mba/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>Amity University Online MBA</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/online-mca/manipal-university-jaipur/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/manipal-university-jaipur-online-mba/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>Manipal University Jaipur (MUJ)</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/online-mca/sikkim-manipal-university/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/sikkim-manipal-university-online-mba/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>Sikkim Manipal University (SMU)</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/courses" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/arka-jain-university-online-mba/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>Arka Jain University Online MBA</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/courses" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/lpu-online-mba/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>LPU Online MBA</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
@@ -1548,25 +1549,25 @@ export function MbaGlaPage() {
               </h4>
               <ul className="space-y-2 text-gray-700">
                 <li>
-                  <Link to="/mba/marketing-management/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/marketing-management/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>MBA in Marketing Management</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/mba/digital-marketing/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/digital-marketing/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>MBA in Digital Marketing</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/mba/finance/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/finance/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>MBA in Finance Management</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/mba/operations/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/operations/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>MBA in Operations Management</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
@@ -1581,25 +1582,25 @@ export function MbaGlaPage() {
               </h4>
               <ul className="space-y-2 text-gray-700">
                 <li>
-                  <Link to="/mba/data-science/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/data-science/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>MBA in Business Analytics &amp; Data Science</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/mba/international-business/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/international-business/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>MBA in International Business</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/mba/information-systems/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/information-systems/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>MBA in Information Systems</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/mba/operations-supply-chain/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/operations-supply-chain/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
                     <span>MBA in Supply Chain Management</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>

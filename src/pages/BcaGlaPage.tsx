@@ -357,6 +357,10 @@ export function BcaGlaPage() {
       {/* 1. Hero Section, Trust Bar & Key Highlights */}
       <MarketingHero 
         onOpenLeadModal={(trigger) => handleOpenLeadModal(trigger || 'gla_bca_hero_cta')}
+        courseName="Online BCA"
+        courseDegree="Bachelor of Computer Applications"
+        universityName="GLA University Online"
+        universityCode="GLA"
         title="Online Bachelor of Computer Applications (BCA) from"
         highlightText="GLA University Online"
         subtitle="Earn a UGC-entitled online bachelor of computer applications gla university online, Mathura, a NAAC A+ accredited university, for about Rs. 99,500 in total."
@@ -371,7 +375,7 @@ export function BcaGlaPage() {
         partnerLogos={[
           {
             name: "GLA University Online",
-            logo: IMAGES.smuLogo,
+            logo: IMAGES.glaOnlineLogo,
             id: "gla_bca",
             title: "GLA University Online, Mathura (NAAC A+ Accredited)"
           }

@@ -268,16 +268,43 @@ const FACULTY_DATA: UniversityFacultyConfig[] = [
     summary: 'Lovely Professional University Online features live weekend lectures by top university faculty and masterclasses by industry practitioners.',
     faculty: [],
     isPlaceholder: true,
-    placeholderNotice: 'Lovely Professional University Online conducts live weekend lectures with senior management faculty and masterclasses by industry experts. The specific departmental faculty directory for the current Online MBA cohort is currently being updated on the official university portal.'
+    placeholderNotice: 'Lovely Professional University Online conducts live weekend lectures with senior management faculty and masterclasses by industry experts.'
   },
   {
     id: 'gla',
     name: 'GLA University',
-    badge: 'NAAC A+ Accredited • UGC-Entitled',
-    summary: 'GLA University Online features an experienced pool of doctorate and corporate faculty members conducting interactive virtual classrooms.',
-    faculty: [],
-    isPlaceholder: true,
-    placeholderNotice: 'GLA University Online features an experienced pool of PhD faculty members and industry practitioners delivering live interactive lectures and case discussions. Individual faculty directory profiles for the Online MBA programme are currently being updated by the university academic board.'
+    badge: 'NAAC A+ Accredited (3.46 CGPA) • UGC-Entitled',
+    summary: 'Distinguished academic leaders and management scholars at GLA University Centre for Distance & Online Education (CDOE).',
+    faculty: [
+      {
+        name: 'Prof. (Dr.) Anoop Kumar Gupta',
+        designation: 'Director & Professor',
+        experience: '22+ years of experience; PhD',
+        background: 'Director at CDOE GLA University with extensive expertise in strategic management, corporate governance, and managerial economics.',
+        university: 'GLA University'
+      },
+      {
+        name: 'Dr. Somesh Dhamija',
+        designation: 'Professor & Dean',
+        experience: '20+ years of experience; PhD',
+        background: 'Dean and Professor of Management at GLA University, specializing in marketing analytics, consumer decision models, and strategic brand management.',
+        university: 'GLA University'
+      },
+      {
+        name: 'Dr. Vikas Kumar Tripathi',
+        designation: 'Associate Professor',
+        experience: '15+ years of experience; PhD',
+        background: 'Associate Professor at GLA University specializing in digital marketing, retail management, and integrated brand communication.',
+        university: 'GLA University'
+      },
+      {
+        name: 'Dr. Kusha Tiwari',
+        designation: 'Assistant Professor',
+        experience: '10+ years of experience; PhD',
+        background: 'Assistant Professor specializing in organizational behavior, human resource management, and strategic talent development.',
+        university: 'GLA University'
+      }
+    ]
   }
 ];
 
@@ -326,13 +353,29 @@ function FacultyAvatar({ src, alt, name }: { src?: string; alt: string; name: st
 interface MarketingFacultySectionProps {
   title?: string;
   subtitle?: string;
+  universityId?: string;
 }
 
-export function MarketingFacultySection({ title, subtitle }: MarketingFacultySectionProps = {}) {
-  const [selectedUnivId, setSelectedUnivId] = useState<UniversityFacultyConfig['id']>('muj');
+export function MarketingFacultySection({ title, subtitle, universityId }: MarketingFacultySectionProps = {}) {
+  const normalizedUnivId = (universityId || '').toLowerCase();
+  let defaultId: UniversityFacultyConfig['id'] = 'muj';
+  if (normalizedUnivId.includes('gla')) defaultId = 'gla';
+  else if (normalizedUnivId.includes('amity')) defaultId = 'amity';
+  else if (normalizedUnivId.includes('smu') || normalizedUnivId.includes('sikkim')) defaultId = 'smu';
+  else if (normalizedUnivId.includes('lpu') || normalizedUnivId.includes('lovely')) defaultId = 'lpu';
+  else if (normalizedUnivId.includes('shoolini')) defaultId = 'shoolini';
+  else if (normalizedUnivId.includes('muj') || normalizedUnivId.includes('manipal')) defaultId = 'muj';
+
+  const [selectedUnivId, setSelectedUnivId] = useState<UniversityFacultyConfig['id']>(defaultId);
   const { openModal } = useModal();
 
-  const currentUniv = FACULTY_DATA.find((u) => u.id === selectedUnivId) || FACULTY_DATA[0];
+  const isLocked = Boolean(universityId);
+  const activeId = isLocked ? defaultId : selectedUnivId;
+  const currentUniv = FACULTY_DATA.find((u) => u.id === activeId) || FACULTY_DATA[0];
+
+  if (!currentUniv || currentUniv.faculty.length === 0) {
+    return null;
+  }
 
   return (
     <section id="faculty-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
@@ -350,66 +393,68 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
         </p>
       </div>
 
-      {/* Intrusive University Discovery Card */}
-      <div className="bg-[#FFF6F2] border-2 border-[#FFC8B3] rounded-2xl p-4 sm:p-6 mb-7 shadow-2xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-[#F26522] text-white flex items-center justify-center shrink-0 shadow-xs">
-              <Sparkles size={16} className="fill-white" />
+      {/* Intrusive University Discovery Card (Only shown on generic pages, hidden on university-specific pages) */}
+      {!isLocked && (
+        <div className="bg-[#FFF6F2] border-2 border-[#FFC8B3] rounded-2xl p-4 sm:p-6 mb-7 shadow-2xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-full bg-[#F26522] text-white flex items-center justify-center shrink-0 shadow-xs">
+                <Sparkles size={16} className="fill-white" />
+              </div>
+              <div>
+                <h3 className="text-base sm:text-lg font-extrabold text-[#0B1B48]">
+                  Explore Faculty by Partner University
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 mt-0.5">
+                  Select a university below to view verified professors, doctoral scholars &amp; corporate practitioners.
+                </p>
+              </div>
             </div>
-            <div>
-              <h3 className="text-base sm:text-lg font-extrabold text-[#0B1B48]">
-                Explore Faculty by Partner University
-              </h3>
-              <p className="text-xs sm:text-sm text-gray-600 mt-0.5">
-                Select a university below to view verified professors, doctoral scholars &amp; corporate practitioners.
-              </p>
-            </div>
+            <span className="text-xs font-bold text-[#F26522] bg-[#FFF0EA] border border-[#FFC8B3] px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-2xs self-start sm:self-auto">
+              {FACULTY_DATA.filter((u) => u.faculty.length > 0).length} Partner Universities Available
+            </span>
           </div>
-          <span className="text-xs font-bold text-[#F26522] bg-[#FFF0EA] border border-[#FFC8B3] px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-2xs self-start sm:self-auto">
-            {FACULTY_DATA.length} Partner Universities Available
-          </span>
-        </div>
 
-        {/* Prominent University Buttons */}
-        <div 
-          className="flex items-center gap-2.5 overflow-x-auto hide-scrollbar scroll-smooth py-1 -mx-2 px-2 sm:mx-0 sm:px-0"
-          role="tablist"
-          aria-label="University Faculty Selection"
-        >
-          {FACULTY_DATA.map((univ) => {
-            const isActive = selectedUnivId === univ.id;
-            const facultyCount = univ.faculty.length;
-            return (
-              <button
-                key={univ.id}
-                id={`faculty-tab-${univ.id}`}
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setSelectedUnivId(univ.id)}
-                className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 cursor-pointer ${
-                  isActive
-                    ? 'bg-[#F26522] text-white font-bold shadow-md scale-[1.01]'
-                    : 'bg-white text-[#1E293B] font-semibold border border-gray-200 hover:border-[#FFC8B3] hover:text-[#F26522] hover:bg-orange-50/50 shadow-2xs'
-                }`}
-              >
-                <span>{univ.name}</span>
-                {facultyCount > 0 && (
-                  <span
-                    className={`text-[11px] font-extrabold ${
-                      isActive
-                        ? 'bg-white text-[#F26522] w-5 h-5 rounded-full flex items-center justify-center ml-0.5'
-                        : 'bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full ml-0.5'
-                    }`}
-                  >
-                    {facultyCount}
-                  </span>
-                )}
-              </button>
-            );
-          })}
+          {/* Prominent University Buttons */}
+          <div 
+            className="flex items-center gap-2.5 overflow-x-auto hide-scrollbar scroll-smooth py-1 -mx-2 px-2 sm:mx-0 sm:px-0"
+            role="tablist"
+            aria-label="University Faculty Selection"
+          >
+            {FACULTY_DATA.filter((u) => u.faculty.length > 0).map((univ) => {
+              const isActive = selectedUnivId === univ.id;
+              const facultyCount = univ.faculty.length;
+              return (
+                <button
+                  key={univ.id}
+                  id={`faculty-tab-${univ.id}`}
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSelectedUnivId(univ.id)}
+                  className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 cursor-pointer ${
+                    isActive
+                      ? 'bg-[#F26522] text-white font-bold shadow-md scale-[1.01]'
+                      : 'bg-white text-[#1E293B] font-semibold border border-gray-200 hover:border-[#FFC8B3] hover:text-[#F26522] hover:bg-orange-50/50 shadow-2xs'
+                  }`}
+                >
+                  <span>{univ.name}</span>
+                  {facultyCount > 0 && (
+                    <span
+                      className={`text-[11px] font-extrabold ${
+                        isActive
+                          ? 'bg-white text-[#F26522] w-5 h-5 rounded-full flex items-center justify-center ml-0.5'
+                          : 'bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full ml-0.5'
+                      }`}
+                    >
+                      {facultyCount}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Active University Context Banner */}
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 mb-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -437,39 +482,9 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
       </div>
 
       {/* Content Area */}
-      {currentUniv.isPlaceholder ? (
-        /* Clean Coming Soon Placeholder */
-        <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-8 sm:p-12 text-center max-w-2xl mx-auto shadow-2xs">
-          <div className="w-14 h-14 rounded-2xl bg-orange-50 text-[#F26522] mx-auto flex items-center justify-center mb-4">
-            <GraduationCap size={28} />
-          </div>
-          <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#C87A18] bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mb-3">
-            Academic Directory Notice
-          </span>
-          <h3 className="text-xl font-bold text-[#0B1B48] mb-2">
-            Faculty Information Coming Soon
-          </h3>
-          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6">
-            {currentUniv.placeholderNotice}
-          </p>
-          <div className="inline-flex flex-wrap items-center justify-center gap-3 text-xs text-gray-600 font-medium bg-gray-50 p-3.5 rounded-xl border border-gray-200">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-green-600" /> UGC-Entitled Curriculum
-            </span>
-            <span className="text-gray-300">•</span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-green-600" /> PhD &amp; Industry Mentors
-            </span>
-            <span className="text-gray-300">•</span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-green-600" /> Live Weekend Sessions
-            </span>
-          </div>
-        </div>
-      ) : (
-        /* Verified Faculty Cards Horizontal Scrollable List */
-        <div>
-          <div className="flex overflow-x-auto gap-5 sm:gap-6 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth snap-x snap-mandatory hide-scrollbar">
+      {/* Verified Faculty Cards Horizontal Scrollable List */}
+      <div>
+        <div className="flex overflow-x-auto gap-5 sm:gap-6 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth snap-x snap-mandatory hide-scrollbar">
             {currentUniv.faculty.map((member, index) => {
               const isHighlighted = index === 1; // e.g. Dr. Avnish Vijay highlighted as shown in screenshot
               return (
@@ -525,7 +540,6 @@ export function MarketingFacultySection({ title, subtitle }: MarketingFacultySec
             <span>← Swipe / Scroll Horizontally to view all faculty members →</span>
           </div>
         </div>
-      )}
 
       {/* Faculty Credentials Guarantee Bar */}
       <div className="mt-8 bg-gray-50 border border-gray-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-2xs">

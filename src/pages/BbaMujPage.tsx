@@ -477,6 +477,10 @@ export function BbaMujPage() {
       {/* 1. Hero Section, 2. Trust Bar & 3. Key Highlights */}
       <MarketingHero 
         onOpenLeadModal={(trigger) => handleOpenLeadModal(trigger || 'muj_bba_hero_cta')}
+        courseName="Online BBA"
+        courseDegree="Bachelor of Business Administration"
+        universityName="Manipal University Jaipur"
+        universityCode="MUJ"
         title="Online Bachelor of Business Administration (BBA) from"
         highlightText="Manipal University Jaipur"
         subtitle="Earn a UGC-entitled Online Bachelor of Business Administration (BBA) from Manipal University Jaipur (MUJ) for Rs. 1,44,000, with seven electives, live weekend classes and no-cost EMI from Rs. 4,000 a month."
