@@ -147,7 +147,7 @@ export function CourseCard({ course }: CourseCardProps) {
           to={course.slug}
           className="flex-1 bg-white border-2 border-[#F26522] text-[#F26522] hover:bg-[#F26522] hover:text-white px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors text-center"
         >
-          Learn More
+          Learn more about {course.degree}
         </Link>
       </div>
     </div>

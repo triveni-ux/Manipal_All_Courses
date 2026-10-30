@@ -887,6 +887,12 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
+    // Serve public directory files first
+    app.use(express.static(path.join(process.cwd(), 'public'), {
+      maxAge: '1h',
+      immutable: false
+    }));
+    
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath, {
       maxAge: '1y',
