@@ -4,7 +4,7 @@
  * 1. Form Submissions (conversion_lead_form)
  * 2. WhatsApp Clicks (conversion_whatsapp)
  * 3. Call / Phone Clicks (conversion_call)
- * 4. Google Ads Enhanced Conversions for Leads (form submitted with leadsUserData)
+ * 4. Google Ads Enhanced Conversions for Leads (form_submitted with leadsUserData)
  */
 
 export type ConversionAction = 'form_submit' | 'whatsapp_click' | 'call_click';
@@ -40,7 +40,7 @@ export function formatE164Phone(phone: string): string {
 
 /**
  * Pushes Google Ads Enhanced Conversions for Leads event to window.dataLayer
- * Event name: "form submitted"
+ * Event name: "form_submitted"
  * Variable paths: leadsUserData.email, leadsUserData.phone_number
  */
 export function pushEnhancedLeadConversion(email?: string, phone?: string) {
@@ -51,7 +51,7 @@ export function pushEnhancedLeadConversion(email?: string, phone?: string) {
 
   // Safe debugging: verify whether email & phone are available without logging actual PII
   console.log('[Enhanced Conversions Audit]', {
-    event: 'form submitted',
+    event: 'form_submitted',
     hasEmail: Boolean(emailValue),
     emailCharCount: emailValue.length,
     hasPhone: Boolean(phoneValue),
@@ -70,7 +70,7 @@ export function pushEnhancedLeadConversion(email?: string, phone?: string) {
   const dataLayer = ((window as any).dataLayer = (window as any).dataLayer || []);
 
   const enhancedPayload = {
-    event: 'form submitted',
+    event: 'form_submitted',
     leadsUserData: {
       email: emailValue,
       phone_number: phoneValue
@@ -79,7 +79,7 @@ export function pushEnhancedLeadConversion(email?: string, phone?: string) {
 
   dataLayer.push(enhancedPayload);
 
-  console.log('[Enhanced Conversions] Successfully pushed "form submitted" event to window.dataLayer.');
+  console.log('[Enhanced Conversions] Successfully pushed "form_submitted" event to window.dataLayer.');
 }
 
 export function trackConversion(action: ConversionAction, details: ConversionDetails = {}) {

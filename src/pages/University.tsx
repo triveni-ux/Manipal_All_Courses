@@ -1,8 +1,9 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, lazy, Suspense } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { COURSES } from '../data/courses';
-import { CourseCard } from '../components/CourseCard';
 import { IMAGES } from '../data/images';
+
+const UniversityCourses = lazy(() => import('../components/UniversityCourses').then(m => ({ default: m.UniversityCourses })));
 
 const UNIVERSITY_DATA = {
   'manipal-university-jaipur-muj': {
@@ -99,11 +100,9 @@ export function University() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {universityCourses.map(course => (
-              <CourseCard key={course.id} course={course} />
-            ))}
-          </div>
+          <Suspense fallback={<div className="h-40 flex items-center justify-center">Loading Programs...</div>}>
+            <UniversityCourses courses={universityCourses} />
+          </Suspense>
         </div>
       </section>
     </div>

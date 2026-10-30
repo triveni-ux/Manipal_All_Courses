@@ -1,8 +1,8 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import { useLocation } from 'react-router-dom';
 import { COURSES } from '../data/courses';
-import { CourseCard } from '../components/CourseCard';
-import { IMAGES } from '../data/images';
+
+const CourseGrid = lazy(() => import('../components/CourseGrid').then(m => ({ default: m.CourseGrid })));
 
 const CATEGORIES = ['All', 'Management', 'IT', 'Commerce', 'Arts'];
 const LEVELS = ['All', 'UG', 'PG'];
@@ -143,11 +143,9 @@ export function Courses() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredCourses.map(course => (
-                <CourseCard key={course.id} course={course} />
-              ))}
-            </div>
+            <Suspense fallback={<div className="h-40 flex items-center justify-center">Loading Courses...</div>}>
+              <CourseGrid courses={filteredCourses} />
+            </Suspense>
           )}
         </div>
       </section>
