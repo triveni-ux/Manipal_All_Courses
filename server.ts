@@ -814,6 +814,24 @@ async function startServer() {
     next();
   });
 
+  // 301 Permanent Redirect for BBM page
+  app.get(['/Bbm-bachelor-of-business-management', '/Bbm-bachelor-of-business-management/'], (req: Request, res: Response) => {
+    res.redirect(301, '/Online-Bbm-bachelor-of-business-management/');
+  });
+
+  // Additional 301 Redirects
+  app.get(['/online-bachelor-of-computer-applications', '/online-bachelor-of-computer-applications/'], (req: Request, res: Response) => {
+    res.redirect(301, '/Online-bca-bachelor-of-computer-application/');
+  });
+
+  app.get(['/online-bachelor-of-business-administration', '/online-bachelor-of-business-administration/'], (req: Request, res: Response) => {
+    res.redirect(301, '/Online-bba-bachelor-of-business-administration/');
+  });
+
+  app.get(['/bachelor-of-business-management', '/bachelor-of-business-management/'], (req: Request, res: Response) => {
+    res.redirect(301, '/Online-Bbm-bachelor-of-business-management/');
+  });
+
   // 301 Permanent Redirects for all MBA pages
   app.get(['/mba/marketing', '/mba/marketing/'], (req: Request, res: Response) => {
     res.redirect(301, '/online-mba/marketing-management/');

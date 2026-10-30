@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { useModal } from '../context/ModalContext';
 import { captureLead, validateLeadData } from '../services/leadService';
 import { FormContext } from '../utils/sheets';
@@ -6,7 +6,7 @@ import { trackConversion } from '../utils/conversionTracking';
 import { COURSE_SPECIALIZATIONS, COURSES } from '../data/courses';
 import { X, CheckCircle2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { OtpVerification } from './OtpVerification';
+const OtpVerification = React.lazy(() => import('./OtpVerification'));
 
 export function LeadFormModal() {
   const { isOpen, closeModal, formContext, showToast } = useModal();
@@ -758,15 +758,17 @@ export function LeadFormModal() {
                   exit={{ opacity: 0, scale: 0.98 }}
                   className="space-y-4"
                 >
-                  <OtpVerification
-                    phone={phone}
-                    primaryColor="#F26522"
-                    onVerified={(token) => {
-                      setVerificationToken(token);
-                      setStep(3);
-                    }}
-                    onCancelChangePhone={() => setStep(1)}
-                  />
+                  <Suspense fallback={<div className="p-4 text-center">Loading verification...</div>}>
+                    <OtpVerification
+                      phone={phone}
+                      primaryColor="#F26522"
+                      onVerified={(token) => {
+                        setVerificationToken(token);
+                        setStep(3);
+                      }}
+                      onCancelChangePhone={() => setStep(1)}
+                    />
+                  </Suspense>
                 </motion.div>
               )}
 
@@ -915,6 +917,7 @@ export function LeadFormModal() {
                         <label className="block text-sm font-medium text-[#333333] mb-1">Specialization *</label>
                         <select 
                           required
+                          aria-label="Select specialization"
                           value={specialization}
                           onChange={e => setSpecialization(e.target.value)}
                           className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
