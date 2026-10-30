@@ -67,6 +67,9 @@ export function University() {
                 src={universityInfo.logo} 
                 alt={`${universityInfo.name} Logo`} 
                 className="max-w-full max-h-full object-contain"
+                loading="lazy"
+                width="192"
+                height="192"
                 referrerPolicy="no-referrer"
               />
             </div>

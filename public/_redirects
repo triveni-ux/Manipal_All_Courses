@@ -46,3 +46,9 @@
 
 # Cloudflare Pages / Netlify fallback
 /* /index.html 200
+
+# Additional 301 Redirects
+/Bbm-bachelor-of-business-management/ /Online-Bbm-bachelor-of-business-management/ 301
+/online-bachelor-of-computer-applications/ /Online-bca-bachelor-of-computer-application/ 301
+/online-bachelor-of-business-administration/ /Online-bba-bachelor-of-business-administration/ 301
+/bachelor-of-business-management/ /Online-Bbm-bachelor-of-business-management/ 301
