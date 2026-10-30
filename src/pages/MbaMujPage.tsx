@@ -97,29 +97,31 @@ export function MbaMujPage() {
 
     // 2. 75% Scroll Trigger
     const handleScroll = () => {
-      handleMobileScroll();
+      requestAnimationFrame(() => {
+        handleMobileScroll();
 
-      const scrollHeight = document.documentElement.scrollHeight;
-      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-      const clientHeight = document.documentElement.clientHeight;
-      if (scrollHeight <= clientHeight) return;
+        const scrollHeight = document.documentElement.scrollHeight;
+        const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+        const clientHeight = document.documentElement.clientHeight;
+        if (scrollHeight <= clientHeight) return;
 
-      const scrollPercentage = (scrollTop / (scrollHeight - clientHeight)) * 100;
-      if (scrollPercentage >= 75) {
-        const hasSubmitted = localStorage.getItem('muj_form_submitted') || localStorage.getItem('formSubmitted');
-        const scrollShown = sessionStorage.getItem('muj_scroll_75_shown');
-        if (!hasSubmitted && !scrollShown && !showRoadblock && !isOpen) {
-          sessionStorage.setItem('muj_scroll_75_shown', 'true');
-          openModal({
-            course_name: 'MBA',
-            course_degree: 'Master of Business Administration',
-            university: 'Manipal University Jaipur',
-            university_code: 'MUJ',
-            form_trigger: 'muj_scroll_75_popup',
-            page_url: window.location.href,
-          });
+        const scrollPercentage = (scrollTop / (scrollHeight - clientHeight)) * 100;
+        if (scrollPercentage >= 75) {
+          const hasSubmitted = localStorage.getItem('muj_form_submitted') || localStorage.getItem('formSubmitted');
+          const scrollShown = sessionStorage.getItem('muj_scroll_75_shown');
+          if (!hasSubmitted && !scrollShown && !showRoadblock && !isOpen) {
+            sessionStorage.setItem('muj_scroll_75_shown', 'true');
+            openModal({
+              course_name: 'MBA',
+              course_degree: 'Master of Business Administration',
+              university: 'Manipal University Jaipur',
+              university_code: 'MUJ',
+              form_trigger: 'muj_scroll_75_popup',
+              page_url: window.location.href,
+            });
+          }
         }
-      }
+      });
     };
 
     document.addEventListener('mouseleave', handleMouseLeave);

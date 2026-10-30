@@ -59,28 +59,29 @@ export function useAutoPopup(currentCourse?: Course) {
       lastScrollY = currentScrollY;
     };
 
-    // 2. 75% Scroll Trigger
     const handleScroll = () => {
-      handleMobileScroll();
+      requestAnimationFrame(() => {
+        handleMobileScroll();
 
-      const scrollHeight = document.documentElement.scrollHeight;
-      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-      const clientHeight = document.documentElement.clientHeight;
-      
-      if (scrollHeight <= clientHeight) return;
+        const scrollHeight = document.documentElement.scrollHeight;
+        const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+        const clientHeight = document.documentElement.clientHeight;
+        
+        if (scrollHeight <= clientHeight) return;
 
-      const scrollPercentage = (scrollTop / (scrollHeight - clientHeight)) * 100;
-      
-      if (scrollPercentage >= 75) {
-        if (sessionStorage.getItem('scroll75Shown') !== 'true' && !isOpenRef.current && localStorage.getItem('formSubmitted') !== 'true') {
-          sessionStorage.setItem('scroll75Shown', 'true');
-          openModal({
-            form_trigger: 'scroll_75_popup',
-            page_url: window.location.href,
-            ...courseData
-          });
+        const scrollPercentage = (scrollTop / (scrollHeight - clientHeight)) * 100;
+        
+        if (scrollPercentage >= 75) {
+          if (sessionStorage.getItem('scroll75Shown') !== 'true' && !isOpenRef.current && localStorage.getItem('formSubmitted') !== 'true') {
+            sessionStorage.setItem('scroll75Shown', 'true');
+            openModal({
+              form_trigger: 'scroll_75_popup',
+              page_url: window.location.href,
+              ...courseData
+            });
+          }
         }
-      }
+      });
     };
 
     // 3. 2 Minutes Session Timer
