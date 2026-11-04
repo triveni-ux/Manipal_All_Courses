@@ -176,8 +176,9 @@ export function MbaMujPage() {
       });
     }
 
+    // Capture Step 1 in background so lead appears in the sheet immediately
     try {
-      await captureLead({
+      captureLead({
         fullName: roadblockForm.fullName,
         email: '',
         phone: roadblockForm.phone,
@@ -190,9 +191,11 @@ export function MbaMujPage() {
         formTrigger: 'muj_roadblock_step1',
         pageUrl: window.location.href,
         otpVerified: 'No'
+      }).catch(err => {
+        console.warn("MUJ Roadblock Step 1 background notice:", err);
       });
     } catch (err) {
-      console.error("MUJ Roadblock Step 1 background notice:", err);
+      console.warn("MUJ Roadblock Step 1 background dispatch error:", err);
     }
   };
 
