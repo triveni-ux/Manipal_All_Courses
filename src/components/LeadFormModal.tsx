@@ -704,7 +704,7 @@ export function LeadFormModal() {
               )}
               
               {step === 1 && (
-                <form onSubmit={handleNextStep} className="space-y-4">
+                <div className="space-y-4">
                   <motion.div
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -742,13 +742,14 @@ export function LeadFormModal() {
                     </div>
                     
                     <button 
-                      type="submit" 
+                      type="button" 
+                      onClick={handleNextStep}
                       className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-semibold py-3 rounded-lg transition-colors mt-4 cursor-pointer"
                     >
                       Next Step →
                     </button>
                   </motion.div>
-                </form>
+                </div>
               )}
 
               {step === 2 && (
@@ -773,7 +774,7 @@ export function LeadFormModal() {
               )}
 
               {step === 3 && (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="space-y-4">
                   <motion.div
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -939,7 +940,8 @@ export function LeadFormModal() {
                         ← Back
                       </button>
                       <button 
-                        type="submit" 
+                        type="button" 
+                        onClick={handleSubmit}
                         disabled={isSubmitting}
                         className="flex-[2] bg-[#F26522] hover:bg-[#D4551A] text-white font-semibold py-3 rounded-lg transition-colors disabled:opacity-70 cursor-pointer"
                       >
@@ -947,7 +949,7 @@ export function LeadFormModal() {
                       </button>
                     </div>
                   </motion.div>
-                </form>
+                </div>
               )}
 
             </div>

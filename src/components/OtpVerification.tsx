@@ -37,15 +37,16 @@ export function OtpVerification({
     useRef<HTMLInputElement>(null),
     useRef<HTMLInputElement>(null)
   ];
+  const isMounted = useRef(true);
 
   // Send OTP when component mounts if requested
   useEffect(() => {
-    let isMounted = true;
+    isMounted.current = true;
     if (autoSendOnMount && phone) {
       handleSendOtp();
     }
     return () => {
-      isMounted = false;
+      isMounted.current = false;
     };
   }, []);
 
@@ -54,6 +55,7 @@ export function OtpVerification({
     let interval: any = null;
     if (timer > 0 && !canResend) {
       interval = setInterval(() => {
+        if (!isMounted.current) return;
         setTimer((prev) => {
           if (prev <= 1) {
             setCanResend(true);
@@ -74,6 +76,7 @@ export function OtpVerification({
     setSuccessMessage('');
     try {
       const res = await sendOtp(phone);
+      if (!isMounted.current) return;
       if (res.success) {
         setSuccessMessage('OTP sent via SMS to +91 ' + phone);
         setTimer(30);
@@ -85,9 +88,10 @@ export function OtpVerification({
         setErrorMessage(res.message || 'Failed to send OTP. Please check your number.');
       }
     } catch (err) {
+      if (!isMounted.current) return;
       setErrorMessage('Network error while sending OTP.');
     } finally {
-      setIsSending(false);
+      if (isMounted.current) setIsSending(false);
     }
   };
 
@@ -97,6 +101,7 @@ export function OtpVerification({
     setErrorMessage('');
     try {
       const res = await resendOtp(phone);
+      if (!isMounted.current) return;
       if (res.success) {
         setSuccessMessage('A new verification code has been sent via SMS.');
         setTimer(30);
@@ -107,9 +112,10 @@ export function OtpVerification({
         setErrorMessage(res.message || 'Failed to resend OTP. Please try again.');
       }
     } catch (err) {
+      if (!isMounted.current) return;
       setErrorMessage('Network error while resending OTP.');
     } finally {
-      setIsResending(false);
+      if (isMounted.current) setIsResending(false);
     }
   };
 
@@ -163,6 +169,7 @@ export function OtpVerification({
 
     try {
       const res = await verifyOtp(phone, otpCode);
+      if (!isMounted.current) return;
       if (res.success && res.verificationToken) {
         setIsVerified(true);
         setSuccessMessage('Mobile verified successfully!');
@@ -171,9 +178,10 @@ export function OtpVerification({
         setErrorMessage(res.message || 'Incorrect OTP code. Please check and try again.');
       }
     } catch (err) {
+      if (!isMounted.current) return;
       setErrorMessage('Error verifying OTP. Please try again.');
     } finally {
-      setIsVerifying(false);
+      if (isMounted.current) setIsVerifying(false);
     }
   };
 

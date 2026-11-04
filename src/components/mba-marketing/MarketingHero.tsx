@@ -473,7 +473,8 @@ export function MarketingHero({
                         </div>
 
                         <button 
-                          type="submit" 
+                          type="button" 
+                          onClick={handleHeroNextStep}
                           className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-bold py-2.5 rounded-lg text-xs transition-colors cursor-pointer shadow-md mt-2 flex items-center justify-center gap-1.5"
                         >
                           Verify &amp; Get Details →
@@ -618,7 +619,8 @@ export function MarketingHero({
                         )}
 
                         <button 
-                          type="submit" 
+                          type="button" 
+                          onClick={handleHeroSubmit}
                           disabled={heroSubmitting}
                           className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-bold py-2.5 rounded-lg text-xs transition-colors cursor-pointer shadow-md mt-2 flex items-center justify-center gap-1.5 disabled:opacity-60"
                         >

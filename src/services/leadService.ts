@@ -151,7 +151,7 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
   const baseUrl = getApiBaseUrl().replace(/\/+$/, '');
   const primaryUrl = baseUrl ? `${baseUrl}/api/leadsquared/capture` : '/api/leadsquared/capture';
   const MAX_ATTEMPTS = 2; // 1 initial attempt + 1 retry
-  const TIMEOUT_MS = 8000; // 8-second timeout to allow Vercel cold starts and CRM write
+  const TIMEOUT_MS = 15000; // 15-second timeout to allow Vercel cold starts and CRM write
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const controller = new AbortController();
