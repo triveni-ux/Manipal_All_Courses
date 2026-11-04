@@ -6,7 +6,7 @@ import { trackConversion } from '../utils/conversionTracking';
 import { COURSE_SPECIALIZATIONS, COURSES } from '../data/courses';
 import { X, CheckCircle2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-const OtpVerification = React.lazy(() => import('./OtpVerification'));
+import { OtpVerification } from './OtpVerification';
 
 export function LeadFormModal() {
   const { isOpen, closeModal, formContext, showToast } = useModal();
@@ -759,7 +759,6 @@ export function LeadFormModal() {
                   exit={{ opacity: 0, scale: 0.98 }}
                   className="space-y-4"
                 >
-                  <Suspense fallback={<div className="p-4 text-center">Loading verification...</div>}>
                     <OtpVerification
                       phone={phone}
                       primaryColor="#F26522"
@@ -769,7 +768,6 @@ export function LeadFormModal() {
                       }}
                       onCancelChangePhone={() => setStep(1)}
                     />
-                  </Suspense>
                 </motion.div>
               )}
 
