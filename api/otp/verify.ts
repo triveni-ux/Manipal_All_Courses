@@ -1,23 +1,13 @@
-// Vercel Serverless Function: Verify OTP via Twilio Verify API v2 (VerificationCheck)
+// Vercel Serverless Function: Verify OTP via MSG91 OTP API v5
 import crypto from 'crypto';
 
-function getTwilioAccountSid(): string {
-  return process.env.TWILIO_ACCOUNT_SID?.trim() || 'AC8fbde66280c1ff4a1a299313e8842ac4';
-}
-
-function getTwilioAuthToken(): string {
-  return process.env.TWILIO_AUTH_TOKEN?.trim() || '0450feffd64544ba7d90890215718505';
-}
-
-function getTwilioVerifyServiceSid(): string {
-  return process.env.TWILIO_VERIFY_SERVICE_SID?.trim() || 'VA3adec18661b38434e73fdb148e4f5a21';
-}
+const MSG91_TIMEOUT_MS = 8000;
 
 function getOtpSecret(): string {
   return process.env.OTP_VERIFICATION_SECRET?.trim() || 'marvell-twilio-otp-secret-key-2026';
 }
 
-function sanitizePhoneNumber(phone: string): { raw10Digit: string; e164: string; valid: boolean } {
+function sanitizePhoneNumber(phone: string): { raw10Digit: string; msg91Mobile: string; valid: boolean } {
   const digits = (phone || '').replace(/\D/g, '');
   let raw10 = '';
   if (digits.length === 10) {
@@ -31,8 +21,8 @@ function sanitizePhoneNumber(phone: string): { raw10Digit: string; e164: string;
   }
 
   const valid = /^[6-9]\d{9}$/.test(raw10);
-  const e164 = valid ? `+91${raw10}` : '';
-  return { raw10Digit: raw10, e164, valid };
+  const msg91Mobile = valid ? `91${raw10}` : '';
+  return { raw10Digit: raw10, msg91Mobile, valid };
 }
 
 function createVerificationToken(phone10Digit: string): string {
@@ -68,7 +58,7 @@ export default async function handler(req: any, res: any) {
     }
 
     const phone = body?.phone || '';
-    const otp = (body?.otp || '').trim().replace(/\D/g, '');
+    const otp = String(body?.otp || '').trim().replace(/\D/g, '');
 
     const sanitized = sanitizePhoneNumber(phone);
     if (!sanitized.valid) {
@@ -85,54 +75,77 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    const accountSid = getTwilioAccountSid();
-    const authToken = getTwilioAuthToken();
-    const verifySid = getTwilioVerifyServiceSid();
+    const authKey = process.env.MSG91_AUTH_KEY?.trim();
+    if (!authKey) {
+      console.error('[MSG91 Verify Error] Missing required MSG91_AUTH_KEY environment variable.');
+      return res.status(500).json({
+        success: false,
+        message: 'OTP verification service is not configured on the server.'
+      });
+    }
 
-    const url = `https://verify.twilio.com/v2/Services/${encodeURIComponent(verifySid)}/VerificationCheck`;
-    const authHeader = 'Basic ' + Buffer.from(`${accountSid}:${authToken}`).toString('base64');
-
-    const params = new URLSearchParams();
-    params.append('To', sanitized.e164);
-    params.append('Code', otp);
-
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Authorization': authHeader,
-        'Content-Type': 'application/x-www-form-urlencoded'
-      },
-      body: params.toString()
+    const queryParams = new URLSearchParams({
+      mobile: sanitized.msg91Mobile,
+      otp
     });
 
-    const data: any = await response.json().catch(() => ({}));
+    const url = `https://control.msg91.com/api/v5/otp/verify?${queryParams.toString()}`;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), MSG91_TIMEOUT_MS);
 
-    if (response.ok && (data.status === 'approved' || data.valid === true)) {
+    let response: Response;
+    try {
+      response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'authkey': authKey,
+          'Accept': 'application/json'
+        },
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeoutId);
+    }
+
+    const data: any = await response.json().catch(() => ({}));
+    const isVerified = response.ok && String(data?.type || '').toLowerCase() === 'success';
+
+    if (isVerified) {
       const token = createVerificationToken(sanitized.raw10Digit);
       return res.status(200).json({
         success: true,
         message: 'Mobile number verified successfully.',
         verificationToken: token
       });
-    } else {
-      let userMessage = 'Incorrect OTP code. Please check and try again.';
-      if (data.code === 20404 || (typeof data.message === 'string' && data.message.toLowerCase().includes('not found'))) {
-        userMessage = "Verification code expired or not found. Please click 'Resend OTP' to receive a new code.";
-      } else if (data.code === 60202 || (typeof data.message === 'string' && data.message.toLowerCase().includes('max check attempts'))) {
-        userMessage = "Maximum verification attempts reached. Please click 'Resend OTP' for a new code.";
-      } else if (data.status === 'pending') {
-        userMessage = "Incorrect verification code. Please enter the 6-digit code received on your phone.";
-      } else if (data.message && typeof data.message === 'string') {
-        userMessage = data.message;
-      }
-
-      return res.status(400).json({
-        success: false,
-        message: userMessage
-      });
     }
+
+    const rawMsg = typeof data?.message === 'string' ? data.message.trim() : '';
+    const lowerMsg = rawMsg.toLowerCase();
+    let userMessage = 'Incorrect OTP code. Please check and try again.';
+
+    if (lowerMsg.includes('expired')) {
+      userMessage = "Verification code expired. Please click 'Resend OTP' to receive a new code.";
+    } else if (lowerMsg.includes('max') && lowerMsg.includes('attempt')) {
+      userMessage = "Maximum verification attempts reached. Please click 'Resend OTP' for a new code.";
+    } else if (lowerMsg.includes('not match') || lowerMsg.includes('invalid otp')) {
+      userMessage = 'Incorrect OTP code. Please check and try again.';
+    } else if (rawMsg) {
+      userMessage = rawMsg;
+    }
+
+    console.warn('[MSG91 Verify Rejected]', {
+      status: response.status,
+      type: data?.type,
+      message: rawMsg || userMessage
+    });
+
+    const statusCode = response.ok ? 400 : (response.status || 400);
+    return res.status(statusCode).json({
+      success: false,
+      message: userMessage
+    });
   } catch (error: any) {
-    console.error('[Vercel OTP Verify Error]:', error);
+    console.error('[Vercel OTP Verify Error]:', error?.message || error);
     return res.status(500).json({
       success: false,
       message: 'Server error while verifying OTP. Please try again.'
