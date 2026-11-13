@@ -1,9 +1,12 @@
+import "dotenv/config";
 import express, { Request, Response, NextFunction } from "express";
 import cors from "cors";
 import compression from "compression";
 import path from "path";
 import fs from "fs";
 import { createServer as createViteServer } from "vite";
+import { Resend } from "resend";
+import { appendLeadRow, updateLeadRow, getLeadsData } from "./src/lib/sheets";
 import {
   sendTwilioOtp,
   verifyTwilioOtp,
@@ -498,10 +501,14 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
   }
 }
 
-import { appendLeadRow, updateLeadRow, getLeadsData } from './src/lib/sheets';
-import { Resend } from 'resend';
-
-const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+function getResendClient(): Resend | null {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.warn("[Email] RESEND_API_KEY is not set; skipping email notification.");
+    return null;
+  }
+  return new Resend(apiKey);
+}
 
 async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
   try {
@@ -556,17 +563,19 @@ async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
     }
 
     // Send Email if fully completed
-    if (lead.otpVerified === 'Yes' && resend) {
-      await sendNotificationEmail(lead);
-      // Update status to 'Sent' (Col 21 is index 20)
-      rowData[20] = "Sent";
+    if (lead.otpVerified === 'Yes') {
+      const emailSent = await sendNotificationEmail(lead);
+      // Update status to 'Sent' or 'Failed' (Col 21 is index 20)
+      rowData[20] = emailSent ? "Sent" : "Failed";
       if (existingRowIndex !== -1) {
         await updateLeadRow(existingRowIndex + 1, rowData);
       } else {
         // Need to find the row index again if it was just appended
         const newData = await getLeadsData();
         const newIndex = newData.findIndex(row => row[19] === submissionId);
-        await updateLeadRow(newIndex + 1, rowData);
+        if (newIndex !== -1) {
+          await updateLeadRow(newIndex + 1, rowData);
+        }
       }
     }
 
@@ -577,11 +586,13 @@ async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
   }
 }
 
-async function sendNotificationEmail(lead: ServerLeadPayload) {
-  if (!resend) return;
+async function sendNotificationEmail(lead: ServerLeadPayload): Promise<boolean> {
   try {
+    const resend = getResendClient();
+    if (!resend) return false;
+    const fromEmail = process.env.RESEND_FROM_EMAIL || 'admissions@marvelleducation.com';
     await resend.emails.send({
-      from: 'onboarding@resend.dev', // User will need to verify domain
+      from: fromEmail,
       to: ['marvellleads@gmail.com', 'analytics@unifiedplatforms.com', 'manoj@marvelleducation.com'],
       subject: 'New Lead Submission',
       html: `<p>New lead details:</p><ul>
@@ -592,8 +603,10 @@ async function sendNotificationEmail(lead: ServerLeadPayload) {
         <li>OTP Verified: ${lead.otpVerified}</li>
         </ul>`
     });
+    return true;
   } catch (e) {
     console.error("[Email Error]:", e);
+    return false;
   }
 }
 

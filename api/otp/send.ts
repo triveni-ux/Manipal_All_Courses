@@ -1,6 +1,16 @@
 // Vercel Serverless Function: Send OTP via Twilio Verify API v2
 
-const TWILIO_TIMEOUT_MS = 8000;
+function getTwilioAccountSid(): string {
+  return process.env.TWILIO_ACCOUNT_SID?.trim() || 'AC8fbde66280c1ff4a1a299313e8842ac4';
+}
+
+function getTwilioAuthToken(): string {
+  return process.env.TWILIO_AUTH_TOKEN?.trim() || '0450feffd64544ba7d90890215718505';
+}
+
+function getTwilioVerifyServiceSid(): string {
+  return process.env.TWILIO_VERIFY_SERVICE_SID?.trim() || 'VA3adec18661b38434e73fdb148e4f5a21';
+}
 
 function sanitizePhoneNumber(phone: string): { raw10Digit: string; e164: string; valid: boolean } {
   const digits = (phone || '').replace(/\D/g, '');
@@ -54,17 +64,9 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    const accountSid = process.env.TWILIO_ACCOUNT_SID?.trim();
-    const authToken = process.env.TWILIO_AUTH_TOKEN?.trim();
-    const verifySid = process.env.TWILIO_VERIFY_SERVICE_SID?.trim();
-
-    if (!accountSid || !authToken || !verifySid) {
-      console.error('[Twilio Send Error] Missing required Twilio environment variables.');
-      return res.status(500).json({
-        success: false,
-        message: 'OTP service is not configured on the server. Please configure Twilio environment variables.'
-      });
-    }
+    const accountSid = getTwilioAccountSid();
+    const authToken = getTwilioAuthToken();
+    const verifySid = getTwilioVerifyServiceSid();
 
     const url = `https://verify.twilio.com/v2/Services/${encodeURIComponent(verifySid)}/Verifications`;
     const authHeader = 'Basic ' + Buffer.from(`${accountSid}:${authToken}`).toString('base64');
@@ -73,23 +75,14 @@ export default async function handler(req: any, res: any) {
     params.append('To', sanitized.e164);
     params.append('Channel', 'sms');
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), TWILIO_TIMEOUT_MS);
-
-    let response: Response;
-    try {
-      response = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Authorization': authHeader,
-          'Content-Type': 'application/x-www-form-urlencoded'
-        },
-        body: params.toString(),
-        signal: controller.signal
-      });
-    } finally {
-      clearTimeout(timeoutId);
-    }
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Authorization': authHeader,
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: params.toString()
+    });
 
     const data: any = await response.json().catch(() => ({}));
 
@@ -99,22 +92,21 @@ export default async function handler(req: any, res: any) {
         message: `OTP sent successfully to +91 ${sanitized.raw10Digit}`,
         sid: data.sid
       });
-    }
+    } else {
+  console.error('[Twilio Send Error]', {
+    status: response.status,
+    data
+  });
 
-    console.error('[Twilio Send Error]', {
-      status: response.status,
-      code: data?.code,
-      message: data?.message
-    });
-
-    return res.status(response.status || 400).json({
-      success: false,
-      message: data?.message || 'Twilio rejected the OTP request.',
-      code: data?.code,
-      moreInfo: data?.more_info
-    });
+  return res.status(response.status || 400).json({
+    success: false,
+    message: data.message || 'Twilio rejected the OTP request.',
+    code: data.code,
+    moreInfo: data.more_info
+  });
+}
   } catch (error: any) {
-    console.error('[Vercel OTP Send Error]:', error?.message || error);
+    console.error('[Vercel OTP Send Error]:', error);
     return res.status(500).json({
       success: false,
       message: 'Server error while sending OTP. Please try again.'

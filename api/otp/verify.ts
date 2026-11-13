@@ -1,7 +1,17 @@
 // Vercel Serverless Function: Verify OTP via Twilio Verify API v2 (VerificationCheck)
 import crypto from 'crypto';
 
-const TWILIO_TIMEOUT_MS = 8000;
+function getTwilioAccountSid(): string {
+  return process.env.TWILIO_ACCOUNT_SID?.trim() || 'AC8fbde66280c1ff4a1a299313e8842ac4';
+}
+
+function getTwilioAuthToken(): string {
+  return process.env.TWILIO_AUTH_TOKEN?.trim() || '0450feffd64544ba7d90890215718505';
+}
+
+function getTwilioVerifyServiceSid(): string {
+  return process.env.TWILIO_VERIFY_SERVICE_SID?.trim() || 'VA3adec18661b38434e73fdb148e4f5a21';
+}
 
 function getOtpSecret(): string {
   return process.env.OTP_VERIFICATION_SECRET?.trim() || 'marvell-twilio-otp-secret-key-2026';
@@ -58,7 +68,7 @@ export default async function handler(req: any, res: any) {
     }
 
     const phone = body?.phone || '';
-    const otp = String(body?.otp || '').trim().replace(/\D/g, '');
+    const otp = (body?.otp || '').trim().replace(/\D/g, '');
 
     const sanitized = sanitizePhoneNumber(phone);
     if (!sanitized.valid) {
@@ -75,17 +85,9 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    const accountSid = process.env.TWILIO_ACCOUNT_SID?.trim();
-    const authToken = process.env.TWILIO_AUTH_TOKEN?.trim();
-    const verifySid = process.env.TWILIO_VERIFY_SERVICE_SID?.trim();
-
-    if (!accountSid || !authToken || !verifySid) {
-      console.error('[Twilio Verify Error] Missing required Twilio environment variables.');
-      return res.status(500).json({
-        success: false,
-        message: 'OTP verification service is not configured on the server. Please configure Twilio environment variables.'
-      });
-    }
+    const accountSid = getTwilioAccountSid();
+    const authToken = getTwilioAuthToken();
+    const verifySid = getTwilioVerifyServiceSid();
 
     const url = `https://verify.twilio.com/v2/Services/${encodeURIComponent(verifySid)}/VerificationCheck`;
     const authHeader = 'Basic ' + Buffer.from(`${accountSid}:${authToken}`).toString('base64');
@@ -94,23 +96,14 @@ export default async function handler(req: any, res: any) {
     params.append('To', sanitized.e164);
     params.append('Code', otp);
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), TWILIO_TIMEOUT_MS);
-
-    let response: Response;
-    try {
-      response = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Authorization': authHeader,
-          'Content-Type': 'application/x-www-form-urlencoded'
-        },
-        body: params.toString(),
-        signal: controller.signal
-      });
-    } finally {
-      clearTimeout(timeoutId);
-    }
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Authorization': authHeader,
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: params.toString()
+    });
 
     const data: any = await response.json().catch(() => ({}));
 
@@ -121,32 +114,25 @@ export default async function handler(req: any, res: any) {
         message: 'Mobile number verified successfully.',
         verificationToken: token
       });
+    } else {
+      let userMessage = 'Incorrect OTP code. Please check and try again.';
+      if (data.code === 20404 || (typeof data.message === 'string' && data.message.toLowerCase().includes('not found'))) {
+        userMessage = "Verification code expired or not found. Please click 'Resend OTP' to receive a new code.";
+      } else if (data.code === 60202 || (typeof data.message === 'string' && data.message.toLowerCase().includes('max check attempts'))) {
+        userMessage = "Maximum verification attempts reached. Please click 'Resend OTP' for a new code.";
+      } else if (data.status === 'pending') {
+        userMessage = "Incorrect verification code. Please enter the 6-digit code received on your phone.";
+      } else if (data.message && typeof data.message === 'string') {
+        userMessage = data.message;
+      }
+
+      return res.status(400).json({
+        success: false,
+        message: userMessage
+      });
     }
-
-    let userMessage = 'Incorrect OTP code. Please check and try again.';
-    if (data?.code === 20404 || (typeof data?.message === 'string' && data.message.toLowerCase().includes('not found'))) {
-      userMessage = "Verification code expired or not found. Please click 'Resend OTP' to receive a new code.";
-    } else if (data?.code === 60202 || (typeof data?.message === 'string' && data.message.toLowerCase().includes('max check attempts'))) {
-      userMessage = "Maximum verification attempts reached. Please click 'Resend OTP' for a new code.";
-    } else if (data?.status === 'pending') {
-      userMessage = 'Incorrect verification code. Please enter the 6-digit code received on your phone.';
-    } else if (data?.message && typeof data.message === 'string') {
-      userMessage = data.message;
-    }
-
-    console.warn('[Twilio Verify Rejected]', {
-      status: response.status,
-      code: data?.code,
-      twilioStatus: data?.status
-    });
-
-    const statusCode = response.ok ? 400 : (response.status || 400);
-    return res.status(statusCode).json({
-      success: false,
-      message: userMessage
-    });
   } catch (error: any) {
-    console.error('[Vercel OTP Verify Error]:', error?.message || error);
+    console.error('[Vercel OTP Verify Error]:', error);
     return res.status(500).json({
       success: false,
       message: 'Server error while verifying OTP. Please try again.'

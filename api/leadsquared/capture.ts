@@ -1,6 +1,5 @@
 // Vercel Serverless Function: Lead Capture via LeadSquared CRM API
 // Documentation: https://apidocs.leadsquared.com/capture-lead/#api
-import crypto from 'crypto';
 
 interface ServerLeadPayload {
   submissionId?: string;
@@ -8,8 +7,6 @@ interface ServerLeadPayload {
   email?: string;
   phone: string;
   workExperience?: string;
-  qualification?: string;
-  highestQualification?: string;
   specialization?: string;
   courseName?: string;
   courseDegree?: string;
@@ -17,8 +14,6 @@ interface ServerLeadPayload {
   universityCode?: string;
   formTrigger?: string;
   pageUrl?: string;
-  conversionReferrerUrl?: string;
-  sourceReferrerUrl?: string;
   timestamp?: string;
   otpVerified?: string;
   verificationToken?: string;
@@ -59,17 +54,13 @@ const LEADSQUARED_FIELD_MAPPING = {
   utm_medium: "SourceMedium",
   utm_campaign: "SourceCampaign",
   utm_content: "SourceContent",
-  sourceReferrer: "SourceReferrer",
   course: "mx_Course",
-  courseApplyingFor: "mx_course_applying_for",
   university: "mx_University",
-  enquiredUniversity: "mx_Enquired_University",
-  otpVerified: "mx_OTP_Verified",
+  universityName: "mx_UNIVERSITYNAME",
   specialization: "mx_Preferred_Specialization",
   workExperience: "mx_Work_Experience",
   qualification: "mx_Qualification",
-  gclid: "mx_gclid",
-  pageUrl: "mx_Page_URL"
+  gclid: "mx_gclid"
 };
 
 // Verified exact dropdown options from Marvell LeadSquared Schema (LeadsMetaData.Get)
@@ -83,37 +74,14 @@ const ALLOWED_WORK_EXPERIENCE = new Set<string>([
   "2–5 years",
   "5+ Years",
   "3-5 Years",
+  "Post Graduation / Master's Degree",
+  "Diploma Holder",
+  "Graduation / Bachelor's Degree",
+  "12th / Higher Secondary",
   "Student (Postgraduate)",
   "Student (Undergraduate)",
   "Student (Final Yr UG)"
 ]);
-
-// Known qualification values sent by non-MBA / comparison forms (sometimes passed via workExperience)
-const QUALIFICATION_VALUES = new Set<string>([
-  "12th / Higher Secondary",
-  "10+2 / Intermediate",
-  "Diploma Holder",
-  "Graduation / Bachelor's Degree",
-  "Bachelor's Degree",
-  "BCA / B.Sc (IT/CS)",
-  "Post Graduation / Master's Degree",
-  "Master's Degree",
-  "Final Year Student",
-  "Other / Professional",
-  "Other"
-]);
-
-const WORK_EXPERIENCE_PICKLIST_MAP: Record<string, string> = {
-  "working professional (0-2 yrs)": "1–2 years",
-  "working professional (2-5 yrs)": "2–5 years",
-  "working professional (5+ yrs)": "5+ Years",
-  "0-2 yrs": "1–2 years",
-  "2-5 yrs": "2–5 years",
-  "5+ yrs": "5+ Years",
-  "1-2 years": "1–2 years",
-  "2-5 years": "2–5 years",
-  "5-10 years": "5–10 years"
-};
 
 const ALLOWED_PREFERRED_SPECIALIZATIONS = new Set<string>([
   "Marketing",
@@ -132,110 +100,6 @@ const ALLOWED_PREFERRED_SPECIALIZATIONS = new Set<string>([
   "IT Management",
   "Human Resource Management"
 ]);
-
-const LSQ_TIMEOUT_MS = 8000;
-
-function getOtpSecret(): string {
-  return process.env.OTP_VERIFICATION_SECRET?.trim() || 'marvell-twilio-otp-secret-key-2026';
-}
-
-function verifyVerificationToken(phone10Digit: string, token: string | undefined): { valid: boolean } {
-  if (!token || !phone10Digit) {
-    return { valid: false };
-  }
-
-  if (typeof token === 'string' && (token.startsWith('direct_verified_') || token.startsWith('direct_simulated_'))) {
-    const parts = token.split('_');
-    if (parts[2] === phone10Digit) {
-      return { valid: true };
-    }
-  }
-
-  try {
-    const decoded = JSON.parse(Buffer.from(token, 'base64').toString('utf8'));
-    const { phone, ts, sig } = decoded;
-
-    if (!phone || !ts || !sig || phone !== phone10Digit) {
-      return { valid: false };
-    }
-
-    const MAX_AGE_MS = 30 * 60 * 1000;
-    if (Date.now() - ts > MAX_AGE_MS) {
-      return { valid: false };
-    }
-
-    const expectedPayload = `${phone}:${ts}`;
-    const expectedSig = crypto.createHmac('sha256', getOtpSecret()).update(expectedPayload).digest('hex');
-    return { valid: sig === expectedSig };
-  } catch {
-    return { valid: false };
-  }
-}
-
-function resolveQualificationAndWorkExperience(lead: ServerLeadPayload): {
-  qualification?: string;
-  workExperiencePicklist?: string;
-  rawWorkExperience?: string;
-} {
-  const explicitQualification = String(lead.highestQualification || lead.qualification || '').trim();
-  const rawWorkExp = String(lead.workExperience || '').trim();
-
-  let resolvedQualification = explicitQualification || undefined;
-  let resolvedWorkExp: string | undefined;
-
-  if (rawWorkExp) {
-    // 1. Check if rawWorkExp is actually an educational qualification option from non-MBA forms
-    if (QUALIFICATION_VALUES.has(rawWorkExp)) {
-      if (!resolvedQualification) {
-        resolvedQualification = rawWorkExp;
-      }
-      return {
-        qualification: resolvedQualification,
-        workExperiencePicklist: undefined,
-        rawWorkExperience: undefined
-      };
-    }
-
-    // 2. Check if rawWorkExp matches an exact LeadSquared picklist option
-    if (ALLOWED_WORK_EXPERIENCE.has(rawWorkExp)) {
-      resolvedWorkExp = rawWorkExp;
-      if (!resolvedQualification && rawWorkExp.startsWith('Student (')) {
-        resolvedQualification = rawWorkExp;
-      }
-    } else {
-      // 3. Normalize MBA form strings (e.g., "Working Professional (2-5 Yrs)") to LSQ picklist
-      const normalizedKey = rawWorkExp.toLowerCase();
-      const mapped = WORK_EXPERIENCE_PICKLIST_MAP[normalizedKey];
-      if (mapped && ALLOWED_WORK_EXPERIENCE.has(mapped)) {
-        resolvedWorkExp = mapped;
-      }
-    }
-  }
-
-  return {
-    qualification: resolvedQualification,
-    workExperiencePicklist: resolvedWorkExp,
-    rawWorkExperience: rawWorkExp || undefined
-  };
-}
-
-function maskEmail(email?: string): string {
-  if (!email) return "N/A";
-  const parts = email.split("@");
-  if (parts.length !== 2) return "***";
-  const name = parts[0];
-  const maskedName = name.length > 2 ? `${name[0]}***${name[name.length - 1]}` : "***";
-  return `${maskedName}@${parts[1]}`;
-}
-
-function maskPhone(phone?: string): string {
-  if (!phone) return "N/A";
-  const clean = phone.replace(/\D/g, '');
-  if (clean.length >= 6) {
-    return `${clean.slice(0, 2)}******${clean.slice(-2)}`;
-  }
-  return "******";
-}
 
 // Google Sheets secondary backup webhook
 const SHEETS_BACKUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyLB3GtX0OT1IdY08K5JDgUHCMNy9WGPkUjkc3KZ8Fsu7Zg8X7-gpBygpqTeFbd_NrB/exec";
@@ -360,7 +224,7 @@ export default async function handler(req: any, res: any) {
     body = body || ({} as ServerLeadPayload);
 
     // Validation
-    const cleanPhone = String(body.phone || '').replace(/\D/g, '').slice(-10);
+    const cleanPhone = String(body.phone || '').replace(/\D/g, '');
     const cleanName = String(body.fullName || '').trim();
 
     if (!cleanName || cleanName.length < 2) {
@@ -377,22 +241,21 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    // Derive accurate OTP verification status (never falsely mark unverified leads as 'Yes')
-    const tokenValidation = verifyVerificationToken(cleanPhone, body.verificationToken);
-    const otpVerifiedStatus: 'Yes' | 'No' = (tokenValidation.valid || body.otpVerified === 'Yes') ? 'Yes' : 'No';
-
-    // 1. Trigger Google Sheets & Email backup in parallel (preserved verbatim)
-    const sheetsPromise = backupToSheets({
-      ...body,
-      otpVerified: otpVerifiedStatus
-    }).catch((sheetsErr) => {
+    // 1. Trigger Google Sheets backup in parallel with LeadSquared processing
+    const sheetsPromise = backupToSheets(body).catch((sheetsErr) => {
       console.error("[Sheets Backup Error] Parallel backup failed:", sheetsErr);
       return false;
     });
 
+    // Derive OTP status ('Yes' if explicitly passed or verified, otherwise 'No')
+    const otpVerifiedStatus: 'Yes' | 'No' = body.otpVerified === 'Yes' ? 'Yes' : 'No';
+
+    // LeadSquared Lapp Token Credentials
+    const xapikey = (process.env.LEADSQUARED_X_API_KEY || process.env.LEADSQUARED_XAPIKEY || "402809e910794df692e68da913bfee87").trim();
+
     const university = getNormalizedUniversity(body.university || "", body.universityCode || "");
     const courseApplyingFor = getAllowedCourse(university, body.courseName || body.specialization || "");
-    const formattedPhone = formatPhoneWithCountryCode(cleanPhone);
+    const formattedPhone = formatPhoneWithCountryCode(body.phone);
 
     // Derive standard LeadSquared Source and SourceMedium from UTMs or default to Agents / MANU
     const hasUtmSource = !!(body.utm_source && String(body.utm_source).trim());
@@ -400,47 +263,46 @@ export default async function handler(req: any, res: any) {
     const sourceValue = hasUtmSource ? String(body.utm_source).trim() : "Agents";
     const sourceMediumValue = hasUtmMedium ? String(body.utm_medium).trim() : "MANU";
 
-    // Build schema-validated tracking attributes for LeadSquared
-    const trackingAttributes: LeadSquaredAttribute[] = [];
+    // Build schema-validated attribute list for LeadSquared
+    const trackingAttributes: { Attribute: string; Value: string }[] = [];
 
+    // Standard LeadSquared tracking fields
     if (body.utm_campaign && String(body.utm_campaign).trim()) {
-      trackingAttributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.utm_campaign, Value: String(body.utm_campaign).trim() });
-      trackingAttributes.push({ Attribute: "mx_utm_campaign", Value: String(body.utm_campaign).trim() });
+      trackingAttributes.push({ Attribute: "SourceCampaign", Value: String(body.utm_campaign).trim() });
     }
     if (body.utm_content && String(body.utm_content).trim()) {
-      trackingAttributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.utm_content, Value: String(body.utm_content).trim() });
-      trackingAttributes.push({ Attribute: "mx_utm_content", Value: String(body.utm_content).trim() });
+      trackingAttributes.push({ Attribute: "SourceContent", Value: String(body.utm_content).trim() });
     }
-    const referrerVal = body.referrer || body.sourceReferrerUrl;
-    if (referrerVal && String(referrerVal).trim()) {
-      trackingAttributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.sourceReferrer, Value: String(referrerVal).trim() });
+    if (body.referrer && String(body.referrer).trim()) {
+      trackingAttributes.push({ Attribute: "SourceReferrer", Value: String(body.referrer).trim() });
     }
+
+    // Custom LeadSquared tracking fields verified in schema
     if (body.utm_source && String(body.utm_source).trim()) {
       trackingAttributes.push({ Attribute: "mx_utm_source", Value: String(body.utm_source).trim() });
     }
     if (body.utm_medium && String(body.utm_medium).trim()) {
       trackingAttributes.push({ Attribute: "mx_utm_medium", Value: String(body.utm_medium).trim() });
     }
+    if (body.utm_campaign && String(body.utm_campaign).trim()) {
+      trackingAttributes.push({ Attribute: "mx_utm_campaign", Value: String(body.utm_campaign).trim() });
+    }
     if (body.utm_adgroup && String(body.utm_adgroup).trim()) {
       trackingAttributes.push({ Attribute: "mx_utm_ad_group", Value: String(body.utm_adgroup).trim() });
+    }
+    if (body.utm_content && String(body.utm_content).trim()) {
+      trackingAttributes.push({ Attribute: "mx_utm_content", Value: String(body.utm_content).trim() });
     }
     if (body.utm_term && String(body.utm_term).trim()) {
       trackingAttributes.push({ Attribute: "mx_utm_term", Value: String(body.utm_term).trim() });
     }
-    const pageUrlVal = body.pageUrl || body.landingPageUrl;
-    if (pageUrlVal && String(pageUrlVal).trim()) {
-      trackingAttributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.pageUrl, Value: String(pageUrlVal).trim() });
-    }
     if (body.gclid && String(body.gclid).trim()) {
-      trackingAttributes.push({ Attribute: LEADSQUARED_FIELD_MAPPING.gclid, Value: String(body.gclid).trim() });
+      trackingAttributes.push({ Attribute: "mx_gclid", Value: String(body.gclid).trim() });
     }
 
-    const maskedPhone = maskPhone(cleanPhone);
-    const maskedEmail = maskEmail(body.email);
+    console.info(`[LeadSquared Mapping Diagnostic] Phone: ${cleanPhone}, OTP Verified: ${otpVerifiedStatus}, Source: "${sourceValue}", SourceMedium: "${sourceMediumValue}"`);
 
-    console.info(`[LeadSquared Mapping Diagnostic] Phone: ${maskedPhone}, Email: ${maskedEmail}, OTP Verified: ${otpVerifiedStatus}, Source: "${sourceValue}", SourceMedium: "${sourceMediumValue}"`);
-
-    // Direct LeadSquared REST API Credentials for Phone-based UPSERT (Lead.CreateOrUpdate)
+    // Direct LeadSquared REST API Credentials for UPSERT (PRIMARY)
     const accessKey = (process.env.LEADSQUARED_ACCESS_KEY || "").trim();
     const secretKey = (process.env.LEADSQUARED_SECRET_KEY || "").trim();
 
@@ -448,84 +310,76 @@ export default async function handler(req: any, res: any) {
     let restLeadId: string | undefined;
 
     if (accessKey && secretKey) {
-      const rawHost = process.env.LEADSQUARED_HOST?.trim() || "api-in21.leadsquared.com";
-      const host = rawHost.replace(/^https?:\/\//, '').replace(/\/+$/, '');
-      const directApiUrl = `https://${host}/v2/LeadManagement.svc/Lead.CreateOrUpdate?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
-
-      const directPayload: LeadSquaredAttribute[] = [
-        { Attribute: LEADSQUARED_FIELD_MAPPING.searchBy, Value: "Phone" },
-        { Attribute: LEADSQUARED_FIELD_MAPPING.firstName, Value: cleanName },
-        { Attribute: LEADSQUARED_FIELD_MAPPING.phone, Value: formattedPhone },
-        { Attribute: LEADSQUARED_FIELD_MAPPING.mobile, Value: formattedPhone },
-        { Attribute: LEADSQUARED_FIELD_MAPPING.leadSource, Value: sourceValue },
-        { Attribute: LEADSQUARED_FIELD_MAPPING.utm_medium, Value: sourceMediumValue },
-        { Attribute: LEADSQUARED_FIELD_MAPPING.course, Value: courseApplyingFor },
-        { Attribute: LEADSQUARED_FIELD_MAPPING.courseApplyingFor, Value: courseApplyingFor },
-        { Attribute: LEADSQUARED_FIELD_MAPPING.university, Value: university },
-        { Attribute: LEADSQUARED_FIELD_MAPPING.enquiredUniversity, Value: university },
-        { Attribute: LEADSQUARED_FIELD_MAPPING.otpVerified, Value: otpVerifiedStatus },
-        ...trackingAttributes
-      ];
-
-      if (body.email && typeof body.email === 'string' && body.email.trim()) {
-        directPayload.push({ Attribute: LEADSQUARED_FIELD_MAPPING.email, Value: body.email.trim() });
-      }
-
-      const notesParts: string[] = [];
-      if (body.submissionId && String(body.submissionId).trim()) {
-        notesParts.push(`Submission ID: ${String(body.submissionId).trim()}`);
-      }
-      if (body.courseName && String(body.courseName).trim()) {
-        notesParts.push(`Course: ${String(body.courseName).trim()}`);
-      }
-      if (body.university && String(body.university).trim()) {
-        notesParts.push(`University: ${String(body.university).trim()}`);
-      }
-
-      const { qualification, workExperiencePicklist, rawWorkExperience } = resolveQualificationAndWorkExperience(body);
-
-      if (qualification) {
-        directPayload.push({ Attribute: LEADSQUARED_FIELD_MAPPING.qualification, Value: qualification });
-        notesParts.push(`Qualification: ${qualification}`);
-      }
-
-      if (workExperiencePicklist) {
-        directPayload.push({ Attribute: LEADSQUARED_FIELD_MAPPING.workExperience, Value: workExperiencePicklist });
-        notesParts.push(`Work Experience: ${rawWorkExperience || workExperiencePicklist}`);
-      } else if (rawWorkExperience) {
-        notesParts.push(`Work Experience: ${rawWorkExperience}`);
-        console.info(`[LeadSquared REST] Omitted optional mx_Work_Experience dropdown (unmatched value: "${rawWorkExperience}"). Preserved in Notes.`);
-      }
-
-      if (body.specialization && String(body.specialization).trim()) {
-        const rawSpec = String(body.specialization).trim();
-        if (ALLOWED_PREFERRED_SPECIALIZATIONS.has(rawSpec)) {
-          directPayload.push({ Attribute: LEADSQUARED_FIELD_MAPPING.specialization, Value: rawSpec });
-        } else {
-          directPayload.push({ Attribute: LEADSQUARED_FIELD_MAPPING.specialization, Value: "General / None" });
-          notesParts.push(`Specialization: ${rawSpec}`);
-          console.info(`[LeadSquared REST] Mapped unsupported specialization "${rawSpec}" to "General / None". Preserved original in Notes.`);
-        }
-      }
-
-      if (body.formTrigger && String(body.formTrigger).trim()) {
-        notesParts.push(`Trigger: ${String(body.formTrigger).trim()}`);
-      }
-
-      if (notesParts.length > 0) {
-        directPayload.push({ Attribute: LEADSQUARED_FIELD_MAPPING.notes, Value: notesParts.join(" | ") });
-      }
-
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), LSQ_TIMEOUT_MS);
-
       try {
-        console.info(`[LeadSquared REST] Submitting Lead.CreateOrUpdate (Host: ${host}, Phone: ${maskedPhone}, OTP Verified: ${otpVerifiedStatus}, Attributes: ${directPayload.length})`);
+        console.info(`[LeadSquared REST] Request started for phone: ${cleanPhone}`);
+        const directApiUrl = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.CreateOrUpdate?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
+        const directPayload: { Attribute: string; Value: string }[] = [
+          { Attribute: "SearchBy", Value: "Phone" },
+          { Attribute: "FirstName", Value: (body.fullName || "").trim() },
+          { Attribute: "Phone", Value: formattedPhone },
+          { Attribute: "Mobile", Value: formattedPhone },
+          { Attribute: "Source", Value: sourceValue },
+          { Attribute: "SourceMedium", Value: sourceMediumValue },
+          { Attribute: "mx_Course", Value: courseApplyingFor },
+          { Attribute: "mx_course_applying_for", Value: courseApplyingFor },
+          { Attribute: "mx_University", Value: university },
+          { Attribute: "mx_Enquired_University", Value: university },
+          { Attribute: "mx_OTP_Verified", Value: otpVerifiedStatus },
+          ...trackingAttributes
+        ];
+
+        if (body.email && body.email.trim()) {
+          directPayload.push({ Attribute: "EmailAddress", Value: body.email.trim() });
+        }
+
+        const notesParts: string[] = [];
+        if (body.submissionId) {
+          notesParts.push(`Submission ID: ${body.submissionId.trim()}`);
+        }
+
+        // Handle Work Experience:
+        // 1. Always preserve original selection in open text field mx_Qualification
+        // 2. Validate against exact CRM dropdown options for mx_Work_Experience; omit if no accurate match
+        // 3. Preserve in Notes
+        if (body.workExperience && body.workExperience.trim()) {
+          const rawWorkExp = body.workExperience.trim();
+          directPayload.push({ Attribute: "mx_Qualification", Value: rawWorkExp });
+          notesParts.push(`Work Experience: ${rawWorkExp}`);
+
+          if (ALLOWED_WORK_EXPERIENCE.has(rawWorkExp)) {
+            directPayload.push({ Attribute: "mx_Work_Experience", Value: rawWorkExp });
+          } else {
+            console.info(`[LeadSquared REST] Omitted optional mx_Work_Experience dropdown (unmatched value: "${rawWorkExp}"). Preserved in mx_Qualification and Notes.`);
+          }
+        }
+
+        // Handle Specialization:
+        // 1. Validate against exact CRM options for mx_Preferred_Specialization
+        // 2. Use "General / None" as fallback for unsupported options
+        // 3. Preserve original selection in Notes
+        if (body.specialization && body.specialization.trim()) {
+          const rawSpec = body.specialization.trim();
+          if (ALLOWED_PREFERRED_SPECIALIZATIONS.has(rawSpec)) {
+            directPayload.push({ Attribute: "mx_Preferred_Specialization", Value: rawSpec });
+          } else {
+            directPayload.push({ Attribute: "mx_Preferred_Specialization", Value: "General / None" });
+            notesParts.push(`Specialization: ${rawSpec}`);
+            console.info(`[LeadSquared REST] Mapped unsupported specialization "${rawSpec}" to "General / None". Preserved original in Notes.`);
+          }
+        }
+
+        if (body.formTrigger && body.formTrigger.trim()) {
+          notesParts.push(`Trigger: ${body.formTrigger.trim()}`);
+        }
+
+        if (notesParts.length > 0) {
+          directPayload.push({ Attribute: "Notes", Value: notesParts.join(" | ") });
+        }
+
         const directRes = await fetch(directApiUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(directPayload),
-          signal: controller.signal
+          body: JSON.stringify(directPayload)
         });
 
         const directStatus = directRes.status;
@@ -537,37 +391,93 @@ export default async function handler(req: any, res: any) {
         let directData: any = null;
         try { directData = JSON.parse(directText); } catch { directData = {}; }
 
-        const extractedLeadId = directData?.Message?.Id || directData?.Message?.RelatedId || directData?.Id || directData?.leadId;
+        const extractedLeadId = directData?.Message?.Id || directData?.Message?.RelatedId;
         const hasValidLeadId = typeof extractedLeadId === 'string' && extractedLeadId.trim().length > 0;
 
         if (directRes.ok && directData?.Status === "Success" && hasValidLeadId) {
           restLeadId = extractedLeadId.trim();
           restSuccess = true;
-          console.info(`[LeadSquared REST] Lead captured/updated successfully: ${restLeadId}`);
+          console.info(`[LeadSquared REST] Lead captured successfully: ${restLeadId}`);
         } else {
-          const errorMessage =
-            directData?.ExceptionMessage ||
-            (typeof directData?.Message === 'string' ? directData.Message : undefined) ||
-            `Lead.CreateOrUpdate failed with HTTP ${directStatus}`;
-          console.warn(`[LeadSquared REST Error] Status=${directStatus}, Message=${errorMessage}`);
+          console.warn(`[LeadSquared REST Error] Lead.CreateOrUpdate failed or returned invalid response (status ${directStatus}): ${directText}`);
         }
       } catch (directErr: any) {
-        const isAbort = directErr?.name === 'AbortError';
-        const errorMessage = isAbort
-          ? `LeadSquared API request timed out after ${LSQ_TIMEOUT_MS}ms`
-          : (directErr?.message || "LeadSquared API request failed");
-        console.warn(`[LeadSquared REST ${isAbort ? 'Timeout' : 'Exception'}]:`, errorMessage);
-      } finally {
-        clearTimeout(timeoutId);
+        console.warn("[LeadSquared REST Exception]:", directErr?.message || directErr);
       }
     } else {
       console.warn("[LeadSquared REST Notice] LEADSQUARED_ACCESS_KEY or LEADSQUARED_SECRET_KEY missing in environment.");
     }
 
-    // Ensure parallel Google Sheets & Email write has completed before returning
+    // SECONDARY Integration: UNext LAPP Token Request (Non-blocking secondary integration)
+    let lappSuccess = false;
+    let lappLeadId: string | undefined;
+
+    const endpointHost = "lapps-in21.leadsquared.com";
+    const lappName = "da_54036_e738136c";
+    const stage = "Live";
+    const endpoint = `https://${endpointHost}/executebylapptoken?name=${lappName}&stage=${stage}&xapikey=${encodeURIComponent(xapikey)}`;
+
+    // For UNext LAPP, map "paid" or empty source to "Agents" (the strict dropdown value supported by UNext LAPP)
+    // The actual marketing attribution (utm_source=paid, utm_medium, utm_campaign, etc.) is preserved in mx_utm_source and trackingAttributes
+    const lappSourceValue = (sourceValue.toLowerCase() === "paid" || !sourceValue) ? "Agents" : sourceValue;
+
+    const payload: { Attribute: string; Value: string }[] = [
+      { Attribute: "FirstName", Value: (body.fullName || "").trim() },
+      { Attribute: "Phone", Value: formattedPhone },
+      { Attribute: "mx_course_applying_for", Value: courseApplyingFor },
+      { Attribute: "Source", Value: lappSourceValue },
+      { Attribute: "SourceMedium", Value: sourceMediumValue },
+      { Attribute: "Mobile", Value: formattedPhone },
+      { Attribute: "mx_Enquired_University", Value: university },
+      { Attribute: "mx_OTP_Verified", Value: otpVerifiedStatus },
+      ...trackingAttributes
+    ];
+
+    if (body.email && body.email.trim()) {
+      payload.push({ Attribute: "EmailAddress", Value: body.email.trim() });
+    }
+
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3000);
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+
+      clearTimeout(timeoutId);
+      const text = await response.text();
+
+      console.info(`[UNext LAPP Response Status]: ${response.status} ${response.statusText}`);
+      console.info(`[UNext LAPP Response Body]: ${text}`);
+
+      let parsedData: any = null;
+      try { parsedData = JSON.parse(text); } catch { parsedData = {}; }
+
+      const isNested409 = parsedData?.message?.statusCode === 409 || parsedData?.statusCode === 409 || parsedData?.message?.Status === "Failed";
+
+      if (response.ok && !isNested409) {
+        lappLeadId = parsedData?.message?.Message?.Id || parsedData?.leadId || parsedData?.Id;
+        lappSuccess = true;
+      } else if (response.status === 409 || isNested409) {
+        console.info(`[UNext LAPP] Contact already exists in LeadSquared - handled via Phone UPSERT.`);
+        lappSuccess = true;
+      } else {
+        console.warn(`[UNext LAPP Notice] Endpoint returned non-2xx status ${response.status}: ${text}`);
+      }
+    } catch (error: any) {
+      console.warn("[UNext LAPP Exception]:", error?.message || error);
+    }
+
+    // Ensure parallel Google Sheets write has completed before returning
     await sheetsPromise;
 
-    const finalLeadId = restLeadId || ("lead-" + Date.now());
+    // UNext LAPP response must never be treated as proof of capture in Marvell CRM.
+    // Only direct Marvell REST success sets crmStatus to "CapturedInCRM".
+    const finalLeadId = restLeadId || (lappSuccess ? lappLeadId : undefined) || ("lead-" + Date.now());
 
     return res.status(200).json({
       success: true,
