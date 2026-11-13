@@ -1,8 +1,8 @@
-// Vercel Serverless Function: Resend OTP via MSG91 OTP API v5
+// Vercel Serverless Function: Resend OTP via Twilio Verify API v2
 
-const MSG91_TIMEOUT_MS = 8000;
+const TWILIO_TIMEOUT_MS = 8000;
 
-function sanitizePhoneNumber(phone: string): { raw10Digit: string; msg91Mobile: string; valid: boolean } {
+function sanitizePhoneNumber(phone: string): { raw10Digit: string; e164: string; valid: boolean } {
   const digits = (phone || '').replace(/\D/g, '');
   let raw10 = '';
   if (digits.length === 10) {
@@ -16,8 +16,8 @@ function sanitizePhoneNumber(phone: string): { raw10Digit: string; msg91Mobile: 
   }
 
   const valid = /^[6-9]\d{9}$/.test(raw10);
-  const msg91Mobile = valid ? `91${raw10}` : '';
-  return { raw10Digit: raw10, msg91Mobile, valid };
+  const e164 = valid ? `+91${raw10}` : '';
+  return { raw10Digit: raw10, e164, valid };
 }
 
 export default async function handler(req: any, res: any) {
@@ -70,33 +70,38 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    const authKey = process.env.MSG91_AUTH_KEY?.trim();
-    if (!authKey) {
-      console.error('[MSG91 Resend Error] Missing required MSG91_AUTH_KEY environment variable.');
+    const accountSid = process.env.TWILIO_ACCOUNT_SID?.trim();
+    const authToken = process.env.TWILIO_AUTH_TOKEN?.trim();
+    const verifyServiceSid = process.env.TWILIO_VERIFY_SERVICE_SID?.trim();
+
+    if (!accountSid || !authToken || !verifyServiceSid) {
+      console.error('[Twilio Resend Error] Missing required Twilio environment variables.');
       return res.status(500).json({
         success: false,
-        message: 'OTP service is not configured on the server.',
-        error: 'MSG91 configuration is missing on the server'
+        message: 'OTP service is not configured on the server. Please configure Twilio environment variables.',
+        error: 'Twilio configuration is missing on the server'
       });
     }
 
-    const queryParams = new URLSearchParams({
-      mobile: sanitized.msg91Mobile,
-      retrytype: 'text'
-    });
+    const authHeader = 'Basic ' + Buffer.from(`${accountSid}:${authToken}`).toString('base64');
+    const url = `https://verify.twilio.com/v2/Services/${encodeURIComponent(verifyServiceSid)}/Verifications`;
 
-    const url = `https://control.msg91.com/api/v5/otp/retry?${queryParams.toString()}`;
+    const params = new URLSearchParams();
+    params.append('To', sanitized.e164);
+    params.append('Channel', 'sms');
+
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), MSG91_TIMEOUT_MS);
+    const timeoutId = setTimeout(() => controller.abort(), TWILIO_TIMEOUT_MS);
 
     let response: Response;
     try {
       response = await fetch(url, {
-        method: 'GET',
+        method: 'POST',
         headers: {
-          'authkey': authKey,
-          'Accept': 'application/json'
+          'Authorization': authHeader,
+          'Content-Type': 'application/x-www-form-urlencoded'
         },
+        body: params.toString(),
         signal: controller.signal
       });
     } finally {
@@ -104,30 +109,30 @@ export default async function handler(req: any, res: any) {
     }
 
     const data: any = await response.json().catch(() => ({}));
-    const isSuccess = response.ok && String(data?.type || '').toLowerCase() === 'success';
 
-    if (isSuccess) {
+    if (response.ok && (data.status === 'pending' || data.sid)) {
       return res.status(200).json({
         success: true,
-        message: `OTP resent successfully to +91 ${sanitized.raw10Digit}`
+        message: `OTP resent successfully to +91 ${sanitized.raw10Digit}`,
+        sid: data.sid
       });
     }
 
     const upstreamMessage = typeof data?.message === 'string' && data.message.trim()
       ? data.message.trim()
-      : 'Failed to resend verification code. Please try again.';
+      : 'Twilio rejected the resend request';
 
-    console.error('[MSG91 Resend Error]', {
+    console.error('[Twilio Resend Error]', {
       status: response.status,
-      type: data?.type,
+      code: data?.code,
       message: upstreamMessage
     });
 
-    const statusCode = response.ok ? 400 : (response.status || 400);
-    return res.status(statusCode).json({
+    return res.status(response.status || 400).json({
       success: false,
       message: upstreamMessage,
-      error: upstreamMessage
+      error: upstreamMessage,
+      code: data?.code
     });
   } catch (error: any) {
     console.error('[Vercel OTP Resend Error]:', error?.message || error);
