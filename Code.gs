@@ -48,7 +48,7 @@ function doPost(e) {
 
     // Existing email notification logic (preserved)
     try {
-      var emailRecipient = "analytics@unifiedplatforms.com"; // Or your notification email
+      var emailRecipients = "marvellleads@gmail.com, analytics@unifiedplatforms.com, manoj@marvelleducation.com";
       var subject = "New Lead Captured: " + (data.full_name || "Unknown");
       var body = "New lead details:\n\n" +
                  "Name: " + (data.full_name || "") + "\n" +
@@ -56,8 +56,14 @@ function doPost(e) {
                  "Email: " + (data.email || "") + "\n" +
                  "Course: " + (data.course_name || "") + "\n" +
                  "University: " + (data.university || "") + "\n" +
+                 "Page URL: " + (data.page_url || "") + "\n" +
+                 "UTM Source: " + (data.utm_source || "") + "\n" +
+                 "UTM Medium: " + (data.utm_medium || "") + "\n" +
+                 "UTM Campaign: " + (data.utm_campaign || "") + "\n" +
+                 "UTM Term: " + (data.utm_term || "") + "\n" +
+                 "UTM Content: " + (data.utm_content || "") + "\n" +
                  "Submission ID: " + (submissionId || "N/A");
-      MailApp.sendEmail(emailRecipient, subject, body);
+      MailApp.sendEmail(emailRecipients, subject, body);
     } catch (emailErr) {
       console.warn("Email notification error:", emailErr);
     }

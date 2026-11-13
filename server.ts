@@ -11,7 +11,6 @@ import {
   verifyVerificationToken,
   sanitizePhoneNumber
 } from "./server/twilio";
-
 // Rate limiting & spam protection maps
 interface RateLimitRecord {
   count: number;
@@ -112,6 +111,7 @@ const ALLOWED_PREFERRED_SPECIALIZATIONS = new Set<string>([
 ]);
 
 interface ServerLeadPayload {
+  submissionId?: string;
   fullName?: string;
   email?: string;
   phone?: string;
@@ -498,8 +498,20 @@ async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success
   }
 }
 
+import { appendLeadRow, updateLeadRow, getLeadsData } from './src/lib/sheets';
+import { Resend } from 'resend';
+
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+
 async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
   try {
+    const data = await getLeadsData();
+    const submissionId = (lead as any).submissionId || "";
+    if (!submissionId) return false;
+
+    // Col 20 is submissionId (index 19)
+    const existingRowIndex = data.findIndex(row => row[19] === submissionId);
+    
     const formattedTimestamp = new Date().toLocaleString("en-IN", {
       timeZone: "Asia/Kolkata",
       hour12: true,
@@ -511,48 +523,77 @@ async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
       second: '2-digit'
     });
 
-    const sheetData = {
-      submissionId: (lead as any).submissionId || "",
-      timestamp: formattedTimestamp,
-      full_name: lead.fullName || "",
-      email: lead.email || "",
-      phone: lead.phone || "",
-      gclid: lead.gclid || "",
-      otp_verified: lead.otpVerified === 'Yes' ? 'Yes' : 'No',
-      work_experience: lead.workExperience || "",
-      specialization: lead.specialization || "Marketing Management",
-      course_name: lead.courseName || "Online MBA in Marketing Management",
-      course_degree: lead.courseDegree || "Master of Business Administration",
-      university: lead.university || "20+ Partner Universities",
-      university_code: lead.universityCode || "MULTI-UNIV",
-      form_trigger: lead.formTrigger || "lead_form",
-      page_url: lead.pageUrl || "",
-      utm_source: lead.utm_source || "",
-      utm_medium: lead.utm_medium || "",
-      utm_campaign: lead.utm_campaign || "",
-      utm_term: lead.utm_term || "",
-      utm_content: lead.utm_content || "",
-      spreadsheet_url: "https://docs.google.com/spreadsheets/d/1SWq2KgPO9RNsbkP4RMEiQdsmhxU2-kz45NsOkv2DwiQ/edit?gid=0#gid=0",
-      spreadsheet_id: "1SWq2KgPO9RNsbkP4RMEiQdsmhxU2-kz45NsOkv2DwiQ"
-    };
+    const rowData = [
+      formattedTimestamp,
+      lead.fullName || "",
+      lead.email || "",
+      lead.phone || "",
+      lead.gclid || "",
+      lead.otpVerified === 'Yes' ? 'Yes' : 'No',
+      lead.workExperience || "",
+      lead.specialization || "Marketing Management",
+      lead.courseName || "Online MBA in Marketing Management",
+      lead.courseDegree || "Master of Business Administration",
+      lead.university || "20+ Partner Universities",
+      lead.universityCode || "MULTI-UNIV",
+      lead.formTrigger || "lead_form",
+      lead.pageUrl || "",
+      lead.utm_source || "",
+      lead.utm_medium || "",
+      lead.utm_campaign || "",
+      lead.utm_term || "",
+      lead.utm_content || "",
+      submissionId, // Col 20
+      "Pending"     // Col 21
+    ];
 
-    const response = await fetch(SHEETS_BACKUP_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(sheetData)
-    });
-    
-    if (response.ok) {
-      console.info("[Sheets Backup] Success: Lead data successfully recorded.");
-      return true;
+    if (existingRowIndex !== -1) {
+      // Update existing
+      await updateLeadRow(existingRowIndex + 1, rowData);
     } else {
-      const text = await response.text().catch(() => "");
-      console.warn("[Sheets Backup Notice] Non-2xx response from Sheets script:", response.status, text);
-      return false;
+      // Append new
+      await appendLeadRow(rowData);
     }
+
+    // Send Email if fully completed
+    if (lead.otpVerified === 'Yes' && resend) {
+      await sendNotificationEmail(lead);
+      // Update status to 'Sent' (Col 21 is index 20)
+      rowData[20] = "Sent";
+      if (existingRowIndex !== -1) {
+        await updateLeadRow(existingRowIndex + 1, rowData);
+      } else {
+        // Need to find the row index again if it was just appended
+        const newData = await getLeadsData();
+        const newIndex = newData.findIndex(row => row[19] === submissionId);
+        await updateLeadRow(newIndex + 1, rowData);
+      }
+    }
+
+    return true;
   } catch (e: any) {
-    console.warn("[Sheets Backup Error] Backup request failed:", e?.message || e);
+    console.error("[Sheets Backup Error]:", e);
     return false;
+  }
+}
+
+async function sendNotificationEmail(lead: ServerLeadPayload) {
+  if (!resend) return;
+  try {
+    await resend.emails.send({
+      from: 'onboarding@resend.dev', // User will need to verify domain
+      to: ['marvellleads@gmail.com', 'analytics@unifiedplatforms.com', 'manoj@marvelleducation.com'],
+      subject: 'New Lead Submission',
+      html: `<p>New lead details:</p><ul>
+        <li>Name: ${lead.fullName}</li>
+        <li>Phone: ${lead.phone}</li>
+        <li>Email: ${lead.email}</li>
+        <li>Course: ${lead.courseName}</li>
+        <li>OTP Verified: ${lead.otpVerified}</li>
+        </ul>`
+    });
+  } catch (e) {
+    console.error("[Email Error]:", e);
   }
 }
 
