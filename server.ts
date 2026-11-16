@@ -14,6 +14,14 @@ import {
   verifyVerificationToken,
   sanitizePhoneNumber
 } from "./server/twilio";
+import {
+  ServerLeadPayload,
+  LeadCaptureDispatchResult,
+  validateServerLead,
+  dispatchLeadToCrms,
+  updateLeadSquaredOtpStatus,
+  backupLeadToAppsScript
+} from "./server/leadCapture";
 // Rate limiting & spam protection maps
 interface RateLimitRecord {
   count: number;
@@ -72,518 +80,96 @@ function checkCrmCooldown(phone: string): { limited: boolean; reason?: string } 
   return { limited: false };
 }
 
-// Google Sheets optional secondary backup webhook
-const SHEETS_BACKUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyLB3GtX0OT1IdY08K5JDgUHCMNy9WGPkUjkc3KZ8Fsu7Zg8X7-gpBygpqTeFbd_NrB/exec";
-
-// Verified exact dropdown options from Marvell LeadSquared Schema (LeadsMetaData.Get)
-const ALLOWED_WORK_EXPERIENCE = new Set<string>([
-  "10+ years",
-  "1-3 Years",
-  "Less than 1 year",
-  "Fresher (0 years)",
-  "1–2 years",
-  "5–10 years",
-  "2–5 years",
-  "5+ Years",
-  "3-5 Years",
-  "Post Graduation / Master's Degree",
-  "Diploma Holder",
-  "Graduation / Bachelor's Degree",
-  "12th / Higher Secondary",
-  "Student (Postgraduate)",
-  "Student (Undergraduate)",
-  "Student (Final Yr UG)"
-]);
-
-const ALLOWED_PREFERRED_SPECIALIZATIONS = new Set<string>([
-  "Marketing",
-  "General / None",
-  "Finance",
-  "Healthcare Management",
-  "English + Political Science + Sociology",
-  "Retail Management",
-  "Logistics & Supply Chain",
-  "Operations Management",
-  "Project Management",
-  "Marketing Management",
-  "Human Resources",
-  "MBA in Marketing Management",
-  "Software Engineering",
-  "IT Management",
-  "Human Resource Management"
-]);
-
-interface ServerLeadPayload {
-  submissionId?: string;
-  fullName?: string;
-  email?: string;
-  phone?: string;
-  workExperience?: string;
-  specialization?: string;
-  courseName?: string;
-  courseDegree?: string;
-  university?: string;
-  universityCode?: string;
-  formTrigger?: string;
-  pageUrl?: string;
-  conversionReferrerUrl?: string;
-  sourceReferrerUrl?: string;
-  timestamp?: string;
-  verificationToken?: string;
-  otpVerified?: 'Yes' | 'No' | string;
-  utm_source?: string;
-  utm_medium?: string;
-  utm_campaign?: string;
-  utm_term?: string;
-  utm_content?: string;
-  placement?: string;
-  utm_adgroup?: string;
-  matchtype?: string;
-  utm_device?: string;
-  gclid?: string;
-  gad_campaignid?: string;
-  gad_source?: string;
-  gbraid?: string;
-  fbclid?: string;
-  landingPageUrl?: string;
-  referrer?: string;
-}
-
-function validateServerLead(data: ServerLeadPayload): { valid: boolean; error?: string } {
-  const name = (data.fullName || "").trim();
-  if (!name || name.length < 2) {
-    return { valid: false, error: "Please enter your full name." };
-  }
-
-  const phone = (data.phone || "").replace(/\D/g, "");
-  if (!phone || phone.length !== 10) {
-    return { valid: false, error: "Please enter a valid 10-digit mobile number." };
-  }
-
-  if (data.email) {
-    const email = data.email.trim();
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return { valid: false, error: "Please enter a valid email address." };
-    }
-  }
-
-  return { valid: true };
-}
-
-function formatPhoneWithCountryCode(phone: string): string {
-  const cleaned = (phone || "").replace(/\D/g, "");
-  const last10 = cleaned.slice(-10);
-  return `+91-${last10}`;
-}
-
-function getNormalizedUniversity(uni: string, uniCode: string): 'MUJ' | 'SMU' {
-  const str = (uniCode || uni || "").toUpperCase();
-  if (str.includes("SMU") || str.includes("SIKKIM")) return "SMU";
-  return "MUJ";
-}
-
-function getAllowedCourse(university: 'MUJ' | 'SMU', inputCourse: string): string {
-  const normalized = (inputCourse || "").trim().toLowerCase();
-  
-  if (university === 'MUJ') {
-    if (normalized.includes('mba')) return 'MBA';
-    if (normalized.includes('bba')) return 'BBA';
-    if (normalized.includes('b.com') || normalized.includes('bcom')) return 'B.Com';
-    if (normalized.includes('m.com') || normalized.includes('mcom')) return 'M.Com';
-    if (normalized.includes('bca')) return 'BCA';
-    if (normalized.includes('mca')) return 'MCA';
-    if (normalized.includes('jmc') || normalized.includes('journalism')) return 'MA.JMC';
-    if (normalized.includes('economics')) return 'MA in Economics';
-    if (normalized.includes('math') || normalized.includes('mathematics')) return 'MSc in Mathematics';
-    return 'MBA'; // Fallback
-  } else {
-    if (normalized.includes('mba')) return 'MBA';
-    if (normalized.includes('bba')) return 'BBA';
-    if (normalized.includes('b.com') || normalized.includes('bcom')) return 'B.Com';
-    if (normalized.includes('m.com') || normalized.includes('mcom')) return 'M.Com';
-    if (normalized.includes('mca')) return 'MCA';
-    if (normalized.includes('political')) return 'MA in Political Science';
-    if (normalized.includes('sociology')) return 'MA in Sociology';
-    if (normalized.includes('english')) return 'MA in English';
-    if (normalized.includes('ba')) return 'BA';
-    return 'MBA'; // Fallback
-  }
-}
-
-// Helper to update OTP verification status on an existing LeadSquared lead using Phone as the key
-async function updateLeadSquaredOtpStatus(phone: string, status: 'Yes' | 'No'): Promise<boolean> {
-  const accessKey = (process.env.LEADSQUARED_ACCESS_KEY || "").trim();
-  const secretKey = (process.env.LEADSQUARED_SECRET_KEY || "").trim();
-  const cleanPhone = (phone || "").replace(/\D/g, "").slice(-10);
-  const formattedPhone = formatPhoneWithCountryCode(phone);
-
-  if (!accessKey || !secretKey || !cleanPhone) {
-    return false;
-  }
-
-  try {
-    const directApiUrl = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.CreateOrUpdate?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
-    const payload = [
-      { Attribute: "SearchBy", Value: "Phone" },
-      { Attribute: "Phone", Value: formattedPhone },
-      { Attribute: "Mobile", Value: formattedPhone },
-      { Attribute: "mx_OTP_Verified", Value: status }
-    ];
-
-    console.info(`[LeadSquared REST OTP Update] Request started for phone: ${cleanPhone}`);
-    const res = await fetch(directApiUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(payload)
-    });
-
-    const resStatus = res.status;
-    const text = await res.text();
-    console.info(`[LeadSquared REST OTP Update] Response status: ${resStatus}`);
-    console.info(`[LeadSquared REST OTP Update] Response body: ${text}`);
-
-    let data: any = null;
-    try { data = JSON.parse(text); } catch { data = {}; }
-
-    if (res.ok && data?.Status === "Success") {
-      const updatedId = data?.Message?.Id || data?.Message?.RelatedId;
-      console.info(`[LeadSquared REST OTP Update] Lead OTP status updated to '${status}' (Lead ID: ${updatedId})`);
-      return true;
-    } else {
-      console.warn(`[LeadSquared REST OTP Update Warning] Failed for ${cleanPhone}: ${text}`);
-      return false;
-    }
-  } catch (err: any) {
-    console.warn("[LeadSquared REST OTP Update Exception]:", err?.message || err);
-    return false;
-  }
-}
-
-async function sendLeadToLeadSquared(lead: ServerLeadPayload): Promise<{ success: boolean; leadId?: string; crmStatus?: "CapturedInCRM" | "SavedToBackup"; message?: string }> {
-  const xapikey = (process.env.LEADSQUARED_X_API_KEY || process.env.LEADSQUARED_XAPIKEY || "402809e910794df692e68da913bfee87").trim();
-
-  const university = getNormalizedUniversity(lead.university || "", lead.universityCode || "");
-  const courseApplyingFor = getAllowedCourse(university, lead.courseName || lead.specialization || "");
-  const formattedPhone = formatPhoneWithCountryCode(lead.phone);
-  const cleanPhone = (lead.phone || "").replace(/\D/g, "").slice(-10);
-
-  // Derive OTP status ('Yes' if token verified or explicitly Yes, otherwise 'No')
-  let otpVerifiedStatus: 'Yes' | 'No' = 'No';
-  if (lead.otpVerified === 'Yes') {
-    otpVerifiedStatus = 'Yes';
-  } else if (lead.verificationToken && cleanPhone) {
-    const tokenValidation = verifyVerificationToken(cleanPhone, lead.verificationToken);
-    if (tokenValidation.valid) {
-      otpVerifiedStatus = 'Yes';
-    }
-  }
-
-  // Derive standard LeadSquared Source and SourceMedium from UTMs or default to Agents / MANU
-  const hasUtmSource = !!(lead.utm_source && String(lead.utm_source).trim());
-  const hasUtmMedium = !!(lead.utm_medium && String(lead.utm_medium).trim());
-  const sourceValue = hasUtmSource ? String(lead.utm_source).trim() : "Agents";
-  const sourceMediumValue = hasUtmMedium ? String(lead.utm_medium).trim() : "MANU";
-
-  // Build schema-validated attribute list for LeadSquared
-  const trackingAttributes: { Attribute: string; Value: string }[] = [];
-
-  // Standard LeadSquared tracking fields
-  if (lead.utm_campaign && String(lead.utm_campaign).trim()) {
-    trackingAttributes.push({ Attribute: "SourceCampaign", Value: String(lead.utm_campaign).trim() });
-  }
-  if (lead.utm_content && String(lead.utm_content).trim()) {
-    trackingAttributes.push({ Attribute: "SourceContent", Value: String(lead.utm_content).trim() });
-  }
-  if (lead.referrer && String(lead.referrer).trim()) {
-    trackingAttributes.push({ Attribute: "SourceReferrer", Value: String(lead.referrer).trim() });
-  }
-
-  // Custom LeadSquared tracking fields verified in schema
-  if (lead.utm_source && String(lead.utm_source).trim()) {
-    trackingAttributes.push({ Attribute: "mx_utm_source", Value: String(lead.utm_source).trim() });
-  }
-  if (lead.utm_medium && String(lead.utm_medium).trim()) {
-    trackingAttributes.push({ Attribute: "mx_utm_medium", Value: String(lead.utm_medium).trim() });
-  }
-  if (lead.utm_campaign && String(lead.utm_campaign).trim()) {
-    trackingAttributes.push({ Attribute: "mx_utm_campaign", Value: String(lead.utm_campaign).trim() });
-  }
-  if (lead.utm_adgroup && String(lead.utm_adgroup).trim()) {
-    trackingAttributes.push({ Attribute: "mx_utm_ad_group", Value: String(lead.utm_adgroup).trim() });
-  }
-  if (lead.utm_content && String(lead.utm_content).trim()) {
-    trackingAttributes.push({ Attribute: "mx_utm_content", Value: String(lead.utm_content).trim() });
-  }
-  if (lead.utm_term && String(lead.utm_term).trim()) {
-    trackingAttributes.push({ Attribute: "mx_utm_term", Value: String(lead.utm_term).trim() });
-  }
-  if (lead.pageUrl && String(lead.pageUrl).trim()) {
-    trackingAttributes.push({ Attribute: "mx_Page_URL", Value: String(lead.pageUrl).trim() });
-  }
-  if (lead.gclid && String(lead.gclid).trim()) {
-    trackingAttributes.push({ Attribute: "mx_gclid", Value: String(lead.gclid).trim() });
-  }
-
-  console.info(`[LeadSquared Mapping Diagnostic] Phone: ${cleanPhone}, OTP Verified: ${otpVerifiedStatus}, Source: "${sourceValue}", SourceMedium: "${sourceMediumValue}"`);
-
-  // Direct LeadSquared REST API Credentials for UPSERT (PRIMARY)
-  const accessKey = (process.env.LEADSQUARED_ACCESS_KEY || "").trim();
-  const secretKey = (process.env.LEADSQUARED_SECRET_KEY || "").trim();
-
-  let restSuccess = false;
-  let restLeadId: string | undefined;
-
-  if (accessKey && secretKey) {
-    try {
-      console.info(`[LeadSquared REST] Request started for phone: ${cleanPhone}`);
-      const directApiUrl = `https://api-in21.leadsquared.com/v2/LeadManagement.svc/Lead.CreateOrUpdate?accessKey=${encodeURIComponent(accessKey)}&secretKey=${encodeURIComponent(secretKey)}`;
-      const directPayload: { Attribute: string; Value: string }[] = [
-        { Attribute: "SearchBy", Value: "Phone" },
-        { Attribute: "FirstName", Value: (lead.fullName || "").trim() },
-        { Attribute: "Phone", Value: formattedPhone },
-        { Attribute: "Mobile", Value: formattedPhone },
-        { Attribute: "Source", Value: sourceValue },
-        { Attribute: "SourceMedium", Value: sourceMediumValue },
-        { Attribute: "mx_Course", Value: courseApplyingFor },
-        { Attribute: "mx_course_applying_for", Value: courseApplyingFor },
-        { Attribute: "mx_University", Value: university },
-        { Attribute: "mx_Enquired_University", Value: university },
-        { Attribute: "mx_OTP_Verified", Value: otpVerifiedStatus },
-        ...trackingAttributes
-      ];
-
-      if (lead.email && lead.email.trim()) {
-        directPayload.push({ Attribute: "EmailAddress", Value: lead.email.trim() });
-      }
-
-      const notesParts: string[] = [];
-      if (lead.formTrigger && lead.formTrigger.trim()) {
-        notesParts.push(`Trigger: ${lead.formTrigger.trim()}`);
-      }
-
-      // Handle Work Experience:
-      // 1. Always preserve original selection in open text field mx_Qualification
-      // 2. Validate against exact CRM dropdown options for mx_Work_Experience; omit if no accurate match
-      // 3. Preserve in Notes
-      if (lead.workExperience && lead.workExperience.trim()) {
-        const rawWorkExp = lead.workExperience.trim();
-        directPayload.push({ Attribute: "mx_Qualification", Value: rawWorkExp });
-        notesParts.push(`Work Experience: ${rawWorkExp}`);
-
-        if (ALLOWED_WORK_EXPERIENCE.has(rawWorkExp)) {
-          directPayload.push({ Attribute: "mx_Work_Experience", Value: rawWorkExp });
-        } else {
-          console.info(`[LeadSquared REST] Omitted optional mx_Work_Experience dropdown (unmatched value: "${rawWorkExp}"). Preserved in mx_Qualification and Notes.`);
-        }
-      }
-
-      // Handle Specialization:
-      // 1. Validate against exact CRM options for mx_Preferred_Specialization
-      // 2. Use "General / None" as fallback for unsupported options
-      // 3. Preserve original selection in Notes
-      if (lead.specialization && lead.specialization.trim()) {
-        const rawSpec = lead.specialization.trim();
-        if (ALLOWED_PREFERRED_SPECIALIZATIONS.has(rawSpec)) {
-          directPayload.push({ Attribute: "mx_Preferred_Specialization", Value: rawSpec });
-        } else {
-          directPayload.push({ Attribute: "mx_Preferred_Specialization", Value: "General / None" });
-          notesParts.push(`Specialization: ${rawSpec}`);
-          console.info(`[LeadSquared REST] Mapped unsupported specialization "${rawSpec}" to "General / None". Preserved original in Notes.`);
-        }
-      }
-
-      if (notesParts.length > 0) {
-        directPayload.push({ Attribute: "Notes", Value: notesParts.join(" | ") });
-      }
-
-      const directRes = await fetch(directApiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(directPayload)
-      });
-
-      const directStatus = directRes.status;
-      const directText = await directRes.text();
-
-      console.info(`[LeadSquared REST] Response status: ${directStatus}`);
-      console.info(`[LeadSquared REST] Response body: ${directText}`);
-
-      let directData: any = null;
-      try { directData = JSON.parse(directText); } catch { directData = {}; }
-
-      const extractedLeadId = directData?.Message?.Id || directData?.Message?.RelatedId;
-      const hasValidLeadId = typeof extractedLeadId === 'string' && extractedLeadId.trim().length > 0;
-
-      if (directRes.ok && directData?.Status === "Success" && hasValidLeadId) {
-        restLeadId = extractedLeadId.trim();
-        restSuccess = true;
-        console.info(`[LeadSquared REST] Lead captured successfully: ${restLeadId}`);
-      } else {
-        console.warn(`[LeadSquared REST Error] Lead.CreateOrUpdate failed with status ${directStatus}: ${directText}`);
-      }
-    } catch (directErr: any) {
-      console.warn("[LeadSquared REST Exception]:", directErr?.message || directErr);
-    }
-  } else {
-    console.warn("[LeadSquared REST Notice] LEADSQUARED_ACCESS_KEY or LEADSQUARED_SECRET_KEY missing in environment.");
-  }
-
-  // SECONDARY Integration: UNext LAPP Token Request (Non-blocking secondary integration)
-  let lappSuccess = false;
-  let lappLeadId: string | undefined;
-
-  const endpointHost = "lapps-in21.leadsquared.com";
-  const lappName = "da_54036_e738136c";
-  const stage = "Live";
-  const endpoint = `https://${endpointHost}/executebylapptoken?name=${lappName}&stage=${stage}&xapikey=${encodeURIComponent(xapikey)}`;
-
-  const payload: { Attribute: string; Value: string }[] = [
-    { Attribute: "FirstName", Value: (lead.fullName || "").trim() },
-    { Attribute: "Phone", Value: formattedPhone },
-    { Attribute: "mx_course_applying_for", Value: courseApplyingFor },
-    { Attribute: "Source", Value: sourceValue },
-    { Attribute: "SourceMedium", Value: sourceMediumValue },
-    { Attribute: "mx_Mobile", Value: formattedPhone },
-    { Attribute: "mx_Enquired_University", Value: university },
-    { Attribute: "mx_OTP_Verified", Value: otpVerifiedStatus },
-    ...trackingAttributes
-  ];
-
-  if (lead.email && lead.email.trim()) {
-    payload.push({ Attribute: "EmailAddress", Value: lead.email.trim() });
-  }
-
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
-
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(payload),
-      signal: controller.signal
-    });
-
-    clearTimeout(timeoutId);
-    const text = await response.text();
-
-    console.info(`[UNext LAPP Response Status]: ${response.status} ${response.statusText}`);
-    console.info(`[UNext LAPP Response Body]: ${text}`);
-
-    if (response.ok) {
-      let parsedData: any = null;
-      try { parsedData = JSON.parse(text); } catch { parsedData = {}; }
-      lappLeadId = parsedData?.message?.Message?.Id || parsedData?.leadId || parsedData?.Id;
-      lappSuccess = true;
-    } else if (response.status === 409) {
-      console.info(`[UNext LAPP] Contact already exists (HTTP 409) - handled via Phone UPSERT.`);
-      lappSuccess = true;
-    } else {
-      console.warn(`[UNext LAPP Notice] Endpoint returned non-2xx status ${response.status}: ${text}`);
-    }
-  } catch (error: any) {
-    console.warn("[UNext LAPP Exception]:", error?.message || error);
-  }
-
-  // Return primary REST result if successful.
-  // UNext LAPP response must never be treated as proof of capture in Marvell CRM.
-  // Only direct Marvell REST success sets crmStatus to "CapturedInCRM".
-  if (restSuccess) {
-    return { success: true, leadId: restLeadId, crmStatus: "CapturedInCRM" };
-  } else {
-    return {
-      success: false,
-      leadId: (lappSuccess ? lappLeadId : undefined) || "lead-backup-" + Date.now(),
-      crmStatus: "SavedToBackup",
-      message: "LeadSquared direct REST capture failed"
-    };
-  }
-}
-
 function getResendClient(): Resend | null {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    console.warn("[Email] RESEND_API_KEY is not set; skipping email notification.");
+    console.warn("[Email] RESEND_API_KEY is not set; skipping Resend email notification.");
     return null;
   }
   return new Resend(apiKey);
 }
 
 async function backupToSheets(lead: ServerLeadPayload): Promise<boolean> {
-  try {
-    const data = await getLeadsData();
-    const submissionId = (lead as any).submissionId || "";
-    if (!submissionId) return false;
+  const hasGoogleSheetsApi = !!(process.env.LEADS_SPREADSHEET_ID && process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
 
-    // Col 20 is submissionId (index 19)
-    const existingRowIndex = data.findIndex(row => row[19] === submissionId);
-    
-    const formattedTimestamp = new Date().toLocaleString("en-IN", {
-      timeZone: "Asia/Kolkata",
-      hour12: true,
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
-    });
+  if (hasGoogleSheetsApi) {
+    try {
+      const data = await getLeadsData();
+      const submissionId = (lead as any).submissionId || "";
+      if (submissionId) {
+        // Col 20 is submissionId (index 19)
+        const existingRowIndex = data.findIndex(row => row[19] === submissionId);
 
-    const rowData = [
-      formattedTimestamp,
-      lead.fullName || "",
-      lead.email || "",
-      lead.phone || "",
-      lead.gclid || "",
-      lead.otpVerified === 'Yes' ? 'Yes' : 'No',
-      lead.workExperience || "",
-      lead.specialization || "Marketing Management",
-      lead.courseName || "Online MBA in Marketing Management",
-      lead.courseDegree || "Master of Business Administration",
-      lead.university || "20+ Partner Universities",
-      lead.universityCode || "MULTI-UNIV",
-      lead.formTrigger || "lead_form",
-      lead.pageUrl || "",
-      lead.utm_source || "",
-      lead.utm_medium || "",
-      lead.utm_campaign || "",
-      lead.utm_term || "",
-      lead.utm_content || "",
-      submissionId, // Col 20
-      "Pending"     // Col 21
-    ];
+        const formattedTimestamp = new Date().toLocaleString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour12: true,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
 
-    if (existingRowIndex !== -1) {
-      // Update existing
-      await updateLeadRow(existingRowIndex + 1, rowData);
-    } else {
-      // Append new
-      await appendLeadRow(rowData);
-    }
+        const rowData = [
+          formattedTimestamp,
+          lead.fullName || "",
+          lead.email || "",
+          lead.phone || "",
+          lead.gclid || "",
+          lead.otpVerified === 'Yes' ? 'Yes' : 'No',
+          lead.workExperience || lead.qualification || lead.highestQualification || "",
+          lead.specialization || "Marketing Management",
+          lead.courseName || "Online MBA in Marketing Management",
+          lead.courseDegree || "Master of Business Administration",
+          lead.university || "20+ Partner Universities",
+          lead.universityCode || "MULTI-UNIV",
+          lead.formTrigger || "lead_form",
+          lead.pageUrl || "",
+          lead.utm_source || "",
+          lead.utm_medium || "",
+          lead.utm_campaign || "",
+          lead.utm_term || "",
+          lead.utm_content || "",
+          submissionId, // Col 20
+          "Pending"     // Col 21
+        ];
 
-    // Send Email if fully completed
-    if (lead.otpVerified === 'Yes') {
-      const emailSent = await sendNotificationEmail(lead);
-      // Update status to 'Sent' or 'Failed' (Col 21 is index 20)
-      rowData[20] = emailSent ? "Sent" : "Failed";
-      if (existingRowIndex !== -1) {
-        await updateLeadRow(existingRowIndex + 1, rowData);
-      } else {
-        // Need to find the row index again if it was just appended
-        const newData = await getLeadsData();
-        const newIndex = newData.findIndex(row => row[19] === submissionId);
-        if (newIndex !== -1) {
-          await updateLeadRow(newIndex + 1, rowData);
+        if (existingRowIndex !== -1) {
+          await updateLeadRow(existingRowIndex + 1, rowData);
+        } else {
+          await appendLeadRow(rowData);
         }
-      }
-    }
 
-    return true;
-  } catch (e: any) {
-    console.error("[Sheets Backup Error]:", e);
-    return false;
+        // Send Email if fully completed
+        if (lead.otpVerified === 'Yes') {
+          const emailSent = await sendNotificationEmail(lead);
+          rowData[20] = emailSent ? "Sent" : "Failed";
+          if (existingRowIndex !== -1) {
+            await updateLeadRow(existingRowIndex + 1, rowData);
+          } else {
+            const newData = await getLeadsData();
+            const newIndex = newData.findIndex(row => row[19] === submissionId);
+            if (newIndex !== -1) {
+              await updateLeadRow(newIndex + 1, rowData);
+            }
+          }
+        }
+
+        return true;
+      }
+    } catch (e: any) {
+      console.error("[Sheets API Backup Error] Falling back to Apps Script webhook:", e?.message || e);
+    }
   }
+
+  // Fallback (or primary when Service Account env vars are absent): Google Apps Script webhook
+  // which writes to the spreadsheet AND dispatches email notifications to the configured recipients.
+  const appsScriptOk = await backupLeadToAppsScript(lead);
+  if (lead.otpVerified === 'Yes' && process.env.RESEND_API_KEY) {
+    await sendNotificationEmail(lead).catch(() => false);
+  }
+  return appsScriptOk;
 }
 
 async function sendNotificationEmail(lead: ServerLeadPayload): Promise<boolean> {
@@ -789,32 +375,58 @@ async function startServer() {
         body.otpVerified = 'No';
       }
 
-      // 4. Trigger Google Sheets backup immediately (guaranteeing write reliability)
-      try {
-        await backupToSheets(body);
-      } catch (sheetsErr) {
-        console.error("[Sheets Backup Error] Early backup failed:", sheetsErr);
-      }
+      // 4. Run Google Sheets backup and independent CRM dispatches in parallel
+      const [sheetsSettled, crmSettled] = await Promise.allSettled([
+        backupToSheets(body),
+        dispatchLeadToCrms(body)
+      ]);
 
-      // 5. Send/Update LeadSquared CRM with Phone-based UPSERT
-      let result: { success: boolean; leadId?: string; crmStatus?: "CapturedInCRM" | "SavedToBackup" } = { success: false, crmStatus: "SavedToBackup" };
-      try {
-        const crmTimeout = new Promise<{ success: boolean; leadId?: string; crmStatus?: "CapturedInCRM" | "SavedToBackup" }>((resolve) => 
-          setTimeout(() => resolve({ success: false, leadId: "lead-timeout-" + Date.now(), crmStatus: "SavedToBackup" }), 8000)
-        );
-        result = await Promise.race([
-          sendLeadToLeadSquared(body),
-          crmTimeout
-        ]);
-      } catch (crmErr) {
-        console.warn("[CRM Capture] Non-blocking CRM exception:", crmErr);
-      }
+      const sheetsSuccess = sheetsSettled.status === 'fulfilled' ? sheetsSettled.value : false;
+      const crmResult: LeadCaptureDispatchResult =
+        crmSettled.status === 'fulfilled'
+          ? crmSettled.value
+          : {
+              leadId: "lead-backup-" + Date.now(),
+              crmStatus: "SavedToBackup",
+              leadSquared: {
+                attempted: true,
+                success: false,
+                httpStatus: null,
+                message: crmSettled.reason?.message || "LeadSquared dispatch error"
+              },
+              nexus: {
+                attempted: true,
+                success: false,
+                httpStatus: null,
+                message: crmSettled.reason?.message || "UNext LAPP dispatch error"
+              }
+            };
 
       res.status(200).json({
         success: true,
         message: "Thank you. Your enquiry has been submitted successfully.",
-        leadId: result.leadId || "lead-" + Date.now(),
-        crmStatus: result.crmStatus || "SavedToBackup"
+        leadId: crmResult.leadId,
+        crmStatus: crmResult.crmStatus,
+        delivery: {
+          leadSquared: {
+            attempted: crmResult.leadSquared.attempted,
+            success: crmResult.leadSquared.success,
+            httpStatus: crmResult.leadSquared.httpStatus,
+            leadId: crmResult.leadSquared.leadId,
+            message: crmResult.leadSquared.message
+          },
+          nexus: {
+            attempted: crmResult.nexus.attempted,
+            success: crmResult.nexus.success,
+            httpStatus: crmResult.nexus.httpStatus,
+            leadId: crmResult.nexus.leadId,
+            duplicate: crmResult.nexus.duplicate || false,
+            message: crmResult.nexus.message
+          },
+          sheetsBackup: {
+            success: sheetsSuccess
+          }
+        }
       });
     } catch (error: any) {
       console.error("[Server Error] Exception in /api/leadsquared/capture:", error);

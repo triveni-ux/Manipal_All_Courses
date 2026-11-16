@@ -25,6 +25,12 @@ export interface LeadSubmissionResponse {
   success: boolean;
   message: string;
   leadId?: string;
+  crmStatus?: string;
+  delivery?: {
+    leadSquared?: { attempted?: boolean; success?: boolean; httpStatus?: number | null; leadId?: string; message?: string };
+    nexus?: { attempted?: boolean; success?: boolean; httpStatus?: number | null; leadId?: string; duplicate?: boolean; message?: string };
+    sheetsBackup?: { success?: boolean };
+  };
 }
 
 /**
@@ -75,7 +81,7 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
     fullName: payload.fullName.trim(),
     email: (payload.email || "").trim(),
     phone: payload.phone.replace(/\D/g, ''),
-    workExperience: payload.workExperience || "",
+    workExperience: payload.workExperience || payload.qualification || payload.highestQualification || "",
     specialization: payload.specialization || "General / None",
     courseName: payload.courseName || "General",
     courseDegree: payload.courseDegree || "",
@@ -120,7 +126,7 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
         phone: payload.phone.replace(/\D/g, ''),
         gclid: tracking.gclid || "",
         otp_verified: (payload.otpVerified === 'Yes' || (!payload.otpVerified && Boolean(payload.verificationToken))) ? 'Yes' : 'No',
-        work_experience: payload.workExperience || "",
+        work_experience: payload.workExperience || payload.qualification || payload.highestQualification || "",
         specialization: payload.specialization || "General / None",
         course_name: payload.courseName || "General",
         course_degree: payload.courseDegree || "",
@@ -155,34 +161,59 @@ export async function captureLead(payload: LeadPayload): Promise<LeadSubmissionR
   const baseUrl = getApiBaseUrl().replace(/\/+$/, '');
   const primaryUrl = baseUrl ? `${baseUrl}/api/leadsquared/capture` : '/api/leadsquared/capture';
   const MAX_ATTEMPTS = 2; // 1 initial attempt + 1 retry
-  const TIMEOUT_MS = 15000; // 15-second timeout to allow Vercel cold starts and CRM write
+  const TIMEOUT_MS = 15000; // 15-second timeout to allow cold starts and independent CRM writes
 
-  // LSQ capture paused as per instructions
-  // for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-  //   ...
-  // }
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
-  // Fallback: Only executed after all backend attempts fail or time out
-  const sheetsSuccess = await directSheetsBackup();
-
-  // Send Email Notification
-  if (sheetsSuccess) {
     try {
-      await fetch('/api/send-email', {
+      const response = await fetch(primaryUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ leadDetails: payload })
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(requestBody),
+        signal: controller.signal
       });
-    } catch (err) {
-      console.warn("Email notification dispatch error:", err);
+
+      clearTimeout(timeoutId);
+
+      const data = await response.json().catch(() => null);
+
+      if (response.status === 400) {
+        return {
+          success: false,
+          message: data?.message || "Please check your details and try again."
+        };
+      }
+
+      if (response.ok && data?.success) {
+        return {
+          success: true,
+          message: data.message || "Thank you. Your enquiry has been submitted successfully.",
+          leadId: data.leadId,
+          crmStatus: data.crmStatus,
+          delivery: data.delivery
+        };
+      }
+
+      console.warn(`[LeadService] Attempt ${attempt} returned status ${response.status}:`, data);
+    } catch (err: any) {
+      clearTimeout(timeoutId);
+      console.warn(`[LeadService] Attempt ${attempt} failed:`, err?.message || err);
     }
-  } else {
-    console.warn("Sheets backup failed, email notification skipped.");
   }
+
+  // Fallback: Executed only after all backend attempts fail or time out.
+  // Google Apps Script (Code.gs) writes to Google Sheets and sends the email notification.
+  await directSheetsBackup();
 
   return {
     success: true,
     message: "Thank you. Your enquiry has been submitted successfully.",
-    leadId: "lead-client-" + Date.now()
+    leadId: "lead-client-" + Date.now(),
+    crmStatus: "SavedToBackup"
   };
 }
