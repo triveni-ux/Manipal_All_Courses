@@ -6,7 +6,7 @@ import {
   dispatchLeadToCrms,
   backupLeadToAppsScript,
   verifyOtpTokenStandalone,
-} from '../../server/leadCapture';
+} from '../../server/leadCapture.js';
 
 export default async function handler(req: any, res: any) {
   res.setHeader('Access-Control-Allow-Origin', '*');

@@ -6,14 +6,14 @@ import path from "path";
 import fs from "fs";
 import { createServer as createViteServer } from "vite";
 import { Resend } from "resend";
-import { appendLeadRow, updateLeadRow, getLeadsData } from "./src/lib/sheets";
+import { appendLeadRow, updateLeadRow, getLeadsData } from "./src/lib/sheets.js";
 import {
   sendTwilioOtp,
   verifyTwilioOtp,
   resendTwilioOtp,
   verifyVerificationToken,
   sanitizePhoneNumber
-} from "./server/twilio";
+} from "./server/twilio.js";
 import {
   ServerLeadPayload,
   LeadCaptureDispatchResult,
@@ -21,7 +21,7 @@ import {
   dispatchLeadToCrms,
   updateLeadSquaredOtpStatus,
   backupLeadToAppsScript
-} from "./server/leadCapture";
+} from "./server/leadCapture.js";
 // Rate limiting & spam protection maps
 interface RateLimitRecord {
   count: number;
