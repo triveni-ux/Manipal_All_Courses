@@ -239,9 +239,6 @@ function buildTrackingAttributes(lead: ServerLeadPayload): LeadSquaredAttribute[
   if (lead.utm_content && String(lead.utm_content).trim()) {
     attrs.push({ Attribute: 'SourceContent', Value: String(lead.utm_content).trim() });
   }
-  if (lead.referrer && String(lead.referrer).trim()) {
-    attrs.push({ Attribute: 'SourceReferrer', Value: String(lead.referrer).trim() });
-  }
 
   if (lead.utm_source && String(lead.utm_source).trim()) {
     attrs.push({ Attribute: 'mx_utm_source', Value: String(lead.utm_source).trim() });
@@ -285,33 +282,7 @@ function resolveOtpVerifiedStatus(lead: ServerLeadPayload): 'Yes' | 'No' {
   return 'No';
 }
 
-export async function sendToLeadSquaredRest(
-  lead: ServerLeadPayload,
-  options: CrmDispatchOptions = {}
-): Promise<CrmDeliveryStatus> {
-  const fetchFn = options.fetchImpl || fetch;
-  const timeoutMs = options.timeoutMs ?? 12000;
-  const accessKey = (options.accessKey ?? process.env.LEADSQUARED_ACCESS_KEY ?? '').trim();
-  const secretKey = (options.secretKey ?? process.env.LEADSQUARED_SECRET_KEY ?? '').trim();
-  const host = (options.leadSquaredHost ?? process.env.LEADSQUARED_HOST ?? 'api-in21.leadsquared.com')
-    .trim()
-    .replace(/^https?:\/\//, '')
-    .replace(/\/+$/, '');
-
-  const cleanPhone = (lead.phone || '').replace(/\D/g, '').slice(-10);
-
-  if (!accessKey || !secretKey) {
-    console.warn(
-      '[LeadSquared REST] Delivery skipped: LEADSQUARED_ACCESS_KEY or LEADSQUARED_SECRET_KEY missing in environment.'
-    );
-    return {
-      attempted: false,
-      success: false,
-      httpStatus: null,
-      message: 'Missing LEADSQUARED_ACCESS_KEY or LEADSQUARED_SECRET_KEY environment variables.',
-    };
-  }
-
+export function buildLeadSquaredRestPayload(lead: ServerLeadPayload): LeadSquaredAttribute[] {
   const university = getNormalizedUniversity(lead.university || '', lead.universityCode || '');
   const courseApplyingFor = getAllowedCourse(university, lead.courseName || lead.specialization || '');
   const formattedPhone = formatPhoneWithCountryCode(lead.phone || '');
@@ -372,6 +343,33 @@ export async function sendToLeadSquaredRest(
   if (lead.pageUrl && lead.pageUrl.trim()) {
     notesParts.push(`Page URL: ${lead.pageUrl.trim()}`);
   }
+  if (lead.referrer && lead.referrer.trim()) {
+    notesParts.push(`Referrer: ${lead.referrer.trim()}`);
+  }
+  if (lead.sourceReferrerUrl && lead.sourceReferrerUrl.trim()) {
+    notesParts.push(`Source Referrer URL: ${lead.sourceReferrerUrl.trim()}`);
+  }
+  if (lead.conversionReferrerUrl && lead.conversionReferrerUrl.trim()) {
+    notesParts.push(`Conversion Referrer URL: ${lead.conversionReferrerUrl.trim()}`);
+  }
+  if (lead.gad_campaignid && lead.gad_campaignid.trim()) {
+    notesParts.push(`Campaign ID: ${lead.gad_campaignid.trim()}`);
+  }
+  if (lead.gad_source && lead.gad_source.trim()) {
+    notesParts.push(`GAD Source: ${lead.gad_source.trim()}`);
+  }
+  if (lead.utm_term && lead.utm_term.trim()) {
+    notesParts.push(`Keyword: ${lead.utm_term.trim()}`);
+  }
+  if (lead.matchtype && lead.matchtype.trim()) {
+    notesParts.push(`MatchType: ${lead.matchtype.trim()}`);
+  }
+  if (lead.placement && lead.placement.trim()) {
+    notesParts.push(`Placement: ${lead.placement.trim()}`);
+  }
+  if (lead.utm_device && lead.utm_device.trim()) {
+    notesParts.push(`Device: ${lead.utm_device.trim()}`);
+  }
   if (lead.gbraid && lead.gbraid.trim()) {
     notesParts.push(`GBRAID: ${lead.gbraid.trim()}`);
   }
@@ -382,6 +380,38 @@ export async function sendToLeadSquaredRest(
   if (notesParts.length > 0) {
     directPayload.push({ Attribute: 'Notes', Value: notesParts.join(' | ') });
   }
+
+  return directPayload;
+}
+
+export async function sendToLeadSquaredRest(
+  lead: ServerLeadPayload,
+  options: CrmDispatchOptions = {}
+): Promise<CrmDeliveryStatus> {
+  const fetchFn = options.fetchImpl || fetch;
+  const timeoutMs = options.timeoutMs ?? 12000;
+  const accessKey = (options.accessKey ?? process.env.LEADSQUARED_ACCESS_KEY ?? '').trim();
+  const secretKey = (options.secretKey ?? process.env.LEADSQUARED_SECRET_KEY ?? '').trim();
+  const host = (options.leadSquaredHost ?? process.env.LEADSQUARED_HOST ?? 'api-in21.leadsquared.com')
+    .trim()
+    .replace(/^https?:\/\//, '')
+    .replace(/\/+$/, '');
+
+  const cleanPhone = (lead.phone || '').replace(/\D/g, '').slice(-10);
+
+  if (!accessKey || !secretKey) {
+    console.warn(
+      '[LeadSquared REST] Delivery skipped: LEADSQUARED_ACCESS_KEY or LEADSQUARED_SECRET_KEY missing in environment.'
+    );
+    return {
+      attempted: false,
+      success: false,
+      httpStatus: null,
+      message: 'Missing LEADSQUARED_ACCESS_KEY or LEADSQUARED_SECRET_KEY environment variables.',
+    };
+  }
+
+  const directPayload = buildLeadSquaredRestPayload(lead);
 
   const directApiUrl = `https://${host}/v2/LeadManagement.svc/Lead.CreateOrUpdate?accessKey=${encodeURIComponent(
     accessKey
