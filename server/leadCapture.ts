@@ -46,6 +46,7 @@ export interface LeadSquaredAttribute {
 export interface CrmDeliveryStatus {
   attempted: boolean;
   success: boolean;
+  skipped?: boolean;
   httpStatus: number | null;
   leadId?: string;
   duplicate?: boolean;
@@ -483,10 +484,46 @@ export async function sendToLeadSquaredRest(
   }
 }
 
+/**
+ * Returns true ONLY when the lead belongs to Online Manipal (MUJ, SMU, MAHE, or Manipal brand name).
+ * Uses only university / universityCode — never courseName or other non-university fields.
+ */
+export function isOnlineManipalUniversity(university?: string, universityCode?: string): boolean {
+  const candidates = [university, universityCode]
+    .map((val) => (val || '').trim())
+    .filter(Boolean);
+
+  if (candidates.length === 0) {
+    return false;
+  }
+
+  return candidates.some((value) => {
+    const lower = value.toLowerCase();
+    if (lower.includes('manipal')) {
+      return true;
+    }
+    return /(?:^|[^a-z0-9])(muj|smu|mahe)(?:$|[^a-z0-9])/i.test(value);
+  });
+}
+
 export async function sendToUnextLapp(
   lead: ServerLeadPayload,
   options: CrmDispatchOptions = {}
 ): Promise<CrmDeliveryStatus> {
+  if (!isOnlineManipalUniversity(lead.university, lead.universityCode)) {
+    const universityLabel = (lead.university || lead.universityCode || 'Unknown').trim();
+    console.info(
+      `[UNext LAPP / Nexus] Delivery skipped: university "${universityLabel}" is not Online Manipal.`
+    );
+    return {
+      attempted: false,
+      success: false,
+      skipped: true,
+      httpStatus: null,
+      message: `Skipped UNext LAPP / Nexus: university "${universityLabel}" is not Online Manipal.`,
+    };
+  }
+
   const fetchFn = options.fetchImpl || fetch;
   const timeoutMs = options.timeoutMs ?? 12000;
   const xapikey = (
@@ -687,10 +724,13 @@ export async function dispatchLeadToCrms(
           message: nexusSettled.reason?.message || 'Unexpected UNext LAPP dispatch error',
         };
 
+  const nexusSummary = nexus.skipped
+    ? `SKIPPED (${nexus.message})`
+    : `${nexus.success ? 'SUCCESS' : 'FAILED'} (HTTP ${nexus.httpStatus ?? 'N/A'})`;
   console.info(
     `[CRM Dispatch Summary] LeadSquared: ${leadSquared.success ? 'SUCCESS' : 'FAILED'} (HTTP ${
       leadSquared.httpStatus ?? 'N/A'
-    }) | Nexus: ${nexus.success ? 'SUCCESS' : 'FAILED'} (HTTP ${nexus.httpStatus ?? 'N/A'})`
+    }) | Nexus: ${nexusSummary}`
   );
 
   const anyCrmSucceeded = leadSquared.success || nexus.success;
