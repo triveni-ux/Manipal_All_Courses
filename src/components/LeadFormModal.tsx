@@ -4,9 +4,8 @@ import { captureLead, validateLeadData } from '../services/leadService';
 import { FormContext } from '../utils/sheets';
 import { trackConversion } from '../utils/conversionTracking';
 import { COURSE_SPECIALIZATIONS, COURSES } from '../data/courses';
-import { X, CheckCircle2 } from 'lucide-react';
+import { X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { OtpVerification } from './OtpVerification';
 
 export function LeadFormModal() {
   const { isOpen, closeModal, formContext, showToast } = useModal();
@@ -18,8 +17,6 @@ export function LeadFormModal() {
   const [selectedCourseId, setSelectedCourseId] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
-  const [step, setStep] = useState(1);
-  const [verificationToken, setVerificationToken] = useState('');
   const [studentOrWorking, setStudentOrWorking] = useState<'Student' | 'Working Professional' | ''>('');
   const [workExperienceYears, setWorkExperienceYears] = useState<'0-2 Yrs' | '2-5 Yrs' | '5+ Yrs' | ''>('');
   const [studentStatus, setStudentStatus] = useState<'Undergraduate' | 'Postgraduate' | 'Final Yr UG' | ''>('');
@@ -33,8 +30,6 @@ export function LeadFormModal() {
       setSpecialization('');
       setSelectedCourseId('');
       setFormError('');
-      setStep(1);
-      setVerificationToken('');
       setStudentOrWorking('');
       setWorkExperienceYears('');
       setStudentStatus('');
@@ -329,89 +324,6 @@ export function LeadFormModal() {
   const formCopy = getFormCopy(inferredContext?.form_trigger || '', inferredContext);
 
   
-  const handleNextStep = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormError('');
-
-    const validation = validateLeadData({ fullName, phone });
-    if (!validation.valid) {
-      setFormError(validation.error || "Please fill all required fields");
-      showToast(validation.error || "Please fill all required fields", "error");
-      return;
-    }
-    
-    // Transition to OTP verification step
-    setStep(2);
-
-    // Prepare context for Step 1 background submission
-    let finalContext = { ...inferredContext };
-    
-    if (isHomepageHero && selectedCourseId) {
-      const course = COURSES.find(c => c.id === selectedCourseId);
-      if (course) {
-        finalContext = {
-          ...finalContext,
-          course_name: course.shortName,
-          course_degree: course.degree,
-          university: course.university,
-          university_code: course.universityCode,
-        };
-      }
-    }
-
-    // Push Step 1 DataLayer Event for micro-conversion / drop-off tracking
-    if (typeof window !== 'undefined') {
-      (window as any).dataLayer = (window as any).dataLayer || [];
-      const courseUpper = (finalContext.course_name || '').toUpperCase();
-      const uniUpper = (finalContext.university_code || '').toUpperCase();
-      
-      let step1EventName = 'form_step1_submit';
-      if (courseUpper.includes('MCA')) {
-        step1EventName = uniUpper === 'SMU' ? 'form_step1_mca_smu' : (uniUpper === 'MUJ' ? 'form_step1_mca_muj' : 'form_step1_mca');
-      } else if (courseUpper.includes('BBA')) {
-        step1EventName = 'form_step1_bba';
-      } else if (courseUpper.includes('BCA')) {
-        step1EventName = 'form_step1_bca';
-      } else if (courseUpper.includes('MBA')) {
-        step1EventName = uniUpper === 'SMU' ? 'form_step1_mba_smu' : (uniUpper === 'MUJ' ? 'form_step1_mba_muj' : 'form_step1_mba');
-      }
-
-      (window as any).dataLayer.push({
-        event: step1EventName,
-        step: 1,
-        form_trigger: finalContext.form_trigger || 'unknown',
-        course: finalContext.course_name || 'General',
-        university: finalContext.university_code || finalContext.university || ''
-      });
-    }
-
-    // Capture Step 1 in background so lead appears in the sheet immediately
-    try {
-      const step1Trigger = finalContext.form_trigger 
-        ? (finalContext.form_trigger.endsWith('_step1') ? finalContext.form_trigger : `${finalContext.form_trigger}_step1`)
-        : 'lead_modal_step1';
-
-      captureLead({
-        fullName,
-        email: '',
-        phone,
-        workExperience: '',
-        specialization: specialization || 'General / None',
-        courseName: finalContext.course_name || 'General',
-        courseDegree: finalContext.course_degree || '',
-        university: finalContext.university || 'N/A',
-        universityCode: finalContext.university_code || 'N/A',
-        formTrigger: step1Trigger,
-        pageUrl: typeof window !== 'undefined' ? window.location.href : '',
-        otpVerified: 'No',
-      }).catch(err => {
-        console.warn("Step 1 background lead capture notice:", err);
-      });
-    } catch (err) {
-      console.warn("Step 1 background dispatch error:", err);
-    }
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -422,12 +334,6 @@ export function LeadFormModal() {
     if (!validation.valid) {
       setFormError(validation.error || "Please enter valid details");
       showToast(validation.error || "Please enter valid details", "error");
-      return;
-    }
-
-    if (!verificationToken) {
-      setFormError("Mobile number verification required. Please verify OTP.");
-      setStep(2);
       return;
     }
 
@@ -554,8 +460,7 @@ export function LeadFormModal() {
         universityCode: finalContext.university_code,
         formTrigger: finalContext.form_trigger,
         pageUrl: finalContext.page_url,
-        verificationToken,
-        otpVerified: 'Yes',
+        otpVerified: 'No',
       });
 
       if (response.success) {
@@ -676,7 +581,7 @@ export function LeadFormModal() {
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
             transition={{ type: "spring", duration: 0.5, bounce: 0.3 }}
-            className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden relative"
+            className="bg-white rounded-xl shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto relative"
           >
             <button 
               onClick={closeModal}
@@ -703,111 +608,48 @@ export function LeadFormModal() {
                 </div>
               )}
               
-              {step === 1 && (
-                <div className="space-y-4">
-                  <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    className="space-y-4"
-                  >
-                    <div>
-                      <label className="block text-sm font-medium text-[#333333] mb-1">Full Name *</label>
-                      <input 
-                        type="text" 
-                        required
-                        value={fullName}
-                        onChange={e => setFullName(e.target.value)}
-                        className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
-                        placeholder="First & Last Name"
-                      />
-                    </div>
-                    
-                    <div>
-                      <label className="block text-sm font-medium text-[#333333] mb-1">Phone Number *</label>
-                      <div className="flex">
-                        <span className="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm">
-                          +91
-                        </span>
-                        <input 
-                          type="tel" 
-                          required
-                          pattern="[0-9]{10}"
-                          value={phone}
-                          onChange={e => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                          className="flex-1 border border-gray-300 rounded-r-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
-                          placeholder="9876543210"
-                        />
-                      </div>
-                    </div>
-                    
-                    <button 
-                      type="button" 
-                      onClick={handleNextStep}
-                      className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-semibold py-3 rounded-lg transition-colors mt-4 cursor-pointer"
-                    >
-                      Next Step →
-                    </button>
-                  </motion.div>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-[#333333] mb-1">Full Name *</label>
+                  <input 
+                    type="text" 
+                    required
+                    value={fullName}
+                    onChange={e => setFullName(e.target.value)}
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                    placeholder="First & Last Name"
+                  />
                 </div>
-              )}
-
-              {step === 2 && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  className="space-y-4"
-                >
-                    <OtpVerification
-                      phone={phone}
-                      primaryColor="#F26522"
-                      onVerified={(token) => {
-                        setVerificationToken(token);
-                        setStep(3);
-                      }}
-                      onCancelChangePhone={() => setStep(1)}
+                
+                <div>
+                  <label className="block text-sm font-medium text-[#333333] mb-1">Phone Number *</label>
+                  <div className="flex">
+                    <span className="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm">
+                      +91
+                    </span>
+                    <input 
+                      type="tel" 
+                      required
+                      pattern="[0-9]{10}"
+                      value={phone}
+                      onChange={e => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                      className="flex-1 border border-gray-300 rounded-r-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                      placeholder="9876543210"
                     />
-                </motion.div>
-              )}
+                  </div>
+                </div>
 
-              {step === 3 && (
-                <div className="space-y-4">
-                  <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 20 }}
-                    className="space-y-4"
-                  >
-                    {/* Mobile Verified Badge */}
-                    <div className="flex items-center justify-between bg-green-50 border border-green-200 px-3 py-2 rounded-lg text-xs text-green-800">
-                      <div className="flex items-center gap-1.5 font-medium">
-                        <CheckCircle2 size={15} className="text-green-600" />
-                        <span>+91 {phone} (Verified)</span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setVerificationToken('');
-                          setStep(1);
-                        }}
-                        className="text-[11px] text-green-700 hover:underline cursor-pointer"
-                      >
-                        Change
-                      </button>
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-[#333333] mb-1">Email Address *</label>
-                      <input 
-                        type="email" 
-                        required
-                        value={email}
-                        onChange={e => setEmail(e.target.value)}
-                        className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
-                        placeholder="name@example.com"
-                      />
-                    </div>
+                <div>
+                  <label className="block text-sm font-medium text-[#333333] mb-1">Email Address *</label>
+                  <input 
+                    type="email" 
+                    required
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                    placeholder="name@example.com"
+                  />
+                </div>
                     
                     {isHomepageHero && (
                       <div>
@@ -929,26 +771,16 @@ export function LeadFormModal() {
                       </div>
                     )}
                     
-                    <div className="flex gap-3 pt-2">
+                    <div className="pt-2">
                       <button 
-                        type="button" 
-                        onClick={() => setStep(1)}
-                        className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 rounded-lg transition-colors cursor-pointer"
-                      >
-                        ← Back
-                      </button>
-                      <button 
-                        type="button" 
-                        onClick={handleSubmit}
+                        type="submit" 
                         disabled={isSubmitting}
-                        className="flex-[2] bg-[#F26522] hover:bg-[#D4551A] text-white font-semibold py-3 rounded-lg transition-colors disabled:opacity-70 cursor-pointer"
+                        className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-semibold py-3 rounded-lg transition-colors disabled:opacity-70 cursor-pointer"
                       >
                         {isSubmitting ? 'Submitting...' : formCopy.submitButtonText}
                       </button>
                     </div>
-                  </motion.div>
-                </div>
-              )}
+              </form>
 
             </div>
           </motion.div>

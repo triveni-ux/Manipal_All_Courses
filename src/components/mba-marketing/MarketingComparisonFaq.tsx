@@ -5,7 +5,6 @@ import { getWhatsAppURL } from '../../utils/whatsapp';
 import { trackConversion } from '../../utils/conversionTracking';
 import { useModal } from '../../context/ModalContext';
 import { MarketingAdmissionFeesSection } from './MarketingAdmissionFeesSection';
-import { OtpVerification } from '../OtpVerification';
 
 export interface MarketingComparisonFaqProps {
   title?: string;
@@ -101,8 +100,6 @@ export function MarketingComparisonFaq({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedSuccess, setSubmittedSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-  const [showOtp, setShowOtp] = useState(false);
-  const [verificationToken, setVerificationToken] = useState('');
 
   const defaultFaqs = [
     {
@@ -149,7 +146,7 @@ export function MarketingComparisonFaq({
 
   const displayFaqs = faqsData || defaultFaqs;
 
-  const handleFinalSubmit = async (e?: React.FormEvent, tokenToUse?: string) => {
+  const handleFinalSubmit = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (isSubmitting) return;
 
@@ -161,30 +158,6 @@ export function MarketingComparisonFaq({
 
     if (!validation.valid) {
       setErrorMessage(validation.error || 'Please fill in all fields correctly.');
-      return;
-    }
-
-    const activeToken = tokenToUse || verificationToken;
-    if (!activeToken) {
-      setErrorMessage('');
-      setShowOtp(true);
-      // Immediately create/update lead in LeadSquared with mx_OTP_Verified = "No" so user is never lost
-      captureLead({
-        fullName: finalForm.fullName,
-        email: finalForm.email,
-        phone: finalForm.phone,
-        workExperience: finalForm.qualification,
-        specialization: finalForm.preferredSpecialization,
-        courseName: defaultSpecialization,
-        courseDegree: 'Master of Business Administration',
-        university: '20+ Partner Universities',
-        universityCode: 'MULTI-UNIV',
-        formTrigger: 'marketing_mba_final_cta_step1',
-        pageUrl: typeof window !== 'undefined' ? window.location.href : '',
-        otpVerified: 'No'
-      }).catch(err => {
-        console.warn("Pre-OTP background lead capture notice:", err);
-      });
       return;
     }
 
@@ -204,13 +177,11 @@ export function MarketingComparisonFaq({
         universityCode: 'MULTI-UNIV',
         formTrigger: 'marketing_mba_final_cta_form',
         pageUrl: typeof window !== 'undefined' ? window.location.href : '',
-        verificationToken: activeToken,
-        otpVerified: 'Yes'
+        otpVerified: 'No'
       });
 
       if (res.success) {
         setSubmittedSuccess(true);
-        setShowOtp(false);
         if (typeof window !== 'undefined' && (window as any).dataLayer) {
           trackConversion('form_submit', {
             event_category: 'lead',
@@ -454,18 +425,6 @@ export function MarketingComparisonFaq({
                   <p className="text-xs text-green-700 leading-relaxed">
                     {thankYouMessage || "Thank you. Your details have been received. An admission counsellor will contact you within 24 hours with programme details, fees and next steps."}
                   </p>
-                </div>
-              ) : showOtp ? (
-                <div className="space-y-3">
-                  <OtpVerification
-                    phone={finalForm.phone}
-                    primaryColor="#F26522"
-                    onVerified={(token) => {
-                      setVerificationToken(token);
-                      handleFinalSubmit(undefined, token);
-                    }}
-                    onCancelChangePhone={() => setShowOtp(false)}
-                  />
                 </div>
               ) : (
                 <form onSubmit={handleFinalSubmit} className="space-y-3.5">

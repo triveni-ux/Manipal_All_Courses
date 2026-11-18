@@ -4,7 +4,6 @@ import { useModal } from '../../context/ModalContext';
 import { captureLead, validateLeadData } from '../../services/leadService';
 import { trackConversion } from '../../utils/conversionTracking';
 import { IMAGES } from '../../data/images';
-import { OtpVerification } from '../OtpVerification';
 import { getWhatsAppURL } from '../../utils/whatsapp';
 
 interface MarketingHeroProps {
@@ -139,8 +138,6 @@ export function MarketingHero({
   const [heroEmail, setHeroEmail] = useState('');
   const [heroWorkExp, setHeroWorkExp] = useState('');
   const [heroSpecialization, setHeroSpecialization] = useState(defaultSpecialization || '');
-  const [heroStep, setHeroStep] = useState(1);
-  const [heroToken, setHeroToken] = useState('');
   const [heroSubmitting, setHeroSubmitting] = useState(false);
   const [heroFormError, setHeroFormError] = useState('');
   const [heroSubmitted, setHeroSubmitted] = useState(false);
@@ -151,50 +148,6 @@ export function MarketingHero({
 
   const isMba = (courseName || title || '').toUpperCase().includes('MBA') || (courseDegree || '').toUpperCase().includes('MBA');
 
-  const handleHeroNextStep = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setHeroFormError('');
-
-    const validation = validateLeadData({ fullName: heroFullName, phone: heroPhone });
-    if (!validation.valid) {
-      setHeroFormError(validation.error || "Please enter valid details");
-      return;
-    }
-
-    setHeroStep(2);
-
-    // Track Step 1 Event and dispatch background lead
-    if (typeof window !== 'undefined') {
-      (window as any).dataLayer = (window as any).dataLayer || [];
-      (window as any).dataLayer.push({
-        event: 'form_step1_submit_hero',
-        step: 1,
-        form_trigger: 'hero_inline_form',
-        course: courseName || 'General',
-        university: universityCode || universityName || 'General'
-      });
-    }
-
-    try {
-      captureLead({
-        fullName: heroFullName,
-        email: '',
-        phone: heroPhone,
-        workExperience: '',
-        specialization: heroSpecialization || defaultSpecialization || 'General',
-        courseName: courseName || 'General',
-        courseDegree: courseDegree || '',
-        university: universityName || 'N/A',
-        universityCode: universityCode || 'N/A',
-        formTrigger: 'hero_inline_form_step1',
-        pageUrl: typeof window !== 'undefined' ? window.location.href : '',
-        otpVerified: 'No'
-      }).catch(err => console.warn("Hero step1 notice:", err));
-    } catch (err) {
-      console.warn("Hero step1 error:", err);
-    }
-  };
-
   const handleHeroSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (heroSubmitting) return;
@@ -203,12 +156,6 @@ export function MarketingHero({
     const validation = validateLeadData({ fullName: heroFullName, phone: heroPhone, email: heroEmail });
     if (!validation.valid) {
       setHeroFormError(validation.error || "Please enter valid details");
-      return;
-    }
-
-    if (!heroToken) {
-      setHeroFormError("Please verify your mobile number via OTP first.");
-      setHeroStep(2);
       return;
     }
 
@@ -253,8 +200,7 @@ export function MarketingHero({
         universityCode: universityCode || 'N/A',
         formTrigger: 'hero_inline_form',
         pageUrl: typeof window !== 'undefined' ? window.location.href : '',
-        verificationToken: heroToken,
-        otpVerified: 'Yes'
+        otpVerified: 'No'
       });
 
       if (response.success) {
@@ -440,8 +386,7 @@ export function MarketingHero({
                       </div>
                     )}
 
-                    {heroStep === 1 && (
-                      <form onSubmit={handleHeroNextStep} className="space-y-3">
+                    <form onSubmit={handleHeroSubmit} className="space-y-3">
                         <div>
                           <label className="block text-xs font-semibold text-gray-700 mb-1">Full Name *</label>
                           <input 
@@ -470,52 +415,6 @@ export function MarketingHero({
                               placeholder="9876543210"
                             />
                           </div>
-                        </div>
-
-                        <button 
-                          type="button" 
-                          onClick={handleHeroNextStep}
-                          className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-bold py-2.5 rounded-lg text-xs transition-colors cursor-pointer shadow-md mt-2 flex items-center justify-center gap-1.5"
-                        >
-                          Verify &amp; Get Details →
-                        </button>
-                        <p className="text-[10px] text-gray-400 text-center">
-                          🔒 Your contact info is 100% safe. No spam.
-                        </p>
-                      </form>
-                    )}
-
-                    {heroStep === 2 && (
-                      <div className="space-y-3">
-                        <OtpVerification
-                          phone={heroPhone}
-                          primaryColor="#F26522"
-                          onVerified={(token) => {
-                            setHeroToken(token);
-                            setHeroStep(3);
-                          }}
-                          onCancelChangePhone={() => setHeroStep(1)}
-                        />
-                      </div>
-                    )}
-
-                    {heroStep === 3 && (
-                      <form onSubmit={handleHeroSubmit} className="space-y-3">
-                        <div className="flex items-center justify-between bg-green-50 border border-green-200 px-2.5 py-1.5 rounded-lg text-xs text-green-800">
-                          <div className="flex items-center gap-1.5 font-semibold text-[11px]">
-                            <CheckCircle size={14} className="text-green-600" />
-                            <span>+91 {heroPhone} (Verified)</span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setHeroToken('');
-                              setHeroStep(1);
-                            }}
-                            className="text-[10px] text-green-700 hover:underline cursor-pointer"
-                          >
-                            Change
-                          </button>
                         </div>
 
                         <div>
@@ -619,15 +518,16 @@ export function MarketingHero({
                         )}
 
                         <button 
-                          type="button" 
-                          onClick={handleHeroSubmit}
+                          type="submit" 
                           disabled={heroSubmitting}
                           className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-bold py-2.5 rounded-lg text-xs transition-colors cursor-pointer shadow-md mt-2 flex items-center justify-center gap-1.5 disabled:opacity-60"
                         >
                           {heroSubmitting ? 'Submitting...' : formButtonText}
                         </button>
-                      </form>
-                    )}
+                        <p className="text-[10px] text-gray-400 text-center">
+                          🔒 Your contact info is 100% safe. No spam.
+                        </p>
+                    </form>
                   </div>
                 )}
               </div>

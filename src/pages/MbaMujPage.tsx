@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useModal } from '../context/ModalContext';
 import { captureLead, validateLeadData } from '../services/leadService';
-import { CheckCircle, CheckCircle2, Download, FileText, Briefcase, GraduationCap, ChevronDown, ChevronUp, Clock, Lock, ArrowRight } from 'lucide-react';
+import { CheckCircle, Download, FileText, Briefcase, GraduationCap, ChevronDown, ChevronUp, Clock, Lock, ArrowRight } from 'lucide-react';
 import { IMAGES } from '../data/images';
-import { OtpVerification } from '../components/OtpVerification';
 import { trackConversion } from '../utils/conversionTracking';
 
 export function MbaMujPage() {
@@ -11,10 +10,8 @@ export function MbaMujPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [timeLeft, setTimeLeft] = useState("2d 0h 0m 0s");
 
-  // Roadblock state after 75s (3-Step Form with OTP)
+  // Roadblock state after 75s
   const [showRoadblock, setShowRoadblock] = useState(false);
-  const [roadblockStep, setRoadblockStep] = useState(1);
-  const [roadblockVerificationToken, setRoadblockVerificationToken] = useState('');
   const [roadblockForm, setRoadblockForm] = useState({ 
     fullName: '', 
     phone: '', 
@@ -149,56 +146,6 @@ export function MbaMujPage() {
     return () => clearTimeout(roadblockTimer);
   }, []);
 
-  const handleRoadblockNextStep = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const validation = validateLeadData({
-      fullName: roadblockForm.fullName,
-      phone: roadblockForm.phone
-    });
-
-    if (!validation.valid) {
-      setRoadblockError(validation.error || 'Please enter a valid full name and 10-digit mobile number.');
-      return;
-    }
-
-    setRoadblockError('');
-    setRoadblockStep(2);
-
-    // Push Step 1 DataLayer Event for Roadblock micro-conversion
-    if (typeof window !== 'undefined') {
-      (window as any).dataLayer = (window as any).dataLayer || [];
-      (window as any).dataLayer.push({
-        event: 'form_step1_mba_muj',
-        step: 1,
-        form_trigger: 'muj_roadblock_step1',
-        course: 'MBA',
-        university: 'MUJ'
-      });
-    }
-
-    // Capture Step 1 in background so lead appears in the sheet immediately
-    try {
-      captureLead({
-        fullName: roadblockForm.fullName,
-        email: '',
-        phone: roadblockForm.phone,
-        workExperience: '',
-        specialization: '',
-        courseName: 'MBA',
-        courseDegree: 'Master of Business Administration',
-        university: 'Manipal University Jaipur',
-        universityCode: 'MUJ',
-        formTrigger: 'muj_roadblock_step1',
-        pageUrl: window.location.href,
-        otpVerified: 'No'
-      }).catch(err => {
-        console.warn("MUJ Roadblock Step 1 background notice:", err);
-      });
-    } catch (err) {
-      console.warn("MUJ Roadblock Step 1 background dispatch error:", err);
-    }
-  };
-
   const handleRoadblockFinalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isRoadblockSubmitting) return;
@@ -211,12 +158,6 @@ export function MbaMujPage() {
 
     if (!validation.valid) {
       setRoadblockError(validation.error || 'Please enter a valid email address.');
-      return;
-    }
-
-    if (!roadblockVerificationToken) {
-      setRoadblockError('Mobile number verification required. Please verify OTP.');
-      setRoadblockStep(2);
       return;
     }
 
@@ -236,8 +177,7 @@ export function MbaMujPage() {
         universityCode: 'MUJ',
         formTrigger: 'muj_roadblock_popup',
         pageUrl: window.location.href,
-        verificationToken: roadblockVerificationToken,
-        otpVerified: 'Yes'
+        otpVerified: 'No'
       });
 
       if (response.success) {
@@ -773,7 +713,7 @@ export function MbaMujPage() {
           <div className="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-orange-100 my-auto animate-in fade-in zoom-in-95 duration-300">
             {/* Header Badge */}
             <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#F26522] mb-3 bg-orange-50 px-3 py-1 rounded-full w-fit border border-orange-200">
-              <Lock size={12} /> Step {roadblockStep} of 3 • Admission Desk
+              <Lock size={12} /> Official Admission Desk
             </div>
 
             <h3 className="text-2xl font-bold text-gray-900 mb-2 font-serif">
@@ -789,93 +729,47 @@ export function MbaMujPage() {
               </div>
             )}
 
-            {roadblockStep === 1 && (
-              <form onSubmit={handleRoadblockNextStep} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Full Name *</label>
-                  <input 
-                    type="text" 
-                    required
-                    placeholder="First & Last Name"
-                    value={roadblockForm.fullName}
-                    onChange={(e) => setRoadblockForm({ ...roadblockForm, fullName: e.target.value })}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Mobile Number *</label>
-                  <div className="flex">
-                    <div className="bg-gray-100 border border-gray-300 border-r-0 rounded-l-lg px-3.5 py-3 text-gray-600 text-sm flex items-center font-medium">+91</div>
-                    <input 
-                      type="tel" 
-                      required
-                      maxLength={10}
-                      placeholder="10-digit phone number"
-                      value={roadblockForm.phone}
-                      onChange={(e) => setRoadblockForm({ ...roadblockForm, phone: e.target.value.replace(/\D/g, '') })}
-                      className="flex-1 px-4 py-3 border border-gray-300 rounded-r-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522]"
-                    />
-                  </div>
-                </div>
-
-                <button 
-                  type="submit" 
-                  className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-3.5 rounded-xl font-bold text-sm transition-colors shadow-lg flex items-center justify-center gap-2 cursor-pointer mt-2"
-                >
-                  Next Step →
-                </button>
-
-                <p className="text-[10px] text-gray-400 text-center leading-tight pt-1">
-                  🔒 100% Secure & Confidential • Official Counselor Support
-                </p>
-              </form>
-            )}
-
-            {roadblockStep === 2 && (
-              <div className="space-y-4">
-                <OtpVerification
-                  phone={roadblockForm.phone}
-                  primaryColor="#F26522"
-                  onVerified={(token) => {
-                    setRoadblockVerificationToken(token);
-                    setRoadblockStep(3);
-                  }}
-                  onCancelChangePhone={() => setRoadblockStep(1)}
+            <form onSubmit={handleRoadblockFinalSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Full Name *</label>
+                <input 
+                  type="text" 
+                  required
+                  placeholder="First & Last Name"
+                  value={roadblockForm.fullName}
+                  onChange={(e) => setRoadblockForm({ ...roadblockForm, fullName: e.target.value })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522]"
                 />
               </div>
-            )}
 
-            {roadblockStep === 3 && (
-              <form onSubmit={handleRoadblockFinalSubmit} className="space-y-4">
-                <div className="flex items-center justify-between bg-green-50 border border-green-200 px-3 py-2 rounded-lg text-xs text-green-800">
-                  <div className="flex items-center gap-1.5 font-medium">
-                    <CheckCircle2 size={15} className="text-green-600" />
-                    <span>+91 {roadblockForm.phone} (Verified)</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setRoadblockVerificationToken('');
-                      setRoadblockStep(1);
-                    }}
-                    className="text-[11px] text-green-700 hover:underline cursor-pointer"
-                  >
-                    Change
-                  </button>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Email Address *</label>
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Mobile Number *</label>
+                <div className="flex">
+                  <div className="bg-gray-100 border border-gray-300 border-r-0 rounded-l-lg px-3.5 py-3 text-gray-600 text-sm flex items-center font-medium">+91</div>
                   <input 
-                    type="email" 
+                    type="tel" 
                     required
-                    placeholder="name@example.com"
-                    value={roadblockForm.email}
-                    onChange={(e) => setRoadblockForm({ ...roadblockForm, email: e.target.value })}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                    maxLength={10}
+                    pattern="[0-9]{10}"
+                    placeholder="10-digit phone number"
+                    value={roadblockForm.phone}
+                    onChange={(e) => setRoadblockForm({ ...roadblockForm, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })}
+                    className="flex-1 px-4 py-3 border border-gray-300 rounded-r-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522]"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Email Address *</label>
+                <input 
+                  type="email" 
+                  required
+                  placeholder="name@example.com"
+                  value={roadblockForm.email}
+                  onChange={(e) => setRoadblockForm({ ...roadblockForm, email: e.target.value })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                />
+              </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 mb-1">Work Experience *</label>
@@ -906,24 +800,20 @@ export function MbaMujPage() {
                   </select>
                 </div>
 
-                <div className="flex gap-3 pt-2">
-                  <button 
-                    type="button" 
-                    onClick={() => setRoadblockStep(1)}
-                    className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3.5 rounded-xl text-xs transition-colors cursor-pointer"
-                  >
-                    ← Back
-                  </button>
+                <div className="pt-2">
                   <button 
                     type="submit" 
                     disabled={isRoadblockSubmitting}
-                    className="flex-[2] bg-[#F26522] hover:bg-[#D4551A] text-white py-3.5 rounded-xl font-bold text-sm transition-colors shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                    className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-3.5 rounded-xl font-bold text-sm transition-colors shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
                   >
                     {isRoadblockSubmitting ? 'Submitting...' : 'Submit & Continue →'}
                   </button>
                 </div>
+
+                <p className="text-[10px] text-gray-400 text-center leading-tight pt-1">
+                  🔒 100% Secure & Confidential • Official Counselor Support
+                </p>
               </form>
-            )}
           </div>
         </div>
       )}
