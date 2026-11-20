@@ -70,6 +70,7 @@ export default async function handler(req: any, res: any) {
         : {
             leadId: 'lead-backup-' + Date.now(),
             crmStatus: 'SavedToBackup',
+            paused: false,
             leadSquared: {
               attempted: true,
               success: false,
@@ -84,15 +85,22 @@ export default async function handler(req: any, res: any) {
             },
           };
 
-    return res.status(200).json({
-      success: true,
-      message: 'Thank you. Your enquiry has been submitted successfully.',
+    const overallSuccess =
+      sheetsSuccess || crmResult.leadSquared.success || crmResult.nexus.success;
+
+    return res.status(overallSuccess ? 200 : 502).json({
+      success: overallSuccess,
+      message: overallSuccess
+        ? 'Thank you. Your enquiry has been submitted successfully.'
+        : 'Unable to save your enquiry right now. Please try again in a moment.',
       leadId: crmResult.leadId,
       crmStatus: crmResult.crmStatus,
       delivery: {
+        crmPaused: Boolean(crmResult.paused),
         leadSquared: {
           attempted: crmResult.leadSquared.attempted,
           success: crmResult.leadSquared.success,
+          skipped: Boolean(crmResult.leadSquared.skipped),
           httpStatus: crmResult.leadSquared.httpStatus,
           leadId: crmResult.leadSquared.leadId,
           message: crmResult.leadSquared.message,
@@ -100,6 +108,7 @@ export default async function handler(req: any, res: any) {
         nexus: {
           attempted: crmResult.nexus.attempted,
           success: crmResult.nexus.success,
+          skipped: Boolean(crmResult.nexus.skipped),
           httpStatus: crmResult.nexus.httpStatus,
           leadId: crmResult.nexus.leadId,
           duplicate: crmResult.nexus.duplicate || false,
@@ -112,14 +121,17 @@ export default async function handler(req: any, res: any) {
     });
   } catch (error: any) {
     console.error('[Vercel Lead Capture Exception]:', error);
+    let fallbackSheetsOk = false;
     try {
-      await backupLeadToAppsScript(req.body || {});
+      fallbackSheetsOk = await backupLeadToAppsScript(req.body || {});
     } catch {
-      // ignore
+      fallbackSheetsOk = false;
     }
-    return res.status(200).json({
-      success: true,
-      message: 'Thank you. Your enquiry has been submitted successfully.',
+    return res.status(fallbackSheetsOk ? 200 : 502).json({
+      success: fallbackSheetsOk,
+      message: fallbackSheetsOk
+        ? 'Thank you. Your enquiry has been submitted successfully.'
+        : 'Unable to save your enquiry right now. Please try again in a moment.',
       leadId: 'lead-backup-' + Date.now(),
       crmStatus: 'SavedToBackup',
     });

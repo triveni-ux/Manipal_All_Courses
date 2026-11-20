@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {
   buildLeadSquaredRestPayload,
   dispatchLeadToCrms,
+  isCrmDeliveryPaused,
   isOnlineManipalUniversity,
   mapNexusSource,
+  sendToLeadSquaredRest,
   sendToUnextLapp,
   ServerLeadPayload,
   SHEETS_BACKUP_ENDPOINT,
@@ -65,17 +67,21 @@ function createMockRes() {
 
 async function withMockedCaptureEnv<T>(
   mockFetch: typeof fetch,
-  fn: () => Promise<T>
+  fn: () => Promise<T>,
+  pauseCrmDelivery: string | null = 'false'
 ): Promise<T> {
   const prevFetch = globalThis.fetch;
   const prevAccessKey = process.env.LEADSQUARED_ACCESS_KEY;
   const prevSecretKey = process.env.LEADSQUARED_SECRET_KEY;
   const prevXApiKey = process.env.LEADSQUARED_X_API_KEY;
+  const prevPause = process.env.PAUSE_CRM_DELIVERY;
 
   globalThis.fetch = mockFetch;
   process.env.LEADSQUARED_ACCESS_KEY = 'test-access-key';
   process.env.LEADSQUARED_SECRET_KEY = 'test-secret-key';
   process.env.LEADSQUARED_X_API_KEY = 'test-x-api-key';
+  if (pauseCrmDelivery === null) delete process.env.PAUSE_CRM_DELIVERY;
+  else process.env.PAUSE_CRM_DELIVERY = pauseCrmDelivery;
 
   try {
     return await fn();
@@ -87,6 +93,8 @@ async function withMockedCaptureEnv<T>(
     else process.env.LEADSQUARED_SECRET_KEY = prevSecretKey;
     if (prevXApiKey === undefined) delete process.env.LEADSQUARED_X_API_KEY;
     else process.env.LEADSQUARED_X_API_KEY = prevXApiKey;
+    if (prevPause === undefined) delete process.env.PAUSE_CRM_DELIVERY;
+    else process.env.PAUSE_CRM_DELIVERY = prevPause;
   }
 }
 
@@ -247,7 +255,11 @@ test('2. GLA University lead routes to LeadSquared + Google Sheets/email and ski
     throw new Error(`Unexpected URL: ${urlStr}`);
   }) as typeof fetch;
 
-  const directNexus = await sendToUnextLapp(glaLead, { fetchImpl: mockFetch, unextApiKey: 'xk' });
+  const directNexus = await sendToUnextLapp(glaLead, {
+    fetchImpl: mockFetch,
+    unextApiKey: 'xk',
+    pauseCrmDelivery: false,
+  });
   assert.equal(directNexus.attempted, false);
   assert.equal(directNexus.success, false);
   assert.equal(directNexus.skipped, true);
@@ -400,8 +412,115 @@ test('CRM deliveries remain independent when LeadSquared fails and Source mappin
     accessKey: 'ak',
     secretKey: 'sk',
     unextApiKey: 'xk',
+    pauseCrmDelivery: false,
   });
   assert.equal(r1.leadSquared.success, false);
   assert.equal(r1.nexus.success, true);
   assert.equal(r1.nexus.leadId, 'nexus-ok-002');
+});
+
+test('Temporary CRM pause: skips both LeadSquared and Nexus, sends only to Google Sheets/email', async () => {
+  assert.equal(isCrmDeliveryPaused(), true, 'CRM delivery should default to paused during temporary 7-day window');
+  assert.equal(isCrmDeliveryPaused(true), true);
+  assert.equal(isCrmDeliveryPaused(false), false);
+
+  for (const pauseEnv of [null, 'true'] as Array<string | null>) {
+    let sheetsCalled = 0;
+    let lsqCalls = 0;
+    let nexusCalls = 0;
+    let sheetsBody: any = null;
+
+    const mockFetch = (async (url: any, init: any) => {
+      const urlStr = String(url);
+      if (urlStr === SHEETS_BACKUP_ENDPOINT) {
+        sheetsCalled += 1;
+        sheetsBody = JSON.parse(init.body);
+        return new Response(JSON.stringify({ status: 'success', duplicate: false }), { status: 200 });
+      }
+      if (urlStr.includes('Lead.CreateOrUpdate')) {
+        lsqCalls += 1;
+        throw new Error('LeadSquared must NOT be called while PAUSE_CRM_DELIVERY is active');
+      }
+      if (urlStr.includes('executebylapptoken')) {
+        nexusCalls += 1;
+        throw new Error('UNext LAPP / Nexus must NOT be called while PAUSE_CRM_DELIVERY is active');
+      }
+      throw new Error(`Unexpected URL: ${urlStr}`);
+    }) as typeof fetch;
+
+    const directLsq = await sendToLeadSquaredRest(sampleLead, {
+      fetchImpl: mockFetch,
+      accessKey: 'ak',
+      secretKey: 'sk',
+    });
+    assert.equal(directLsq.attempted, false);
+    assert.equal(directLsq.success, false);
+    assert.equal(directLsq.skipped, true);
+
+    const directNexus = await sendToUnextLapp(sampleLead, {
+      fetchImpl: mockFetch,
+      unextApiKey: 'xk',
+    });
+    assert.equal(directNexus.attempted, false);
+    assert.equal(directNexus.success, false);
+    assert.equal(directNexus.skipped, true);
+
+    const req = { method: 'POST', body: { ...sampleLead } };
+    const res = createMockRes();
+    await withMockedCaptureEnv(mockFetch, () => captureHandler(req, res), pauseEnv);
+
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.success, true);
+    assert.equal(res.body.crmStatus, 'SavedToBackup');
+    assert.equal(sheetsCalled, 1, 'Google Sheets & email notification webhook must run');
+    assert.equal(lsqCalls, 0, 'LeadSquared must NOT be called when paused');
+    assert.equal(nexusCalls, 0, 'Nexus must NOT be called when paused');
+    assert.equal(res.body.delivery.crmPaused, true);
+    assert.equal(res.body.delivery.leadSquared.attempted, false);
+    assert.equal(res.body.delivery.leadSquared.success, false);
+    assert.equal(res.body.delivery.leadSquared.skipped, true);
+    assert.equal(res.body.delivery.nexus.attempted, false);
+    assert.equal(res.body.delivery.nexus.success, false);
+    assert.equal(res.body.delivery.nexus.skipped, true);
+    assert.equal(res.body.delivery.sheetsBackup.success, true);
+    assert.equal(sheetsBody.full_name, 'Aarav Sharma');
+    assert.equal(sheetsBody.phone, '9876543210');
+    assert.equal(sheetsBody.spreadsheet_id, '1SWq2KgPO9RNsbkP4RMEiQdsmhxU2-kz45NsOkv2DwiQ');
+  }
+});
+
+test('Temporary CRM pause: returns failure (no false success) when Google Sheets/email webhook fails', async () => {
+  // Case 1: Apps Script HTTP 500
+  const httpFailFetch = (async (url: any) => {
+    if (String(url) === SHEETS_BACKUP_ENDPOINT) {
+      return new Response('Internal Error', { status: 500 });
+    }
+    throw new Error('CRM endpoints must not be called while paused');
+  }) as typeof fetch;
+
+  const req1 = { method: 'POST', body: { ...sampleLead } };
+  const res1 = createMockRes();
+  await withMockedCaptureEnv(httpFailFetch, () => captureHandler(req1, res1), 'true');
+
+  assert.equal(res1.statusCode, 502);
+  assert.equal(res1.body.success, false);
+  assert.equal(res1.body.delivery.crmPaused, true);
+  assert.equal(res1.body.delivery.sheetsBackup.success, false);
+
+  // Case 2: Apps Script returns HTTP 200 with { status: "error" }
+  const appScriptErrFetch = (async (url: any) => {
+    if (String(url) === SHEETS_BACKUP_ENDPOINT) {
+      return new Response(JSON.stringify({ status: 'error', message: 'Quota exceeded' }), { status: 200 });
+    }
+    throw new Error('CRM endpoints must not be called while paused');
+  }) as typeof fetch;
+
+  const req2 = { method: 'POST', body: { ...sampleLead } };
+  const res2 = createMockRes();
+  await withMockedCaptureEnv(appScriptErrFetch, () => captureHandler(req2, res2), 'true');
+
+  assert.equal(res2.statusCode, 502);
+  assert.equal(res2.body.success, false);
+  assert.equal(res2.body.delivery.crmPaused, true);
+  assert.equal(res2.body.delivery.sheetsBackup.success, false);
 });

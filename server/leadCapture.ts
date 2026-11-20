@@ -57,6 +57,7 @@ export interface CrmDeliveryStatus {
 export interface LeadCaptureDispatchResult {
   leadId: string;
   crmStatus: 'CapturedInCRM' | 'SavedToBackup';
+  paused?: boolean;
   leadSquared: CrmDeliveryStatus;
   nexus: CrmDeliveryStatus;
 }
@@ -64,6 +65,7 @@ export interface LeadCaptureDispatchResult {
 export interface CrmDispatchOptions {
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
+  pauseCrmDelivery?: boolean;
   leadSquaredHost?: string;
   accessKey?: string;
   secretKey?: string;
@@ -71,6 +73,23 @@ export interface CrmDispatchOptions {
   unextLappName?: string;
   unextStage?: string;
   unextApiKey?: string;
+}
+
+/**
+ * Temporary 7-day CRM pause configuration (PAUSE_CRM_DELIVERY).
+ * Pauses LeadSquared REST and UNext LAPP / Nexus calls so leads route only
+ * to Google Sheets and email notifications until explicitly reactivated
+ * with PAUSE_CRM_DELIVERY=false (or options.pauseCrmDelivery = false).
+ */
+export function isCrmDeliveryPaused(override?: boolean): boolean {
+  if (typeof override === 'boolean') {
+    return override;
+  }
+  const raw = (process.env.PAUSE_CRM_DELIVERY ?? '').trim().toLowerCase();
+  if (raw === 'false' || raw === '0' || raw === 'no') {
+    return false;
+  }
+  return true;
 }
 
 // Google Sheets secondary backup webhook (Google Apps Script Code.gs)
@@ -389,6 +408,17 @@ export async function sendToLeadSquaredRest(
   lead: ServerLeadPayload,
   options: CrmDispatchOptions = {}
 ): Promise<CrmDeliveryStatus> {
+  if (isCrmDeliveryPaused(options.pauseCrmDelivery)) {
+    console.info('[LeadSquared REST] Delivery paused via PAUSE_CRM_DELIVERY.');
+    return {
+      attempted: false,
+      success: false,
+      skipped: true,
+      httpStatus: null,
+      message: 'LeadSquared delivery temporarily paused (PAUSE_CRM_DELIVERY).',
+    };
+  }
+
   const fetchFn = options.fetchImpl || fetch;
   const timeoutMs = options.timeoutMs ?? 12000;
   const accessKey = (options.accessKey ?? process.env.LEADSQUARED_ACCESS_KEY ?? '').trim();
@@ -510,6 +540,17 @@ export async function sendToUnextLapp(
   lead: ServerLeadPayload,
   options: CrmDispatchOptions = {}
 ): Promise<CrmDeliveryStatus> {
+  if (isCrmDeliveryPaused(options.pauseCrmDelivery)) {
+    console.info('[UNext LAPP / Nexus] Delivery paused via PAUSE_CRM_DELIVERY.');
+    return {
+      attempted: false,
+      success: false,
+      skipped: true,
+      httpStatus: null,
+      message: 'UNext LAPP / Nexus delivery temporarily paused (PAUSE_CRM_DELIVERY).',
+    };
+  }
+
   if (!isOnlineManipalUniversity(lead.university, lead.universityCode)) {
     const universityLabel = (lead.university || lead.universityCode || 'Unknown').trim();
     console.info(
@@ -724,14 +765,20 @@ export async function dispatchLeadToCrms(
           message: nexusSettled.reason?.message || 'Unexpected UNext LAPP dispatch error',
         };
 
-  const nexusSummary = nexus.skipped
-    ? `SKIPPED (${nexus.message})`
-    : `${nexus.success ? 'SUCCESS' : 'FAILED'} (HTTP ${nexus.httpStatus ?? 'N/A'})`;
-  console.info(
-    `[CRM Dispatch Summary] LeadSquared: ${leadSquared.success ? 'SUCCESS' : 'FAILED'} (HTTP ${
-      leadSquared.httpStatus ?? 'N/A'
-    }) | Nexus: ${nexusSummary}`
-  );
+  const crmPaused = isCrmDeliveryPaused(options.pauseCrmDelivery);
+
+  if (crmPaused) {
+    console.info('[CRM Dispatch Summary] PAUSED (PAUSE_CRM_DELIVERY) | LeadSquared: SKIPPED | Nexus: SKIPPED');
+  } else {
+    const nexusSummary = nexus.skipped
+      ? `SKIPPED (${nexus.message})`
+      : `${nexus.success ? 'SUCCESS' : 'FAILED'} (HTTP ${nexus.httpStatus ?? 'N/A'})`;
+    console.info(
+      `[CRM Dispatch Summary] LeadSquared: ${leadSquared.success ? 'SUCCESS' : 'FAILED'} (HTTP ${
+        leadSquared.httpStatus ?? 'N/A'
+      }) | Nexus: ${nexusSummary}`
+    );
+  }
 
   const anyCrmSucceeded = leadSquared.success || nexus.success;
   const leadId = leadSquared.leadId || nexus.leadId || 'lead-backup-' + Date.now();
@@ -739,12 +786,18 @@ export async function dispatchLeadToCrms(
   return {
     leadId,
     crmStatus: anyCrmSucceeded ? 'CapturedInCRM' : 'SavedToBackup',
+    paused: crmPaused,
     leadSquared,
     nexus,
   };
 }
 
 export async function updateLeadSquaredOtpStatus(phone: string, status: 'Yes' | 'No'): Promise<boolean> {
+  if (isCrmDeliveryPaused()) {
+    console.info('[LeadSquared REST OTP Update] Delivery paused via PAUSE_CRM_DELIVERY.');
+    return false;
+  }
+
   const accessKey = (process.env.LEADSQUARED_ACCESS_KEY || '').trim();
   const secretKey = (process.env.LEADSQUARED_SECRET_KEY || '').trim();
   const host = (process.env.LEADSQUARED_HOST || 'api-in21.leadsquared.com')
@@ -853,12 +906,28 @@ export async function backupLeadToAppsScript(
       signal: controller.signal,
     });
 
+    const text = await response.text().catch(() => '');
+
     if (response.ok) {
+      let parsed: any = null;
+      try {
+        parsed = text ? JSON.parse(text) : null;
+      } catch {
+        parsed = null;
+      }
+      if (parsed && (parsed.status === 'error' || parsed.success === false)) {
+        console.warn(`[Sheets Apps Script Backup] Apps Script reported error: ${text}`);
+        return false;
+      }
+      const trimmed = text.trim().toLowerCase();
+      if (trimmed.startsWith('<!doctype') || trimmed.startsWith('<html')) {
+        console.warn('[Sheets Apps Script Backup] Unexpected HTML response from Apps Script.');
+        return false;
+      }
       console.info('[Sheets Apps Script Backup] Success.');
       return true;
     }
 
-    const text = await response.text().catch(() => '');
     console.warn(`[Sheets Apps Script Backup] Non-2xx response ${response.status}: ${text}`);
     return false;
   } catch (err: any) {
