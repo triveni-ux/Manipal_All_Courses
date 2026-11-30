@@ -249,6 +249,10 @@ export function Navbar() {
                 <div className="absolute top-full left-0 mt-2 w-64 bg-white shadow-lg rounded-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 border border-gray-100">
                   <Link to="/university/manipal-university-jaipur-muj" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#F5F5F5] hover:text-[#F26522]">Manipal University Jaipur</Link>
                   <Link to="/university/sikkim-manipal-university-smu" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#F5F5F5] hover:text-[#F26522]">Sikkim Manipal University</Link>
+                  <Link to="/university/amity-university-online" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#F5F5F5] hover:text-[#F26522]">Amity University Online</Link>
+                  <Link to="/university/lpu-online" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#F5F5F5] hover:text-[#F26522]">LPU Online</Link>
+                  <Link to="/university/gla-university-online" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#F5F5F5] hover:text-[#F26522]">GLA University Online</Link>
+                  <Link to="/university/arka-jain-university" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#F5F5F5] hover:text-[#F26522]">Arka Jain University</Link>
                 </div>
               </div>
 
@@ -799,6 +803,18 @@ export function Navbar() {
                     </Link>
                     <Link to="/university/sikkim-manipal-university-smu" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#F26522]">
                       Sikkim Manipal University
+                    </Link>
+                    <Link to="/university/amity-university-online" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#F26522]">
+                      Amity University Online
+                    </Link>
+                    <Link to="/university/lpu-online" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#F26522]">
+                      LPU Online
+                    </Link>
+                    <Link to="/university/gla-university-online" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#F26522]">
+                      GLA University Online
+                    </Link>
+                    <Link to="/university/arka-jain-university" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#F26522]">
+                      Arka Jain University
                     </Link>
                   </div>
                 )}

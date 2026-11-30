@@ -69,6 +69,16 @@ export function Footer() {
           </div>
         </div>
 
+        <div className="border-t border-gray-800 py-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-gray-400">
+          <span className="font-semibold text-white">Partner Universities:</span>
+          <Link to="/university/manipal-university-jaipur-muj" className="hover:text-[#F26522] transition-colors">Manipal University Jaipur</Link>
+          <Link to="/university/sikkim-manipal-university-smu" className="hover:text-[#F26522] transition-colors">Sikkim Manipal University</Link>
+          <Link to="/university/amity-university-online" className="hover:text-[#F26522] transition-colors">Amity University Online</Link>
+          <Link to="/university/lpu-online" className="hover:text-[#F26522] transition-colors">LPU Online</Link>
+          <Link to="/university/gla-university-online" className="hover:text-[#F26522] transition-colors">GLA University Online</Link>
+          <Link to="/university/arka-jain-university" className="hover:text-[#F26522] transition-colors">Arka Jain University</Link>
+        </div>
+
         <div className="border-t border-gray-800 pt-8 flex flex-col text-xs text-gray-500 gap-4">
           <div className="max-w-4xl text-center space-y-4 mx-auto">
             <p><strong>Disclaimer:</strong> Marvell Education is a higher education services and consulting company. We provide independent admission guidance and counselling support for select university programs and assist students during the admission process. This is not an official university website. Marvell Education is an authorized channel partner of UNext Learning Private Limited, an online technology platform partner of Manipal Universities.</p>

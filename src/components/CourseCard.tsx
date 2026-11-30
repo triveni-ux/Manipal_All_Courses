@@ -19,6 +19,24 @@ const INDIAN_STUDENT_IMAGES = [
   'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&h=300&fit=crop'
 ];
 
+const UNIVERSITY_LOGO_MAP: Record<string, string> = {
+  MUJ: IMAGES.mujLogo,
+  SMU: IMAGES.smuLogo,
+  AMITY: IMAGES.amityOnlineLogo,
+  LPU: IMAGES.lpuLogo,
+  GLA: IMAGES.glaOnlineLogo,
+  AJU: IMAGES.arkaJainLogo,
+};
+
+const UNIVERSITY_BADGE_MAP: Record<string, string> = {
+  MUJ: 'bg-[#F26522] text-white',
+  SMU: 'bg-[#1A1A1A] text-white',
+  AMITY: 'bg-[#0F2A56] text-white',
+  LPU: 'bg-[#C2410C] text-white',
+  GLA: 'bg-[#065F46] text-white',
+  AJU: 'bg-[#7C2D12] text-white',
+};
+
 export function CourseCard({ course }: CourseCardProps) {
   const { openModal } = useModal();
 
@@ -35,7 +53,7 @@ export function CourseCard({ course }: CourseCardProps) {
 
   // Deterministic image selection based on course ID length
   const imageUrl = course.image || INDIAN_STUDENT_IMAGES[course.id.length % INDIAN_STUDENT_IMAGES.length];
-  const specializationsCount = COURSE_SPECIALIZATIONS[course.id]?.length || 0;
+  const specializationsCount = course.specializations?.length || COURSE_SPECIALIZATIONS[course.id]?.length || 0;
 
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col h-full overflow-hidden">
@@ -60,9 +78,7 @@ export function CourseCard({ course }: CourseCardProps) {
       <div className="p-6 flex-grow flex flex-col">
         <div className="flex gap-2 mb-3">
           <span className={`text-[0.75rem] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
-            course.universityCode === 'MUJ' 
-              ? 'bg-[#F26522] text-white' 
-              : 'bg-[#1A1A1A] text-white'
+            UNIVERSITY_BADGE_MAP[course.universityCode] || 'bg-[#1A1A1A] text-white'
           }`}>
             {course.universityCode}
           </span>
@@ -81,7 +97,7 @@ export function CourseCard({ course }: CourseCardProps) {
             {course.degree}
           </h3>
           <img 
-            src={course.universityCode === 'MUJ' ? IMAGES.mujLogo : IMAGES.smuLogo} 
+            src={UNIVERSITY_LOGO_MAP[course.universityCode] || IMAGES.smuLogo} 
             alt={course.universityCode} 
             className="w-20 h-20 object-contain flex-shrink-0 bg-white p-2 rounded-md border border-gray-100 shadow-sm"
           />

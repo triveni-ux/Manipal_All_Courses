@@ -89,6 +89,7 @@ export default function App() {
               <Route index element={<Home />} />
               <Route path="courses" element={<Courses />} />
               <Route path="university/:code" element={<University />} />
+              <Route path="university/:code/" element={<University />} />
               <Route path="faqs" element={<FAQs />} />
               <Route path="contact" element={<Contact />} />
               <Route path="refund-policy" element={<RefundPolicy />} />

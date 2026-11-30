@@ -4,8 +4,8 @@ export interface Course {
   category: 'Management' | 'Information Technology' | 'Commerce' | 'Arts';
   degree: string;
   shortName: string;
-  university: 'Manipal University Jaipur' | 'Sikkim Manipal University';
-  universityCode: 'MUJ' | 'SMU';
+  university: string;
+  universityCode: 'MUJ' | 'SMU' | 'AMITY' | 'LPU' | 'GLA' | 'AJU';
   duration: string;
   fees: string;
   semesterFee?: string;
