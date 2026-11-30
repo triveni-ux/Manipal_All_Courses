@@ -155,15 +155,15 @@ export function CourseCard({ course }: CourseCardProps) {
       <div className="p-6 pt-0 mt-auto flex flex-col sm:flex-row gap-3">
         <button 
           onClick={handleApplyClick}
-          className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors text-center"
+          className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors text-center flex items-center justify-center"
         >
           Get Free Counselling
         </button>
         <Link 
           to={course.slug}
-          className="flex-1 bg-white border-2 border-[#F26522] text-[#F26522] hover:bg-[#F26522] hover:text-white px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors text-center"
+          className="flex-1 bg-white border-2 border-[#F26522] text-[#F26522] hover:bg-[#F26522] hover:text-white px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors text-center flex items-center justify-center"
         >
-          Learn more about {course.degree}
+          Learn more about {course.shortName}
         </Link>
       </div>
     </div>
