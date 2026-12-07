@@ -225,6 +225,7 @@ export function McaSmu() {
          ======================================================== */}
       <MarketingHero 
         onOpenLeadModal={() => handleOpenLeadModal('smu_hero_cta')}
+        hideWhyChoose={true}
         courseName="Online MCA"
         courseDegree="Master of Computer Applications"
         universityName="Sikkim Manipal University"

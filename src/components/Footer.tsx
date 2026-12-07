@@ -38,11 +38,11 @@ export function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4 text-white">Management Programs</h3>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li><Link to="/management/online-mba-muj" className="hover:text-[#F26522] transition-colors">Online MBA (MUJ)</Link></li>
-              <li><Link to="/management/online-mba-smu" className="hover:text-[#F26522] transition-colors">Online MBA (SMU)</Link></li>
+              <li><Link to="/online-mba/manipal-university-jaipur-online-mba/" className="hover:text-[#F26522] transition-colors">Online MBA (MUJ)</Link></li>
+              <li><Link to="/online-mba/sikkim-manipal-university-online-mba/" className="hover:text-[#F26522] transition-colors">Online MBA (SMU)</Link></li>
               <li><Link to="/online-mba/it-fintech/" className="hover:text-[#F26522] transition-colors">Online MBA in IT &amp; FinTech</Link></li>
               <li><Link to="/online-mba/bfsi/" className="hover:text-[#F26522] transition-colors">Online MBA in BFSI</Link></li>
-              <li><Link to="/management/online-bba-muj" className="hover:text-[#F26522] transition-colors">Online BBA (MUJ)</Link></li>
+              <li><Link to="/manipal-university-jaipur/online-bachelor-of-business-administration/" className="hover:text-[#F26522] transition-colors">Online BBA (MUJ)</Link></li>
             </ul>
           </div>
 
@@ -51,8 +51,8 @@ export function Footer() {
             <h3 className="text-lg font-semibold mb-4 text-white">IT Programs</h3>
             <ul className="space-y-2 text-sm text-gray-400">
               <li><Link to="/online-mca/" className="hover:text-[#F26522] transition-colors">Online MCA (Overview)</Link></li>
-              <li><Link to="/it/online-mca-muj" className="hover:text-[#F26522] transition-colors">Online MCA (MUJ)</Link></li>
-              <li><Link to="/it/online-mca-smu" className="hover:text-[#F26522] transition-colors">Online MCA (SMU)</Link></li>
+              <li><Link to="/online-mca/manipal-university-jaipur/" className="hover:text-[#F26522] transition-colors">Online MCA (MUJ)</Link></li>
+              <li><Link to="/online-mca/sikkim-manipal-university/" className="hover:text-[#F26522] transition-colors">Online MCA (SMU)</Link></li>
               <li><Link to="/it/online-bca-muj" className="hover:text-[#F26522] transition-colors">Online BCA (MUJ)</Link></li>
             </ul>
           </div>

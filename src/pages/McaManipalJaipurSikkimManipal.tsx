@@ -237,6 +237,7 @@ export function McaManipalJaipurSikkimManipal() {
          ======================================================== */}
       <MarketingHero 
         onOpenLeadModal={() => handleOpenLeadModal('hero_primary_cta')}
+        hideTrustBadgesBar={true}
         title="UGC-Approved Online MCA from"
         highlightText="Manipal University Jaipur and Sikkim Manipal University"
         subtitle="Earn a valid, UGC-entitled Master of Computer Applications online, with specializations in AI & Data Science, Cloud Computing and Cybersecurity, from two trusted names in the Manipal Group. Compare MUJ and SMU on fees, curriculum and career outcomes before you choose."
@@ -290,6 +291,22 @@ export function McaManipalJaipurSikkimManipal() {
           {
             title: "M.Tech Parity for PSUs",
             desc: "Recognised by UGC and treated as equivalent to M.Tech by many government and PSU recruiters"
+          }
+        ]}
+        whyChooseTitle="Why Choose an Online MCA from MUJ or SMU?"
+        whyChooseSubtitle="Compare NAAC A+ accreditation and budget-friendly Manipal Group options built for modern software, cloud, and AI careers."
+        whyChoose={[
+          {
+            title: "Manipal Group Legacy Since 1953 / 1995",
+            desc: "Both Manipal University Jaipur (NAAC A+) and Sikkim Manipal University carry strong institutional recognition across employers."
+          },
+          {
+            title: "Specialised Tech Tracks",
+            desc: "Build deep skills in AI & Data Science, Machine Learning, Cloud Computing, and Cybersecurity in Semesters 3 and 4."
+          },
+          {
+            title: "Side-by-Side Fee Flexibility",
+            desc: "Pick NAAC A+ accredited MUJ (~Rs. 1.58L) or value-focused SMU (~Rs. 98K–1.10L) with zero-cost EMI options."
           }
         ]}
       />

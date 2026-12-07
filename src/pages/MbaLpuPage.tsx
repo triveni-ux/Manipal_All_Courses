@@ -389,20 +389,20 @@ export function MbaLpuPage() {
             desc: "In addition to UGC entitlement, LPU states AICTE approval for its Online MBA and MCA."
           },
           {
-            title: "Flexible Specializations",
-            desc: "Twelve specializations with single and dual options let you build a profile around your career goal."
+            title: "Campus-Equivalent Degree Parity",
+            desc: "UGC-DEB entitled degree recognised on par with regular on-campus MBA degrees for jobs and higher studies."
           },
           {
-            title: "Low Weekly Commitment",
-            desc: "LPU recommends 8 to 10 hours per week, with live lectures scheduled on weekends."
+            title: "500+ Hiring Partners & Placement Drives",
+            desc: "Dedicated placement assistance connecting learners to LPU's corporate recruiter network and career drives."
           },
           {
-            title: "Added Learning Resources",
-            desc: "LinkedIn Learning access, master classes and guest lectures add depth beyond the core syllabus."
+            title: "Online Proctored Exam Flexibility",
+            desc: "Take semester assessments and final exams securely online without relocating or disrupting work."
           },
           {
-            title: "Flexible Financing Plans",
-            desc: "Zero-cost EMI options and semester-wise financing structures offered directly through the university."
+            title: "30,000+ Active Online Learner Network",
+            desc: "Learn alongside a large national cohort of working professionals guided by dedicated mentors."
           }
         ]}
       />

@@ -39,6 +39,8 @@ interface MarketingHeroProps {
   courseDegree?: string;
   universityName?: string;
   universityCode?: string;
+  hideTrustBadgesBar?: boolean;
+  hideWhyChoose?: boolean;
 }
 
 export function MarketingHero({ 
@@ -130,8 +132,16 @@ export function MarketingHero({
   courseName,
   courseDegree,
   universityName,
-  universityCode
+  universityCode,
+  hideTrustBadgesBar = false,
+  hideWhyChoose = false
 }: MarketingHeroProps) {
+  const isUniversityPage = Boolean(
+    hideTrustBadgesBar ||
+    universityCode ||
+    universityName ||
+    (partnerLogos && partnerLogos.length === 1)
+  );
   const { showToast } = useModal();
   // Hero Lead Form State
   const [heroFullName, setHeroFullName] = useState('');
@@ -561,23 +571,25 @@ export function MarketingHero({
             </div>
           </div>
 
-          {/* Section 2 Trust Badges Strip (Requirement 2 & Appendix A Note #11) */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-6 py-3 px-4 bg-orange-50/70 border border-orange-200/80 rounded-xl mb-8 text-xs sm:text-sm font-semibold text-gray-800 shadow-xs">
-            {(trustBadgesBar || [
-              "UGC Entitled Programme",
-              "NAAC A+ Accredited Partner Universities",
-              "Placement Assistance",
-              "Easy EMI"
-            ]).map((badge, idx, arr) => (
-              <React.Fragment key={idx}>
-                <span className="flex items-center gap-1.5 text-gray-800">
-                  <CheckCircle size={15} className="text-[#F26522] shrink-0" />
-                  <span>{badge}</span>
-                </span>
-                {idx < arr.length - 1 && <span className="hidden sm:inline text-gray-300">•</span>}
-              </React.Fragment>
-            ))}
-          </div>
+          {/* Section 2 Trust Badges Strip (hidden on university pages where specs already appear in hero banner) */}
+          {!isUniversityPage && (
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-6 py-3 px-4 bg-orange-50/70 border border-orange-200/80 rounded-xl mb-8 text-xs sm:text-sm font-semibold text-gray-800 shadow-xs">
+              {(trustBadgesBar || [
+                "UGC Entitled Programme",
+                "NAAC A+ Accredited Partner Universities",
+                "Placement Assistance",
+                "Easy EMI"
+              ]).map((badge, idx, arr) => (
+                <React.Fragment key={idx}>
+                  <span className="flex items-center gap-1.5 text-gray-800">
+                    <CheckCircle size={15} className="text-[#F26522] shrink-0" />
+                    <span>{badge}</span>
+                  </span>
+                  {idx < arr.length - 1 && <span className="hidden sm:inline text-gray-300">•</span>}
+                </React.Fragment>
+              ))}
+            </div>
+          )}
 
           {/* Featured University Partners Logo Section */}
           {showFeaturedPartners && (
@@ -896,44 +908,46 @@ export function MarketingHero({
       </section>
 
       {/* Section 4: Why Choose an Online MBA */}
-      <section className="py-14 bg-white border-t border-gray-200 cv-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
-              {whyChooseTitle}
-            </h2>
-            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
-            <p className="text-sm sm:text-base text-gray-600">
-              {whyChooseSubtitle}
-            </p>
-          </div>
+      {!hideWhyChoose && whyChoose && whyChoose.length > 0 && (
+        <section className="py-14 bg-white border-t border-gray-200 cv-auto">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+                {whyChooseTitle}
+              </h2>
+              <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+              <p className="text-sm sm:text-base text-gray-600">
+                {whyChooseSubtitle}
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {whyChoose.map((pillar, idx) => (
-              <div key={idx} className="bg-[#FAFAFA] border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all hover:bg-white hover:border-[#F26522]">
-                <div className="w-10 h-10 rounded-full bg-[#F26522]/15 text-[#F26522] flex items-center justify-center font-extrabold text-sm mb-4">
-                  {idx + 1}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {whyChoose.map((pillar, idx) => (
+                <div key={idx} className="bg-[#FAFAFA] border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all hover:bg-white hover:border-[#F26522]">
+                  <div className="w-10 h-10 rounded-full bg-[#F26522]/15 text-[#F26522] flex items-center justify-center font-extrabold text-sm mb-4">
+                    {idx + 1}
+                  </div>
+                  <h3 className="text-lg font-bold text-[#1A1A1A] mb-2">{pillar.title}</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">{pillar.desc}</p>
                 </div>
-                <h3 className="text-lg font-bold text-[#1A1A1A] mb-2">{pillar.title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{pillar.desc}</p>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
 
-          {/* Relevant CTA with Microtext after Why Choose (Requirement 4) */}
-          <div className="mt-10 text-center">
-            <button
-              onClick={() => onOpenLeadModal('why_choose_cta')}
-              className="bg-[#F26522] hover:bg-[#D4551A] text-white px-7 py-3.5 rounded-lg font-bold text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
-            >
-              Get Free Career Guidance &amp; Curriculum <ArrowRight size={16} />
-            </button>
-            <p className="text-xs text-gray-500 font-medium mt-2">
-              ✓ Direct access to admission counselors • Instant brochure download on WhatsApp
-            </p>
+            {/* Relevant CTA with Microtext after Why Choose (Requirement 4) */}
+            <div className="mt-10 text-center">
+              <button
+                onClick={() => onOpenLeadModal('why_choose_cta')}
+                className="bg-[#F26522] hover:bg-[#D4551A] text-white px-7 py-3.5 rounded-lg font-bold text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+              >
+                Get Free Career Guidance &amp; Curriculum <ArrowRight size={16} />
+              </button>
+              <p className="text-xs text-gray-500 font-medium mt-2">
+                ✓ Direct access to admission counselors • Instant brochure download on WhatsApp
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }

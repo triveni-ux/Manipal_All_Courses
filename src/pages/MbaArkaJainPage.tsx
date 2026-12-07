@@ -443,20 +443,20 @@ export function MbaArkaJainPage() {
         whyChooseSubtitle="Top-tier NAAC A accreditation, flexible specializations, and career support tailored for working professionals."
         whyChoose={[
           {
-            title: "Flexible Financing Options",
-            desc: "Zero-cost EMI options and semester-wise payment plans that fit working professional budgets."
+            title: "NAAC A Accredited Standing",
+            desc: "Arka Jain University holds NAAC A accreditation and UGC entitlement for recognized corporate and public-sector validity."
           },
           {
-            title: "AI in Core Curriculum",
-            desc: "Generative AI for Online Learners in Semester 1 and Business Analytics and AI in Semester 2 apply to every specialization."
+            title: "Work-Friendly Live + Recorded Schedule",
+            desc: "Attend weekend live sessions or catch up with recorded SWAYAM LMS lectures anytime around your work schedule."
           },
           {
-            title: "Seven Specializations",
-            desc: "Choose from Finance, Marketing, HRM, Data Analytics and AI, Operations and Supply Chain, Project Management and Healthcare Management."
+            title: "Dedicated Academic & Career Mentors",
+            desc: "Continuous guidance for project selection, resume enhancement, and specialization interview preparation."
           },
           {
-            title: "Practical Close-Out",
-            desc: "A Master's Thesis or Project in Semester 4 lets you apply learning to a real business problem."
+            title: "Full Campus Degree Equivalence",
+            desc: "UGC-entitled MBA carries legal parity with regular on-campus programmes across Indian and multinational employers."
           },
           {
             title: "Open to Final-Semester Students",

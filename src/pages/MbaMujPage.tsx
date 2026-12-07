@@ -407,7 +407,7 @@ export function MbaMujPage() {
               { title: "WES Recognized", sub: "World Education Services", color: "text-[#F26522]" },
               { title: "QS Ranked", sub: "World University Rankings", color: "text-[#D4551A]" },
               { title: "NBA Accredited", sub: "National Board of Accreditation", color: "text-[#F26522]" },
-              { title: "UGC Entitled", sub: "University Grants Commission", color: "text-[#D4551A]" },
+              { title: "AIU Recognized", sub: "Association of Indian Universities", color: "text-[#D4551A]" },
             ].map((acc, i) => (
               <div key={i} className="min-w-[170px] md:min-w-0 snap-center bg-[#FAFAFA] border border-gray-100 rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow shrink-0">
                 <h3 className={`font-bold text-base md:text-lg mb-1 ${acc.color}`}>{acc.title}</h3>

@@ -891,57 +891,6 @@ export function MbaManipalJaipurPage() {
         </div>
       </section>
 
-      {/* ========================================================
-          10. Faculty & Academic Leadership
-         ======================================================== */}
-      <section className="py-12 sm:py-16 bg-[#FAFAFA] border-b border-gray-200 cv-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
-              Academic Faculty
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
-              Distinguished Faculty &amp; Academic Mentors
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 mt-2">
-              Learn from experienced MBA and PhD faculty alongside top corporate practitioners.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-            <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-orange-100 text-[#F26522] flex items-center justify-center mb-4">
-                <GraduationCap size={24} />
-              </div>
-              <h3 className="font-bold text-gray-900 text-base mb-1">Programme Faculty</h3>
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                MUJ faculty with MBA and PhD qualifications deliver live interactive online sessions and curriculum modules.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-blue-100 text-[#0B1B48] flex items-center justify-center mb-4">
-                <Briefcase size={24} />
-              </div>
-              <h3 className="font-bold text-gray-900 text-base mb-1">Specialization Faculty</h3>
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                Faculty and industry practitioners teach finance, marketing, HR, analytics and operations electives.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
-                <Users size={24} />
-              </div>
-              <h3 className="font-bold text-gray-900 text-base mb-1">Academic Mentors</h3>
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                Dedicated academic mentors provide continuous doubt-resolution and assignment guidance through the online platform.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Shared Interactive Faculty Section */}
       <MarketingFacultySection 
         universityId="muj"

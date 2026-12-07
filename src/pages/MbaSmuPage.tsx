@@ -972,57 +972,6 @@ export function MbaSmuPage() {
         </div>
       </section>
 
-      {/* ========================================================
-          10. Faculty & Academic Mentorship
-         ======================================================== */}
-      <section className="py-12 sm:py-16 bg-[#FAFAFA] border-b border-gray-200 cv-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
-              Academic Faculty
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
-              Experienced Faculty &amp; Academic Mentors
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 mt-2">
-              Learn from qualified SMU assistant professors and industry practitioners across dual business tracks.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-            <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-orange-100 text-[#F26522] flex items-center justify-center mb-4">
-                <GraduationCap size={24} />
-              </div>
-              <h3 className="font-bold text-gray-900 text-base mb-1">Programme Faculty</h3>
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                SMU Assistant Professors with MBA, M.Com and UGC-NET qualifications teach core management courses (names published on SMU&apos;s Online Manipal page).
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-blue-100 text-[#0B1B48] flex items-center justify-center mb-4">
-                <Briefcase size={24} />
-              </div>
-              <h3 className="font-bold text-gray-900 text-base mb-1">Specialization Faculty</h3>
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                Faculty and domain practitioners for Marketing, Finance, HRM, Systems and Operations tracks.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-2xs">
-              <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
-                <Users size={24} />
-              </div>
-              <h3 className="font-bold text-gray-900 text-base mb-1">Academic Mentors</h3>
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                Dedicated doubt resolution, live assignment support, and continuous LMS guidance throughout the term.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Shared Interactive Faculty Section */}
       <MarketingFacultySection 
         universityId="smu"
@@ -1375,43 +1324,6 @@ export function MbaSmuPage() {
                 ⚡ 500+ Partner Recruiters • 100% Placement Support • Highest CTC ₹22+ LPA
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================
-          17. Alumni Hiring Networks & Corporate Logos
-         ======================================================== */}
-      <section className="py-12 sm:py-16 bg-[#FAFAFA] border-b border-gray-200 cv-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
-              Alumni Career Outcomes
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
-              Where Our SMU Learners & Alumni Work
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 mt-2">
-              Graduates and online learners work across leading corporate organizations, tech leaders, and financial institutions in India and abroad.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 max-w-6xl mx-auto">
-            {HIRING_PARTNERS.map((partner, idx) => (
-              <div
-                key={idx}
-                className="bg-white border border-gray-200 rounded-2xl p-4 flex flex-col items-center justify-center h-24 hover:border-[#F26522] hover:shadow-md transition-all group"
-              >
-                <img
-                  src={partner.logo}
-                  alt={partner.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="max-h-10 max-w-[110px] object-contain transition-all"
-                />
-                <span className="text-[10px] font-semibold text-gray-500 mt-2 text-center group-hover:text-[#F26522]">{partner.name}</span>
-              </div>
-            ))}
           </div>
         </div>
       </section>

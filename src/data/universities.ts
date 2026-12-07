@@ -31,6 +31,24 @@ export interface UniversityFaq {
   answer: string;
 }
 
+export interface UniversityPortalPillar {
+  number: string;
+  title: string;
+  subtitle: string;
+  description: string;
+}
+
+export interface UniversityPortalExperience {
+  portalName: string;
+  portalHeadline: string;
+  portalDescription: string;
+  evaluationModel: string;
+  intakeCycles: string;
+  learningMode: string;
+  careerPartnersStat: string;
+  pillars: UniversityPortalPillar[];
+}
+
 export interface UniversityProfile {
   slug: UniversitySlug;
   name: string;
@@ -50,6 +68,7 @@ export interface UniversityProfile {
   features: string[];
   quickStats: { label: string; value: string }[];
   highlights: UniversityHighlight[];
+  portalExperience: UniversityPortalExperience;
   eligibilityList: UniversityEligibilityItem[];
   feeOverview: UniversityFeeItem[];
   documentsRequired: string[];
@@ -132,6 +151,42 @@ export const UNIVERSITY_PROFILES: Record<UniversitySlug, UniversityProfile> = {
           'Industry-aligned skill certifications, resume workshops, and placement support for graduates and professionals.',
       },
     ],
+    portalExperience: {
+      portalName: 'Online Manipal · MUJ Learning Portal',
+      portalHeadline: 'How Learning Works at Manipal University Jaipur Online',
+      portalDescription:
+        'Modeled directly on the Online Manipal digital campus: flexible weekend live faculty interaction paired with low-bandwidth mobile LMS access, Coursera skill tracks, and remote proctored exams.',
+      evaluationModel: '70% Online Proctored TEE · 30% Continuous Internal Assessment',
+      intakeCycles: 'January & July Admission Cycles',
+      learningMode: 'Live Weekend Lectures + Recorded LMS & e-Books',
+      careerPartnersStat: '500+ Recruiters & Virtual Placement Drives',
+      pillars: [
+        {
+          number: '01',
+          title: 'Interactive Digital LMS',
+          subtitle: 'Live & Self-Paced Modules',
+          description: 'Attend weekend live lectures, stream recorded replays anytime, and read downloadable e-books optimized even for low-bandwidth connections.',
+        },
+        {
+          number: '02',
+          title: '10,000+ Coursera Access',
+          subtitle: 'Included Global Certifications',
+          description: 'Complimentary Coursera subscription lets MUJ learners earn industry certificates in analytics, cloud, leadership, and AI alongside semester credits.',
+        },
+        {
+          number: '03',
+          title: 'Remote Proctored Assessments',
+          subtitle: 'Flexible Exam Slots',
+          description: 'Attempt term-end examinations safely from home using secure online proctoring and self-booked exam windows.',
+        },
+        {
+          number: '04',
+          title: 'EKAM & Campus Immersion',
+          subtitle: '1,50,000+ Alumni Network',
+          description: 'Connect with peers at optional campus immersion events and receive guidance from dedicated MUJ academic mentors.',
+        },
+      ],
+    },
     eligibilityList: [
       {
         program: 'PG Programmes (MBA, MCA, M.Com, MA)',
@@ -235,6 +290,42 @@ export const UNIVERSITY_PROFILES: Record<UniversitySlug, UniversityProfile> = {
           'Flexible digital classes, downloadable e-content, and remote online proctored semester exams.',
       },
     ],
+    portalExperience: {
+      portalName: 'Online Manipal · SMU Digital Campus',
+      portalHeadline: 'The Sikkim Manipal Online Learning Experience',
+      portalDescription:
+        'Built on three decades of pioneering distance and online pedagogy since 1995—delivering budget-friendly, UGC-entitled degrees through an AI-enabled LMS and dedicated placement cell.',
+      evaluationModel: '70% Term-End Online Exam · 30% Internal Assignments',
+      intakeCycles: 'January & July Admission Cycles',
+      learningMode: '15–20 Hrs/Week · Live Weekend + Recorded Lectures',
+      careerPartnersStat: 'Manipal Alumni Network & Placement Cell',
+      pillars: [
+        {
+          number: '01',
+          title: 'Pioneer Legacy Since 1995',
+          subtitle: 'UGC-Entitled & NAAC A+',
+          description: 'One of India’s earliest universities in flexible higher education, awarding degrees with full parity to regular on-campus programs.',
+        },
+        {
+          number: '02',
+          title: 'Dual-Specialization Edge',
+          subtitle: 'Two MBA Tracks, One Fee',
+          description: 'Choose two complementary management specializations in your final semesters without paying extra tuition fees.',
+        },
+        {
+          number: '03',
+          title: 'AI-Enabled Mobile LMS',
+          subtitle: '24x7 Digital Library & Forums',
+          description: 'Access recorded sessions, e-content, practice quizzes, and faculty doubt-clearing discussion boards across phone and laptop.',
+        },
+        {
+          number: '04',
+          title: 'Interview & Resume Readiness',
+          subtitle: 'Career Orientation Cell',
+          description: 'Dedicated employability skill workshops, resume critiques, and corporate placement assistance for graduates.',
+        },
+      ],
+    },
     eligibilityList: [
       {
         program: 'PG Programmes (MBA, MCA, M.Com, MA)',
@@ -338,6 +429,42 @@ export const UNIVERSITY_PROFILES: Record<UniversitySlug, UniversityProfile> = {
           'Flexible monthly EMI financing and semester-wise payment options alongside scholarship pathways.',
       },
     ],
+    portalExperience: {
+      portalName: 'Amity Online · AI-Integrated LMS & Career Hub',
+      portalHeadline: 'Inside the Amity University Online Learning Ecosystem',
+      portalDescription:
+        'Recognised by WASC (USA), QAA (UK), and QS Asia-Pacific Top 10 rankings—combining 24/7 Prof. AMI AI mentoring with structured Prepare · Assess · Place career services.',
+      evaluationModel: 'Continuous Quizzes & Case Projects · Proctored Semester Exams',
+      intakeCycles: 'January & July Admission Cycles',
+      learningMode: 'Live Masterclasses + Prof. AMI 24/7 AI Tutor',
+      careerPartnersStat: '450+ Global & Indian Hiring Partners',
+      pillars: [
+        {
+          number: '01',
+          title: 'Prof. AMI Virtual AI Mentor',
+          subtitle: '24/7 Concept & Doubt Support',
+          description: 'GPT-powered AI academic tutor built inside the LMS answers subject questions, summarizes modules, and guides exam revision round the clock.',
+        },
+        {
+          number: '02',
+          title: 'Prepare · Assess · Place',
+          subtitle: '3-Stage Career Framework',
+          description: 'Includes an AI Resume Builder, psychometric skill assessments, video resume coaching, and curated interviews with 450+ recruiters.',
+        },
+        {
+          number: '03',
+          title: 'WASC, QAA & WES Benchmarking',
+          subtitle: 'Global Academic Mobility',
+          description: 'Meets US regional (WASC) and UK (QAA) higher-education quality standards alongside WES parity for international careers.',
+        },
+        {
+          number: '04',
+          title: 'Hybrid Noida Campus & BeSocial',
+          subtitle: '250,000+ Learner Community',
+          description: 'Join virtual peer study circles, faculty masterclasses, and optional campus immersion events across Amity cohorts.',
+        },
+      ],
+    },
     eligibilityList: [
       {
         program: 'Amity Online MBA (2 Years / 4 Semesters)',
@@ -518,6 +645,42 @@ export const UNIVERSITY_PROFILES: Record<UniversitySlug, UniversityProfile> = {
           'University-backed zero-cost monthly EMI plans and semester-wise payment flexibility with eligible student grants.',
       },
     ],
+    portalExperience: {
+      portalName: 'LPU e-Connect · Digital Learning Hub',
+      portalHeadline: 'Inside the LPU Online e-Connect & PEP Ecosystem',
+      portalDescription:
+        'Powered by NAAC A++ (3.68 / 4.0) academic rigor—uniting live weekend faculty classes, the LPU e-Connect single-sign-on dashboard, LinkedIn Learning, and PEP career training.',
+      evaluationModel: 'Continuous Assessments · Proctored End-Term Exams',
+      intakeCycles: 'January & July Admission Cycles',
+      learningMode: '8–10 Hrs/Week · Live Weekend + Recorded Lectures',
+      careerPartnersStat: '500+ Corporate Recruiters & Placement Drives',
+      pillars: [
+        {
+          number: '01',
+          title: 'LPU e-Connect Student Portal',
+          subtitle: 'Unified Academic Dashboard',
+          description: 'Single-sign-on portal for live classes, recorded lectures, assignment uploads, fee receipts, date-sheets, and academic tracking.',
+        },
+        {
+          number: '02',
+          title: 'Professional Enhancement (PEP)',
+          subtitle: 'Masterclasses & Placement Prep',
+          description: 'Specialized career workshops, aptitude training, industry masterclasses, and mock interviews led by corporate experts.',
+        },
+        {
+          number: '03',
+          title: 'LinkedIn Learning Included',
+          subtitle: '10,000+ Global Skill Courses',
+          description: 'Complement single or dual specializations with industry-recognised certifications from LinkedIn Learning at no additional cost.',
+        },
+        {
+          number: '04',
+          title: 'NAAC A++ (3.68/4.0) Standards',
+          subtitle: 'UGC-Entitled & AICTE Approved',
+          description: 'NIRF top-ranked faculty teaching practical curricula designed specifically around working professionals and career switchers.',
+        },
+      ],
+    },
     eligibilityList: [
       {
         program: 'LPU Online MBA (2 Years / 4 Semesters)',
@@ -686,6 +849,42 @@ export const UNIVERSITY_PROFILES: Record<UniversitySlug, UniversityProfile> = {
           'Take assessments securely from home via online proctored examinations while balancing work or other studies.',
       },
     ],
+    portalExperience: {
+      portalName: 'GLA-LMS · Learn, Engage, Track, Achieve',
+      portalHeadline: 'How GLA University Online Delivers Affordable Excellence',
+      portalDescription:
+        'Structured around GLA Online’s signature LMS motto—Learn, Engage, Track, Achieve—combining NAAC A+ (3.46 CGPA) accreditation with zero entrance tests and built-in Managerial Aptitude.',
+      evaluationModel: 'Internal Assignments · AI-Proctored Online Exams',
+      intakeCycles: 'January & July Direct Merit Intakes',
+      learningMode: 'GLA-LMS Live Masterclasses + Self-Paced Video Modules',
+      careerPartnersStat: '300+ Hiring Partners & Job Portal Access',
+      pillars: [
+        {
+          number: '01',
+          title: 'Centralized GLA-LMS Portal',
+          subtitle: 'Learn · Engage · Track · Achieve',
+          description: 'One unified portal for live faculty classes, recorded sessions, attendance tracking, digital study guides, and assignment submissions.',
+        },
+        {
+          number: '02',
+          title: 'Managerial Aptitude I–IV',
+          subtitle: 'Embedded Career Readiness',
+          description: 'Dedicated aptitude, reasoning, and executive communication modules woven across every semester to sharpen recruiter readiness.',
+        },
+        {
+          number: '03',
+          title: 'No Entrance Test Required',
+          subtitle: 'Direct Academic Merit Admission',
+          description: 'Fast, transparent digital enrolment without CAT, MAT, or competitive test barriers—ideal for working professionals and graduates.',
+        },
+        {
+          number: '04',
+          title: 'NAAC A+ (3.46) Value Tuition',
+          subtitle: 'WES Eligible & Zero-Cost EMI',
+          description: 'Among the most affordable NAAC A+ online degrees in India, supported by semester payment plans and AI-proctored home exams.',
+        },
+      ],
+    },
     eligibilityList: [
       {
         program: 'GLA Online MBA (2 Years / 4 Semesters)',
@@ -854,6 +1053,42 @@ export const UNIVERSITY_PROFILES: Record<UniversitySlug, UniversityProfile> = {
           'Candidates in the final semester of their bachelor’s degree can also apply for the Online MBA alongside working graduates.',
       },
     ],
+    portalExperience: {
+      portalName: 'Arka Jain Online · SWAYAM LMS',
+      portalHeadline: 'Inside Arka Jain University’s SWAYAM Online Ecosystem',
+      portalDescription:
+        'Delivered under the JGI Group on UGC-approved SWAYAM LMS infrastructure—combining Outcome-Based Education (OBE), Generative AI modules, and accessible semester financing.',
+      evaluationModel: '30% Continuous Internal Assessment · 70% Proctored TEE',
+      intakeCycles: 'Bi-Annual Admission Windows',
+      learningMode: 'SWAYAM LMS Live & Recorded Classes + e-Resources',
+      careerPartnersStat: 'Placement Assistance & Capstone Thesis Mentoring',
+      pillars: [
+        {
+          number: '01',
+          title: 'UGC-Approved SWAYAM LMS',
+          subtitle: '24/7 Multi-Device Learning',
+          description: 'Structured digital courses, downloadable e-notes, live faculty interaction, and real-time progress tracking across phone and desktop.',
+        },
+        {
+          number: '02',
+          title: 'AI Embedded in Core Curriculum',
+          subtitle: 'GenAI & Business Analytics Modules',
+          description: 'Includes Generative AI for Online Learners and Business Analytics & AI directly inside foundational management semesters.',
+        },
+        {
+          number: '03',
+          title: '30:70 Balanced Evaluation',
+          subtitle: 'Twice-Yearly Proctored Exams',
+          description: 'Steady 30% internal assessment paired with 70% online proctored semester exams conducted remotely from home.',
+        },
+        {
+          number: '04',
+          title: 'Accessible JGI Tuition Plans',
+          subtitle: 'Open to Final-Sem Undergrads',
+          description: 'Budget-friendly online BCA and MBA fee structures with zero-cost EMI and eligibility for final-semester bachelor’s candidates.',
+        },
+      ],
+    },
     eligibilityList: [
       {
         program: 'Arka Jain Online MBA (2 Years / 4 Semesters)',

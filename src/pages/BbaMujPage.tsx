@@ -531,6 +531,14 @@ export function BbaMujPage() {
           {
             title: "5-Star QS Stars Rating",
             desc: "Awarded a 5-star rating for online learning excellence by QS Stars, featuring a world-class digital learning ecosystem."
+          },
+          {
+            title: "Predictable Fees & EMI",
+            desc: "Transparent semester fee of Rs. 24,000 with flexible no-cost EMI from Rs. 4,000/month or a 10% discount on upfront full payment (Rs. 1,29,600)."
+          },
+          {
+            title: "1,50,000+ Manipal Alumni",
+            desc: "Join a premier alumni ecosystem spanning Fortune 500 corporations, government bodies, and thriving tech startups across India and worldwide."
           }
         ]}
         formTitle="Enquire for MUJ Online BBA"
@@ -577,86 +585,6 @@ export function BbaMujPage() {
                   Eligible for UPSC Civil Services, SSC CGL, IBPS Bank PO, State PSCs, Defense services, and railway recruitment examinations.
                 </p>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Why Choose MUJ */}
-      <section className="py-16 bg-gray-50 border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
-              Institutional Pedigree
-            </div>
-            <h2 className="text-3xl font-extrabold text-gray-900">
-              Why Choose Manipal University Jaipur for Your Online BBA?
-            </h2>
-            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full my-3"></div>
-            <p className="text-gray-600">
-              A blend of premier academic heritage, career-aligned electives, and maximum learning flexibility.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-8 rounded-3xl border border-gray-200 shadow-xs hover:border-[#F26522] transition-colors">
-              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#F26522] flex items-center justify-center mb-6">
-                <Award className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Rajasthan's 1st NAAC A+</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                Manipal University Jaipur is proud to be the first university in Rajasthan to attain the prestigious NAAC A+ grade, reflecting world-class faculty and teaching infrastructure.
-              </p>
-            </div>
-
-            <div className="bg-white p-8 rounded-3xl border border-gray-200 shadow-xs hover:border-[#F26522] transition-colors">
-              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#F26522] flex items-center justify-center mb-6">
-                <Layers className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">7 Career-Defining Electives</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                From high-tech domains like Data Analytics and Digital Marketing to traditional strongholds like Finance, HRM, and Entrepreneurship, customize your learning to your goals.
-              </p>
-            </div>
-
-            <div className="bg-white p-8 rounded-3xl border border-gray-200 shadow-xs hover:border-[#F26522] transition-colors">
-              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#F26522] flex items-center justify-center mb-6">
-                <Clock className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Live Classes on Weekends</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                Attend 6 to 8 hours of live interactive sessions every weekend. Recorded sessions are archived immediately on LMS for flexible anytime revision.
-              </p>
-            </div>
-
-            <div className="bg-white p-8 rounded-3xl border border-gray-200 shadow-xs hover:border-[#F26522] transition-colors">
-              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#F26522] flex items-center justify-center mb-6">
-                <Star className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">QS Stars 5-Star Online Rating</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                Rated 5 stars for excellence in digital learning by global rating agency QS Stars, honoring the pedagogy, student engagement, and digital delivery.
-              </p>
-            </div>
-
-            <div className="bg-white p-8 rounded-3xl border border-gray-200 shadow-xs hover:border-[#F26522] transition-colors">
-              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#F26522] flex items-center justify-center mb-6">
-                <CreditCard className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Predictable Fees &amp; EMI</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                Transparent semester fee of Rs. 24,000 with flexible no-cost EMI from Rs. 4,000/month or a 10% discount on upfront full payment (Rs. 1,29,600).
-              </p>
-            </div>
-
-            <div className="bg-white p-8 rounded-3xl border border-gray-200 shadow-xs hover:border-[#F26522] transition-colors">
-              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#F26522] flex items-center justify-center mb-6">
-                <Users className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">1,50,000+ Manipal Alumni</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                Join a premier alumni ecosystem spanning Fortune 500 corporations, government bodies, and thriving tech startups across India and worldwide.
-              </p>
             </div>
           </div>
         </div>

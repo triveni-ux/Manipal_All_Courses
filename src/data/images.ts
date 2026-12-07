@@ -49,6 +49,8 @@ export const IMAGES = {
   amityBuilding: "/images/amity-campus.webp",
   arkaJainBuilding: "/images/arkajain-campus.webp",
   lpuBuilding: "/images/lovely-campus.webp",
+  glaBuilding: "/images/gla-campus.webp",
+  smuCampus: "/images/smu-campus.jpg",
   smuBuilding: "/images/smu-mba.svg",
   amityOnlineLogo: "/images/amity-university-logo.svg",
   arkaJainLogoNew: "/images/arka-jain-logo.webp",

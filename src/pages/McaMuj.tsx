@@ -223,6 +223,7 @@ export function McaMuj() {
          ======================================================== */}
       <MarketingHero 
         onOpenLeadModal={() => handleOpenLeadModal('muj_hero_cta')}
+        hideWhyChoose={true}
         courseName="Online MCA"
         courseDegree="Master of Computer Applications"
         universityName="Manipal University Jaipur"
