@@ -5,6 +5,7 @@ import { MarketingFacultySection } from '../components/mba-marketing/MarketingFa
 import { MarketingVideoTestimonialsSection } from '../components/mba-marketing/MarketingVideoTestimonialsSection';
 import { MarketingReviewsSection } from '../components/mba-marketing/MarketingReviewsSection';
 import { UniversityOfficialHighlightsSection } from '../components/mba-marketing/UniversityOfficialHighlightsSection';
+import { UniversityCertificateSection } from '../components/mba-marketing/UniversityCertificateSection';
 import { captureLead } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
@@ -1237,6 +1238,14 @@ export function MbaSmuPage() {
           </div>
         </div>
       </section>
+
+      {/* ========================================================
+          Degree Certificate & Official Verification Showcase
+         ======================================================== */}
+      <UniversityCertificateSection
+        universityId="smu"
+        onOpenLeadModal={handleOpenLeadModal}
+      />
 
       {/* ========================================================
           15. Placement / Career Support & 16. Top Hiring Companies

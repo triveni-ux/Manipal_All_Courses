@@ -5,6 +5,7 @@ import { CheckCircle, Download, FileText, Briefcase, GraduationCap, ChevronDown,
 import { IMAGES } from '../data/images';
 import { trackConversion } from '../utils/conversionTracking';
 import { UniversityOfficialHighlightsSection } from '../components/mba-marketing/UniversityOfficialHighlightsSection';
+import { UniversityCertificateSection } from '../components/mba-marketing/UniversityCertificateSection';
 import { MarketingReviewsSection } from '../components/mba-marketing/MarketingReviewsSection';
 import { MarketingVideoTestimonialsSection } from '../components/mba-marketing/MarketingVideoTestimonialsSection';
 
@@ -651,35 +652,10 @@ export function MbaMujPage() {
       </section>
 
       {/* Certificate */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-[#1A1A1A] mb-4">University Degree Certificate</h2>
-          <p className="text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
-            Upon successful completion of the program and university requirements, students receive a UGC-entitled Master of Business Administration (MBA) degree from Manipal University Jaipur.
-          </p>
-          
-          <div className="max-w-3xl mx-auto bg-[#FAFAFA] p-4 sm:p-8 rounded-2xl border border-gray-100 shadow-sm mb-10">
-            <div className="relative aspect-[4/3] w-full max-w-[600px] mx-auto">
-              <img 
-                src="https://lh3.googleusercontent.com/d/1qI8QwCNNNN8JbEDgMpkaORc33RcD8fNC=w1200" 
-                alt="MBA Certificate Sample" 
-                className="absolute inset-0 w-full h-full object-contain bg-white rounded-lg border border-gray-200 shadow-sm p-2"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  target.src = "https://images.unsplash.com/photo-1589330694653-efa64778e7f1?auto=format&fit=crop&q=80&w=1200&h=800";
-                }}
-              />
-            </div>
-          </div>
-          
-          <button 
-            onClick={() => handleApplyClick('mba_cert_eligibility')}
-            className="bg-[#F26522] hover:bg-[#D4551A] text-white px-8 py-3 rounded-md font-bold transition-colors shadow-lg cursor-pointer"
-          >
-            Check Degree Eligibility
-          </button>
-        </div>
-      </section>
+      <UniversityCertificateSection
+        universityId="muj"
+        onOpenLeadModal={(trigger) => handleApplyClick(trigger)}
+      />
 
       {/* Official MUJ Portal Highlights */}
       <UniversityOfficialHighlightsSection

@@ -6,6 +6,7 @@ const MarketingFacultySection = lazy(() => import('../components/mba-marketing/M
 const MarketingVideoTestimonialsSection = lazy(() => import('../components/mba-marketing/MarketingVideoTestimonialsSection').then(m => ({ default: m.MarketingVideoTestimonialsSection })));
 const MarketingReviewsSection = lazy(() => import('../components/mba-marketing/MarketingReviewsSection').then(m => ({ default: m.MarketingReviewsSection })));
 import { UniversityOfficialHighlightsSection } from '../components/mba-marketing/UniversityOfficialHighlightsSection';
+import { UniversityCertificateSection } from '../components/mba-marketing/UniversityCertificateSection';
 import { captureLead, validateLeadData } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
@@ -1106,6 +1107,14 @@ export function MbaGlaPage() {
 
         </div>
       </section>
+
+      {/* ========================================================
+          Degree Certificate & Official Verification Showcase
+         ======================================================== */}
+      <UniversityCertificateSection
+        universityId="gla"
+        onOpenLeadModal={handleOpenLeadModal}
+      />
 
       {/* ========================================================
           15. Placement Support & 16. Top Hiring Companies
