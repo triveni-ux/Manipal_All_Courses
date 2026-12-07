@@ -10,13 +10,13 @@ interface CourseCardProps {
   key?: React.Key;
 }
 
-const INDIAN_STUDENT_IMAGES = [
-  'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=300&fit=crop',
-  'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&h=300&fit=crop',
-  'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=600&h=300&fit=crop',
-  'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&h=300&fit=crop',
-  'https://images.unsplash.com/photo-1543269865-cbf427effbad?w=600&h=300&fit=crop',
-  'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&h=300&fit=crop'
+const FALLBACK_CAMPUS_IMAGES = [
+  IMAGES.mujBuilding,
+  IMAGES.smuCampus,
+  IMAGES.amityBuilding,
+  IMAGES.lpuBuilding,
+  IMAGES.glaBuilding,
+  IMAGES.arkaJainBuilding
 ];
 
 const UNIVERSITY_LOGO_MAP: Record<string, string> = {
@@ -51,8 +51,8 @@ export function CourseCard({ course }: CourseCardProps) {
     });
   };
 
-  // Deterministic image selection based on course ID length
-  const imageUrl = course.image || INDIAN_STUDENT_IMAGES[course.id.length % INDIAN_STUDENT_IMAGES.length];
+  // Deterministic local image fallback based on course ID length
+  const imageUrl = course.image || FALLBACK_CAMPUS_IMAGES[course.id.length % FALLBACK_CAMPUS_IMAGES.length];
   const specializationsCount = course.specializations?.length || COURSE_SPECIALIZATIONS[course.id]?.length || 0;
 
   return (
