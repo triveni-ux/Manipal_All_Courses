@@ -34,6 +34,7 @@ const MBA_UNIVERSITY_PAGES = [
   { name: 'Amity University Online', slug: '/online-mba/amity-university-online-mba/' },
   { name: 'Sikkim Manipal University', slug: '/online-mba/sikkim-manipal-university-online-mba/' },
   { name: 'LPU Online', slug: '/online-mba/lpu-online-mba/' },
+  { name: 'GLA University Online', slug: '/online-mba/gla-university-online-mba/' },
   { name: 'Arka Jain University', slug: '/online-mba/arka-jain-university-online-mba/' }
 ];
 
@@ -865,6 +866,21 @@ export function Navbar() {
                               • {spec.name}
                             </Link>
                           ))}
+                          <div className="pt-2 mt-2 border-t border-orange-200/60">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 block mb-1">
+                              University MBA Pages:
+                            </span>
+                            {MBA_UNIVERSITY_PAGES.map((u) => (
+                              <Link
+                                key={u.slug}
+                                to={u.slug}
+                                onClick={() => setIsMobileMenuOpen(false)}
+                                className="block py-1 text-xs text-gray-700 hover:text-[#F26522] font-medium"
+                              >
+                                • {u.name}
+                              </Link>
+                            ))}
+                          </div>
                           <Link
                             to="/courses?category=Management"
                             onClick={() => setIsMobileMenuOpen(false)}

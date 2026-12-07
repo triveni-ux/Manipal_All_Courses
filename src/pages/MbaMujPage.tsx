@@ -4,6 +4,9 @@ import { captureLead, validateLeadData } from '../services/leadService';
 import { CheckCircle, Download, FileText, Briefcase, GraduationCap, ChevronDown, ChevronUp, Clock, Lock, ArrowRight } from 'lucide-react';
 import { IMAGES } from '../data/images';
 import { trackConversion } from '../utils/conversionTracking';
+import { UniversityOfficialHighlightsSection } from '../components/mba-marketing/UniversityOfficialHighlightsSection';
+import { MarketingReviewsSection } from '../components/mba-marketing/MarketingReviewsSection';
+import { MarketingVideoTestimonialsSection } from '../components/mba-marketing/MarketingVideoTestimonialsSection';
 
 export function MbaMujPage() {
   const { openModal, isOpen } = useModal();
@@ -677,6 +680,16 @@ export function MbaMujPage() {
           </button>
         </div>
       </section>
+
+      {/* Official MUJ Portal Highlights */}
+      <UniversityOfficialHighlightsSection
+        universityId="muj"
+        onOpenLeadModal={(trigger) => handleApplyClick(trigger)}
+      />
+
+      {/* Verified Student & Alumni Testimonials + Video Stories */}
+      <MarketingReviewsSection defaultUnivId="muj" />
+      <MarketingVideoTestimonialsSection defaultUnivId="muj" />
 
       {/* FAQs */}
       <section className="py-16 bg-[#FAFAFA]">

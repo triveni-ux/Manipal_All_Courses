@@ -3,6 +3,8 @@ import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 import { MarketingFacultySection } from '../components/mba-marketing/MarketingFacultySection';
 import { MarketingVideoTestimonialsSection } from '../components/mba-marketing/MarketingVideoTestimonialsSection';
+import { MarketingReviewsSection } from '../components/mba-marketing/MarketingReviewsSection';
+import { UniversityOfficialHighlightsSection } from '../components/mba-marketing/UniversityOfficialHighlightsSection';
 import { captureLead } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
@@ -691,6 +693,14 @@ export function MbaSmuPage() {
           </div>
         </div>
       </section>
+
+      {/* ========================================================
+          6. Official Portal Highlights: Legacy, Dual-Track & LMS Ecosystem
+         ======================================================== */}
+      <UniversityOfficialHighlightsSection
+        universityId="smu"
+        onOpenLeadModal={handleOpenLeadModal}
+      />
 
       {/* ========================================================
           7. Specializations Available (Dual Track)
@@ -1398,8 +1408,9 @@ export function MbaSmuPage() {
       </section>
 
       {/* ========================================================
-          17. Verified Student Stories & Video Testimonials Explorer
+          17. Verified Student & Alumni Testimonials + Video Stories
          ======================================================== */}
+      <MarketingReviewsSection defaultUnivId="smu" />
       <MarketingVideoTestimonialsSection defaultUnivId="smu" />
 
       {/* ========================================================

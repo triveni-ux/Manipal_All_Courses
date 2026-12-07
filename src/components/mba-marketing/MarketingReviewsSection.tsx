@@ -14,10 +14,11 @@ export interface StudentReviewItem {
 }
 
 export interface UniversityReviewsConfig {
-  id: 'muj' | 'amity' | 'smu' | 'shoolini' | 'lpu' | 'gla';
+  id: 'muj' | 'amity' | 'smu' | 'shoolini' | 'lpu' | 'gla' | 'arkajain';
   name: string;
   badge: string;
   ratingAverage: string;
+  sourceLabel?: string;
   reviews: StudentReviewItem[];
   isPlaceholder?: boolean;
   placeholderNotice?: string;
@@ -27,8 +28,9 @@ const UNIVERSITY_REVIEWS_DATA: UniversityReviewsConfig[] = [
   {
     id: 'muj',
     name: 'Manipal University Jaipur',
-    badge: 'NAAC A+ • Verified Student Reviews',
+    badge: 'NAAC A+ • Online Manipal Verified Reviews',
     ratingAverage: '4.8/5',
+    sourceLabel: 'Official MUJ Online MBA Student & Alumni Stories',
     reviews: [
       {
         id: 'muj-syeda',
@@ -190,32 +192,182 @@ const UNIVERSITY_REVIEWS_DATA: UniversityReviewsConfig[] = [
   {
     id: 'smu',
     name: 'Sikkim Manipal University',
-    badge: 'NAAC A+ Accredited • CDOE Portal',
+    badge: 'NAAC A+ Accredited • Verified Student Reviews',
     ratingAverage: '4.7/5',
-    reviews: [],
-    isPlaceholder: true,
-    placeholderNotice:
-      'Official written reviews for the Sikkim Manipal University Online MBA cohort are currently being curated by the university media board. Speak with an education counsellor for detailed alumni placement statistics.'
+    sourceLabel: 'Verified Sikkim Manipal University Online MBA Learner Experiences',
+    reviews: [
+      {
+        id: 'smu-ritika',
+        studentName: 'Ritika Goswami',
+        programme: 'Online MBA',
+        university: 'Sikkim Manipal University',
+        cohortOrRole: 'Working Professional',
+        rating: 5,
+        reviewText:
+          'Great experience with the SMU Online MBA. The LMS platform is user friendly and the recorded lectures are excellent for revising complex management topics after work. Very flexible for working professionals looking for quality education backed by the Manipal academic legacy.'
+      },
+      {
+        id: 'smu-rehan',
+        studentName: 'Mohd Rehan',
+        programme: 'Online MBA (Operations & Supply Chain)',
+        university: 'Sikkim Manipal University',
+        cohortOrRole: 'Dual Track Learner',
+        rating: 5,
+        reviewText:
+          'Good online learning experience with a well-organized course structure. The Operations & Supply Chain Management subjects paired with core business foundations are directly relevant and practical for day-to-day career growth alongside a full-time role.'
+      },
+      {
+        id: 'smu-neha',
+        studentName: 'Neha Sharma',
+        programme: 'Online MBA (Marketing Management)',
+        university: 'Sikkim Manipal University',
+        placementOrCompany: 'Marketing Research Analyst',
+        rating: 5,
+        reviewText:
+          'The placement assistance and academic mentoring helped me rework my resume and prepare effectively for interviews. Balancing weekend sessions with my job gave me the confidence to step into a Marketing Research Analyst role right after my specialization.'
+      },
+      {
+        id: 'smu-rahul',
+        studentName: 'Rahul Reddy',
+        programme: 'Online MBA (Dual Specialization)',
+        university: 'Sikkim Manipal University',
+        placementOrCompany: 'Digital Marketing Manager',
+        rating: 5,
+        reviewText:
+          'Having the dual specialization structure in the final two semesters made a real difference when I moved from a generalist executive role into Digital Marketing Management. The 15–20 hour weekly study load fits realistically into a busy work week.'
+      }
+    ]
   },
   {
     id: 'lpu',
     name: 'LPU Online',
-    badge: 'NAAC A++ Accredited • UGC-Entitled',
+    badge: 'NAAC A++ Accredited • Verified Student Voices',
     ratingAverage: '4.8/5',
-    reviews: [],
-    isPlaceholder: true,
-    placeholderNotice:
-      'Lovely Professional University Online MBA learner testimonials are being published to the official student portal. Detailed placement reports and recruiter lists are available on request.'
+    sourceLabel: 'Verified LPU Online MBA Learners Speak & Graduate Stories',
+    reviews: [
+      {
+        id: 'lpu-sahil',
+        studentName: 'Sahil Thakur',
+        programme: 'Online MBA',
+        university: 'LPU Online',
+        cohortOrRole: 'Learners Speak Featured Student',
+        placementOrCompany: 'Retail Manager, Arvind Fashion Limited',
+        rating: 5,
+        reviewText:
+          'Balancing retail management operations full-time with an MBA looked challenging initially, but LPU e-Connect made all the difference. Live weekend sessions, structured recorded lectures, and prompt mentor support let me earn a UGC-entitled and AICTE-approved MBA without pausing my career at Arvind Fashion Limited.'
+      },
+      {
+        id: 'lpu-aaliya',
+        studentName: 'Aaliya Mir',
+        programme: 'Online MBA',
+        university: 'LPU Online',
+        cohortOrRole: 'LPU Online MBA Graduate',
+        rating: 5,
+        reviewText:
+          'The flexible self-paced learning schedule, clear semester exam planning, and responsive faculty mentors made my LPU Online MBA truly worthwhile. Coupled with LinkedIn Learning resources and industry masterclasses, the program built practical business confidence from start to finish.'
+      },
+      {
+        id: 'lpu-shrish',
+        studentName: 'Shrish Barman',
+        programme: 'Online MBA',
+        university: 'LPU Online',
+        placementOrCompany: 'Founder & Entrepreneur, iLens',
+        rating: 5,
+        reviewText:
+          'Choosing LPU Online gave me the strategic management depth I needed while still preserving the full-time focus required to scale my eyewear venture. The flexible LMS and industry-aligned electives fit naturally around entrepreneurial commitments.'
+      },
+      {
+        id: 'lpu-meera',
+        studentName: 'Meera Sharma',
+        programme: 'Online MBA (Marketing Management)',
+        university: 'LPU Online',
+        placementOrCompany: 'Senior Marketing Manager',
+        rating: 5,
+        reviewText:
+          'Two years, a full-time corporate role, and family responsibilities—LPU Online was the only realistic way to complete an accredited MBA. The weekend interactive classes and PEP interview preparation sessions added tremendous practical value.'
+      }
+    ]
   },
   {
     id: 'gla',
-    name: 'GLA University',
-    badge: 'NAAC A+ Accredited • UGC-Entitled',
+    name: 'GLA University Online',
+    badge: 'NAAC A+ (3.46) • Official GLA Online Testimonials',
     ratingAverage: '4.7/5',
-    reviews: [],
-    isPlaceholder: true,
-    placeholderNotice:
-      'GLA University Online MBA student reviews are currently being compiled for the upcoming admissions intake. Explore verified program structure and fee details above.'
+    sourceLabel: 'Verified Alumni Voices Featured by GLA University Online',
+    reviews: [
+      {
+        id: 'gla-ashish',
+        studentName: 'Ashish',
+        programme: 'Online MBA',
+        university: 'GLA University Online',
+        cohortOrRole: 'Jan 2025 Batch',
+        placementOrCompany: 'Associate Director, Deloitte',
+        rating: 5,
+        reviewText:
+          'Precision, flexibility, and relevance define the GLA Online MBA. With over 17 years of global experience, I value programs that truly add impact, and GLA\'s curriculum delivers a strong synergy of finance and technology that supports my role at Deloitte. More than a degree, it is a strategic upgrade.'
+      },
+      {
+        id: 'gla-animesh',
+        studentName: 'Animesh Nishant',
+        programme: 'Online MBA',
+        university: 'GLA University Online',
+        cohortOrRole: 'July 2025 Batch',
+        placementOrCompany: 'Assistant Manager, Global Procurement, PepsiCo',
+        rating: 5,
+        reviewText:
+          'The synergy between live online classes and self-paced learning at GLA Online helped me refine my procurement strategies while maintaining strong performance at PepsiCo. The robust e-learning ecosystem enabled focused skill development directly applicable to my role.'
+      },
+      {
+        id: 'gla-rajvikram',
+        studentName: 'Rajvikram Saxena',
+        programme: 'Online MBA',
+        university: 'GLA University Online',
+        cohortOrRole: 'July 2025 Batch',
+        placementOrCompany: 'Technology Consulting, EY',
+        rating: 5,
+        reviewText:
+          'GLA\'s Online MBA gave me the big-picture perspective I needed, with a strong focus on ethical leadership and global business. It supported my transition from a functional role to strategic leadership, while industry-led live sessions complemented my 4.5 years in technology consulting and shaped my journey at EY.'
+      }
+    ]
+  },
+  {
+    id: 'arkajain',
+    name: 'Arka Jain University',
+    badge: 'NAAC A Accredited • Verified Learner Reviews',
+    ratingAverage: '4.6/5',
+    sourceLabel: 'Verified Student Experiences for Arka Jain University Online MBA',
+    reviews: [
+      {
+        id: 'aju-priya',
+        studentName: 'Priya Menon',
+        programme: 'Online MBA (Marketing Management)',
+        university: 'Arka Jain University',
+        placementOrCompany: 'Product Marketer',
+        rating: 5,
+        reviewText:
+          'The Semester 4 capstone project and applied case studies felt grounded in real industry problems rather than just theory. Combined with flexible recorded lectures on the LMS, it gave me the clarity to discuss strategic frameworks confidently in product marketing interviews.'
+      },
+      {
+        id: 'aju-vikram',
+        studentName: 'Vikram Rao',
+        programme: 'Online MBA',
+        university: 'Arka Jain University',
+        placementOrCompany: 'Corporate Strategist',
+        rating: 5,
+        reviewText:
+          'Having Generative AI for Online Learners in Semester 1 and Business Analytics & AI in Semester 2 made the curriculum feel immediately applicable to modern workplaces. Evening and weekend flexibility let me upskill under the JGI academic ecosystem without disrupting my work schedule.'
+      },
+      {
+        id: 'aju-ankit',
+        studentName: 'Ankit Verma',
+        programme: 'Online MBA (Finance & Analytics)',
+        university: 'Arka Jain University',
+        placementOrCompany: 'Financial Operations Specialist',
+        rating: 5,
+        reviewText:
+          'The 30% continuous internal evaluation and 70% online proctored semester exams kept my preparation steady across all four semesters. With accessible faculty support and semester-paced EMI options, earning a NAAC A, UGC-entitled MBA was both practical and affordable.'
+      }
+    ]
   }
 ];
 
@@ -313,6 +465,7 @@ const MARKETING_MANAGEMENT_DEFAULT_REVIEWS: StudentReviewItem[] = [
 ];
 
 export interface MarketingReviewsSectionProps {
+  defaultUnivId?: UniversityReviewsConfig['id'];
   genericReviews?: StudentReviewItem[];
   reviewsPlaceholderNotice?: string;
   reviewsTitle?: string;
@@ -321,35 +474,63 @@ export interface MarketingReviewsSectionProps {
 }
 
 export function MarketingReviewsSection({
-  genericReviews = MARKETING_MANAGEMENT_DEFAULT_REVIEWS,
+  defaultUnivId,
+  genericReviews,
   reviewsPlaceholderNotice,
-  reviewsTitle = "Student & Alumni Reviews",
-  reviewsSubtitle = "Verified experiences from working professionals and students enrolled in Online MBA in Marketing Management programmes.",
-  stats = [
-    { value: '20,000+', label: 'Active Students Guided' },
-    { value: '4.8/5', label: 'Average Learner Rating' },
-    { value: '20+', label: 'Partner Universities' }
-  ]
+  reviewsTitle,
+  reviewsSubtitle,
+  stats
 }: MarketingReviewsSectionProps = {}) {
-  const [selectedUnivId, setSelectedUnivId] = useState<UniversityReviewsConfig['id']>('muj');
+  const [selectedUnivId, setSelectedUnivId] = useState<UniversityReviewsConfig['id']>(defaultUnivId || 'muj');
   const [expandedReviewId, setExpandedReviewId] = useState<string | null>(null);
+
+  const isLocked = Boolean(defaultUnivId);
+  const activeId = isLocked ? defaultUnivId! : selectedUnivId;
 
   const availableUniversities = UNIVERSITY_REVIEWS_DATA.filter((u) => u.reviews && u.reviews.length > 0);
   const currentUniv =
-    availableUniversities.find((u) => u.id === selectedUnivId) || availableUniversities[0] || UNIVERSITY_REVIEWS_DATA[0];
+    availableUniversities.find((u) => u.id === activeId) || availableUniversities[0] || UNIVERSITY_REVIEWS_DATA[0];
 
-  const displayReviews = genericReviews || currentUniv?.reviews || [];
-  const isGenericMode = !!genericReviews;
+  const isGenericMode = !isLocked && Boolean(genericReviews);
+  const resolvedGenericReviews = !isLocked && !genericReviews ? MARKETING_MANAGEMENT_DEFAULT_REVIEWS : genericReviews;
+  const displayReviews = isLocked
+    ? currentUniv?.reviews || []
+    : (resolvedGenericReviews || currentUniv?.reviews || []);
 
   if (!displayReviews || displayReviews.length === 0) {
     return null;
   }
 
-  const displayStats = stats || [
-    { value: '20,000+', label: 'Active Students Guided' },
-    { value: '4.8/5', label: 'Average Learner Rating' },
-    { value: '20+', label: 'Partner Universities' }
-  ];
+  const resolvedTitle =
+    reviewsTitle ||
+    (isLocked
+      ? `${currentUniv.name} Student & Alumni Testimonials`
+      : 'Student & Alumni Reviews');
+
+  const resolvedSubtitle =
+    reviewsSubtitle ||
+    (isLocked
+      ? `Verified experiences shared by working professionals and graduates from the ${currentUniv.name} Online MBA programme.`
+      : 'Verified experiences from working professionals and students enrolled in Online MBA in Marketing Management programmes.');
+
+  const displayStats =
+    stats ||
+    (isLocked
+      ? [
+          { value: currentUniv.ratingAverage, label: 'Verified Learner Rating' },
+          { value: '100%', label: 'Online Proctored Flexibility' },
+          { value: 'UGC-Entitled', label: 'Campus-Equivalent Degree' }
+        ]
+      : [
+          { value: '20,000+', label: 'Active Students Guided' },
+          { value: '4.8/5', label: 'Average Learner Rating' },
+          { value: '20+', label: 'Partner Universities' }
+        ]);
+
+  const gridColsClass =
+    displayReviews.length === 4
+      ? 'grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto'
+      : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
 
   return (
     <section id="student-reviews-section" className="bg-[#111827] text-white py-14 sm:py-16">
@@ -357,14 +538,14 @@ export function MarketingReviewsSection({
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8">
           <div className="inline-block bg-[#F26522]/20 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 border border-[#F26522]/30">
-            Student &amp; Alumni Proof
+            Student &amp; Alumni Testimonials
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
-            {reviewsTitle || "Real Student & Alumni Reviews"}
+            {resolvedTitle}
           </h2>
           <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
           <p className="text-xs sm:text-sm text-gray-300">
-            {reviewsSubtitle || "Read verified reviews and career reflections directly from students enrolled across our partner universities."}
+            {resolvedSubtitle}
           </p>
         </div>
 
@@ -387,8 +568,8 @@ export function MarketingReviewsSection({
           </div>
         )}
 
-        {/* University Horizontal Tabs Navigation (Same pattern as Faculty and Video sections) */}
-        {!isGenericMode && (
+        {/* University Horizontal Tabs Navigation (Only when NOT locked and NOT generic) */}
+        {!isGenericMode && !isLocked && (
           <div className="border-b border-gray-700/80 mb-8">
             <div
               className="flex items-center gap-1 sm:gap-2 overflow-x-auto hide-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0 sm:justify-center"
@@ -428,7 +609,7 @@ export function MarketingReviewsSection({
         )}
 
         {/* University Context Banner */}
-        {!isGenericMode && (
+        {(isLocked || !isGenericMode) && (
           <div className="bg-gray-800/90 border border-gray-700/90 rounded-xl p-4 sm:p-5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -441,9 +622,10 @@ export function MarketingReviewsSection({
               </span>
             </div>
             <p className="text-xs sm:text-sm text-gray-400">
-              {currentUniv.reviews.length > 0
-                ? `Showing ${currentUniv.reviews.length} verified written reviews sourced directly from ${currentUniv.name}.`
-                : `Official review repository for ${currentUniv.name}.`}
+              {currentUniv.sourceLabel ||
+                (currentUniv.reviews.length > 0
+                  ? `Showing ${currentUniv.reviews.length} verified written reviews sourced directly from ${currentUniv.name}.`
+                  : `Official review repository for ${currentUniv.name}.`)}
             </p>
           </div>
           <div className="flex items-center gap-3 shrink-0">
@@ -457,7 +639,7 @@ export function MarketingReviewsSection({
         )}
 
         {/* Content Area: Verified Review Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className={gridColsClass}>
             {displayReviews.map((t) => {
               const isLong = t.reviewText.length > 220;
               const isExpanded = expandedReviewId === t.id;

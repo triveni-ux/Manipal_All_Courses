@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { CheckCircle, Clock, Download, ShieldCheck, ArrowRight, Star, MessageSquare, Phone } from 'lucide-react';
 import { useModal } from '../../context/ModalContext';
 import { captureLead, validateLeadData } from '../../services/leadService';
@@ -24,7 +25,7 @@ interface MarketingHeroProps {
   defaultSpecialization?: string;
   showSpecializationField?: boolean;
   specializationOptions?: string[];
-  partnerLogos?: Array<{ name: string; logo: string; id: string; title: string }>;
+  partnerLogos?: Array<{ name: string; logo: string; id: string; title: string; href?: string }>;
   partnersSubtitle?: string;
   partnerNote?: string;
   heroMicrocopy?: string;
@@ -607,13 +608,10 @@ export function MarketingHero({
                     ? 'grid-cols-2 sm:grid-cols-4 max-w-5xl' 
                     : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6'
                 }`}>
-                  {partnerLogos.map((partner) => (
-                    <div
-                      key={partner.id}
-                      id={partner.id}
-                      className="bg-gray-100/90 rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-4 sm:p-6 flex items-center justify-center min-h-[110px] sm:min-h-[135px] max-w-xl group cursor-pointer"
-                      title={partner.title || partner.name}
-                    >
+                  {partnerLogos.map((partner) => {
+                    const cardClass =
+                      "bg-gray-100/90 rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-4 sm:p-6 flex items-center justify-center min-h-[110px] sm:min-h-[135px] max-w-xl group cursor-pointer";
+                    const content = (
                       <img 
                         src={partner.logo} 
                         alt={partner.name} 
@@ -623,16 +621,40 @@ export function MarketingHero({
                         loading="lazy"
                         className="max-h-24 sm:max-h-28 w-auto max-w-full object-contain transition-transform group-hover:scale-102"
                       />
-                    </div>
-                  ))}
+                    );
+
+                    return partner.href ? (
+                      <Link
+                        key={partner.id}
+                        id={partner.id}
+                        to={partner.href}
+                        className={cardClass}
+                        title={partner.title || partner.name}
+                        aria-label={partner.title || partner.name}
+                      >
+                        {content}
+                      </Link>
+                    ) : (
+                      <div
+                        key={partner.id}
+                        id={partner.id}
+                        className={cardClass}
+                        title={partner.title || partner.name}
+                      >
+                        {content}
+                      </div>
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 max-w-7xl mx-auto">
                   {/* Manipal University Jaipur */}
-                  <div 
+                  <Link 
                     id="partner-card-muj"
+                    to="/online-mba/manipal-university-jaipur-online-mba/"
                     className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
-                    title="Manipal University Jaipur"
+                    title="Manipal University Jaipur Online MBA"
+                    aria-label="Manipal University Jaipur Online MBA"
                   >
                     <img 
                       src={IMAGES.mujLogo} 
@@ -643,13 +665,15 @@ export function MarketingHero({
                       loading="lazy"
                       className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform group-hover:scale-105"
                     />
-                  </div>
+                  </Link>
 
                   {/* Amity University Online */}
-                  <div 
+                  <Link 
                     id="partner-card-amity"
+                    to="/online-mba/amity-university-online-mba/"
                     className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
-                    title="Amity University Online"
+                    title="Amity University Online MBA"
+                    aria-label="Amity University Online MBA"
                   >
                     <img 
                       src={IMAGES.amityLogo} 
@@ -660,13 +684,15 @@ export function MarketingHero({
                       loading="lazy"
                       className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform group-hover:scale-105"
                     />
-                  </div>
+                  </Link>
 
                   {/* Arka Jain University */}
-                  <div 
+                  <Link 
                     id="partner-card-arkajain"
+                    to="/online-mba/arka-jain-university-online-mba/"
                     className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
-                    title="Arka Jain University"
+                    title="Arka Jain University Online MBA"
+                    aria-label="Arka Jain University Online MBA"
                   >
                     <img 
                       src={IMAGES.arkaJainLogo} 
@@ -677,13 +703,15 @@ export function MarketingHero({
                       loading="lazy"
                       className="max-h-10 sm:max-h-12 w-auto object-contain transition-transform group-hover:scale-105"
                     />
-                  </div>
+                  </Link>
 
                   {/* Lovely Professional University (LPU) */}
-                  <div 
+                  <Link 
                     id="partner-card-lpu"
+                    to="/online-mba/lpu-online-mba/"
                     className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
-                    title="Lovely Professional University (LPU)"
+                    title="LPU Online MBA"
+                    aria-label="LPU Online MBA"
                   >
                     <img 
                       src={IMAGES.lpuLogo} 
@@ -694,13 +722,15 @@ export function MarketingHero({
                       loading="lazy"
                       className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform group-hover:scale-105"
                     />
-                  </div>
+                  </Link>
 
                   {/* Sikkim Manipal University (SMU) */}
-                  <div 
+                  <Link 
                     id="partner-card-smu"
+                    to="/online-mba/sikkim-manipal-university-online-mba/"
                     className="bg-white rounded-2xl border border-gray-200 hover:border-[#F26522] shadow-xs hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
-                    title="Sikkim Manipal University (SMU)"
+                    title="Sikkim Manipal University Online MBA"
+                    aria-label="Sikkim Manipal University Online MBA"
                   >
                     <img 
                       src={IMAGES.smuLogo} 
@@ -711,13 +741,15 @@ export function MarketingHero({
                       loading="lazy"
                       className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform group-hover:scale-105"
                     />
-                  </div>
+                  </Link>
 
                   {/* GLA University Online */}
-                  <div 
+                  <Link 
                     id="partner-card-gla"
+                    to="/online-mba/gla-university-online-mba/"
                     className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
-                    title="GLA University Online"
+                    title="GLA University Online MBA"
+                    aria-label="GLA University Online MBA"
                   >
                     <img 
                       src={IMAGES.glaOnlineLogo} 
@@ -728,7 +760,7 @@ export function MarketingHero({
                       loading="lazy"
                       className="max-h-11 sm:max-h-13 w-auto object-contain transition-transform group-hover:scale-105"
                     />
-                  </div>
+                  </Link>
                 </div>
               )}
             </div>

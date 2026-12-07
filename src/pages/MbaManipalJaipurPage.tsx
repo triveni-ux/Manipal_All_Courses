@@ -3,6 +3,8 @@ import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 import { MarketingFacultySection } from '../components/mba-marketing/MarketingFacultySection';
 import { MarketingVideoTestimonialsSection } from '../components/mba-marketing/MarketingVideoTestimonialsSection';
+import { MarketingReviewsSection } from '../components/mba-marketing/MarketingReviewsSection';
+import { UniversityOfficialHighlightsSection } from '../components/mba-marketing/UniversityOfficialHighlightsSection';
 import { captureLead } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
@@ -621,6 +623,14 @@ export function MbaManipalJaipurPage() {
           </div>
         </div>
       </section>
+
+      {/* ========================================================
+          6. Official Portal Highlights: Rankings, Coursera & 70:30 Evaluation
+         ======================================================== */}
+      <UniversityOfficialHighlightsSection
+        universityId="muj"
+        onOpenLeadModal={handleOpenLeadModal}
+      />
 
       {/* ========================================================
           7. Specializations Available (13 Electives)
@@ -1280,8 +1290,9 @@ export function MbaManipalJaipurPage() {
       </section>
 
       {/* ========================================================
-          17. Verified Student Stories & Video Testimonials Explorer
+          17. Verified Student & Alumni Testimonials + Video Stories
          ======================================================== */}
+      <MarketingReviewsSection defaultUnivId="muj" />
       <MarketingVideoTestimonialsSection defaultUnivId="muj" />
 
       {/* ========================================================

@@ -4,6 +4,8 @@ import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 import { MarketingFacultySection } from '../components/mba-marketing/MarketingFacultySection';
 import { MarketingVideoTestimonialsSection } from '../components/mba-marketing/MarketingVideoTestimonialsSection';
+import { MarketingReviewsSection } from '../components/mba-marketing/MarketingReviewsSection';
+import { UniversityOfficialHighlightsSection } from '../components/mba-marketing/UniversityOfficialHighlightsSection';
 import { captureLead, validateLeadData } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
@@ -494,6 +496,14 @@ export function MbaAmityPage() {
       </section>
 
       {/* ========================================================
+          6. Official Portal Highlights: QS Rankings, Prof. AMI & Hybrid Delivery
+         ======================================================== */}
+      <UniversityOfficialHighlightsSection
+        universityId="amity"
+        onOpenLeadModal={handleOpenLeadModal}
+      />
+
+      {/* ========================================================
           7. Specializations Available
          ======================================================== */}
       <section className="py-16 px-4 max-w-7xl mx-auto">
@@ -848,8 +858,9 @@ export function MbaAmityPage() {
       </section>
 
       {/* ========================================================
-          17. Verified Student Stories & Video Testimonials Explorer
+          17. Verified Student & Alumni Testimonials + Video Stories
          ======================================================== */}
+      <MarketingReviewsSection defaultUnivId="amity" />
       <MarketingVideoTestimonialsSection defaultUnivId="amity" />
 
       {/* ========================================================

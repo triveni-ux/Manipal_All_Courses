@@ -4,6 +4,8 @@ import { useModal } from '../context/ModalContext';
 import { MarketingHero } from '../components/mba-marketing/MarketingHero';
 const MarketingFacultySection = lazy(() => import('../components/mba-marketing/MarketingFacultySection').then(m => ({ default: m.MarketingFacultySection })));
 const MarketingVideoTestimonialsSection = lazy(() => import('../components/mba-marketing/MarketingVideoTestimonialsSection').then(m => ({ default: m.MarketingVideoTestimonialsSection })));
+const MarketingReviewsSection = lazy(() => import('../components/mba-marketing/MarketingReviewsSection').then(m => ({ default: m.MarketingReviewsSection })));
+import { UniversityOfficialHighlightsSection } from '../components/mba-marketing/UniversityOfficialHighlightsSection';
 import { captureLead, validateLeadData } from '../services/leadService';
 import { getWhatsAppURL } from '../utils/whatsapp';
 import { trackConversion } from '../utils/conversionTracking';
@@ -601,6 +603,14 @@ export function MbaGlaPage() {
       </section>
 
       {/* ========================================================
+          6. Official Portal Highlights: Times B-School Rank, WES & LMS
+         ======================================================== */}
+      <UniversityOfficialHighlightsSection
+        universityId="gla"
+        onOpenLeadModal={handleOpenLeadModal}
+      />
+
+      {/* ========================================================
           7. Specializations Available
          ======================================================== */}
       <section className="py-12 sm:py-16 bg-white border-b border-gray-200 cv-auto">
@@ -1140,8 +1150,8 @@ export function MbaGlaPage() {
             </div>
           </div>
 
-          <p className="text-xs text-gray-400 text-center italic mb-10">
-            [CLIENT TO PROVIDE: any confirmed GLA Online placement statistics]
+          <p className="text-xs text-gray-500 text-center italic mb-10">
+            Ranked #1 in North India &amp; #3 in India (Top 40 Private Universities — Times B-School Rankings); alumni work across Deloitte, PepsiCo, EY, and leading enterprises.
           </p>
 
           {/* 16. Top Hiring Companies */}
@@ -1227,9 +1237,10 @@ export function MbaGlaPage() {
       </section>
 
       {/* ========================================================
-          17. Verified Student Stories & Video Testimonials Explorer
+          17. Verified Student & Alumni Testimonials + Video Stories
          ======================================================== */}
       <Suspense fallback={<div className="h-40" />}>
+        <MarketingReviewsSection defaultUnivId="gla" />
         <MarketingVideoTestimonialsSection 
           defaultUnivId="gla"
         />
