@@ -971,7 +971,7 @@ export const UNIVERSITY_PROFILES: Record<UniversitySlug, UniversityProfile> = {
         eligibility: "Bachelor's degree in any discipline (50% aggregate); no entrance exam",
         summary:
           'NAAC A+ (3.46 CGPA) UGC-DEB entitled Online MBA featuring 9 career specializations, Managerial Aptitude courses in every semester, and home-based AI-proctored exams.',
-        image: '/images/gla-clean-logo.webp',
+        image: IMAGES.glaBuilding,
         imageFit: 'contain',
         specializations: [
           'Marketing',
