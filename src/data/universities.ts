@@ -249,7 +249,7 @@ export const UNIVERSITY_PROFILES: Record<UniversitySlug, UniversityProfile> = {
     code: 'SMU',
     location: 'Gangtok, Sikkim',
     logo: IMAGES.smuLogo,
-    campusImage: IMAGES.smuBuilding,
+    campusImage: 'https://www.smu.edu.in/img/gallery/gallery-1.JPG',
     theme: 'from-[#1A1A1A] to-[#333333]',
     accentBadgeClass: 'bg-[#1A1A1A] text-white',
     description:

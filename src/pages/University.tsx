@@ -227,30 +227,26 @@ export function University() {
             {/* Hero Right: University Campus & Official Portal Identity Card */}
             <div className="lg:col-span-5 flex flex-col">
               <div className="bg-white text-[#1A1A1A] rounded-2xl overflow-hidden shadow-xl border border-white/20 flex flex-col h-full">
-                <div className="relative h-48 sm:h-56 bg-slate-100 overflow-hidden flex items-center justify-center">
-                  {hasPhotoCampus ? (
-                    <img
-                      src={universityInfo.campusImage}
-                      alt={`${universityInfo.name} Campus`}
-                      className="w-full h-full object-cover"
-                      referrerPolicy="no-referrer"
-                      onError={() => setCampusImgError(true)}
-                    />
-                  ) : !campusImgError && universityInfo.campusImage ? (
-                    <img
-                      src={universityInfo.campusImage}
-                      alt={`${universityInfo.name} Online Showcase`}
-                      className="w-full h-full object-contain p-5 bg-gradient-to-br from-slate-50 to-orange-50/40"
-                      referrerPolicy="no-referrer"
-                      onError={() => setCampusImgError(true)}
-                    />
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 text-slate-600 p-6 text-center">
-                      <Building2 className="w-10 h-10 text-[#F26522] mb-2" />
-                      <span className="font-bold text-sm">{universityInfo.name}</span>
-                      <span className="text-xs text-slate-500 mt-1">{universityInfo.location}</span>
-                    </div>
-                  )}
+                <div className="relative h-48 sm:h-56 bg-gradient-to-br from-slate-50 via-white to-slate-100 overflow-hidden flex flex-col items-center justify-center p-6 text-center">
+                  <div className="w-20 h-20 rounded-2xl border border-slate-200 bg-white p-3 shadow-md flex items-center justify-center mb-3">
+                    {!logoImgError ? (
+                      <img
+                        src={universityInfo.logo}
+                        alt={`${universityInfo.name} Logo`}
+                        className="max-w-full max-h-full object-contain"
+                        referrerPolicy="no-referrer"
+                        onError={() => setLogoImgError(true)}
+                      />
+                    ) : (
+                      <span className="text-sm font-extrabold text-[#0B1B48]">{universityInfo.code}</span>
+                    )}
+                  </div>
+                  <span className="font-display font-extrabold text-slate-900 text-base sm:text-lg leading-snug">
+                    {universityInfo.name}
+                  </span>
+                  <span className="text-xs font-semibold text-[#F26522] mt-0.5">
+                    Official Program Guide &amp; Admissions
+                  </span>
                 </div>
 
                 <div className="p-5 flex items-center justify-between gap-4 bg-white border-t border-slate-100 mt-auto">
