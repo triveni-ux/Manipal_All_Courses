@@ -327,7 +327,7 @@ export function MbaAmityPage() {
   const marqueeRow2 = [...hiringRow2, ...hiringRow2, ...hiringRow2, ...hiringRow2];
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 font-sans selection:bg-[#F26522] selection:text-white pb-20 md:pb-8">
+    <div className="min-h-screen bg-gray-50 text-gray-900 font-sans selection:bg-[#0F766E] selection:text-white pb-20 md:pb-8">
       {/* ========================================================
           1. Hero Section & 2. Trust Bar & 3. Key Highlights
          ======================================================== */}
@@ -401,7 +401,7 @@ export function MbaAmityPage() {
       <section className="bg-white py-16 px-4 border-y border-gray-100">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Statutory Validity</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#0F766E] bg-teal-50 px-3 py-1 rounded-full">Statutory Validity</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Is Amity Online MBA Valid?</h2>
           </div>
 
@@ -411,19 +411,19 @@ export function MbaAmityPage() {
             </p>
             <ul className="space-y-2 pt-2">
               <li className="flex items-start gap-2">
-                <Check className="w-5 h-5 text-[#F26522] shrink-0 mt-0.5" />
+                <Check className="w-5 h-5 text-[#0F766E] shrink-0 mt-0.5" />
                 <span>Valid for private-sector employment across India</span>
               </li>
               <li className="flex items-start gap-2">
-                <Check className="w-5 h-5 text-[#F26522] shrink-0 mt-0.5" />
+                <Check className="w-5 h-5 text-[#0F766E] shrink-0 mt-0.5" />
                 <span>Valid for government and PSU applications that accept UGC-entitled online degrees</span>
               </li>
               <li className="flex items-start gap-2">
-                <Check className="w-5 h-5 text-[#F26522] shrink-0 mt-0.5" />
+                <Check className="w-5 h-5 text-[#0F766E] shrink-0 mt-0.5" />
                 <span>Valid for further academic study, including doctoral admission</span>
               </li>
               <li className="flex items-start gap-2">
-                <Check className="w-5 h-5 text-[#F26522] shrink-0 mt-0.5" />
+                <Check className="w-5 h-5 text-[#0F766E] shrink-0 mt-0.5" />
                 <span>Not a correspondence certificate: delivery is online with live and recorded classes and online exams</span>
               </li>
             </ul>
@@ -439,7 +439,7 @@ export function MbaAmityPage() {
          ======================================================== */}
       <section className="py-16 px-4 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">University Benchmarking</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0F766E] bg-teal-50 px-3 py-1 rounded-full">University Benchmarking</span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Compare With Other Marvell Partner Universities</h2>
           <p className="text-sm sm:text-base text-gray-600 mt-2">Accreditation and financing structures compiled from official university pages and published listings. Confirm current figures with our counsellor.</p>
         </div>
@@ -455,10 +455,10 @@ export function MbaAmityPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 text-gray-700">
-              <tr className="bg-orange-50/60 font-medium">
-                <td className="p-4 font-bold text-[#F26522]">Amity University Online (This Page)</td>
+              <tr className="bg-teal-50/60 font-medium">
+                <td className="p-4 font-bold text-[#0F766E]">Amity University Online (This Page)</td>
                 <td className="p-4">NAAC A+, UGC-DEB entitled</td>
-                <td className="p-4 font-extrabold text-[#F26522]">Zero-Cost EMI from ~₹8,906/mo</td>
+                <td className="p-4 font-extrabold text-[#0F766E]">Zero-Cost EMI from ~₹8,906/mo</td>
                 <td className="p-4 font-bold text-gray-900">14 specializations</td>
               </tr>
               <tr className="hover:bg-gray-50">
@@ -509,17 +509,17 @@ export function MbaAmityPage() {
          ======================================================== */}
       <section className="py-16 px-4 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Elective Tracks</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0F766E] bg-teal-50 px-3 py-1 rounded-full">Elective Tracks</span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Specializations Available</h2>
           <p className="text-sm sm:text-base text-gray-600 mt-2">Choose from 14 career-focused elective tracks designed for modern corporate roles.</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {specializationsList.map((spec, idx) => (
-            <div key={idx} className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:border-[#F26522] transition-colors flex flex-col justify-between">
+            <div key={idx} className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:border-[#0F766E] transition-colors flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold text-[#F26522] bg-orange-50 px-2.5 py-1 rounded-md">Track 0{idx + 1}</span>
+                  <span className="text-xs font-bold text-[#0F766E] bg-teal-50 px-2.5 py-1 rounded-md">Track 0{idx + 1}</span>
                   <Award className="w-5 h-5 text-gray-400" />
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 mb-2">{spec.name}</h3>
@@ -527,7 +527,7 @@ export function MbaAmityPage() {
               </div>
               <button
                 onClick={() => handleOpenLeadModal(`amity_spec_${spec.name}`)}
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#F26522] hover:text-[#d95319]"
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F766E] hover:text-[#115E59]"
               >
                 <span>Check syllabus &amp; fee details</span>
                 <ArrowRight className="w-4 h-4" />
@@ -546,7 +546,7 @@ export function MbaAmityPage() {
       <section className="bg-white py-16 px-4 border-y border-gray-100">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Career Growth</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#0F766E] bg-teal-50 px-3 py-1 rounded-full">Career Growth</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Career Opportunities & Salary Ranges</h2>
             <p className="text-sm sm:text-base text-gray-600 mt-2">Indicative salary ranges compiled from published industry sources for MBA graduates in India.</p>
           </div>
@@ -589,7 +589,7 @@ export function MbaAmityPage() {
          ======================================================== */}
       <section className="py-16 px-4 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Academic Structure</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0F766E] bg-teal-50 px-3 py-1 rounded-full">Academic Structure</span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Programme Curriculum</h2>
           <p className="text-sm sm:text-base text-gray-600 mt-2">Comprehensive 4-semester syllabus integrating core business foundations with AI and practical project work.</p>
         </div>
@@ -602,7 +602,7 @@ export function MbaAmityPage() {
               onClick={() => setActiveSem(semObj.sem)}
               className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all ${
                 activeSem === semObj.sem
-                  ? 'bg-[#F26522] text-white shadow-md'
+                  ? 'bg-[#0F766E] text-white shadow-md'
                   : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-100'
               }`}
             >
@@ -613,13 +613,13 @@ export function MbaAmityPage() {
 
         <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 max-w-4xl mx-auto">
           <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-[#F26522]" />
+            <BookOpen className="w-5 h-5 text-[#0F766E]" />
             <span>{curriculumData[activeSem - 1].title} Subjects</span>
           </h3>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {curriculumData[activeSem - 1].subjects.map((subj, idx) => (
               <li key={idx} className="flex items-start gap-3 bg-gray-50 p-4 rounded-xl border border-gray-100">
-                <Check className="w-5 h-5 text-[#F26522] shrink-0 mt-0.5" />
+                <Check className="w-5 h-5 text-[#0F766E] shrink-0 mt-0.5" />
                 <span className="text-sm font-medium text-gray-800">{subj}</span>
               </li>
             ))}
@@ -641,7 +641,7 @@ export function MbaAmityPage() {
          ======================================================== */}
       <section className="py-16 px-4 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Target Audience</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0F766E] bg-teal-50 px-3 py-1 rounded-full">Target Audience</span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Who Should Choose This Programme?</h2>
         </div>
 
@@ -654,7 +654,7 @@ export function MbaAmityPage() {
             "Candidates who want to pay by semester or EMI instead of a large upfront fee"
           ].map((text, idx) => (
             <div key={idx} className="bg-white p-6 rounded-2xl border border-gray-200 flex items-start gap-3 shadow-sm">
-              <CheckCircle className="w-5 h-5 text-[#F26522] shrink-0 mt-0.5" />
+              <CheckCircle className="w-5 h-5 text-[#0F766E] shrink-0 mt-0.5" />
               <span className="text-sm font-medium text-gray-800 leading-relaxed">{text}</span>
             </div>
           ))}
@@ -667,7 +667,7 @@ export function MbaAmityPage() {
       <section className="bg-white py-16 px-4 border-y border-gray-100">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Online Pedagogy</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#0F766E] bg-teal-50 px-3 py-1 rounded-full">Online Pedagogy</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Your Online Learning Experience</h2>
           </div>
 
@@ -694,7 +694,7 @@ export function MbaAmityPage() {
          ======================================================== */}
       <section className="py-16 px-4 max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Easy Enrollment</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0F766E] bg-teal-50 px-3 py-1 rounded-full">Easy Enrollment</span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Admission Process & Eligibility</h2>
         </div>
 
@@ -715,7 +715,7 @@ export function MbaAmityPage() {
           ].map((s, idx) => (
             <div key={idx} className="bg-white p-5 rounded-2xl border border-gray-200 flex flex-col justify-between shadow-sm">
               <div>
-                <span className="text-xs font-extrabold text-[#F26522]">{s.step}</span>
+                <span className="text-xs font-extrabold text-[#0F766E]">{s.step}</span>
                 <h4 className="text-sm font-bold text-gray-900 mt-1 mb-1">{s.title}</h4>
                 <p className="text-xs text-gray-600">{s.desc}</p>
               </div>
@@ -730,7 +730,7 @@ export function MbaAmityPage() {
       <section className="bg-white py-16 px-4 border-y border-gray-100">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Investment &amp; Financing</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#0F766E] bg-teal-50 px-3 py-1 rounded-full">Investment &amp; Financing</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Zero-Cost EMI &amp; Flexible Payment Plans</h2>
           </div>
 
@@ -738,7 +738,7 @@ export function MbaAmityPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               <div className="bg-white p-6 rounded-xl border border-gray-200 text-center shadow-sm">
                 <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">No-Cost EMI</span>
-                <div className="text-2xl font-extrabold text-[#F26522] mb-1">From ~₹8,906 /mo</div>
+                <div className="text-2xl font-extrabold text-[#0F766E] mb-1">From ~₹8,906 /mo</div>
                 <p className="text-xs text-gray-500">24-month zero-interest tenure</p>
               </div>
               <div className="bg-white p-6 rounded-xl border border-gray-200 text-center shadow-sm">
@@ -753,14 +753,14 @@ export function MbaAmityPage() {
               </div>
             </div>
 
-            <div className="bg-orange-50/60 border border-orange-200 p-5 rounded-xl text-xs sm:text-sm text-gray-700 leading-relaxed">
+            <div className="bg-teal-50/60 border border-teal-200 p-5 rounded-xl text-xs sm:text-sm text-gray-700 leading-relaxed">
               <strong>Scholarships &amp; Grants:</strong> Amity lists scholarship options with varying eligibility criteria. Current fee slabs, scholarship percentages and next admission cycle dates can be confirmed directly with our admission counsellor.
             </div>
 
             <div className="text-center pt-2">
               <button
                 onClick={() => handleOpenLeadModal('amity_get_full_fee_details', 'Get Full Fee & EMI Details', 'Enter your details below to receive the complete Amity Online fee structure, scholarship guide, and EMI tenure breakdown.')}
-                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold py-3 px-8 rounded-xl text-sm transition-colors shadow-lg shadow-orange-500/25 inline-flex items-center gap-2 cursor-pointer"
+                className="bg-[#0F766E] hover:bg-[#115E59] text-white font-bold py-3 px-8 rounded-xl text-sm transition-colors shadow-lg shadow-teal-600/25 inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Get full fee details</span>
                 <ArrowRight className="w-4 h-4" />
@@ -783,7 +783,7 @@ export function MbaAmityPage() {
          ======================================================== */}
       <section className="py-16 px-4 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Career Support</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0F766E] bg-teal-50 px-3 py-1 rounded-full">Career Support</span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Placement & Career Support</h2>
         </div>
 
@@ -809,7 +809,7 @@ export function MbaAmityPage() {
          ======================================================== */}
       <section className="py-16 px-4 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Alumni Career Outcomes</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0F766E] bg-teal-50 px-3 py-1 rounded-full">Alumni Career Outcomes</span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Where Our Learners &amp; Alumni Work</h2>
           <p className="text-sm sm:text-base text-gray-600 mt-2">
             Graduates and online learners work across leading multinational corporations, top Indian conglomerates, and fast-growing enterprises.
@@ -823,7 +823,7 @@ export function MbaAmityPage() {
             {marqueeRow1.map((partner, i) => (
               <div
                 key={`row1-${i}`}
-                className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#F26522] hover:shadow-md transition-all group"
+                className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#0F766E] hover:shadow-md transition-all group"
                 title={partner.name}
               >
                 <img
@@ -836,7 +836,7 @@ export function MbaAmityPage() {
                   referrerPolicy="no-referrer"
                   className="max-h-8 max-w-[110px] w-auto object-contain transition-transform group-hover:scale-105"
                 />
-                <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#F26522] truncate max-w-full">{partner.name}</span>
+                <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#0F766E] truncate max-w-full">{partner.name}</span>
               </div>
             ))}
           </div>
@@ -846,7 +846,7 @@ export function MbaAmityPage() {
             {marqueeRow2.map((partner, i) => (
               <div
                 key={`row2-${i}`}
-                className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#F26522] hover:shadow-md transition-all group"
+                className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#0F766E] hover:shadow-md transition-all group"
                 title={partner.name}
               >
                 <img
@@ -859,7 +859,7 @@ export function MbaAmityPage() {
                   referrerPolicy="no-referrer"
                   className="max-h-8 max-w-[110px] w-auto object-contain transition-transform group-hover:scale-105"
                 />
-                <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#F26522] truncate max-w-full">{partner.name}</span>
+                <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#0F766E] truncate max-w-full">{partner.name}</span>
               </div>
             ))}
           </div>
@@ -878,7 +878,7 @@ export function MbaAmityPage() {
       <section className="bg-white py-16 px-4 border-y border-gray-100">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#F26522] bg-orange-50 px-3 py-1 rounded-full">Got Questions?</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#0F766E] bg-teal-50 px-3 py-1 rounded-full">Got Questions?</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3">Frequently Asked Questions</h2>
           </div>
 
@@ -892,7 +892,7 @@ export function MbaAmityPage() {
                     className="w-full p-5 text-left font-bold text-gray-900 flex items-center justify-between gap-4 hover:bg-gray-100/50"
                   >
                     <span className="text-sm sm:text-base">{faq.q}</span>
-                    {isOpen ? <ChevronUp className="w-5 h-5 text-[#F26522] shrink-0" /> : <ChevronDown className="w-5 h-5 text-gray-400 shrink-0" />}
+                    {isOpen ? <ChevronUp className="w-5 h-5 text-[#0F766E] shrink-0" /> : <ChevronDown className="w-5 h-5 text-gray-400 shrink-0" />}
                   </button>
                   {isOpen && (
                     <div className="p-5 pt-0 text-sm text-gray-600 leading-relaxed border-t border-gray-200/60 bg-white">
@@ -911,11 +911,11 @@ export function MbaAmityPage() {
          ======================================================== */}
       <section className="py-20 px-4 max-w-7xl mx-auto">
         <div className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#F26522]/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#0F766E]/10 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-orange-400 bg-orange-500/20 px-3 py-1 rounded-full">Start Your Journey</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-teal-400 bg-teal-600/20 px-3 py-1 rounded-full">Start Your Journey</span>
               <h2 className="text-2xl sm:text-4xl font-extrabold mt-4 mb-4 leading-tight">
                 Get Complete Amity University Online MBA Information
               </h2>
@@ -924,19 +924,19 @@ export function MbaAmityPage() {
               </p>
               <ul className="space-y-3 text-sm text-gray-300">
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#F26522]" />
+                  <Check className="w-4 h-4 text-[#0F766E]" />
                   <span>UGC-DEB Validity Confirmation</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#F26522]" />
+                  <Check className="w-4 h-4 text-[#0F766E]" />
                   <span>Current Fee Slabs &amp; No-Cost EMI Options</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#F26522]" />
+                  <Check className="w-4 h-4 text-[#0F766E]" />
                   <span>14 Specializations &amp; Syllabus Guide</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#F26522]" />
+                  <Check className="w-4 h-4 text-[#0F766E]" />
                   <span>Admission Deadlines &amp; Scholarship Info</span>
                 </li>
               </ul>
@@ -954,8 +954,8 @@ export function MbaAmityPage() {
               ) : (
                 <form onSubmit={handleFinalSubmit} className="space-y-4">
                   <h3 className="text-lg font-bold text-gray-900 mb-1">Get MBA Details</h3>
-                  <div className="bg-orange-50 border border-orange-200/80 rounded-lg p-2.5 text-[11px] sm:text-xs text-[#9A3412] flex items-center gap-1.5 leading-snug">
-                    <span className="font-bold text-[#F26522] shrink-0">Eligibility:</span>
+                  <div className="bg-teal-50 border border-teal-200/80 rounded-lg p-2.5 text-[11px] sm:text-xs text-[#134E4A] flex items-center gap-1.5 leading-snug">
+                    <span className="font-bold text-[#0F766E] shrink-0">Eligibility:</span>
                     <span>3–4 yr UG degree (min. 50%) • Final year students eligible provisionally • Open to freshers & working pros</span>
                   </div>
 
@@ -973,7 +973,7 @@ export function MbaAmityPage() {
                       placeholder="Enter your full name"
                       value={finalForm.fullName}
                       onChange={(e) => setFinalForm({ ...finalForm, fullName: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#F26522]"
+                      className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#0F766E]"
                     />
                   </div>
 
@@ -985,7 +985,7 @@ export function MbaAmityPage() {
                       placeholder="10-digit mobile number"
                       value={finalForm.phone}
                       onChange={(e) => setFinalForm({ ...finalForm, phone: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#F26522]"
+                      className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#0F766E]"
                     />
                   </div>
 
@@ -997,7 +997,7 @@ export function MbaAmityPage() {
                       placeholder="your.email@example.com"
                       value={finalForm.email}
                       onChange={(e) => setFinalForm({ ...finalForm, email: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#F26522]"
+                      className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#0F766E]"
                     />
                   </div>
 
@@ -1007,7 +1007,7 @@ export function MbaAmityPage() {
                       <select
                         value={finalForm.studentOrWorking}
                         onChange={(e) => setFinalForm({ ...finalForm, studentOrWorking: e.target.value })}
-                        className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#F26522] bg-white"
+                        className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#0F766E] bg-white"
                       >
                         <option value="Working Professional">Working Professional</option>
                         <option value="Student">Student</option>
@@ -1020,7 +1020,7 @@ export function MbaAmityPage() {
                         <select
                           value={finalForm.workExperienceYears}
                           onChange={(e) => setFinalForm({ ...finalForm, workExperienceYears: e.target.value })}
-                          className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#F26522] bg-white"
+                          className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#0F766E] bg-white"
                         >
                           <option value="0-2 yrs">0-2 yrs</option>
                           <option value="3-5 yrs">3-5 yrs</option>
@@ -1033,7 +1033,7 @@ export function MbaAmityPage() {
                         <select
                           value={finalForm.studentStatus}
                           onChange={(e) => setFinalForm({ ...finalForm, studentStatus: e.target.value })}
-                          className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#F26522] bg-white"
+                          className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#0F766E] bg-white"
                         >
                           <option value="Undergraduate">Undergraduate</option>
                           <option value="Postgraduate">Postgraduate</option>
@@ -1049,7 +1049,7 @@ export function MbaAmityPage() {
                     <select
                       value={finalForm.specialization}
                       onChange={(e) => setFinalForm({ ...finalForm, specialization: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#F26522]"
+                      className="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:border-[#0F766E]"
                     >
                       {specializationsList.map((s, i) => (
                         <option key={i} value={s.name}>{s.name}</option>
@@ -1060,7 +1060,7 @@ export function MbaAmityPage() {
                   <button
                     type="submit"
                     disabled={finalSubmitting}
-                    className="w-full bg-[#F26522] hover:bg-[#d95314] text-white font-bold py-3 px-6 rounded-xl text-sm transition-colors shadow-lg shadow-orange-500/25 cursor-pointer disabled:opacity-50"
+                    className="w-full bg-[#0F766E] hover:bg-[#115E59] text-white font-bold py-3 px-6 rounded-xl text-sm transition-colors shadow-lg shadow-teal-600/25 cursor-pointer disabled:opacity-50"
                   >
                     {finalSubmitting ? 'Submitting...' : 'Get Details'}
                   </button>
@@ -1083,18 +1083,18 @@ export function MbaAmityPage() {
           <div>
             <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Explore Online MBA Hub &amp; Partner Universities</h3>
             <div className="flex flex-wrap gap-2 text-xs">
-              <Link to="/courses" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Online MBA Hub</Link>
-              <Link to="/online-mba/amity-university-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Amity Online MBA</Link>
-              <Link to="/online-mba/manipal-university-jaipur-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Manipal University Jaipur Online MBA</Link>
-              <Link to="/online-mba/sikkim-manipal-university-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Sikkim Manipal University Online MBA</Link>
-              <Link to="/online-mba/arka-jain-university-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Arka Jain Online MBA</Link>
-              <Link to="/online-mba/lpu-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">LPU Online MBA</Link>
-              <Link to="/online-mba/gla-university-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">GLA University Online MBA</Link>
-              <Link to="/online-mba/marketing-management/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Marketing Specialization</Link>
-              <Link to="/online-mba/digital-marketing/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Digital Marketing Specialization</Link>
-              <Link to="/online-mba/finance/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Finance Specialization</Link>
-              <Link to="/online-mba/operations/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Operations Specialization</Link>
-              <Link to="/online-mba/data-science/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] font-medium">Data Science Specialization</Link>
+              <Link to="/courses" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#0F766E] hover:text-[#0F766E] font-medium">Online MBA Hub</Link>
+              <Link to="/online-mba/amity-university-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#0F766E] hover:text-[#0F766E] font-medium">Amity Online MBA</Link>
+              <Link to="/online-mba/manipal-university-jaipur-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#0F766E] hover:text-[#0F766E] font-medium">Manipal University Jaipur Online MBA</Link>
+              <Link to="/online-mba/sikkim-manipal-university-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#0F766E] hover:text-[#0F766E] font-medium">Sikkim Manipal University Online MBA</Link>
+              <Link to="/online-mba/arka-jain-university-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#0F766E] hover:text-[#0F766E] font-medium">Arka Jain Online MBA</Link>
+              <Link to="/online-mba/lpu-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#0F766E] hover:text-[#0F766E] font-medium">LPU Online MBA</Link>
+              <Link to="/online-mba/gla-university-online-mba/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#0F766E] hover:text-[#0F766E] font-medium">GLA University Online MBA</Link>
+              <Link to="/online-mba/marketing-management/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#0F766E] hover:text-[#0F766E] font-medium">Marketing Specialization</Link>
+              <Link to="/online-mba/digital-marketing/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#0F766E] hover:text-[#0F766E] font-medium">Digital Marketing Specialization</Link>
+              <Link to="/online-mba/finance/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#0F766E] hover:text-[#0F766E] font-medium">Finance Specialization</Link>
+              <Link to="/online-mba/operations/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#0F766E] hover:text-[#0F766E] font-medium">Operations Specialization</Link>
+              <Link to="/online-mba/data-science/" className="px-3 py-1.5 bg-white rounded-lg border border-gray-300 text-gray-700 hover:border-[#0F766E] hover:text-[#0F766E] font-medium">Data Science Specialization</Link>
             </div>
           </div>
 
@@ -1114,7 +1114,7 @@ export function MbaAmityPage() {
           onClick={() => handleOpenLeadModal('sticky_mobile_get_details')}
           className="flex-1 bg-gray-900 text-white py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5"
         >
-          <FileText className="w-4 h-4 text-[#F26522]" />
+          <FileText className="w-4 h-4 text-[#0F766E]" />
           <span>Get Details</span>
         </button>
         <a
@@ -1132,7 +1132,7 @@ export function MbaAmityPage() {
           onClick={() => trackConversion('call_click', { source: 'sticky_mobile' })}
           className="bg-gray-100 text-gray-900 p-2.5 rounded-xl font-bold text-xs flex items-center justify-center border border-gray-200"
         >
-          <Phone className="w-4 h-4 text-[#F26522]" />
+          <Phone className="w-4 h-4 text-[#0F766E]" />
         </a>
       </div>
     </div>

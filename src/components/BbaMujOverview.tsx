@@ -90,7 +90,7 @@ export function BbaMujOverview() {
     <div className="space-y-12">
       {/* About the Program */}
       <section>
-        <h2 className="text-2xl font-bold text-[#1A1A1A] mb-6">About the Program</h2>
+        <h2 className="text-2xl font-bold text-[#0B1B19] mb-6">About the Program</h2>
         <div className="prose max-w-none text-[#666666]">
           <p className="mb-4">{bbaMujData.about.description}</p>
           <p className="mb-4">{bbaMujData.about.subDescription}</p>
@@ -100,12 +100,12 @@ export function BbaMujOverview() {
 
       {/* Key Highlights */}
       <section>
-        <h3 className="text-xl font-bold text-[#1A1A1A] mb-6">Key Highlights</h3>
+        <h3 className="text-xl font-bold text-[#0B1B19] mb-6">Key Highlights</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {bbaMujData.highlights.map((highlight, idx) => (
-            <div key={idx} className="flex items-center gap-3 bg-[#F5F5F5] p-4 rounded-lg">
-              <CheckCircle className="text-[#F26522] flex-shrink-0" size={20} />
-              <span className="font-semibold text-[#1A1A1A] flex-1 min-w-0 break-words leading-tight">{highlight}</span>
+            <div key={idx} className="flex items-center gap-3 bg-[#EDF7F4] p-4 rounded-lg">
+              <CheckCircle className="text-[#0F766E] flex-shrink-0" size={20} />
+              <span className="font-semibold text-[#0B1B19] flex-1 min-w-0 break-words leading-tight">{highlight}</span>
             </div>
           ))}
         </div>
@@ -113,11 +113,11 @@ export function BbaMujOverview() {
 
       {/* Specializations Offered */}
       <section>
-        <h3 className="text-2xl font-bold text-[#1A1A1A] mb-6">Specializations Offered</h3>
+        <h3 className="text-2xl font-bold text-[#0B1B19] mb-6">Specializations Offered</h3>
         <div className="flex flex-wrap gap-3">
           {bbaMujData.electives.map((elective, idx) => (
             <div key={idx} className="bg-white border border-gray-200 shadow-sm rounded-lg px-4 py-3 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#F5F5F5] flex items-center justify-center text-[#F26522]">
+              <div className="w-8 h-8 rounded-full bg-[#EDF7F4] flex items-center justify-center text-[#0F766E]">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                   <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
                   <path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/>
@@ -128,12 +128,12 @@ export function BbaMujOverview() {
           ))}
         </div>
 
-        <div className="mt-6 bg-[#F5F5F5] p-6 rounded-xl border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mt-6 bg-[#EDF7F4] p-6 rounded-xl border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
-            <h4 className="font-bold text-[#1A1A1A]">Need help choosing a specialization?</h4>
+            <h4 className="font-bold text-[#0B1B19]">Need help choosing a specialization?</h4>
             <p className="text-sm text-[#666666]">Get admission guidance and program-related information from our counselling support team.</p>
           </div>
-          <button onClick={() => handleApplyClick('specialization_counseling')} className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-2 rounded-lg font-semibold whitespace-nowrap transition-colors">
+          <button onClick={() => handleApplyClick('specialization_counseling')} className="bg-[#0F766E] hover:bg-[#115E59] text-white px-6 py-2 rounded-lg font-semibold whitespace-nowrap transition-colors">
             Get Free Counselling
           </button>
         </div>
@@ -141,12 +141,12 @@ export function BbaMujOverview() {
 
       {/* Potential Career Options */}
       <section>
-        <h3 className="text-2xl font-bold text-[#1A1A1A] mb-6">Potential Learning Areas</h3>
+        <h3 className="text-2xl font-bold text-[#0B1B19] mb-6">Potential Learning Areas</h3>
         <div className="flex flex-col gap-8">
           <div>
             <div className="flex flex-wrap gap-2">
               {bbaMujData.careerOptions.jobProfiles.map((job, idx) => (
-                <span key={idx} className="bg-[#F5F5F5] text-[#666666] px-3 py-1.5 rounded-full text-sm font-medium border border-gray-200">
+                <span key={idx} className="bg-[#EDF7F4] text-[#666666] px-3 py-1.5 rounded-full text-sm font-medium border border-gray-200">
                   {job}
                 </span>
               ))}
@@ -167,45 +167,45 @@ export function BbaMujOverview() {
 
       {/* Course Fee */}
       <section>
-        <h3 className="text-2xl font-bold text-[#1A1A1A] mb-6">Course Fee</h3>
-        <div className="bg-gradient-to-r from-[#E6E6FA] to-[#D8BFD8] rounded-2xl p-8 relative overflow-hidden">
+        <h3 className="text-2xl font-bold text-[#0B1B19] mb-6">Course Fee</h3>
+        <div className="bg-gradient-to-r from-[#CCFBF1] to-[#99F6E4] rounded-2xl p-8 relative overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
             <div className="bg-white/40 backdrop-blur-sm p-6 rounded-xl">
               <p className="text-sm text-[#333333] font-medium mb-1">Full course fee (Six semesters)</p>
-              <p className="text-3xl font-bold text-[#1A1A1A]">{bbaMujData.courseFee.full}</p>
+              <p className="text-3xl font-bold text-[#0B1B19]">{bbaMujData.courseFee.full}</p>
               <p className="text-xs text-[#666666] mt-1">Inclusive of all taxes</p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-sm">
               <p className="text-sm text-[#333333] font-medium mb-1">Each semester fee</p>
-              <p className="text-2xl font-bold text-[#1A1A1A]">{bbaMujData.courseFee.semester}</p>
+              <p className="text-2xl font-bold text-[#0B1B19]">{bbaMujData.courseFee.semester}</p>
               <p className="text-xs text-[#666666] mt-1">Inclusive of all taxes</p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-sm">
               <p className="text-sm text-[#333333] font-medium mb-1">EMI starting at</p>
-              <p className="text-2xl font-bold text-[#1A1A1A]">{bbaMujData.courseFee.emi}</p>
+              <p className="text-2xl font-bold text-[#0B1B19]">{bbaMujData.courseFee.emi}</p>
               <p className="text-xs text-[#666666] mt-1">Terms & conditions apply</p>
             </div>
           </div>
         </div>
         
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-[#F5F5F5] p-6 rounded-xl flex items-start gap-4">
-            <div className="w-12 h-12 bg-[#FFB6C1] rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">
+          <div className="bg-[#EDF7F4] p-6 rounded-xl flex items-start gap-4">
+            <div className="w-12 h-12 bg-[#CCFBF1] rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">
               %
             </div>
             <div>
-              <h4 className="font-bold text-[#1A1A1A] mb-1">No-cost EMI</h4>
+              <h4 className="font-bold text-[#0B1B19] mb-1">No-cost EMI</h4>
               <p className="text-sm text-[#666666]">Hassle-free learning with no-cost EMIs, low interest rates, and flexible part-payment options.</p>
             </div>
           </div>
-          <div className="bg-[#F5F5F5] p-6 rounded-xl flex items-start gap-4">
-            <div className="w-12 h-12 bg-[#FFB6C1] rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">
+          <div className="bg-[#EDF7F4] p-6 rounded-xl flex items-start gap-4">
+            <div className="w-12 h-12 bg-[#CCFBF1] rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">
               🎓
             </div>
             <div>
-              <h4 className="font-bold text-[#1A1A1A] mb-1">Manipal scholarship scheme</h4>
+              <h4 className="font-bold text-[#0B1B19] mb-1">Manipal scholarship scheme</h4>
               <p className="text-sm text-[#666666] mb-2">Exclusive scholarships of up to 20% for various categories.</p>
-              <button onClick={() => handleApplyClick('check_eligibility')} className="text-[#F26522] font-bold text-sm hover:underline flex items-center gap-1">
+              <button onClick={() => handleApplyClick('check_eligibility')} className="text-[#0F766E] font-bold text-sm hover:underline flex items-center gap-1">
                 Check your eligibility <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -235,13 +235,13 @@ export function BbaMujCurriculum() {
   return (
     <div className="space-y-12">
       <section>
-        <h3 className="text-2xl font-bold text-[#1A1A1A] mb-6">Syllabus</h3>
+        <h3 className="text-2xl font-bold text-[#0B1B19] mb-6">Syllabus</h3>
         <div className="space-y-4">
           {bbaMujData.syllabus.map((sem, idx) => (
-            <details key={idx} className="group bg-[#F5F5F5] rounded-lg border border-gray-200 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex items-center justify-between p-4 font-semibold text-[#1A1A1A] cursor-pointer">
+            <details key={idx} className="group bg-[#EDF7F4] rounded-lg border border-gray-200 [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex items-center justify-between p-4 font-semibold text-[#0B1B19] cursor-pointer">
                 Semester {sem.semester}
-                <ChevronDown className="transition-transform group-open:rotate-180 text-[#F26522]" size={20} />
+                <ChevronDown className="transition-transform group-open:rotate-180 text-[#0F766E]" size={20} />
               </summary>
               <div className="p-4 pt-0 border-t border-gray-200 mt-2">
                 {sem.subjects ? (
@@ -262,7 +262,7 @@ export function BbaMujCurriculum() {
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {Object.entries(sem.specializations || {}).map(([spec, subjects], i) => (
                           <div key={i} className="bg-white p-4 rounded-lg border border-gray-100 shadow-sm">
-                            <h6 className="font-semibold text-[#1A1A1A] text-sm mb-2">{spec}</h6>
+                            <h6 className="font-semibold text-[#0B1B19] text-sm mb-2">{spec}</h6>
                             <ul className="list-disc list-inside text-[#666666] text-sm space-y-1">
                               {subjects.map((sub, j) => <li key={j}>{sub}</li>)}
                             </ul>
@@ -277,12 +277,12 @@ export function BbaMujCurriculum() {
           ))}
         </div>
         
-        <div className="mt-6 bg-[#F5F5F5] p-6 rounded-xl border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mt-6 bg-[#EDF7F4] p-6 rounded-xl border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
-            <h4 className="font-bold text-[#1A1A1A]">Want the complete syllabus?</h4>
+            <h4 className="font-bold text-[#0B1B19]">Want the complete syllabus?</h4>
             <p className="text-sm text-[#666666]">Fill the form to get the detailed curriculum delivered to your inbox.</p>
           </div>
-          <button onClick={() => handleApplyClick('download_syllabus')} className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-2 rounded-lg font-semibold whitespace-nowrap transition-colors">
+          <button onClick={() => handleApplyClick('download_syllabus')} className="bg-[#0F766E] hover:bg-[#115E59] text-white px-6 py-2 rounded-lg font-semibold whitespace-nowrap transition-colors">
             Download Syllabus
           </button>
         </div>

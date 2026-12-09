@@ -63,7 +63,7 @@ export const IMAGES = {
   glaLogo: "/images/gla-online-logo.svg",
   glaOnlineLogo: "/images/gla-online-logo.svg",
   onlineManipalLogo: "/images/muj_jaipur_logo.svg",
-  navbarLogo: "/images/logo.svg",
+  navbarLogo: "/images/muj_jaipur_logo.svg",
   certificate: "/images/smu-certificate.svg",
   brochure: "/brochures/smu-mba.pdf",
   hiringPartners: HIRING_PARTNERS.map(p => p.logo)

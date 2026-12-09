@@ -93,7 +93,7 @@ export function Placement() {
         {/* Header & Carousel Controls */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#D44A0B] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E] mb-2">
               Verified Student Voices
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
@@ -141,7 +141,7 @@ export function Placement() {
                       <Star key={i} size={13} className="fill-amber-500" />
                     ))}
                   </div>
-                  <span className="font-semibold text-[#D44A0B] truncate max-w-[180px]">
+                  <span className="font-semibold text-[#0F766E] truncate max-w-[180px]">
                     {story.university}
                   </span>
                 </div>
@@ -160,7 +160,7 @@ export function Placement() {
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
-                  className="w-11 h-11 rounded-full object-cover border-2 border-orange-500/30 shrink-0"
+                  className="w-11 h-11 rounded-full object-cover border-2 border-teal-600/30 shrink-0"
                 />
                 <div className="min-w-0">
                   <div className="font-display text-sm font-bold text-slate-950 truncate">

@@ -559,10 +559,10 @@ export function McaDataScience() {
         <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
                 Explore Universities &amp; Programmes
               </span>
-              <h3 className="text-2xl font-extrabold text-[#1A1A1A] mb-2">
+              <h3 className="text-2xl font-extrabold text-[#0B1B19] mb-2">
                 Featured Universities for Online MCA in Data Science
               </h3>
               <p className="text-xs sm:text-sm text-gray-600">
@@ -571,7 +571,7 @@ export function McaDataScience() {
             </div>
             <Link
               to="/courses?category=IT"
-              className="inline-flex items-center gap-2 self-start sm:self-auto bg-gray-900 hover:bg-[#F26522] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors shadow-xs"
+              className="inline-flex items-center gap-2 self-start sm:self-auto bg-gray-900 hover:bg-[#0F766E] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors shadow-xs"
             >
               <span>Explore Online MCA Homepage</span>
               <ArrowRight size={14} />
@@ -580,9 +580,9 @@ export function McaDataScience() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
             {/* Manipal University Jaipur */}
-            <div className="border border-gray-200 rounded-xl p-4 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+            <div className="border border-gray-200 rounded-xl p-4 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-bold bg-orange-100 text-[#F26522] px-2 py-0.5 rounded-full inline-block mb-2">
+                <span className="text-[10px] font-bold bg-teal-100 text-[#0F766E] px-2 py-0.5 rounded-full inline-block mb-2">
                   NAAC A+ Accredited
                 </span>
                 <h4 className="text-sm font-bold text-gray-900 mb-1">Manipal University Jaipur</h4>
@@ -593,14 +593,14 @@ export function McaDataScience() {
               <div className="flex items-center justify-between gap-2 pt-2 border-t border-gray-100">
                 <button
                   onClick={() => handleOpenLeadModal('nav_card_muj', 'Manipal University Jaipur')}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#F26522] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0F766E] hover:underline cursor-pointer"
                 >
                   <span>Get Details</span>
                   <ArrowRight size={13} />
                 </button>
                 <Link
                   to="/it/online-mca-muj"
-                  className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:underline"
+                  className="text-xs font-semibold text-[#0A2623] hover:text-[#0F766E] hover:underline"
                 >
                   MUJ MCA Page →
                 </Link>
@@ -608,7 +608,7 @@ export function McaDataScience() {
             </div>
 
             {/* LPU Online */}
-            <div className="border border-gray-200 rounded-xl p-4 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+            <div className="border border-gray-200 rounded-xl p-4 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
               <div>
                 <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full inline-block mb-2">
                   NAAC A++ Accredited
@@ -621,14 +621,14 @@ export function McaDataScience() {
               <div className="flex items-center justify-between gap-2 pt-2 border-t border-gray-100">
                 <button
                   onClick={() => handleOpenLeadModal('nav_card_lpu', 'LPU Online')}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#F26522] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0F766E] hover:underline cursor-pointer"
                 >
                   <span>Get Details</span>
                   <ArrowRight size={13} />
                 </button>
                 <Link
                   to="/courses?category=IT"
-                  className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:underline"
+                  className="text-xs font-semibold text-[#0A2623] hover:text-[#0F766E] hover:underline"
                 >
                   LPU MCA Info →
                 </Link>
@@ -636,7 +636,7 @@ export function McaDataScience() {
             </div>
 
             {/* Sikkim Manipal University */}
-            <div className="border border-gray-200 rounded-xl p-4 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+            <div className="border border-gray-200 rounded-xl p-4 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
               <div>
                 <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full inline-block mb-2">
                   NAAC A+ Accredited
@@ -649,14 +649,14 @@ export function McaDataScience() {
               <div className="flex items-center justify-between gap-2 pt-2 border-t border-gray-100">
                 <button
                   onClick={() => handleOpenLeadModal('nav_card_smu', 'Sikkim Manipal University')}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#F26522] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0F766E] hover:underline cursor-pointer"
                 >
                   <span>Get Details</span>
                   <ArrowRight size={13} />
                 </button>
                 <Link
                   to="/it/online-mca-smu"
-                  className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:underline"
+                  className="text-xs font-semibold text-[#0A2623] hover:text-[#0F766E] hover:underline"
                 >
                   SMU MCA Page →
                 </Link>
@@ -674,31 +674,31 @@ export function McaDataScience() {
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   to="/online-mca/artificial-intelligence-machine-learning/"
-                  className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:bg-orange-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs font-semibold text-[#0A2623] hover:text-[#0F766E] hover:bg-teal-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MCA in AI &amp; ML →
                 </Link>
                 <Link
                   to="/online-mca/cloud-computing/"
-                  className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:bg-orange-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs font-semibold text-[#0A2623] hover:text-[#0F766E] hover:bg-teal-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MCA in Cloud Computing →
                 </Link>
                 <Link
                   to="/online-mca/cybersecurity/"
-                  className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:bg-orange-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs font-semibold text-[#0A2623] hover:text-[#0F766E] hover:bg-teal-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MCA in Cybersecurity →
                 </Link>
                 <Link
                   to="/courses?category=IT"
-                  className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs font-semibold text-[#0A2623] hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   All IT &amp; Online MCA Programmes
                 </Link>
                 <Link
                   to="/mba/data-science"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Data Science
                 </Link>
@@ -866,7 +866,7 @@ export function McaDataScience() {
             trackConversion('form_submit', { form_trigger: 'mobile_sticky_get_details', course: 'MCA in Data Science' });
             handleOpenLeadModal('mobile_sticky_get_details');
           }}
-          className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
+          className="flex-1 bg-[#0F766E] hover:bg-[#115E59] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
         >
           <span>Get Details</span>
         </button>

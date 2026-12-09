@@ -19,7 +19,7 @@ export function FaqSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Sticky Summary */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#D44A0B] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E] mb-2">
               Clarity Before Applying
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight mb-3">
@@ -32,13 +32,13 @@ export function FaqSection() {
               <button
                 type="button"
                 onClick={() => openModal({ form_trigger: 'home_faq_cta', page_url: window.location.href })}
-                className="bg-slate-950 hover:bg-[#E8530E] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap"
+                className="bg-slate-950 hover:bg-[#0F766E] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap"
               >
                 Ask an Advisor
               </button>
               <Link
                 to="/faqs"
-                className="text-sm font-semibold text-slate-800 hover:text-[#D44A0B] inline-flex items-center gap-1 whitespace-nowrap transition-colors"
+                className="text-sm font-semibold text-slate-800 hover:text-[#0F766E] inline-flex items-center gap-1 whitespace-nowrap transition-colors"
               >
                 <span>View all FAQs</span>
                 <ArrowRight size={14} />
@@ -56,14 +56,14 @@ export function FaqSection() {
                     type="button"
                     onClick={() => toggleFaq(index)}
                     aria-expanded={isOpen}
-                    className="w-full py-5 text-left flex justify-between items-center gap-6 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E8530E]"
+                    className="w-full py-5 text-left flex justify-between items-center gap-6 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0F766E]"
                   >
                     <span className="font-display font-semibold text-base text-slate-950 leading-snug">
                       {faq.question}
                     </span>
                     <ChevronDown
                       className={`text-slate-500 shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#E8530E]' : ''
+                        isOpen ? 'rotate-180 text-[#0F766E]' : ''
                       }`}
                       size={19}
                     />

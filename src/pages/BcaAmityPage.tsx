@@ -353,7 +353,7 @@ export function BcaAmityPage() {
   ];
 
   return (
-    <div className="bg-[#FAFAFA] min-h-screen text-[#333333] relative pb-20 md:pb-8">
+    <div className="bg-[#F6FBF9] min-h-screen text-[#333333] relative pb-20 md:pb-8">
       {/* 1. Hero Section, 2. Trust Bar & 3. Key Highlights */}
       <MarketingHero 
         onOpenLeadModal={(trigger) => handleOpenLeadModal(trigger || 'amity_bca_hero_cta')}
@@ -418,12 +418,12 @@ export function BcaAmityPage() {
       {/* 4. Validity Section */}
       <section className="py-16 bg-white border-y border-gray-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-indigo-50 border border-indigo-100 rounded-3xl p-8 sm:p-12">
+          <div className="bg-teal-50 border border-teal-100 rounded-3xl p-8 sm:p-12">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-4">
               Is the Amity University Online Bachelor of Computer Applications Valid?
             </h2>
             <p className="text-gray-700 leading-relaxed mb-6">
-              Amity University Online offers this programme with UGC entitlement and holds NAAC A+ accreditation. Verify the current UGC-DEB entitlement for the programme and session on the official portal (<a href="https://deb.ugc.ac.in" target="_blank" rel="noopener noreferrer" className="text-[#F26522] underline font-semibold">deb.ugc.ac.in</a>) before enrolling.
+              Amity University Online offers this programme with UGC entitlement and holds NAAC A+ accreditation. Verify the current UGC-DEB entitlement for the programme and session on the official portal (<a href="https://deb.ugc.ac.in" target="_blank" rel="noopener noreferrer" className="text-[#0F766E] underline font-semibold">deb.ugc.ac.in</a>) before enrolling.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
@@ -450,15 +450,15 @@ export function BcaAmityPage() {
       {/* Internal Linking & Navigation Bar */}
       <section className="py-8 bg-gray-100 border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-gray-700">
-          <Link to="/courses" className="hover:text-[#F26522] underline">Explore All Courses Hub</Link>
+          <Link to="/courses" className="hover:text-[#0F766E] underline">Explore All Courses Hub</Link>
           <span>•</span>
-          <Link to="/amity-university-online/online-bachelor-of-computer-applications/" className="hover:text-[#F26522] underline">Amity Online BCA Programme</Link>
+          <Link to="/amity-university-online/online-bachelor-of-computer-applications/" className="hover:text-[#0F766E] underline">Amity Online BCA Programme</Link>
           <span>•</span>
-          <Link to="/online-mba/amity-university-online-mba/" className="hover:text-[#F26522] underline">Amity University Online MBA</Link>
+          <Link to="/online-mba/amity-university-online-mba/" className="hover:text-[#0F766E] underline">Amity University Online MBA</Link>
           <span>•</span>
-          <Link to="/lpu-online/online-bachelor-of-computer-applications/" className="hover:text-[#F26522] underline">LPU Online BCA</Link>
+          <Link to="/lpu-online/online-bachelor-of-computer-applications/" className="hover:text-[#0F766E] underline">LPU Online BCA</Link>
           <span>•</span>
-          <Link to="/gla-university-online/online-bachelor-of-computer-applications/" className="hover:text-[#F26522] underline">GLA Online BCA</Link>
+          <Link to="/gla-university-online/online-bachelor-of-computer-applications/" className="hover:text-[#0F766E] underline">GLA Online BCA</Link>
         </div>
       </section>
 
@@ -478,10 +478,10 @@ export function BcaAmityPage() {
               { name: "Cloud and Security", tag: "Infrastructure", desc: "Cloud deployment, cyber defense, network security, and virtual infrastructure." },
               { name: "Data Science", tag: "Trending", desc: "Python for data science, algorithms, neural networks, and advanced data models." }
             ].map((spec, idx) => (
-              <div key={idx} className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between hover:border-[#F26522]/50 transition-all">
+              <div key={idx} className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-between hover:border-[#0F766E]/50 transition-all">
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-bold text-[#F26522] uppercase tracking-wider bg-orange-50 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-bold text-[#0F766E] uppercase tracking-wider bg-teal-50 px-2 py-0.5 rounded">
                       {spec.tag}
                     </span>
                     <span className="text-xs text-gray-400">Track {idx + 1}</span>
@@ -491,7 +491,7 @@ export function BcaAmityPage() {
                 </div>
                 <button
                   onClick={() => handleOpenLeadModal('specialization_enquire', `Enquire about ${spec.name}`)}
-                  className="mt-6 w-full bg-gray-50 hover:bg-[#F26522] text-gray-700 hover:text-white text-xs font-bold py-2.5 px-4 rounded-xl border border-gray-200 hover:border-[#F26522] transition-all flex items-center justify-between cursor-pointer"
+                  className="mt-6 w-full bg-gray-50 hover:bg-[#0F766E] text-gray-700 hover:text-white text-xs font-bold py-2.5 px-4 rounded-xl border border-gray-200 hover:border-[#0F766E] transition-all flex items-center justify-between cursor-pointer"
                 >
                   <span>Check Curriculum</span> <ArrowRight size={14} />
                 </button>
@@ -530,7 +530,7 @@ export function BcaAmityPage() {
                     <tr key={idx} className="hover:bg-gray-50">
                       <td className="p-4 sm:p-5 font-semibold text-gray-900">{row.path}</td>
                       <td className="p-4 sm:p-5 text-gray-700">{row.role}</td>
-                      <td className="p-4 sm:p-5 text-[#F26522] font-bold">{row.salary}</td>
+                      <td className="p-4 sm:p-5 text-[#0F766E] font-bold">{row.salary}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -565,7 +565,7 @@ export function BcaAmityPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             <div className="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm">
               <h3 className="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
-                <GraduationCap className="w-6 h-6 text-[#F26522]" /> Eligibility Criteria
+                <GraduationCap className="w-6 h-6 text-[#0F766E]" /> Eligibility Criteria
               </h3>
               <p className="text-gray-700 text-sm leading-relaxed">
                 Fresh 10+2 candidates or aspirants seeking a career in computer applications, per Amity Online. Confirm the minimum marks required with our counsellor or official university prospectus.
@@ -573,7 +573,7 @@ export function BcaAmityPage() {
             </div>
             <div className="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm">
               <h3 className="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
-                <FileText className="w-6 h-6 text-[#F26522]" /> Documents Required
+                <FileText className="w-6 h-6 text-[#0F766E]" /> Documents Required
               </h3>
               <ul className="text-sm text-gray-700 space-y-2">
                 <li>• Class 10th & 12th Marksheets / Certificates</li>
@@ -596,7 +596,7 @@ export function BcaAmityPage() {
                 { step: '05', title: 'Enrolment', desc: 'Pay fee online and receive enrolment details' }
               ].map((s, idx) => (
                 <div key={idx} className="bg-gray-50 p-4 rounded-2xl border border-gray-100 text-center">
-                  <div className="text-xs font-bold text-[#F26522] mb-1">Step {s.step}</div>
+                  <div className="text-xs font-bold text-[#0F766E] mb-1">Step {s.step}</div>
                   <h4 className="font-bold text-gray-900 text-sm mb-1">{s.title}</h4>
                   <p className="text-xs text-gray-500">{s.desc}</p>
                 </div>
@@ -609,8 +609,8 @@ export function BcaAmityPage() {
       {/* 11. Fees and EMI */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-[#1e1b4b] text-white p-8 sm:p-12 rounded-3xl shadow-xl">
-            <span className="bg-[#F26522] text-white text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+          <div className="bg-gradient-to-br from-teal-950 via-slate-900 to-[#092320] text-white p-8 sm:p-12 rounded-3xl shadow-xl">
+            <span className="bg-[#0F766E] text-white text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
               Affordable Education
             </span>
             <h2 className="text-3xl font-extrabold mt-4 mb-3">Amity Online BCA Fee & EMI</h2>
@@ -620,7 +620,7 @@ export function BcaAmityPage() {
             <div className="flex flex-wrap justify-center gap-4">
               <button
                 onClick={() => handleOpenLeadModal('amity_bca_fees_cta', 'Check Semester Fee & EMI')}
-                className="bg-[#F26522] hover:bg-[#d95318] text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-all text-sm cursor-pointer"
+                className="bg-[#0F766E] hover:bg-[#115E59] text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-all text-sm cursor-pointer"
               >
                 Check Semester Fee &amp; EMI Terms
               </button>
@@ -653,7 +653,7 @@ export function BcaAmityPage() {
               </ul>
             </div>
             <div className="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm text-center">
-              <Briefcase className="w-12 h-12 text-[#F26522] mx-auto mb-3" />
+              <Briefcase className="w-12 h-12 text-[#0F766E] mx-auto mb-3" />
               <h4 className="font-bold text-gray-900 text-lg">Industry-Ready Skills</h4>
               <p className="text-xs text-gray-600 mt-2">
                 Equipping graduates with practical coding aptitude, problem-solving skills, and tech interview readiness.
@@ -668,13 +668,13 @@ export function BcaAmityPage() {
       <section className="py-16 bg-gray-50 border-t border-gray-200 cv-auto">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+            <div className="inline-block bg-[#0F766E]/10 text-[#0F766E] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
               Verified Student Feedback
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
               What Our Students Say
             </h2>
-            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+            <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
             <p className="text-sm text-gray-600">
               Real experiences from learners who chose Amity University Online.
             </p>
@@ -701,7 +701,7 @@ export function BcaAmityPage() {
                     <h4 className="font-bold text-gray-900 text-sm">{t.name}</h4>
                     <p className="text-xs text-gray-500">{t.program}</p>
                   </div>
-                  <div className="w-8 h-8 rounded-full bg-[#F26522]/10 text-[#F26522] font-bold text-xs flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-[#0F766E]/10 text-[#0F766E] font-bold text-xs flex items-center justify-center shrink-0">
                     {t.name.charAt(0)}
                   </div>
                 </div>
@@ -714,13 +714,13 @@ export function BcaAmityPage() {
       {/* 15. FAQs */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 cv-auto">
         <div className="text-center mb-10">
-          <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+          <div className="inline-block bg-[#0F766E]/10 text-[#0F766E] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
             Got Questions?
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B19] mb-3">
             Frequently Asked Questions
           </h2>
-          <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+          <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
           <p className="text-sm text-gray-600">
             Clear answers regarding UGC recognition, online exams, eligibility, and fees.
           </p>
@@ -734,11 +734,11 @@ export function BcaAmityPage() {
             >
               <button
                 onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-gray-900 hover:text-[#F26522] transition-colors cursor-pointer"
+                className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-gray-900 hover:text-[#0F766E] transition-colors cursor-pointer"
               >
                 <span>{index + 1}. {faq.q}</span>
                 {openFaq === index ? (
-                  <ChevronUp size={18} className="text-[#F26522] shrink-0" />
+                  <ChevronUp size={18} className="text-[#0F766E] shrink-0" />
                 ) : (
                   <ChevronDown size={18} className="text-gray-400 shrink-0" />
                 )}
@@ -754,11 +754,11 @@ export function BcaAmityPage() {
       </section>
 
       {/* 16. Final CTA */}
-      <section className="py-16 bg-gradient-to-br from-indigo-950 via-slate-900 to-[#1e1b4b] text-white">
+      <section className="py-16 bg-gradient-to-br from-teal-950 via-slate-900 to-[#092320] text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <span className="bg-[#F26522] text-white text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+              <span className="bg-[#0F766E] text-white text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
                 Admissions Open
               </span>
               <h2 className="text-3xl font-extrabold mt-4 mb-4">
@@ -768,18 +768,18 @@ export function BcaAmityPage() {
                 Get details about:
               </p>
               <ul className="space-y-2.5 text-sm text-gray-200 mb-8">
-                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-[#F26522]" /> Eligibility</li>
-                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-[#F26522]" /> Fees and EMI</li>
-                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-[#F26522]" /> Specializations and Curriculum</li>
-                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-[#F26522]" /> Career Opportunities</li>
-                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-[#F26522]" /> How to Apply Online</li>
-                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-[#F26522]" /> UGC-DEB Validity Confirmation</li>
+                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-[#0F766E]" /> Eligibility</li>
+                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-[#0F766E]" /> Fees and EMI</li>
+                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-[#0F766E]" /> Specializations and Curriculum</li>
+                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-[#0F766E]" /> Career Opportunities</li>
+                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-[#0F766E]" /> How to Apply Online</li>
+                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-[#0F766E]" /> UGC-DEB Validity Confirmation</li>
               </ul>
               
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
                   onClick={() => handleOpenLeadModal('amity_bca_final_cta_row', 'Get Details')}
-                  className="bg-[#F26522] hover:bg-[#d95318] text-white font-bold px-7 py-3 rounded-xl transition-all shadow-md text-sm cursor-pointer"
+                  className="bg-[#0F766E] hover:bg-[#115E59] text-white font-bold px-7 py-3 rounded-xl transition-all shadow-md text-sm cursor-pointer"
                 >
                   Get Details
                 </button>
@@ -825,7 +825,7 @@ export function BcaAmityPage() {
                       placeholder="Enter your full name"
                       value={finalForm.fullName}
                       onChange={e => setFinalForm({ ...finalForm, fullName: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#F26522] focus:outline-none"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#0F766E] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -836,7 +836,7 @@ export function BcaAmityPage() {
                       placeholder="10-digit mobile number"
                       value={finalForm.phone}
                       onChange={e => setFinalForm({ ...finalForm, phone: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#F26522] focus:outline-none"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#0F766E] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -847,7 +847,7 @@ export function BcaAmityPage() {
                       placeholder="Your email address"
                       value={finalForm.email}
                       onChange={e => setFinalForm({ ...finalForm, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#F26522] focus:outline-none"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#0F766E] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -855,7 +855,7 @@ export function BcaAmityPage() {
                     <select
                       value={finalForm.highestQualification}
                       onChange={e => setFinalForm({ ...finalForm, highestQualification: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#F26522] focus:outline-none bg-white"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#0F766E] focus:outline-none bg-white"
                     >
                       <option value="12th / Higher Secondary">12th / Higher Secondary</option>
                       <option value="Diploma">Diploma</option>
@@ -868,7 +868,7 @@ export function BcaAmityPage() {
                     <select
                       value={finalForm.specialization}
                       onChange={e => setFinalForm({ ...finalForm, specialization: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#F26522] focus:outline-none bg-white"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#0F766E] focus:outline-none bg-white"
                     >
                       <option value="Fintech and AI">Fintech and AI</option>
                       <option value="Data Engineering">Data Engineering</option>
@@ -881,7 +881,7 @@ export function BcaAmityPage() {
                   <button
                     type="submit"
                     disabled={finalSubmitting}
-                    className="w-full bg-[#F26522] hover:bg-[#d95318] text-white font-bold py-3.5 rounded-xl transition-all shadow-md text-sm mt-2 cursor-pointer disabled:opacity-50"
+                    className="w-full bg-[#0F766E] hover:bg-[#115E59] text-white font-bold py-3.5 rounded-xl transition-all shadow-md text-sm mt-2 cursor-pointer disabled:opacity-50"
                   >
                     {finalSubmitting ? 'Submitting...' : 'Get Details'}
                   </button>

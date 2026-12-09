@@ -290,7 +290,7 @@ export function MbaGlaPage() {
   const marqueeRow2 = [...hiringRow2, ...hiringRow2, ...hiringRow2];
 
   return (
-    <div className="bg-[#FAFAFA] min-h-screen text-[#333333] relative pb-20 md:pb-8">
+    <div className="bg-[#F6FBF9] min-h-screen text-[#333333] relative pb-20 md:pb-8">
 
       {/* ========================================================
           1. Hero Section & 2. Trust Bar & 3. Key Highlights & 6. Why Choose
@@ -465,13 +465,13 @@ export function MbaGlaPage() {
       {/* ========================================================
           5. Compare With Other Marvell Partner Universities
          ======================================================== */}
-      <section className="py-12 sm:py-16 bg-[#FAFAFA] border-b border-gray-200 cv-auto">
+      <section className="py-12 sm:py-16 bg-[#F6FBF9] border-b border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-8">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               University Benchmarking
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               Compare With Other Marvell Partner Universities
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-2 italic">
@@ -483,7 +483,7 @@ export function MbaGlaPage() {
           <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-xs bg-white mb-6">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="bg-[#0B1B48] text-white font-bold">
+                <tr className="bg-[#0A2623] text-white font-bold">
                   <th className="p-3.5 sm:p-4">University</th>
                   <th className="p-3.5 sm:p-4">Accreditation</th>
                   <th className="p-3.5 sm:p-4">Financing &amp; EMI Options</th>
@@ -502,7 +502,7 @@ export function MbaGlaPage() {
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_amity', 'Compare Amity Online MBA')}
-                      className="text-[#F26522] hover:underline font-semibold text-xs"
+                      className="text-[#0F766E] hover:underline font-semibold text-xs"
                     >
                       Compare
                     </button>
@@ -519,7 +519,7 @@ export function MbaGlaPage() {
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_muj', 'Compare MUJ Online MBA')}
-                      className="text-[#F26522] hover:underline font-semibold text-xs"
+                      className="text-[#0F766E] hover:underline font-semibold text-xs"
                     >
                       Compare
                     </button>
@@ -536,7 +536,7 @@ export function MbaGlaPage() {
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_smu', 'Compare SMU Online MBA')}
-                      className="text-[#F26522] hover:underline font-semibold text-xs"
+                      className="text-[#0F766E] hover:underline font-semibold text-xs"
                     >
                       Compare
                     </button>
@@ -553,7 +553,7 @@ export function MbaGlaPage() {
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_arkajain', 'Compare Arka Jain Online MBA')}
-                      className="text-[#F26522] hover:underline font-semibold text-xs"
+                      className="text-[#0F766E] hover:underline font-semibold text-xs"
                     >
                       Compare
                     </button>
@@ -570,7 +570,7 @@ export function MbaGlaPage() {
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_lpu', 'Compare LPU Online MBA')}
-                      className="text-[#F26522] hover:underline font-semibold text-xs"
+                      className="text-[#0F766E] hover:underline font-semibold text-xs"
                     >
                       Compare
                     </button>
@@ -578,20 +578,20 @@ export function MbaGlaPage() {
                 </tr>
 
                 {/* Highlighted GLA Row */}
-                <tr className="bg-orange-50/90 border-2 border-[#F26522]">
-                  <td className="p-3.5 sm:p-4 font-extrabold text-[#F26522] flex items-center gap-2">
+                <tr className="bg-teal-50/90 border-2 border-[#0F766E]">
+                  <td className="p-3.5 sm:p-4 font-extrabold text-[#0F766E] flex items-center gap-2">
                     <span>GLA University Online (this page)</span>
-                    <span className="bg-[#F26522] text-white text-[10px] uppercase font-bold px-2 py-0.5 rounded-sm">Lowest EMI Plan</span>
+                    <span className="bg-[#0F766E] text-white text-[10px] uppercase font-bold px-2 py-0.5 rounded-sm">Lowest EMI Plan</span>
                   </td>
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">NAAC A+ (3.46), UGC-DEB, AICTE</td>
                   <td className="p-3.5 sm:p-4">
-                    <div className="text-xs font-black text-[#F26522]">Zero-Cost EMI from ~₹4,040/month</div>
+                    <div className="text-xs font-black text-[#0F766E]">Zero-Cost EMI from ~₹4,040/month</div>
                   </td>
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">9 Specializations</td>
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_gla_row', 'Get GLA MBA Details')}
-                      className="bg-[#F26522] text-white px-3.5 py-1.5 rounded-md font-bold text-xs hover:bg-[#d95314] shadow-xs"
+                      className="bg-[#0F766E] text-white px-3.5 py-1.5 rounded-md font-bold text-xs hover:bg-[#115E59] shadow-xs"
                     >
                       Apply Now
                     </button>
@@ -617,10 +617,10 @@ export function MbaGlaPage() {
       <section className="py-12 sm:py-16 bg-white border-b border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Elective Tracks
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               Specializations Available in GLA Online MBA
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -645,13 +645,13 @@ export function MbaGlaPage() {
                 onClick={() => setSelectedSpec(idx)}
                 className={`p-5 rounded-2xl border transition-all cursor-pointer ${
                   selectedSpec === idx
-                    ? 'border-[#F26522] bg-orange-50/50 shadow-sm'
-                    : 'border-gray-200 bg-[#FAFAFA] hover:border-gray-300 hover:bg-white'
+                    ? 'border-[#0F766E] bg-teal-50/50 shadow-sm'
+                    : 'border-gray-200 bg-[#F6FBF9] hover:border-gray-300 hover:bg-white'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="font-bold text-gray-900 text-base">{spec.name}</h3>
-                  <span className="text-xs font-extrabold text-[#F26522] bg-orange-100 px-2 py-0.5 rounded-md">0{idx + 1}</span>
+                  <span className="text-xs font-extrabold text-[#0F766E] bg-teal-100 px-2 py-0.5 rounded-md">0{idx + 1}</span>
                 </div>
                 <p className="text-xs text-gray-600 leading-relaxed">{spec.desc}</p>
               </div>
@@ -667,13 +667,13 @@ export function MbaGlaPage() {
       {/* ========================================================
           8. Career Opportunities
          ======================================================== */}
-      <section className="py-12 sm:py-16 bg-[#FAFAFA] border-b border-gray-200 cv-auto">
+      <section className="py-12 sm:py-16 bg-[#F6FBF9] border-b border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Career Scope
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               Career Opportunities &amp; Indicative Salaries
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -684,7 +684,7 @@ export function MbaGlaPage() {
           <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-xs bg-white mb-4">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="bg-[#0B1B48] text-white font-bold">
+                <tr className="bg-[#0A2623] text-white font-bold">
                   <th className="p-3.5 sm:p-4">Career Path</th>
                   <th className="p-3.5 sm:p-4">Example Role</th>
                   <th className="p-3.5 sm:p-4 text-right">Indicative Salary Range (p.a.)</th>
@@ -737,10 +737,10 @@ export function MbaGlaPage() {
       <section className="py-12 sm:py-16 bg-white border-b border-gray-200 cv-auto">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Syllabus Structure
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               Comprehensive Semester-Wise Curriculum
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -756,7 +756,7 @@ export function MbaGlaPage() {
                 onClick={() => setActiveSem(sem)}
                 className={`flex-1 py-2.5 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer ${
                   activeSem === sem
-                    ? 'bg-[#F26522] text-white shadow-xs'
+                    ? 'bg-[#0F766E] text-white shadow-xs'
                     : 'text-gray-700 hover:text-gray-900'
                 }`}
               >
@@ -766,11 +766,11 @@ export function MbaGlaPage() {
           </div>
 
           {/* Tab Content */}
-          <div className="bg-[#FAFAFA] rounded-2xl border border-gray-200 p-6 sm:p-8">
+          <div className="bg-[#F6FBF9] rounded-2xl border border-gray-200 p-6 sm:p-8">
             {activeSem === 1 && (
               <div>
                 <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
-                  <BookOpen className="text-[#F26522]" size={20} />
+                  <BookOpen className="text-[#0F766E]" size={20} />
                   <span>Semester 1: Foundation of Management &amp; Analytics</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
@@ -785,7 +785,7 @@ export function MbaGlaPage() {
                     "Managerial Aptitude I"
                   ].map((sub, i) => (
                     <div key={i} className="flex items-center gap-2.5 bg-white p-3 rounded-lg border border-gray-200 text-xs sm:text-sm font-medium text-gray-800 shadow-2xs">
-                      <CheckCircle size={15} className="text-[#F26522] shrink-0" />
+                      <CheckCircle size={15} className="text-[#0F766E] shrink-0" />
                       <span>{sub}</span>
                     </div>
                   ))}
@@ -796,7 +796,7 @@ export function MbaGlaPage() {
             {activeSem === 2 && (
               <div>
                 <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
-                  <BookOpen className="text-[#F26522]" size={20} />
+                  <BookOpen className="text-[#0F766E]" size={20} />
                   <span>Semester 2: Core Functions &amp; Quantitative Methods</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
@@ -811,7 +811,7 @@ export function MbaGlaPage() {
                     "Managerial Aptitude II"
                   ].map((sub, i) => (
                     <div key={i} className="flex items-center gap-2.5 bg-white p-3 rounded-lg border border-gray-200 text-xs sm:text-sm font-medium text-gray-800 shadow-2xs">
-                      <CheckCircle size={15} className="text-[#F26522] shrink-0" />
+                      <CheckCircle size={15} className="text-[#0F766E] shrink-0" />
                       <span>{sub}</span>
                     </div>
                   ))}
@@ -822,7 +822,7 @@ export function MbaGlaPage() {
             {activeSem === 3 && (
               <div>
                 <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
-                  <BookOpen className="text-[#F26522]" size={20} />
+                  <BookOpen className="text-[#0F766E]" size={20} />
                   <span>Semester 3: Strategic Leadership &amp; Electives</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
@@ -836,7 +836,7 @@ export function MbaGlaPage() {
                     "Managerial Aptitude III"
                   ].map((sub, i) => (
                     <div key={i} className="flex items-center gap-2.5 bg-white p-3 rounded-lg border border-gray-200 text-xs sm:text-sm font-medium text-gray-800 shadow-2xs">
-                      <CheckCircle size={15} className="text-[#F26522] shrink-0" />
+                      <CheckCircle size={15} className="text-[#0F766E] shrink-0" />
                       <span>{sub}</span>
                     </div>
                   ))}
@@ -847,7 +847,7 @@ export function MbaGlaPage() {
             {activeSem === 4 && (
               <div>
                 <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
-                  <BookOpen className="text-[#F26522]" size={20} />
+                  <BookOpen className="text-[#0F766E]" size={20} />
                   <span>Semester 4: Ethics, Capstone Project &amp; Advanced Electives</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
@@ -862,7 +862,7 @@ export function MbaGlaPage() {
                     "Managerial Aptitude IV"
                   ].map((sub, i) => (
                     <div key={i} className="flex items-center gap-2.5 bg-white p-3 rounded-lg border border-gray-200 text-xs sm:text-sm font-medium text-gray-800 shadow-2xs">
-                      <CheckCircle size={15} className="text-[#F26522] shrink-0" />
+                      <CheckCircle size={15} className="text-[#0F766E] shrink-0" />
                       <span>{sub}</span>
                     </div>
                   ))}
@@ -876,7 +876,7 @@ export function MbaGlaPage() {
               </span>
               <button
                 onClick={handleDownloadBrochure}
-                className="bg-[#F26522] hover:bg-[#d95314] text-white px-5 py-2.5 rounded-lg font-bold text-xs flex items-center gap-2 shadow-xs cursor-pointer"
+                className="bg-[#0F766E] hover:bg-[#115E59] text-white px-5 py-2.5 rounded-lg font-bold text-xs flex items-center gap-2 shadow-xs cursor-pointer"
               >
                 <Download size={15} />
                 <span>Download Full Curriculum PDF</span>
@@ -903,10 +903,10 @@ export function MbaGlaPage() {
       <section className="py-12 sm:py-16 bg-white border-b border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Target Candidates &amp; Delivery
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               Who Should Choose This Programme?
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -941,10 +941,10 @@ export function MbaGlaPage() {
                 desc: "Engineers, sales reps and analysts seeking general management competence"
               }
             ].map((item, idx) => (
-              <div key={idx} className="bg-[#FAFAFA] p-5 rounded-2xl border border-gray-200 flex flex-col justify-between">
+              <div key={idx} className="bg-[#F6FBF9] p-5 rounded-2xl border border-gray-200 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <CheckCircle className="text-[#F26522] shrink-0" size={18} />
+                    <CheckCircle className="text-[#0F766E] shrink-0" size={18} />
                     <h3 className="font-bold text-gray-900 text-sm sm:text-base">{item.title}</h3>
                   </div>
                   <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -958,37 +958,37 @@ export function MbaGlaPage() {
           {/* 12. Learning Experience */}
           <div className="bg-gradient-to-br from-gray-900 to-gray-800 text-white rounded-2xl p-6 sm:p-10 shadow-lg">
             <div className="text-center max-w-2xl mx-auto mb-8">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#F26522]">Digital Pedagogy</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Digital Pedagogy</span>
               <h3 className="text-xl sm:text-2xl font-bold mt-1">Flexible Online Learning Experience</h3>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               <div className="bg-white/10 backdrop-blur-xs p-4 rounded-xl border border-white/10">
-                <Laptop className="text-[#F26522] mb-2" size={24} />
+                <Laptop className="text-[#0F766E] mb-2" size={24} />
                 <h4 className="font-bold text-sm text-white mb-1">Live &amp; Recorded Sessions</h4>
                 <p className="text-xs text-gray-300">Live interactive classes plus recorded sessions for revision anytime.</p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-xs p-4 rounded-xl border border-white/10">
-                <BookOpen className="text-[#F26522] mb-2" size={24} />
+                <BookOpen className="text-[#0F766E] mb-2" size={24} />
                 <h4 className="font-bold text-sm text-white mb-1">Modern LMS Platform</h4>
                 <p className="text-xs text-gray-300">Online learning platform with e-resources, assignments and assessments.</p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-xs p-4 rounded-xl border border-white/10">
-                <ShieldCheck className="text-[#F26522] mb-2" size={24} />
+                <ShieldCheck className="text-[#0F766E] mb-2" size={24} />
                 <h4 className="font-bold text-sm text-white mb-1">Online Proctored Exams</h4>
                 <p className="text-xs text-gray-300">Online proctored examinations you can take conveniently from home.</p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-xs p-4 rounded-xl border border-white/10">
-                <Briefcase className="text-[#F26522] mb-2" size={24} />
+                <Briefcase className="text-[#0F766E] mb-2" size={24} />
                 <h4 className="font-bold text-sm text-white mb-1">Specialization Capstone</h4>
                 <p className="text-xs text-gray-300">Project or capstone work in your chosen specialization domain.</p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-xs p-4 rounded-xl border border-white/10">
-                <Users className="text-[#F26522] mb-2" size={24} />
+                <Users className="text-[#0F766E] mb-2" size={24} />
                 <h4 className="font-bold text-sm text-white mb-1">Faculty &amp; Mentor Support</h4>
                 <p className="text-xs text-gray-300">Faculty and mentor support for personalized doubt resolution.</p>
               </div>
@@ -996,7 +996,7 @@ export function MbaGlaPage() {
               <div className="bg-white/10 backdrop-blur-xs p-4 rounded-xl border border-white/10 flex flex-col justify-center text-center">
                 <button
                   onClick={() => handleOpenLeadModal('learning_experience_cta', 'Speak to Academic Advisor')}
-                  className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold py-2.5 px-4 rounded-lg text-xs"
+                  className="bg-[#0F766E] hover:bg-[#115E59] text-white font-bold py-2.5 px-4 rounded-lg text-xs"
                 >
                   Speak to Academic Advisor
                 </button>
@@ -1010,13 +1010,13 @@ export function MbaGlaPage() {
       {/* ========================================================
           13. Admission & Eligibility & 14. Fees & EMI
          ======================================================== */}
-      <section className="py-12 sm:py-16 bg-[#FAFAFA] border-b border-gray-200 cv-auto">
+      <section className="py-12 sm:py-16 bg-[#F6FBF9] border-b border-gray-200 cv-auto">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Admission Roadmap
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               Admission Process, Eligibility &amp; Enrollment Roadmap
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -1027,7 +1027,7 @@ export function MbaGlaPage() {
           {/* Eligibility Box */}
           <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-xs mb-8">
             <h3 className="text-base font-bold text-gray-900 mb-2 flex items-center gap-2">
-              <GraduationCap className="text-[#F26522]" size={22} />
+              <GraduationCap className="text-[#0F766E]" size={22} />
               <span>Eligibility Criteria</span>
             </h3>
             <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
@@ -1045,7 +1045,7 @@ export function MbaGlaPage() {
               { step: "Step 5", title: "Pay the fee online and receive your enrolment details", desc: "Pay semester fee or easy EMI to receive your LMS access and student ID." }
             ].map((item, idx) => (
               <div key={idx} className="flex items-start gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-2xs">
-                <span className="text-xs font-bold bg-[#0B1B48] text-white px-2.5 py-1 rounded-md shrink-0">
+                <span className="text-xs font-bold bg-[#0A2623] text-white px-2.5 py-1 rounded-md shrink-0">
                   {item.step}
                 </span>
                 <div>
@@ -1059,27 +1059,27 @@ export function MbaGlaPage() {
           {/* 14. Fees & EMI Breakdown */}
           <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-xs">
             <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-              <CreditCard className="text-[#F26522]" size={20} />
+              <CreditCard className="text-[#0F766E]" size={20} />
               <span>Zero-Cost EMI &amp; Flexible Payment Options</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-gray-700 mb-4">
-              <div className="bg-orange-50/80 p-4 rounded-xl border border-orange-200">
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-[#F26522] text-white px-2 py-0.5 rounded-full inline-block mb-1">
+              <div className="bg-teal-50/80 p-4 rounded-xl border border-teal-200">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-[#0F766E] text-white px-2 py-0.5 rounded-full inline-block mb-1">
                   Most Popular
                 </span>
                 <p className="text-xs text-gray-600">Zero-Cost Monthly EMI</p>
-                <p className="text-xl font-extrabold text-[#F26522] mt-0.5">From ~₹4,040 / mo</p>
+                <p className="text-xl font-extrabold text-[#0F766E] mt-0.5">From ~₹4,040 / mo</p>
                 <p className="text-[11px] text-gray-500 mt-1">Easy monthly instalments with 0% interest on loan approval</p>
               </div>
 
-              <div className="bg-[#FAFAFA] p-4 rounded-xl border border-gray-200">
+              <div className="bg-[#F6FBF9] p-4 rounded-xl border border-gray-200">
                 <p className="text-xs text-gray-500">Flexible Tenure Options</p>
                 <p className="text-lg font-extrabold text-gray-900 mt-0.5">6, 12, 18 or 24 Months</p>
                 <p className="text-[11px] text-gray-500 mt-1">Select a tenure plan that suits your monthly budget</p>
               </div>
 
-              <div className="bg-[#FAFAFA] p-4 rounded-xl border border-gray-200">
+              <div className="bg-[#F6FBF9] p-4 rounded-xl border border-gray-200">
                 <p className="text-xs text-gray-500">Semester Payment Flexibility</p>
                 <p className="text-lg font-extrabold text-emerald-700 mt-0.5">Pay-Per-Semester</p>
                 <p className="text-[11px] text-gray-500 mt-1">No large upfront commitment required</p>
@@ -1098,7 +1098,7 @@ export function MbaGlaPage() {
               </span>
               <button
                 onClick={() => handleOpenLeadModal('fee_structure_cta', 'Get Full Fee Details', 'Our admission counsellor will provide a complete breakdown of EMI options and fee structures.')}
-                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs px-5 py-2.5 rounded-lg cursor-pointer shadow-xs flex items-center gap-2"
+                className="bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-xs px-5 py-2.5 rounded-lg cursor-pointer shadow-xs flex items-center gap-2"
               >
                 <span>Get full fee details</span>
               </button>
@@ -1122,10 +1122,10 @@ export function MbaGlaPage() {
       <section className="py-12 sm:py-16 bg-white border-b border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Career Assistance
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               Placement &amp; Career Services
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -1134,24 +1134,24 @@ export function MbaGlaPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div className="bg-[#FAFAFA] p-6 rounded-2xl border border-gray-200">
-              <Briefcase className="text-[#F26522] mb-3" size={24} />
+            <div className="bg-[#F6FBF9] p-6 rounded-2xl border border-gray-200">
+              <Briefcase className="text-[#0F766E] mb-3" size={24} />
               <h3 className="font-bold text-gray-900 text-base mb-1">Placement Assistance</h3>
               <p className="text-xs sm:text-sm text-gray-600">
                 Placement assistance and career counselling (assistance, not a guaranteed job) to connect students with corporate recruiters.
               </p>
             </div>
 
-            <div className="bg-[#FAFAFA] p-6 rounded-2xl border border-gray-200">
-              <TrendingUp className="text-[#F26522] mb-3" size={24} />
+            <div className="bg-[#F6FBF9] p-6 rounded-2xl border border-gray-200">
+              <TrendingUp className="text-[#0F766E] mb-3" size={24} />
               <h3 className="font-bold text-gray-900 text-base mb-1">Managerial Aptitude Courses</h3>
               <p className="text-xs sm:text-sm text-gray-600">
                 Managerial Aptitude courses for interview readiness, analytical problem-solving and business case presentation skills.
               </p>
             </div>
 
-            <div className="bg-[#FAFAFA] p-6 rounded-2xl border border-gray-200">
-              <FileText className="text-[#F26522] mb-3" size={24} />
+            <div className="bg-[#F6FBF9] p-6 rounded-2xl border border-gray-200">
+              <FileText className="text-[#0F766E] mb-3" size={24} />
               <h3 className="font-bold text-gray-900 text-base mb-1">Resume Support</h3>
               <p className="text-xs sm:text-sm text-gray-600">
                 Professional profile enhancement, resume optimization and industry-specific mock interview guidance.
@@ -1164,12 +1164,12 @@ export function MbaGlaPage() {
           </p>
 
           {/* 16. Top Hiring Companies */}
-          <div className="bg-[#FAFAFA] rounded-2xl border border-gray-200 p-6 sm:p-8">
+          <div className="bg-[#F6FBF9] rounded-2xl border border-gray-200 p-6 sm:p-8">
             <div className="text-center max-w-3xl mx-auto mb-8">
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B19] mb-3">
                 Top Hiring Companies
               </h3>
-              <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+              <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
               <p className="text-xs sm:text-sm text-gray-600">
                 Organisations actively hiring for MBA graduates across India include:
               </p>
@@ -1182,7 +1182,7 @@ export function MbaGlaPage() {
                 {marqueeRow1.map((partner, i) => (
                   <div
                     key={`row1-${i}`}
-                    className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#F26522] hover:shadow-md transition-all group"
+                    className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#0F766E] hover:shadow-md transition-all group"
                     title={partner.name}
                   >
                     <img
@@ -1195,7 +1195,7 @@ export function MbaGlaPage() {
                       referrerPolicy="no-referrer"
                       className="max-h-8 max-w-[110px] w-auto object-contain transition-transform group-hover:scale-105"
                     />
-                    <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#F26522] truncate max-w-full">{partner.name}</span>
+                    <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#0F766E] truncate max-w-full">{partner.name}</span>
                   </div>
                 ))}
               </div>
@@ -1205,7 +1205,7 @@ export function MbaGlaPage() {
                 {marqueeRow2.map((partner, i) => (
                   <div
                     key={`row2-${i}`}
-                    className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#F26522] hover:shadow-md transition-all group"
+                    className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#0F766E] hover:shadow-md transition-all group"
                     title={partner.name}
                   >
                     <img
@@ -1218,7 +1218,7 @@ export function MbaGlaPage() {
                       referrerPolicy="no-referrer"
                       className="max-h-8 max-w-[110px] w-auto object-contain transition-transform group-hover:scale-105"
                     />
-                    <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#F26522] truncate max-w-full">{partner.name}</span>
+                    <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#0F766E] truncate max-w-full">{partner.name}</span>
                   </div>
                 ))}
               </div>
@@ -1231,7 +1231,7 @@ export function MbaGlaPage() {
             <div className="text-center">
               <button
                 onClick={() => handleOpenLeadModal('placement_report_cta', 'Get Placement Report')}
-                className="bg-[#F26522] hover:bg-[#d9531e] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+                className="bg-[#0F766E] hover:bg-[#115E59] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Download Placement Report &amp; Recruiter Directory</span>
                 <ArrowRight size={16} />
@@ -1261,10 +1261,10 @@ export function MbaGlaPage() {
       <section className="py-12 sm:py-16 bg-white border-b border-gray-200 cv-auto">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               FAQ Helpdesk
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               Frequently Asked Questions About GLA Online MBA
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -1276,7 +1276,7 @@ export function MbaGlaPage() {
             {faqsData.map((faq, idx) => {
               const isOpenItem = openFaq === idx;
               return (
-                <div key={idx} className="border border-gray-200 rounded-xl overflow-hidden bg-[#FAFAFA] shadow-2xs">
+                <div key={idx} className="border border-gray-200 rounded-xl overflow-hidden bg-[#F6FBF9] shadow-2xs">
                   <button
                     onClick={() => setOpenFaq(isOpenItem ? null : idx)}
                     className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-gray-100/70 transition-colors cursor-pointer"
@@ -1285,7 +1285,7 @@ export function MbaGlaPage() {
                       {faq.q}
                     </span>
                     {isOpenItem ? (
-                      <ChevronUp className="text-[#F26522] shrink-0" size={18} />
+                      <ChevronUp className="text-[#0F766E] shrink-0" size={18} />
                     ) : (
                       <ChevronDown className="text-gray-400 shrink-0" size={18} />
                     )}
@@ -1306,13 +1306,13 @@ export function MbaGlaPage() {
       {/* ========================================================
           19. Final CTA & Lead Form
          ======================================================== */}
-      <section className="py-14 sm:py-20 bg-gradient-to-br from-[#0B1B48] via-[#10245C] to-[#0B1B48] text-white relative cv-auto">
+      <section className="py-14 sm:py-20 bg-gradient-to-br from-[#0A2623] via-[#0B2B27] to-[#0A2623] text-white relative cv-auto">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             {/* Left Column */}
             <div className="lg:col-span-6">
-              <span className="text-xs font-bold uppercase tracking-wider bg-orange-500/20 text-[#F26522] border border-[#F26522]/30 px-3 py-1 rounded-full">
+              <span className="text-xs font-bold uppercase tracking-wider bg-teal-600/20 text-[#0F766E] border border-[#0F766E]/30 px-3 py-1 rounded-full">
                 Admissions Open
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mt-4 mb-4 leading-tight">
@@ -1332,7 +1332,7 @@ export function MbaGlaPage() {
                   "UGC-DEB Validity Confirmation"
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-2.5">
-                    <CheckCircle className="text-[#F26522] shrink-0" size={16} />
+                    <CheckCircle className="text-[#0F766E] shrink-0" size={16} />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -1383,8 +1383,8 @@ export function MbaGlaPage() {
                       </div>
                     )}
 
-                    <div className="bg-orange-50 border border-orange-200/80 rounded-lg p-2.5 text-[11px] text-[#9A3412] leading-tight flex items-center gap-1.5">
-                      <span className="font-bold text-[#F26522] shrink-0">Eligibility:</span>
+                    <div className="bg-teal-50 border border-teal-200/80 rounded-lg p-2.5 text-[11px] text-[#134E4A] leading-tight flex items-center gap-1.5">
+                      <span className="font-bold text-[#0F766E] shrink-0">Eligibility:</span>
                       <span>3–4 yr UG degree (min. 50%) • Final year students eligible provisionally • Open to freshers & working pros</span>
                     </div>
 
@@ -1396,7 +1396,7 @@ export function MbaGlaPage() {
                         placeholder="Your full name"
                         value={finalForm.fullName}
                         onChange={e => setFinalForm({ ...finalForm, fullName: e.target.value })}
-                        className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                        className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
                       />
                     </div>
 
@@ -1408,7 +1408,7 @@ export function MbaGlaPage() {
                         placeholder="10-digit mobile number"
                         value={finalForm.phone}
                         onChange={e => setFinalForm({ ...finalForm, phone: e.target.value })}
-                        className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                        className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
                       />
                     </div>
 
@@ -1420,7 +1420,7 @@ export function MbaGlaPage() {
                         placeholder="name@example.com"
                         value={finalForm.email}
                         onChange={e => setFinalForm({ ...finalForm, email: e.target.value })}
-                        className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                        className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
                       />
                     </div>
 
@@ -1430,7 +1430,7 @@ export function MbaGlaPage() {
                         <select
                           value={finalForm.studentOrWorking}
                           onChange={e => setFinalForm({ ...finalForm, studentOrWorking: e.target.value })}
-                          className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                          className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
                         >
                           <option value="Working Professional">Working Professional</option>
                           <option value="Student">Student</option>
@@ -1443,7 +1443,7 @@ export function MbaGlaPage() {
                           <select
                             value={finalForm.workExperienceYears}
                             onChange={e => setFinalForm({ ...finalForm, workExperienceYears: e.target.value })}
-                            className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                            className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
                           >
                             <option value="0-2 Yrs">0-2 Yrs</option>
                             <option value="2-5 Yrs">2-5 Yrs</option>
@@ -1456,7 +1456,7 @@ export function MbaGlaPage() {
                           <select
                             value={finalForm.studentStatus}
                             onChange={e => setFinalForm({ ...finalForm, studentStatus: e.target.value })}
-                            className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                            className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
                           >
                             <option value="Undergraduate">Undergraduate</option>
                             <option value="Postgraduate">Postgraduate</option>
@@ -1471,7 +1471,7 @@ export function MbaGlaPage() {
                       <select
                         value={finalForm.specialization}
                         onChange={e => setFinalForm({ ...finalForm, specialization: e.target.value })}
-                        className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                        className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
                       >
                           <option value="Marketing">Marketing</option>
                           <option value="Finance">Finance</option>
@@ -1488,7 +1488,7 @@ export function MbaGlaPage() {
                     <button
                       type="submit"
                       disabled={finalSubmitting}
-                      className="w-full bg-[#F26522] hover:bg-[#d95314] text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-75"
+                      className="w-full bg-[#0F766E] hover:bg-[#115E59] text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-75"
                     >
                       {finalSubmitting ? <span>Processing...</span> : <span>Get Details</span>}
                     </button>
@@ -1511,7 +1511,7 @@ export function MbaGlaPage() {
       <section className="py-12 bg-white border-t border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
-            <h3 className="text-lg font-bold text-[#0B1B48]">
+            <h3 className="text-lg font-bold text-[#0A2623]">
               Explore Other Online Programmes &amp; Partner Universities
             </h3>
             <p className="text-xs text-gray-500 mt-1">
@@ -1521,43 +1521,43 @@ export function MbaGlaPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">
             {/* Hub & University Links */}
-            <div className="bg-[#FAFAFA] p-5 rounded-xl border border-gray-200">
-              <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#F26522]">
+            <div className="bg-[#F6FBF9] p-5 rounded-xl border border-gray-200">
+              <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#0F766E]">
                 <Building size={14} /> Partner Universities
               </h4>
               <ul className="space-y-2 text-gray-700">
                 <li>
-                  <Link to="/online-mba/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/" className="hover:text-[#0F766E] transition-colors flex items-center justify-between">
                     <span>Online MBA Hub (All 20+ Universities)</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/online-mba/amity-university-online-mba/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/amity-university-online-mba/" className="hover:text-[#0F766E] transition-colors flex items-center justify-between">
                     <span>Amity University Online MBA</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/online-mba/manipal-university-jaipur-online-mba/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/manipal-university-jaipur-online-mba/" className="hover:text-[#0F766E] transition-colors flex items-center justify-between">
                     <span>Manipal University Jaipur (MUJ)</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/online-mba/sikkim-manipal-university-online-mba/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/sikkim-manipal-university-online-mba/" className="hover:text-[#0F766E] transition-colors flex items-center justify-between">
                     <span>Sikkim Manipal University (SMU)</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/online-mba/arka-jain-university-online-mba/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/arka-jain-university-online-mba/" className="hover:text-[#0F766E] transition-colors flex items-center justify-between">
                     <span>Arka Jain University Online MBA</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/online-mba/lpu-online-mba/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/lpu-online-mba/" className="hover:text-[#0F766E] transition-colors flex items-center justify-between">
                     <span>LPU Online MBA</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
@@ -1566,31 +1566,31 @@ export function MbaGlaPage() {
             </div>
 
             {/* Specialization Links 1 */}
-            <div className="bg-[#FAFAFA] p-5 rounded-xl border border-gray-200">
-              <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#F26522]">
+            <div className="bg-[#F6FBF9] p-5 rounded-xl border border-gray-200">
+              <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#0F766E]">
                 <Compass size={14} /> MBA Specializations (Part 1)
               </h4>
               <ul className="space-y-2 text-gray-700">
                 <li>
-                  <Link to="/online-mba/marketing-management/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/marketing-management/" className="hover:text-[#0F766E] transition-colors flex items-center justify-between">
                     <span>MBA in Marketing Management</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/online-mba/digital-marketing/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/digital-marketing/" className="hover:text-[#0F766E] transition-colors flex items-center justify-between">
                     <span>MBA in Digital Marketing</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/online-mba/finance/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/finance/" className="hover:text-[#0F766E] transition-colors flex items-center justify-between">
                     <span>MBA in Finance Management</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/online-mba/operations/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/operations/" className="hover:text-[#0F766E] transition-colors flex items-center justify-between">
                     <span>MBA in Operations Management</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
@@ -1599,31 +1599,31 @@ export function MbaGlaPage() {
             </div>
 
             {/* Specialization Links 2 */}
-            <div className="bg-[#FAFAFA] p-5 rounded-xl border border-gray-200">
-              <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#F26522]">
+            <div className="bg-[#F6FBF9] p-5 rounded-xl border border-gray-200">
+              <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#0F766E]">
                 <TrendingUp size={14} /> MBA Specializations (Part 2)
               </h4>
               <ul className="space-y-2 text-gray-700">
                 <li>
-                  <Link to="/online-mba/data-science/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/data-science/" className="hover:text-[#0F766E] transition-colors flex items-center justify-between">
                     <span>MBA in Business Analytics &amp; Data Science</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/online-mba/international-business/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/international-business/" className="hover:text-[#0F766E] transition-colors flex items-center justify-between">
                     <span>MBA in International Business</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/online-mba/information-systems/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/information-systems/" className="hover:text-[#0F766E] transition-colors flex items-center justify-between">
                     <span>MBA in Information Systems</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
                 </li>
                 <li>
-                  <Link to="/online-mba/operations-supply-chain/" className="hover:text-[#F26522] transition-colors flex items-center justify-between">
+                  <Link to="/online-mba/operations-supply-chain/" className="hover:text-[#0F766E] transition-colors flex items-center justify-between">
                     <span>MBA in Supply Chain Management</span>
                     <ArrowRight size={13} className="text-gray-400" />
                   </Link>
@@ -1647,7 +1647,7 @@ export function MbaGlaPage() {
       <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-2.5 z-40 flex items-center gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
         <button
           onClick={() => handleOpenLeadModal('mobile_sticky_gla_details', 'Get MBA Details', 'Our admission counsellor will confirm UGC-DEB approval, current GLA fees and the right specialization for you.', 'Get Details')}
-          className="flex-1 bg-[#F26522] hover:bg-[#d95314] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-xs"
+          className="flex-1 bg-[#0F766E] hover:bg-[#115E59] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-xs"
         >
           <span>Get Details</span>
           <ArrowRight size={14} />

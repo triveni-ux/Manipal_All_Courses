@@ -175,7 +175,7 @@ export function MbaMarketingManagement() {
   const whatsappUrl = getWhatsAppURL('/mba/marketing-management');
 
   return (
-    <div className="bg-[#FAFAFA] min-h-screen text-[#333333] relative pb-20 md:pb-8">
+    <div className="bg-[#F6FBF9] min-h-screen text-[#333333] relative pb-20 md:pb-8">
       {/* 1. Hero & Trust Bar */}
       <MarketingHero onOpenLeadModal={handleOpenLeadModal} />
 
@@ -192,7 +192,7 @@ export function MbaMarketingManagement() {
       <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-2.5 z-40 flex items-center gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
         <button
           onClick={() => handleOpenLeadModal('mobile_sticky_get_details')}
-          className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm"
+          className="flex-1 bg-[#0F766E] hover:bg-[#115E59] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm"
         >
           <span>Get Details</span>
           <ArrowRight size={14} />

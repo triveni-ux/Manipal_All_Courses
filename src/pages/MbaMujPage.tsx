@@ -303,7 +303,7 @@ export function MbaMujPage() {
   ];
 
   return (
-    <div className="bg-[#FAFAFA] min-h-screen">
+    <div className="bg-[#F6FBF9] min-h-screen">
       {/* Hero Section */}
       <section 
         className="relative bg-cover bg-center py-16 lg:py-24 text-white min-h-[500px] flex items-center"
@@ -318,20 +318,20 @@ export function MbaMujPage() {
           <div className="flex flex-col lg:flex-row gap-12">
             <div className="flex-1 max-w-2xl">
               <div className="inline-flex items-center gap-2 mb-4 bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full">
-                <span className="w-2 h-2 rounded-full bg-[#FF8C5A] animate-pulse"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2DD4BF] animate-pulse"></span>
                 <span className="text-white font-semibold text-xs tracking-wider uppercase">Admissions Open 2026 Batch</span>
               </div>
               
               <h1 className="text-4xl lg:text-[44px] font-extrabold text-white leading-tight mb-4 drop-shadow-sm">
                 Online MBA Program from <br />
-                <span className="text-[#FF8C5A]">Manipal University Jaipur</span>
+                <span className="text-[#2DD4BF]">Manipal University Jaipur</span>
               </h1>
               
               <p className="text-lg text-gray-100 font-medium mb-4 max-w-2xl leading-relaxed drop-shadow-sm">
                 Build business, management, and leadership skills through flexible online learning designed for students and working professionals.
               </p>
               
-              <p className="text-[#FF8C5A] font-semibold mb-6 max-w-2xl text-base drop-shadow-sm">
+              <p className="text-[#2DD4BF] font-semibold mb-6 max-w-2xl text-base drop-shadow-sm">
                 Get admission guidance for UGC-approved online degree programs offered by recognized universities.
               </p>
               
@@ -359,7 +359,7 @@ export function MbaMujPage() {
               <div className="flex flex-wrap items-center gap-4 mb-6">
                 <button 
                   onClick={() => handleApplyClick('mba_hero_brochure')}
-                  className="bg-[#F26522] hover:bg-[#D4551A] text-white px-8 py-3.5 rounded-md font-bold transition-colors flex items-center gap-2 shadow-lg hover:shadow-xl"
+                  className="bg-[#0F766E] hover:bg-[#115E59] text-white px-8 py-3.5 rounded-md font-bold transition-colors flex items-center gap-2 shadow-lg hover:shadow-xl"
                 >
                   Download Brochure <Download size={18} />
                 </button>
@@ -373,14 +373,14 @@ export function MbaMujPage() {
 
               <div className="flex flex-wrap items-center gap-4 mt-2">
                 <div className="flex items-center gap-2 bg-black/40 border border-white/10 px-4 py-2 rounded-xl backdrop-blur-sm">
-                  <Clock size={16} className="text-[#FF8C5A]" />
+                  <Clock size={16} className="text-[#2DD4BF]" />
                   <span className="text-xs text-gray-200">
-                    Applications closing in: <span className="font-mono text-[#FF8C5A] font-bold">{timeLeft}</span>
+                    Applications closing in: <span className="font-mono text-[#2DD4BF] font-bold">{timeLeft}</span>
                   </span>
                 </div>
                 <div className="flex items-center gap-3 bg-black/40 border border-white/10 px-4 py-2 rounded-xl backdrop-blur-sm">
                   <div className="w-16 h-2 bg-white/20 rounded-full overflow-hidden">
-                    <div className="h-full bg-[#FF8C5A] rounded-full" style={{ width: '88%' }}></div>
+                    <div className="h-full bg-[#2DD4BF] rounded-full" style={{ width: '88%' }}></div>
                   </div>
                   <span className="text-xs font-bold text-white">88% Seats Filled</span>
                 </div>
@@ -397,19 +397,19 @@ export function MbaMujPage() {
       {/* Accreditations & Recognitions */}
       <section className="py-12 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-[#1A1A1A] mb-8 md:mb-10">Accreditations & Recognitions</h2>
+          <h2 className="text-3xl font-bold text-[#0B1B19] mb-8 md:mb-10">Accreditations & Recognitions</h2>
           <div className="flex md:grid overflow-x-auto md:overflow-x-visible snap-x snap-mandatory md:grid-cols-4 gap-4 lg:gap-6 pb-4 md:pb-0 hide-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
             {[
-              { title: "UGC Entitled", sub: "University Grants Commission", color: "text-[#F26522]" },
-              { title: "NAAC A+", sub: "Accredited University", color: "text-[#D4551A]" },
-              { title: "AICTE Approved", sub: "Technical Education", color: "text-[#F26522]" },
-              { title: "NIRF Ranked", sub: "Top 100 Universities", color: "text-[#D4551A]" },
-              { title: "WES Recognized", sub: "World Education Services", color: "text-[#F26522]" },
-              { title: "QS Ranked", sub: "World University Rankings", color: "text-[#D4551A]" },
-              { title: "NBA Accredited", sub: "National Board of Accreditation", color: "text-[#F26522]" },
-              { title: "AIU Recognized", sub: "Association of Indian Universities", color: "text-[#D4551A]" },
+              { title: "UGC Entitled", sub: "University Grants Commission", color: "text-[#0F766E]" },
+              { title: "NAAC A+", sub: "Accredited University", color: "text-[#115E59]" },
+              { title: "AICTE Approved", sub: "Technical Education", color: "text-[#0F766E]" },
+              { title: "NIRF Ranked", sub: "Top 100 Universities", color: "text-[#115E59]" },
+              { title: "WES Recognized", sub: "World Education Services", color: "text-[#0F766E]" },
+              { title: "QS Ranked", sub: "World University Rankings", color: "text-[#115E59]" },
+              { title: "NBA Accredited", sub: "National Board of Accreditation", color: "text-[#0F766E]" },
+              { title: "AIU Recognized", sub: "Association of Indian Universities", color: "text-[#115E59]" },
             ].map((acc, i) => (
-              <div key={i} className="min-w-[170px] md:min-w-0 snap-center bg-[#FAFAFA] border border-gray-100 rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow shrink-0">
+              <div key={i} className="min-w-[170px] md:min-w-0 snap-center bg-[#F6FBF9] border border-gray-100 rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow shrink-0">
                 <h3 className={`font-bold text-base md:text-lg mb-1 ${acc.color}`}>{acc.title}</h3>
                 <p className="text-[10px] md:text-xs text-gray-500">{acc.sub}</p>
               </div>
@@ -427,7 +427,7 @@ export function MbaMujPage() {
       {/* ABD Section */}
       <section className="py-16 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-r from-[#F26522] to-[#FF8C5A] rounded-[40px] rounded-br-none relative overflow-hidden flex flex-col lg:flex-row items-center">
+          <div className="bg-gradient-to-r from-[#0F766E] to-[#2DD4BF] rounded-[40px] rounded-br-none relative overflow-hidden flex flex-col lg:flex-row items-center">
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
                <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full border-[40px] border-white/30"></div>
             </div>
@@ -456,7 +456,7 @@ export function MbaMujPage() {
               <div className="mt-8">
                 <button 
                   onClick={() => handleApplyClick('mba_70_years_excellence_cta')}
-                  className="bg-white text-[#F26522] hover:bg-orange-50 px-6 py-3 rounded-lg font-bold transition-all shadow-md flex items-center gap-2 text-sm cursor-pointer"
+                  className="bg-white text-[#0F766E] hover:bg-teal-50 px-6 py-3 rounded-lg font-bold transition-all shadow-md flex items-center gap-2 text-sm cursor-pointer"
                 >
                   Connect with Admission Expert <CheckCircle size={16} />
                 </button>
@@ -473,9 +473,9 @@ export function MbaMujPage() {
       </section>
 
       {/* Specializations */}
-      <section className="py-16 bg-[#FAFAFA]">
+      <section className="py-16 bg-[#F6FBF9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-[#1A1A1A] mb-4">Choose from 13 MBA Specializations</h2>
+          <h2 className="text-3xl font-bold text-[#0B1B19] mb-4">Choose from 13 MBA Specializations</h2>
           <p className="text-gray-600 mb-8 md:mb-12 max-w-3xl mx-auto">
             Explore a diverse range of specialization options designed to support different business, management, and industry interests.
           </p>
@@ -483,7 +483,7 @@ export function MbaMujPage() {
           <div className="flex md:grid overflow-x-auto md:overflow-x-visible snap-x snap-mandatory md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 text-left pb-4 md:pb-0 hide-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
             {specializations.map((spec, i) => (
               <div key={i} className="min-w-[260px] md:min-w-0 snap-center bg-white border border-gray-100 rounded-lg p-5 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow shrink-0">
-                <span className="font-semibold text-[#1A1A1A] text-sm pr-4">{spec}</span>
+                <span className="font-semibold text-[#0B1B19] text-sm pr-4">{spec}</span>
                 <span className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center text-[10px] text-gray-500 font-bold shrink-0">
                   {i + 1}
                 </span>
@@ -499,7 +499,7 @@ export function MbaMujPage() {
           
           <button 
             onClick={() => handleApplyClick('mba_syllabus')}
-            className="bg-[#F26522] hover:bg-[#D4551A] text-white px-8 py-3 rounded-md font-bold transition-colors shadow-lg cursor-pointer"
+            className="bg-[#0F766E] hover:bg-[#115E59] text-white px-8 py-3 rounded-md font-bold transition-colors shadow-lg cursor-pointer"
           >
             Download Detailed Syllabus
           </button>
@@ -510,7 +510,7 @@ export function MbaMujPage() {
       {/* Potential Career Options Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-[#1A1A1A] mb-4">Potential Career Options</h2>
+          <h2 className="text-3xl font-bold text-[#0B1B19] mb-4">Potential Career Options</h2>
           <p className="text-gray-600 mb-12 max-w-3xl mx-auto">
             An Online MBA from Manipal University Jaipur prepares you for high-growth roles across various sectors. Explore potential paths and career possibilities:
           </p>
@@ -526,27 +526,27 @@ export function MbaMujPage() {
               { role: "Sales Manager", desc: "Define performance targets, build regional sales pipelines, and coach high-performing account executives.", salary: "₹7.0 - 10 LPA" },
               { role: "Investment Banker", desc: "Facilitate equity offerings, advise on complex mergers & acquisitions, and structure corporate capital raisings.", salary: "₹12 - 18 LPA" }
             ].map((job, idx) => (
-              <div key={idx} className="bg-[#FAFAFA] rounded-xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+              <div key={idx} className="bg-[#F6FBF9] rounded-xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
                 <div>
                   <h3 className="font-bold text-gray-900 text-base mb-2">{job.role}</h3>
                   <p className="text-xs text-gray-500 leading-relaxed mb-4">{job.desc}</p>
                 </div>
                 <div className="border-t border-gray-100 pt-3 flex items-center justify-between mt-auto">
                   <span className="text-[10px] uppercase font-bold text-gray-400">Avg. Salary</span>
-                  <span className="text-sm font-extrabold text-[#F26522]">{job.salary}</span>
+                  <span className="text-sm font-extrabold text-[#0F766E]">{job.salary}</span>
                 </div>
               </div>
             ))}
           </div>
           
-          <div className="bg-[#FFF5F0] border border-[#FFD4C2] rounded-2xl p-6 max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="bg-[#F0FDFA] border border-[#CCFBF1] rounded-2xl p-6 max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="text-left">
               <h4 className="font-bold text-gray-900 text-lg">Unsure about which path is right for you?</h4>
               <p className="text-xs text-gray-600 mt-1">Get personalized career path recommendations based on your profile.</p>
             </div>
             <button 
               onClick={() => handleApplyClick('mba_career_pathway_guidance')}
-              className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-3 rounded-lg font-bold transition-all shrink-0 shadow-md text-sm cursor-pointer"
+              className="bg-[#0F766E] hover:bg-[#115E59] text-white px-6 py-3 rounded-lg font-bold transition-all shrink-0 shadow-md text-sm cursor-pointer"
             >
               Request Career Counselling
             </button>
@@ -555,9 +555,9 @@ export function MbaMujPage() {
       </section>
 
       {/* Student Support Services */}
-      <section className="py-16 bg-[#FAFAFA]">
+      <section className="py-16 bg-[#F6FBF9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-[#1A1A1A] mb-4">Student Support Services</h2>
+          <h2 className="text-3xl font-bold text-[#0B1B19] mb-4">Student Support Services</h2>
           <p className="text-gray-600 mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed">
             Some university programs may provide student support resources such as resume guidance, interview preparation sessions, and access to career-related resources, depending on the respective university offerings.
           </p>
@@ -574,8 +574,8 @@ export function MbaMujPage() {
             </div>
             <div className="min-w-[280px] md:min-w-0 snap-center bg-white rounded-2xl p-8 border border-gray-100 shadow-sm flex flex-col justify-between">
               <div>
-                <div className="w-14 h-14 bg-orange-50 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <GraduationCap className="text-orange-500" size={28} />
+                <div className="w-14 h-14 bg-teal-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <GraduationCap className="text-teal-600" size={28} />
                 </div>
                 <h3 className="font-bold text-lg mb-3 text-gray-900">Interview Preparation</h3>
                 <p className="text-sm text-gray-600">Sessions and learning resources related to interview readiness.</p>
@@ -601,7 +601,7 @@ export function MbaMujPage() {
           <div className="mt-10">
             <button 
               onClick={() => handleApplyClick('mba_student_support')}
-              className="inline-flex items-center gap-2 bg-[#F26522] hover:bg-[#D4551A] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-md hover:shadow-lg text-sm cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#0F766E] hover:bg-[#115E59] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-md hover:shadow-lg text-sm cursor-pointer"
             >
               Learn More About Placement Support
             </button>
@@ -612,7 +612,7 @@ export function MbaMujPage() {
       {/* Fee Structure */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#F26522] rounded-3xl p-8 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-10 shadow-xl relative overflow-hidden">
+          <div className="bg-[#0F766E] rounded-3xl p-8 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-10 shadow-xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl"></div>
             
             <div className="lg:w-1/2 relative z-10 text-white">
@@ -636,12 +636,12 @@ export function MbaMujPage() {
             <div className="lg:w-2/5 w-full relative z-10">
               <div className="bg-white rounded-2xl p-8 text-center shadow-2xl">
                 <p className="text-gray-500 text-sm font-bold uppercase tracking-wider mb-2">STARTING AT JUST</p>
-                <h3 className="text-5xl font-extrabold text-[#F26522] mb-1">₹2,500</h3>
+                <h3 className="text-5xl font-extrabold text-[#0F766E] mb-1">₹2,500</h3>
                 <p className="text-gray-500 text-sm mb-4">per month (Easy EMI)</p>
                 
                 <button 
                   onClick={() => handleApplyClick('mba_fee_details')}
-                  className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-4 rounded-xl font-bold text-lg transition-colors shadow-lg cursor-pointer"
+                  className="w-full bg-[#0F766E] hover:bg-[#115E59] text-white py-4 rounded-xl font-bold text-lg transition-colors shadow-lg cursor-pointer"
                 >
                   Get Complete EMI &amp; Fee Details
                 </button>
@@ -668,9 +668,9 @@ export function MbaMujPage() {
       <MarketingVideoTestimonialsSection defaultUnivId="muj" />
 
       {/* FAQs */}
-      <section className="py-16 bg-[#FAFAFA]">
+      <section className="py-16 bg-[#F6FBF9]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-center text-[#1A1A1A] mb-12">Frequently Asked Questions</h2>
+          <h2 className="text-3xl font-bold text-center text-[#0B1B19] mb-12">Frequently Asked Questions</h2>
           <div className="space-y-4">
             {faqs.map((faq, i) => (
               <div key={i} className="bg-white border border-gray-200 rounded-lg overflow-hidden">
@@ -678,11 +678,11 @@ export function MbaMujPage() {
                   className="w-full flex items-center justify-between p-6 text-left focus:outline-none"
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                 >
-                  <span className="font-semibold text-[#1A1A1A]">{faq.q}</span>
+                  <span className="font-semibold text-[#0B1B19]">{faq.q}</span>
                   {openFaq === i ? (
-                    <ChevronUp className="text-[#F26522] shrink-0 ml-4" />
+                    <ChevronUp className="text-[#0F766E] shrink-0 ml-4" />
                   ) : (
-                    <ChevronDown className="text-[#F26522] shrink-0 ml-4" />
+                    <ChevronDown className="text-[#0F766E] shrink-0 ml-4" />
                   )}
                 </button>
                 {openFaq === i && (
@@ -699,9 +699,9 @@ export function MbaMujPage() {
       {/* Roadblock CTA Modal (Triggers after 75s, 2-Step Form, Unclosable until submitted) */}
       {showRoadblock && (
         <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-orange-100 my-auto animate-in fade-in zoom-in-95 duration-300">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-teal-100 my-auto animate-in fade-in zoom-in-95 duration-300">
             {/* Header Badge */}
-            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#F26522] mb-3 bg-orange-50 px-3 py-1 rounded-full w-fit border border-orange-200">
+            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#0F766E] mb-3 bg-teal-50 px-3 py-1 rounded-full w-fit border border-teal-200">
               <Lock size={12} /> Official Admission Desk
             </div>
 
@@ -727,7 +727,7 @@ export function MbaMujPage() {
                   placeholder="First & Last Name"
                   value={roadblockForm.fullName}
                   onChange={(e) => setRoadblockForm({ ...roadblockForm, fullName: e.target.value })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
                 />
               </div>
 
@@ -743,7 +743,7 @@ export function MbaMujPage() {
                     placeholder="10-digit phone number"
                     value={roadblockForm.phone}
                     onChange={(e) => setRoadblockForm({ ...roadblockForm, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })}
-                    className="flex-1 px-4 py-3 border border-gray-300 rounded-r-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                    className="flex-1 px-4 py-3 border border-gray-300 rounded-r-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
                   />
                 </div>
               </div>
@@ -756,7 +756,7 @@ export function MbaMujPage() {
                   placeholder="name@example.com"
                   value={roadblockForm.email}
                   onChange={(e) => setRoadblockForm({ ...roadblockForm, email: e.target.value })}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
                 />
               </div>
 
@@ -765,7 +765,7 @@ export function MbaMujPage() {
                   <select 
                     value={roadblockForm.workExperience}
                     onChange={(e) => setRoadblockForm({ ...roadblockForm, workExperience: e.target.value })}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522] bg-white"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0F766E] bg-white"
                   >
                     <option value="Fresher (0 years)">Fresher (0 years)</option>
                     <option value="Less than 1 year">Less than 1 year</option>
@@ -781,7 +781,7 @@ export function MbaMujPage() {
                   <select 
                     value={roadblockForm.specialization}
                     onChange={(e) => setRoadblockForm({ ...roadblockForm, specialization: e.target.value })}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F26522] bg-white"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0F766E] bg-white"
                   >
                     {specializations.map(s => (
                       <option key={s} value={s}>{s}</option>
@@ -793,7 +793,7 @@ export function MbaMujPage() {
                   <button 
                     type="submit" 
                     disabled={isRoadblockSubmitting}
-                    className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-3.5 rounded-xl font-bold text-sm transition-colors shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                    className="w-full bg-[#0F766E] hover:bg-[#115E59] text-white py-3.5 rounded-xl font-bold text-sm transition-colors shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
                   >
                     {isRoadblockSubmitting ? 'Submitting...' : 'Submit & Continue →'}
                   </button>

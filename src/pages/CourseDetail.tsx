@@ -51,15 +51,15 @@ export function CourseDetail() {
 
   if (course.id === 'mba-muj') {
     return (
-      <div className="bg-[#FAFAFA] min-h-screen pb-24 md:pb-0">
+      <div className="bg-[#F6FBF9] min-h-screen pb-24 md:pb-0">
         {/* Breadcrumbs */}
         <div className="bg-white border-b border-gray-200 py-3">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-[#666666]">
-            <Link to="/" className="hover:text-[#F26522]">Home</Link>
+            <Link to="/" className="hover:text-[#0F766E]">Home</Link>
             <span className="mx-2">›</span>
-            <Link to="/courses" className="hover:text-[#F26522]">{course.category}</Link>
+            <Link to="/courses" className="hover:text-[#0F766E]">{course.category}</Link>
             <span className="mx-2">›</span>
-            <span className="text-[#1A1A1A] font-medium">Online {course.shortName} ({course.universityCode})</span>
+            <span className="text-[#0B1B19] font-medium">Online {course.shortName} ({course.universityCode})</span>
           </div>
         </div>
         <MbaMujPage />
@@ -69,15 +69,15 @@ export function CourseDetail() {
 
   if (course.id === 'mba-smu') {
     return (
-      <div className="bg-[#FAFAFA] min-h-screen pb-24 md:pb-0">
+      <div className="bg-[#F6FBF9] min-h-screen pb-24 md:pb-0">
         {/* Breadcrumbs */}
         <div className="bg-white border-b border-gray-200 py-3">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-[#666666]">
-            <Link to="/" className="hover:text-[#F26522]">Home</Link>
+            <Link to="/" className="hover:text-[#0F766E]">Home</Link>
             <span className="mx-2">›</span>
-            <Link to="/courses" className="hover:text-[#F26522]">{course.category}</Link>
+            <Link to="/courses" className="hover:text-[#0F766E]">{course.category}</Link>
             <span className="mx-2">›</span>
-            <span className="text-[#1A1A1A] font-medium">Online {course.shortName} ({course.universityCode})</span>
+            <span className="text-[#0B1B19] font-medium">Online {course.shortName} ({course.universityCode})</span>
           </div>
         </div>
         <MbaSmuPage />
@@ -100,20 +100,20 @@ export function CourseDetail() {
   const similarCourses = COURSES.filter(c => c.id !== course.id && c.category === course.category).slice(0, 3);
 
   return (
-    <div className="bg-[#F5F5F5] min-h-screen pb-24 md:pb-0">
+    <div className="bg-[#EDF7F4] min-h-screen pb-24 md:pb-0">
       {/* Breadcrumbs */}
       <div className="bg-white border-b border-gray-200 py-3">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-[#666666]">
-          <Link to="/" className="hover:text-[#F26522]">Home</Link>
+          <Link to="/" className="hover:text-[#0F766E]">Home</Link>
           <span className="mx-2">›</span>
-          <Link to="/courses" className="hover:text-[#F26522]">{course.category}</Link>
+          <Link to="/courses" className="hover:text-[#0F766E]">{course.category}</Link>
           <span className="mx-2">›</span>
-          <span className="text-[#1A1A1A] font-medium">Online {course.shortName} ({course.universityCode})</span>
+          <span className="text-[#0B1B19] font-medium">Online {course.shortName} ({course.universityCode})</span>
         </div>
       </div>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-[#F26522] to-[#D4551A] pt-16 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <section className="bg-gradient-to-r from-[#0F766E] to-[#115E59] pt-16 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
           <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full border-[40px] border-white/30"></div>
         </div>
@@ -138,7 +138,7 @@ export function CourseDetail() {
                 <>
                   <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">{course.degree}</h1>
                   <p className="text-xl text-white/90 mb-6 font-medium flex items-center justify-start gap-2">
-                    {course.university} <span className="bg-white text-[#1A1A1A] text-xs font-bold px-2 py-1 rounded">NAAC A+</span>
+                    {course.university} <span className="bg-white text-[#0B1B19] text-xs font-bold px-2 py-1 rounded">NAAC A+</span>
                   </p>
                 </>
               )}
@@ -171,7 +171,7 @@ export function CourseDetail() {
               )}
 
               {course.id !== 'bca-muj' && course.emi && (
-                <div className="mb-10 inline-block bg-gradient-to-r from-[#F26522] to-[#D4551A] text-white px-6 py-3 rounded-xl shadow-lg border border-white/20">
+                <div className="mb-10 inline-block bg-gradient-to-r from-[#0F766E] to-[#115E59] text-white px-6 py-3 rounded-xl shadow-lg border border-white/20">
                   <div className="flex items-center gap-3">
                     <div className="bg-white/20 p-2 rounded-lg">
                       <CreditCard size={24} />
@@ -187,7 +187,7 @@ export function CourseDetail() {
               <div className="flex flex-col sm:flex-row justify-start gap-4">
                 <button 
                   onClick={() => handleApplyClick(course.id === 'bca-muj' ? 'request_program_info' : 'detail_page_apply_now')}
-                  className="bg-white text-[#1A1A1A] px-8 py-3.5 rounded-lg font-bold hover:bg-gray-100 transition-colors shadow-lg"
+                  className="bg-white text-[#0B1B19] px-8 py-3.5 rounded-lg font-bold hover:bg-gray-100 transition-colors shadow-lg"
                 >
                   {course.id === 'bca-muj' ? 'Get Details' : 'Get Details'}
                 </button>
@@ -226,8 +226,8 @@ export function CourseDetail() {
                 onClick={() => setActiveTab(tab)}
                 className={`whitespace-nowrap px-6 py-4 font-semibold text-sm transition-colors border-b-2 ${
                   activeTab === tab 
-                    ? 'border-[#F26522] text-[#F26522]' 
-                    : 'border-transparent text-[#666666] hover:text-[#1A1A1A]'
+                    ? 'border-[#0F766E] text-[#0F766E]' 
+                    : 'border-transparent text-[#666666] hover:text-[#0B1B19]'
                 }`}
               >
                 {tab}
@@ -256,7 +256,7 @@ export function CourseDetail() {
                     <McaMujOverview />
                   ) : (
                     <>
-                      <h2 className="text-2xl font-bold text-[#1A1A1A] mb-6">About the Program</h2>
+                      <h2 className="text-2xl font-bold text-[#0B1B19] mb-6">About the Program</h2>
                       <div className="prose max-w-none text-[#666666] mb-10">
                         <p className="mb-4">{course.summary}</p>
                         <p className="mb-4">
@@ -272,19 +272,19 @@ export function CourseDetail() {
                         </p>
                       </div>
 
-                      <h3 className="text-xl font-bold text-[#1A1A1A] mb-6">Key Highlights</h3>
+                      <h3 className="text-xl font-bold text-[#0B1B19] mb-6">Key Highlights</h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {[
-                          { icon: <Award className="text-[#F26522]" />, text: "UGC Entitled" },
-                          { icon: <CheckCircle className="text-[#F26522]" />, text: "NAAC A+ University" },
-                          { icon: <Video className="text-[#F26522]" />, text: "Live Classes" },
-                          { icon: <Briefcase className="text-[#F26522]" />, text: "Industry Mentors" },
-                          { icon: <Clock className="text-[#F26522]" />, text: "Flexible Learning" },
-                          { icon: <Star className="text-[#F26522]" />, text: "Placement Support" }
+                          { icon: <Award className="text-[#0F766E]" />, text: "UGC Entitled" },
+                          { icon: <CheckCircle className="text-[#0F766E]" />, text: "NAAC A+ University" },
+                          { icon: <Video className="text-[#0F766E]" />, text: "Live Classes" },
+                          { icon: <Briefcase className="text-[#0F766E]" />, text: "Industry Mentors" },
+                          { icon: <Clock className="text-[#0F766E]" />, text: "Flexible Learning" },
+                          { icon: <Star className="text-[#0F766E]" />, text: "Placement Support" }
                         ].map((highlight, idx) => (
-                          <div key={idx} className="flex items-center gap-3 bg-[#F5F5F5] p-4 rounded-lg">
+                          <div key={idx} className="flex items-center gap-3 bg-[#EDF7F4] p-4 rounded-lg">
                             <div className="flex-shrink-0">{highlight.icon}</div>
-                            <span className="font-semibold text-[#1A1A1A] flex-1 min-w-0 break-words leading-tight">{highlight.text}</span>
+                            <span className="font-semibold text-[#0B1B19] flex-1 min-w-0 break-words leading-tight">{highlight.text}</span>
                           </div>
                         ))}
                       </div>
@@ -305,7 +305,7 @@ export function CourseDetail() {
                     <McaMujCurriculum />
                   ) : (
                     <>
-                      <h2 className="text-2xl font-bold text-[#1A1A1A] mb-6">Curriculum</h2>
+                      <h2 className="text-2xl font-bold text-[#0B1B19] mb-6">Curriculum</h2>
                       <p className="text-[#666666] mb-8">
                         The curriculum is designed by industry experts to ensure you learn the most relevant and up-to-date skills.
                       </p>
@@ -313,10 +313,10 @@ export function CourseDetail() {
                       <div className="space-y-4">
                         {/* Mock semesters based on duration */}
                         {Array.from({ length: course.duration.includes('24') ? 4 : 6 }).map((_, idx) => (
-                          <details key={idx} className="group bg-[#F5F5F5] rounded-lg border border-gray-200 [&_summary::-webkit-details-marker]:hidden">
-                            <summary className="flex items-center justify-between p-4 font-semibold text-[#1A1A1A] cursor-pointer">
+                          <details key={idx} className="group bg-[#EDF7F4] rounded-lg border border-gray-200 [&_summary::-webkit-details-marker]:hidden">
+                            <summary className="flex items-center justify-between p-4 font-semibold text-[#0B1B19] cursor-pointer">
                               Semester {idx + 1}
-                              <ChevronDown className="transition-transform group-open:rotate-180 text-[#F26522]" size={20} />
+                              <ChevronDown className="transition-transform group-open:rotate-180 text-[#0F766E]" size={20} />
                             </summary>
                             <div className="p-4 pt-0 border-t border-gray-200 mt-2">
                               <ul className="list-disc list-inside text-[#666666] space-y-2 mt-4 ml-2">
@@ -332,7 +332,7 @@ export function CourseDetail() {
 
                       {specializations.length > 0 && (
                         <div className="mt-10">
-                          <h3 className="text-xl font-bold text-[#1A1A1A] mb-4">Available Specializations</h3>
+                          <h3 className="text-xl font-bold text-[#0B1B19] mb-4">Available Specializations</h3>
                           <div className="flex flex-wrap gap-2">
                             {specializations.map((spec, idx) => (
                               <span key={idx} className="bg-white border border-gray-300 text-[#333333] px-3 py-1.5 rounded-full text-sm font-medium">
@@ -350,17 +350,17 @@ export function CourseDetail() {
               {/* Eligibility Tab */}
               {activeTab === 'Eligibility' && (
                 <div>
-                  <h2 className="text-2xl font-bold text-[#1A1A1A] mb-6">Eligibility & Admission</h2>
+                  <h2 className="text-2xl font-bold text-[#0B1B19] mb-6">Eligibility & Admission</h2>
                   
                   <div className="mb-8">
-                    <h3 className="text-lg font-bold text-[#1A1A1A] mb-3">Eligibility Criteria</h3>
-                    <div className="bg-[#F5F5F5] p-4 rounded-lg border-l-4 border-[#F26522]">
+                    <h3 className="text-lg font-bold text-[#0B1B19] mb-3">Eligibility Criteria</h3>
+                    <div className="bg-[#EDF7F4] p-4 rounded-lg border-l-4 border-[#0F766E]">
                       <p className="text-[#333333] font-medium">{course.eligibility}</p>
                     </div>
                   </div>
 
                   <div className="mb-8">
-                    <h3 className="text-lg font-bold text-[#1A1A1A] mb-3">Documents Required</h3>
+                    <h3 className="text-lg font-bold text-[#0B1B19] mb-3">Documents Required</h3>
                     <ul className="list-disc list-inside text-[#666666] space-y-2 ml-2">
                       <li>Photo ID proof (Aadhaar/PAN/Passport)</li>
                       <li>10th and 12th marksheets</li>
@@ -371,26 +371,26 @@ export function CourseDetail() {
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-bold text-[#1A1A1A] mb-4">How to Apply</h3>
+                    <h3 className="text-lg font-bold text-[#0B1B19] mb-4">How to Apply</h3>
                     <div className="space-y-4">
                       <div className="flex gap-4">
-                        <div className="w-8 h-8 rounded-full bg-[#F26522] text-white flex items-center justify-center font-bold flex-shrink-0">1</div>
+                        <div className="w-8 h-8 rounded-full bg-[#0F766E] text-white flex items-center justify-center font-bold flex-shrink-0">1</div>
                         <div>
-                          <h4 className="font-bold text-[#1A1A1A]">Submit Application</h4>
+                          <h4 className="font-bold text-[#0B1B19]">Submit Application</h4>
                           <p className="text-sm text-[#666666]">Fill the online application form with your details.</p>
                         </div>
                       </div>
                       <div className="flex gap-4">
-                        <div className="w-8 h-8 rounded-full bg-[#F26522] text-white flex items-center justify-center font-bold flex-shrink-0">2</div>
+                        <div className="w-8 h-8 rounded-full bg-[#0F766E] text-white flex items-center justify-center font-bold flex-shrink-0">2</div>
                         <div>
-                          <h4 className="font-bold text-[#1A1A1A]">Upload Documents</h4>
+                          <h4 className="font-bold text-[#0B1B19]">Upload Documents</h4>
                           <p className="text-sm text-[#666666]">Upload the required documents for verification.</p>
                         </div>
                       </div>
                       <div className="flex gap-4">
-                        <div className="w-8 h-8 rounded-full bg-[#F26522] text-white flex items-center justify-center font-bold flex-shrink-0">3</div>
+                        <div className="w-8 h-8 rounded-full bg-[#0F766E] text-white flex items-center justify-center font-bold flex-shrink-0">3</div>
                         <div>
-                          <h4 className="font-bold text-[#1A1A1A]">Pay Fees</h4>
+                          <h4 className="font-bold text-[#0B1B19]">Pay Fees</h4>
                           <p className="text-sm text-[#666666]">Pay the program fees online to confirm admission.</p>
                         </div>
                       </div>
@@ -402,7 +402,7 @@ export function CourseDetail() {
               {/* FAQs Tab */}
               {activeTab === 'FAQs' && (
                 <div>
-                  <h2 className="text-2xl font-bold text-[#1A1A1A] mb-6">Frequently Asked Questions</h2>
+                  <h2 className="text-2xl font-bold text-[#0B1B19] mb-6">Frequently Asked Questions</h2>
                   <div className="space-y-4">
                     {[
                       { q: `Is the ${course.shortName} recognized by UGC?`, a: "Yes, fully UGC-entitled." },
@@ -410,10 +410,10 @@ export function CourseDetail() {
                       { q: "Are there campus visits required?", a: "Optional campus immersion programs may be offered." },
                       { q: "What is the batch intake?", a: "January and July intakes." }
                     ].map((faq, idx) => (
-                      <details key={idx} className="group bg-[#F5F5F5] rounded-lg border border-gray-200 [&_summary::-webkit-details-marker]:hidden">
-                        <summary className="flex items-center justify-between p-4 font-semibold text-[#1A1A1A] cursor-pointer">
+                      <details key={idx} className="group bg-[#EDF7F4] rounded-lg border border-gray-200 [&_summary::-webkit-details-marker]:hidden">
+                        <summary className="flex items-center justify-between p-4 font-semibold text-[#0B1B19] cursor-pointer">
                           {faq.q}
-                          <ChevronDown className="transition-transform group-open:rotate-180 text-[#F26522]" size={20} />
+                          <ChevronDown className="transition-transform group-open:rotate-180 text-[#0F766E]" size={20} />
                         </summary>
                         <div className="p-4 pt-0 border-t border-gray-200 mt-2">
                           <p className="text-[#666666] mt-4 ml-2">{faq.a}</p>
@@ -430,30 +430,30 @@ export function CourseDetail() {
               <div className="space-y-6">
                 {/* University Card */}
                 <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
-                  <h3 className="text-lg font-bold text-[#1A1A1A] mb-4">About the University</h3>
+                  <h3 className="text-lg font-bold text-[#0B1B19] mb-4">About the University</h3>
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-16 h-16 bg-[#F5F5F5] rounded-lg p-2 flex items-center justify-center">
+                    <div className="w-16 h-16 bg-[#EDF7F4] rounded-lg p-2 flex items-center justify-center">
                       <img src={course.universityCode === 'MUJ' ? IMAGES.mujLogo : IMAGES.smuLogo} alt="Logo" className="max-w-full max-h-full object-contain" />
                     </div>
                     <div>
-                      <div className="font-bold text-[#1A1A1A]">{course.university}</div>
+                      <div className="font-bold text-[#0B1B19]">{course.university}</div>
                       <div className="text-sm text-[#666666]">{course.universityCode === 'MUJ' ? 'Jaipur, Rajasthan' : 'Sikkim, India'}</div>
                     </div>
                   </div>
                   <ul className="space-y-2 text-sm text-[#333333]">
-                    <li className="flex items-center gap-2"><CheckCircle size={16} className="text-[#F26522]" /> NAAC A+ Accredited</li>
-                    <li className="flex items-center gap-2"><CheckCircle size={16} className="text-[#F26522]" /> UGC Entitled</li>
-                    <li className="flex items-center gap-2"><CheckCircle size={16} className="text-[#F26522]" /> Top Ranked</li>
+                    <li className="flex items-center gap-2"><CheckCircle size={16} className="text-[#0F766E]" /> NAAC A+ Accredited</li>
+                    <li className="flex items-center gap-2"><CheckCircle size={16} className="text-[#0F766E]" /> UGC Entitled</li>
+                    <li className="flex items-center gap-2"><CheckCircle size={16} className="text-[#0F766E]" /> Top Ranked</li>
                   </ul>
                 </div>
 
                 {/* Quick Contact */}
-                <div className="bg-gradient-to-br from-[#1A1A1A] to-[#333333] rounded-xl p-6 text-white shadow-lg">
+                <div className="bg-gradient-to-br from-[#0B1B19] to-[#333333] rounded-xl p-6 text-white shadow-lg">
                   <h3 className="text-lg font-bold mb-2">Need Help?</h3>
                   <p className="text-sm text-gray-300 mb-6">Our expert counsellors are here to guide you.</p>
                   <button 
                     onClick={() => handleApplyClick('sidebar_apply_now')}
-                    className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-3 rounded-lg font-bold transition-colors mb-3"
+                    className="w-full bg-[#0F766E] hover:bg-[#115E59] text-white py-3 rounded-lg font-bold transition-colors mb-3"
                   >
                     Request Callback
                   </button>
@@ -473,9 +473,9 @@ export function CourseDetail() {
 
       {/* Certificate Section */}
       {course.certificateImage && (
-        <section className="py-16 bg-[#1A1A1A] text-white relative overflow-hidden">
+        <section className="py-16 bg-[#0B1B19] text-white relative overflow-hidden">
           <div className="absolute top-0 right-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
-            <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full border-[40px] border-[#F26522]"></div>
+            <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full border-[40px] border-[#0F766E]"></div>
           </div>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -491,19 +491,19 @@ export function CourseDetail() {
                     <div className="bg-white/10 p-6 rounded-xl border border-white/20 mb-8">
                       <ul className="space-y-3">
                         <li className="flex items-center gap-3">
-                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <CheckCircle className="text-[#0F766E]" size={20} />
                           <span>UGC-entitled program</span>
                         </li>
                         <li className="flex items-center gap-3">
-                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <CheckCircle className="text-[#0F766E]" size={20} />
                           <span>Online learning format</span>
                         </li>
                         <li className="flex items-center gap-3">
-                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <CheckCircle className="text-[#0F766E]" size={20} />
                           <span>Specialization options available</span>
                         </li>
                         <li className="flex items-center gap-3">
-                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <CheckCircle className="text-[#0F766E]" size={20} />
                           <span>Academic support resources</span>
                         </li>
                       </ul>
@@ -511,7 +511,7 @@ export function CourseDetail() {
                     <div className="flex flex-col items-start mb-6">
                       <button 
                         onClick={() => handleApplyClick('certificate_section')}
-                        className="bg-[#F26522] hover:bg-[#D4551A] text-white px-8 py-4 rounded-lg font-bold text-lg transition-transform hover:scale-105 shadow-[0_4px_14px_rgba(242,101,34,0.4)]"
+                        className="bg-[#0F766E] hover:bg-[#115E59] text-white px-8 py-4 rounded-lg font-bold text-lg transition-transform hover:scale-105 shadow-[0_4px_14px_rgba(242,101,34,0.4)]"
                       >
                         Get Details
                       </button>
@@ -532,19 +532,19 @@ export function CourseDetail() {
                       <h3 className="text-xl font-bold mb-4 text-white">Program Features</h3>
                       <ul className="space-y-3">
                         <li className="flex items-center gap-3">
-                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <CheckCircle className="text-[#0F766E]" size={20} />
                           <span>UGC-Entitled Online Program</span>
                         </li>
                         <li className="flex items-center gap-3">
-                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <CheckCircle className="text-[#0F766E]" size={20} />
                           <span>Online Learning Format</span>
                         </li>
                         <li className="flex items-center gap-3">
-                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <CheckCircle className="text-[#0F766E]" size={20} />
                           <span>Flexible Digital Learning Support</span>
                         </li>
                         <li className="flex items-center gap-3">
-                          <CheckCircle className="text-[#F26522]" size={20} />
+                          <CheckCircle className="text-[#0F766E]" size={20} />
                           <span>Designed for Students & Learners</span>
                         </li>
                       </ul>
@@ -556,7 +556,7 @@ export function CourseDetail() {
                     <div className="flex flex-col items-start mb-6">
                       <button 
                         onClick={() => handleApplyClick('certificate_section')}
-                        className="bg-[#F26522] hover:bg-[#D4551A] text-white px-8 py-4 rounded-lg font-bold text-lg transition-transform hover:scale-105 shadow-[0_4px_14px_rgba(242,101,34,0.4)]"
+                        className="bg-[#0F766E] hover:bg-[#115E59] text-white px-8 py-4 rounded-lg font-bold text-lg transition-transform hover:scale-105 shadow-[0_4px_14px_rgba(242,101,34,0.4)]"
                       >
                         Get Details
                       </button>
@@ -565,7 +565,7 @@ export function CourseDetail() {
                 )}
               </div>
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-tr from-[#F26522]/20 to-transparent rounded-xl transform rotate-3 scale-105"></div>
+                <div className="absolute inset-0 bg-gradient-to-tr from-[#0F766E]/20 to-transparent rounded-xl transform rotate-3 scale-105"></div>
                 <img 
                   src={course.certificateImage} 
                   alt={`${course.degree} Certificate from ${course.university}`} 
@@ -582,7 +582,7 @@ export function CourseDetail() {
       {similarCourses.length > 0 && (
         <section className="py-16 bg-white border-t border-gray-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl font-bold text-[#1A1A1A] mb-8">Similar Programs You Might Like</h2>
+            <h2 className="text-2xl font-bold text-[#0B1B19] mb-8">Similar Programs You Might Like</h2>
             <div className="flex overflow-x-auto pb-8 -mx-4 px-4 sm:mx-0 sm:px-0 hide-scrollbar gap-6">
               {similarCourses.map(c => (
                 <div key={c.id} className="w-[300px] flex-shrink-0">

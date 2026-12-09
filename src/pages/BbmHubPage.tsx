@@ -321,7 +321,7 @@ export function BbmHubPage() {
                 Transparent Advisory &amp; Validity Guidance
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] mb-3">
               Is There an Online BBM? What Is Valid Online
             </h2>
             <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-6">
@@ -335,7 +335,7 @@ export function BbmHubPage() {
                 <p className="text-xs text-gray-600">A degree is valid online only if the university holds UGC-DEB entitlement for that exact programme and academic session.</p>
               </div>
               <div className="p-4 rounded-xl bg-white border border-gray-200">
-                <GraduationCap size={20} className="text-[#0B1B48] mb-2" />
+                <GraduationCap size={20} className="text-[#0A2623] mb-2" />
                 <h4 className="text-xs font-bold text-gray-900 mb-1">MBA Admissions Acceptance</h4>
                 <p className="text-xs text-gray-600">Bachelor of Business Management (BBM) and BBA are both accepted for MBA admission where any recognized bachelor&apos;s degree qualifies.</p>
               </div>
@@ -363,10 +363,10 @@ export function BbmHubPage() {
         <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
                 Degree Comparison
               </span>
-              <h3 className="text-2xl font-extrabold text-[#1A1A1A] mb-2">
+              <h3 className="text-2xl font-extrabold text-[#0B1B19] mb-2">
                 BBM vs BBA: Understanding the Differences
               </h3>
               <p className="text-xs sm:text-sm text-gray-600">
@@ -375,7 +375,7 @@ export function BbmHubPage() {
             </div>
             <Link
               to="/online-bachelor-of-business-administration/"
-              className="inline-flex items-center gap-2 self-start sm:self-auto bg-gray-900 hover:bg-[#F26522] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors shadow-xs"
+              className="inline-flex items-center gap-2 self-start sm:self-auto bg-gray-900 hover:bg-[#0F766E] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors shadow-xs"
             >
               <span>View Online BBA Hub Page</span>
               <ArrowRight size={14} />
@@ -388,8 +388,8 @@ export function BbmHubPage() {
                 <tr className="border-b border-gray-200 bg-gray-50">
                   <th className="py-3.5 px-4 font-bold text-gray-900 w-1/5">Factor</th>
                   <th className="py-3.5 px-4 font-bold text-amber-900 bg-amber-50/50 w-1/4">BBM</th>
-                  <th className="py-3.5 px-4 font-bold text-[#0B1B48] bg-blue-50/40 w-1/4">BBA</th>
-                  <th className="py-3.5 px-4 font-bold text-[#F26522] bg-orange-50/40 w-3/10">Online BBA at Marvell Partners</th>
+                  <th className="py-3.5 px-4 font-bold text-[#0A2623] bg-blue-50/40 w-1/4">BBA</th>
+                  <th className="py-3.5 px-4 font-bold text-[#0F766E] bg-teal-50/40 w-3/10">Online BBA at Marvell Partners</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
@@ -540,7 +540,7 @@ export function BbmHubPage() {
          ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
             Functional Domains
           </span>
           <h4 className="text-xl font-extrabold text-gray-900 mb-1">
@@ -551,27 +551,27 @@ export function BbmHubPage() {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] transition-all">
+            <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] transition-all">
               <h5 className="text-sm font-bold text-gray-900 mb-1">Marketing &amp; Digital Marketing</h5>
               <p className="text-xs text-gray-600 leading-relaxed">Brand building, consumer behavior, digital advertising, SEO, and social media analytics.</p>
             </div>
-            <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] transition-all">
+            <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] transition-all">
               <h5 className="text-sm font-bold text-gray-900 mb-1">Finance &amp; Accounting</h5>
               <p className="text-xs text-gray-600 leading-relaxed">Managerial accounting, corporate finance, financial markets, and investment analysis.</p>
             </div>
-            <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] transition-all">
+            <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] transition-all">
               <h5 className="text-sm font-bold text-gray-900 mb-1">Human Resource Management</h5>
               <p className="text-xs text-gray-600 leading-relaxed">Talent management, organizational behavior, performance appraisal, and industrial relations.</p>
             </div>
-            <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] transition-all">
+            <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] transition-all">
               <h5 className="text-sm font-bold text-gray-900 mb-1">Data Analytics &amp; Business Analytics</h5>
               <p className="text-xs text-gray-600 leading-relaxed">Data visualization, Excel/SQL analytics dashboards, and decision modeling for business.</p>
             </div>
-            <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] transition-all">
+            <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] transition-all">
               <h5 className="text-sm font-bold text-gray-900 mb-1">Retail &amp; E-Commerce</h5>
               <p className="text-xs text-gray-600 leading-relaxed">Retail operations, e-commerce platforms, merchandising, and customer relationship management.</p>
             </div>
-            <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] transition-all">
+            <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] transition-all">
               <h5 className="text-sm font-bold text-gray-900 mb-1">Entrepreneurship Management</h5>
               <p className="text-xs text-gray-600 leading-relaxed">Business plan formulation, venture capital, innovation management, and startup operations.</p>
             </div>
@@ -579,7 +579,7 @@ export function BbmHubPage() {
 
           {/* Internal Linking Block */}
           <div className="mt-8 pt-6 border-t border-gray-200">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Explore Partner Hubs &amp; Progression
             </span>
             <h4 className="text-lg font-extrabold text-gray-900 mb-1">
@@ -592,24 +592,24 @@ export function BbmHubPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               <Link
                 to="/online-bachelor-of-business-administration/"
-                className="p-3.5 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between"
+                className="p-3.5 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between"
               >
                 <div>
                   <h5 className="text-xs font-bold text-gray-900 mb-0.5">Online BBA Hub Page</h5>
                   <p className="text-[11px] text-gray-600 leading-relaxed mb-2">Complete comparison of UGC-entitled Online BBA programmes from ₹90,000.</p>
                 </div>
-                <span className="text-[11px] font-bold text-[#F26522] inline-flex items-center gap-1">Explore Online BBA →</span>
+                <span className="text-[11px] font-bold text-[#0F766E] inline-flex items-center gap-1">Explore Online BBA →</span>
               </Link>
 
               <Link
                 to="/manipal-university-jaipur/online-bachelor-of-business-administration/"
-                className="p-3.5 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between"
+                className="p-3.5 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between"
               >
                 <div>
                   <h5 className="text-xs font-bold text-gray-900 mb-0.5">MUJ Online BBA Page</h5>
                   <p className="text-[11px] text-gray-600 leading-relaxed mb-2">NAAC A+ accredited with 7 specialization electives &amp; Coursera.</p>
                 </div>
-                <span className="text-[11px] font-bold text-[#F26522] inline-flex items-center gap-1">MUJ BBA Page →</span>
+                <span className="text-[11px] font-bold text-[#0F766E] inline-flex items-center gap-1">MUJ BBA Page →</span>
               </Link>
 
               <Link
@@ -843,7 +843,7 @@ export function BbmHubPage() {
             trackConversion('form_submit', { form_trigger: 'mobile_sticky_apply', course: 'Bachelor of Business Management (BBM)' });
             handleOpenLeadModal('mobile_sticky_apply');
           }}
-          className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
+          className="flex-1 bg-[#0F766E] hover:bg-[#115E59] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
         >
           <span>Get Details</span>
         </button>

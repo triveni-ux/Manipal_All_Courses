@@ -92,13 +92,13 @@ export function McaMujCurriculum() {
   return (
     <div className="space-y-12">
       <section>
-        <h3 className="text-2xl font-bold text-[#1A1A1A] mb-6">Syllabus</h3>
+        <h3 className="text-2xl font-bold text-[#0B1B19] mb-6">Syllabus</h3>
         <div className="space-y-4">
           {mcaMujData.syllabus.map((sem, idx) => (
-            <details key={idx} className="group bg-[#F5F5F5] rounded-lg border border-gray-200 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex items-center justify-between p-4 font-semibold text-[#1A1A1A] cursor-pointer">
+            <details key={idx} className="group bg-[#EDF7F4] rounded-lg border border-gray-200 [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex items-center justify-between p-4 font-semibold text-[#0B1B19] cursor-pointer">
                 Semester {sem.semester}
-                <ChevronDown className="transition-transform group-open:rotate-180 text-[#F26522]" size={20} />
+                <ChevronDown className="transition-transform group-open:rotate-180 text-[#0F766E]" size={20} />
               </summary>
               <div className="p-4 pt-0 border-t border-gray-200 mt-2">
                 <div className="mt-4 ml-2">
@@ -122,12 +122,12 @@ export function McaMujCurriculum() {
           ))}
         </div>
         
-        <div className="mt-6 bg-[#F5F5F5] p-6 rounded-xl border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mt-6 bg-[#EDF7F4] p-6 rounded-xl border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
-            <h4 className="font-bold text-[#1A1A1A]">Want the complete syllabus?</h4>
+            <h4 className="font-bold text-[#0B1B19]">Want the complete syllabus?</h4>
             <p className="text-sm text-[#666666]">Fill the form to get the detailed curriculum delivered to your inbox.</p>
           </div>
-          <button onClick={() => handleApplyClick('download_syllabus')} className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-2 rounded-lg font-semibold whitespace-nowrap transition-colors">
+          <button onClick={() => handleApplyClick('download_syllabus')} className="bg-[#0F766E] hover:bg-[#115E59] text-white px-6 py-2 rounded-lg font-semibold whitespace-nowrap transition-colors">
             Download Syllabus
           </button>
         </div>

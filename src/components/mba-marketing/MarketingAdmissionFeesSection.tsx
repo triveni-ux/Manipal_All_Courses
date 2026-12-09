@@ -127,21 +127,21 @@ export function MarketingAdmissionFeesSection({
     <section id="admission-fees-section" className="relative py-12 sm:py-16 bg-[#F8FAFC] cv-auto">
       {/* Decorative subtle background accents */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-orange-100/40 rounded-full blur-3xl" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-teal-100/40 rounded-full blur-3xl" />
         <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-blue-100/30 rounded-full blur-3xl" />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-1.5 bg-[#F26522]/10 border border-[#F26522]/20 text-[#F26522] text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3 shadow-xs">
-            <Sparkles size={13} className="text-[#F26522]" />
+          <div className="inline-flex items-center gap-1.5 bg-[#0F766E]/10 border border-[#0F766E]/20 text-[#0F766E] text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3 shadow-xs">
+            <Sparkles size={13} className="text-[#0F766E]" />
             Admissions &amp; Financial Support
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1B48] tracking-tight mb-3">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0A2623] tracking-tight mb-3">
             Simple 5-Step Admission &amp; Flexible Monthly EMI Plans
           </h2>
-          <div className="w-16 h-1.5 bg-[#F26522] mx-auto rounded-full mb-3.5" />
+          <div className="w-16 h-1.5 bg-[#0F766E] mx-auto rounded-full mb-3.5" />
           <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
             100% online application process with dedicated counsellor support, instant document verification, and affordable zero-cost EMI plans.
           </p>
@@ -155,11 +155,11 @@ export function MarketingAdmissionFeesSection({
               {/* Header Title */}
               <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-gray-100">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-[#F26522] shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-[#0F766E] shrink-0">
                     <GraduationCap size={22} />
                   </div>
                   <div>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0B1B48]">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0A2623]">
                       Admission &amp; Eligibility
                     </h3>
                     <p className="text-xs text-gray-500">
@@ -174,14 +174,14 @@ export function MarketingAdmissionFeesSection({
               </div>
 
               {/* Eligibility Highlight Banner */}
-              <div className="relative overflow-hidden bg-gradient-to-br from-amber-50/90 via-orange-50/50 to-white rounded-xl p-4 sm:p-5 border border-amber-200/70 mb-6 shadow-xs">
+              <div className="relative overflow-hidden bg-gradient-to-br from-teal-50/90 via-emerald-50/50 to-white rounded-xl p-4 sm:p-5 border border-amber-200/70 mb-6 shadow-xs">
                 <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-[#F26522] text-white shrink-0 shadow-xs mt-0.5">
+                  <div className="p-2 rounded-lg bg-[#0F766E] text-white shrink-0 shadow-xs mt-0.5">
                     <ShieldCheck size={18} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#F26522]">
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0F766E]">
                         Eligibility Criteria
                       </span>
                       <span className="text-[10px] text-gray-500 font-medium">UGC Guidelines</span>
@@ -214,7 +214,7 @@ export function MarketingAdmissionFeesSection({
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <h4 className="text-xs uppercase font-extrabold tracking-wider text-gray-600 flex items-center gap-1.5">
-                    <Clock size={13} className="text-[#F26522]" />
+                    <Clock size={13} className="text-[#0F766E]" />
                     5-Step Simple Admission Process:
                   </h4>
                   <span className="text-[11px] text-gray-400 font-medium">Takes less than 15 mins</span>
@@ -230,7 +230,7 @@ export function MarketingAdmissionFeesSection({
                         onClick={() => setActiveStep(idx)}
                         className={`group relative rounded-xl p-3.5 transition-all duration-200 border cursor-pointer ${
                           isCurrent
-                            ? 'bg-orange-50/40 border-[#F26522]/40 shadow-xs'
+                            ? 'bg-teal-50/40 border-[#0F766E]/40 shadow-xs'
                             : 'bg-gray-50/70 hover:bg-white border-gray-200/70 hover:border-gray-300'
                         }`}
                       >
@@ -239,8 +239,8 @@ export function MarketingAdmissionFeesSection({
                           <div
                             className={`w-9 h-9 rounded-lg flex items-center justify-center font-extrabold text-xs shrink-0 transition-colors shadow-xs ${
                               isCurrent
-                                ? 'bg-[#F26522] text-white ring-2 ring-orange-200'
-                                : 'bg-[#0B1B48] text-white group-hover:bg-[#F26522]'
+                                ? 'bg-[#0F766E] text-white ring-2 ring-teal-200'
+                                : 'bg-[#0A2623] text-white group-hover:bg-[#0F766E]'
                             }`}
                           >
                             {item.step}
@@ -248,15 +248,15 @@ export function MarketingAdmissionFeesSection({
 
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-2">
-                              <h5 className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-[#F26522] transition-colors flex items-center gap-1.5">
-                                {Icon && <Icon size={14} className={isCurrent ? 'text-[#F26522]' : 'text-gray-500'} />}
+                              <h5 className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-[#0F766E] transition-colors flex items-center gap-1.5">
+                                {Icon && <Icon size={14} className={isCurrent ? 'text-[#0F766E]' : 'text-gray-500'} />}
                                 {item.title}
                               </h5>
                               {item.subtitle && (
                                 <span
                                   className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                                     isCurrent
-                                      ? 'bg-[#F26522]/15 text-[#F26522]'
+                                      ? 'bg-[#0F766E]/15 text-[#0F766E]'
                                       : 'bg-gray-200/80 text-gray-600'
                                   }`}
                                 >
@@ -302,7 +302,7 @@ export function MarketingAdmissionFeesSection({
                     <CreditCard size={22} />
                   </div>
                   <div>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0B1B48]">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0A2623]">
                       Flexible Monthly EMI &amp; Pricing
                     </h3>
                     <p className="text-xs text-gray-500">
@@ -310,7 +310,7 @@ export function MarketingAdmissionFeesSection({
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#F26522] bg-orange-50 border border-orange-200 px-2.5 py-1 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F766E] bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-full">
                   <Percent size={12} />
                   No-Cost EMI
                 </span>
@@ -318,14 +318,14 @@ export function MarketingAdmissionFeesSection({
 
               {/* Financial Quick Metrics */}
               <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-5">
-                <div className="bg-orange-50/70 p-2.5 sm:p-3 rounded-xl border border-orange-200/70 text-center">
-                  <p className="text-[10px] text-[#F26522] font-semibold uppercase">Monthly EMI</p>
-                  <p className="text-xs sm:text-sm font-extrabold text-[#F26522] mt-0.5">₹4,999/mo</p>
+                <div className="bg-teal-50/70 p-2.5 sm:p-3 rounded-xl border border-teal-200/70 text-center">
+                  <p className="text-[10px] text-[#0F766E] font-semibold uppercase">Monthly EMI</p>
+                  <p className="text-xs sm:text-sm font-extrabold text-[#0F766E] mt-0.5">₹4,999/mo</p>
                   <p className="text-[9px] text-gray-500">0% Interest</p>
                 </div>
                 <div className="bg-gray-50 p-2.5 sm:p-3 rounded-xl border border-gray-200/70 text-center">
                   <p className="text-[10px] text-gray-500 font-semibold uppercase">Course Fee</p>
-                  <p className="text-xs sm:text-sm font-extrabold text-[#0B1B48] mt-0.5">₹1.2L - ₹2.6L</p>
+                  <p className="text-xs sm:text-sm font-extrabold text-[#0A2623] mt-0.5">₹1.2L - ₹2.6L</p>
                   <p className="text-[9px] text-gray-400">Total Programme</p>
                 </div>
                 <div className="bg-emerald-50/70 p-2.5 sm:p-3 rounded-xl border border-emerald-200/70 text-center">
@@ -345,7 +345,7 @@ export function MarketingAdmissionFeesSection({
                       className="p-3 sm:p-3.5 bg-gray-50/80 hover:bg-gray-50 rounded-xl border border-gray-200/80 transition-colors"
                     >
                       <div className="flex items-start gap-3">
-                        <div className="p-1.5 rounded-lg bg-white text-[#F26522] border border-gray-200 shadow-2xs shrink-0 mt-0.5">
+                        <div className="p-1.5 rounded-lg bg-white text-[#0F766E] border border-gray-200 shadow-2xs shrink-0 mt-0.5">
                           <FeatureIcon size={14} />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -377,7 +377,7 @@ export function MarketingAdmissionFeesSection({
             </div>
 
             {/* Bottom High-Converting WhatsApp & Enquiry Box */}
-            <div className="bg-gradient-to-br from-[#0B1B48] to-[#162B68] rounded-xl p-4 sm:p-5 text-white shadow-md">
+            <div className="bg-gradient-to-br from-[#0A2623] to-[#0E3530] rounded-xl p-4 sm:p-5 text-white shadow-md">
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <p className="text-xs font-bold text-amber-300 uppercase tracking-wider">

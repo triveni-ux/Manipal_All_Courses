@@ -55,14 +55,14 @@ export function Layout() {
                 university: currentCourse.university,
                 university_code: currentCourse.universityCode
               })}
-              className="flex-1 bg-white border-2 border-[#F26522] text-[#F26522] py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-1"
+              className="flex-1 bg-white border-2 border-[#0F766E] text-[#0F766E] py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-1"
             >
               <Download size={16} /> Brochure
             </button>
           ) : (
             <a 
               href="tel:+919986893013"
-              className="flex-1 bg-white border-2 border-[#F26522] text-[#F26522] py-3 rounded-lg font-bold text-sm text-center flex items-center justify-center gap-2"
+              className="flex-1 bg-white border-2 border-[#0F766E] text-[#0F766E] py-3 rounded-lg font-bold text-sm text-center flex items-center justify-center gap-2"
             >
               <Phone size={16} /> Talk to Us
             </a>
@@ -78,7 +78,7 @@ export function Layout() {
                 university_code: currentCourse.universityCode
               })
             })}
-            className="flex-1 bg-[#F26522] text-white py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-1"
+            className="flex-1 bg-[#0F766E] text-white py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-1"
           >
             Free Counselling <span aria-hidden="true">→</span>
           </button>

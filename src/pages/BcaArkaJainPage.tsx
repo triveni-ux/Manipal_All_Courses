@@ -353,7 +353,7 @@ export function BcaArkaJainPage() {
   ];
 
   return (
-    <div className="bg-[#FAFAFA] min-h-screen text-[#333333] relative pb-20 md:pb-8">
+    <div className="bg-[#F6FBF9] min-h-screen text-[#333333] relative pb-20 md:pb-8">
       {/* 1. Hero Section, Trust Bar & Key Highlights */}
       <MarketingHero 
         onOpenLeadModal={(trigger) => handleOpenLeadModal(trigger || 'arka_jain_bca_hero_cta')}
@@ -413,12 +413,12 @@ export function BcaArkaJainPage() {
       {/* 4. Validity Section */}
       <section className="py-16 bg-white border-y border-gray-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-indigo-50 border border-indigo-100 rounded-3xl p-8 sm:p-12">
+          <div className="bg-teal-50 border border-teal-100 rounded-3xl p-8 sm:p-12">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-4">
               Is the arka jain university bachelor of computer applications online valid?
             </h2>
             <p className="text-gray-700 leading-relaxed mb-6">
-              Arka Jain University offers this programme with UGC entitlement and holds NAAC A accreditation. It is a Jharkhand-based university under the JGI Group, not JAIN (Deemed-to-be University) in Bengaluru. Verify current UGC-DEB entitlement on the official portal (<a href="https://deb.ugc.ac.in" target="_blank" rel="noopener noreferrer" className="text-[#F26522] underline font-semibold">deb.ugc.ac.in</a>) before enrolling.
+              Arka Jain University offers this programme with UGC entitlement and holds NAAC A accreditation. It is a Jharkhand-based university under the JGI Group, not JAIN (Deemed-to-be University) in Bengaluru. Verify current UGC-DEB entitlement on the official portal (<a href="https://deb.ugc.ac.in" target="_blank" rel="noopener noreferrer" className="text-[#0F766E] underline font-semibold">deb.ugc.ac.in</a>) before enrolling.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-white p-6 rounded-2xl shadow-sm">
@@ -445,11 +445,11 @@ export function BcaArkaJainPage() {
       {/* Internal Linking & Navigation Bar */}
       <section className="py-8 bg-gray-100 border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-gray-700">
-          <Link to="/courses" className="hover:text-[#F26522] underline">Explore All Courses Hub</Link>
+          <Link to="/courses" className="hover:text-[#0F766E] underline">Explore All Courses Hub</Link>
           <span>•</span>
-          <Link to="/arka-jain-university-online-mba/" className="hover:text-[#F26522] underline">Arka Jain University Online MBA</Link>
+          <Link to="/arka-jain-university-online-mba/" className="hover:text-[#0F766E] underline">Arka Jain University Online MBA</Link>
           <span>•</span>
-          <Link to="/arka-jain-university/online-bachelor-of-computer-applications/" className="hover:text-[#F26522] underline">Online BCA Programme</Link>
+          <Link to="/arka-jain-university/online-bachelor-of-computer-applications/" className="hover:text-[#0F766E] underline">Online BCA Programme</Link>
         </div>
       </section>
 
@@ -460,15 +460,15 @@ export function BcaArkaJainPage() {
             <h2 className="text-3xl font-extrabold text-gray-900">Programme Specializations</h2>
             <p className="text-gray-600 mt-2">Core computing foundation with industry-relevant electives.</p>
           </div>
-          <div className="bg-gradient-to-r from-indigo-900 to-[#1e1b4b] rounded-3xl p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="bg-gradient-to-r from-teal-900 to-[#092320] rounded-3xl p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
-              <span className="bg-[#F26522] text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Core Track</span>
+              <span className="bg-[#0F766E] text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Core Track</span>
               <h3 className="text-2xl font-bold mt-2">General Computer Applications</h3>
-              <p className="text-indigo-200 text-sm mt-1">Covers programming, database systems, web development, data structures, and software engineering.</p>
+              <p className="text-teal-200 text-sm mt-1">Covers programming, database systems, web development, data structures, and software engineering.</p>
             </div>
             <button
               onClick={() => handleOpenLeadModal('specialization_enquire', 'Confirm Specializations')}
-              className="bg-[#F26522] hover:bg-[#d95318] text-white font-bold px-6 py-3.5 rounded-xl shadow transition-all shrink-0 text-sm"
+              className="bg-[#0F766E] hover:bg-[#115E59] text-white font-bold px-6 py-3.5 rounded-xl shadow transition-all shrink-0 text-sm"
             >
               Confirm Available Tracks
             </button>
@@ -505,7 +505,7 @@ export function BcaArkaJainPage() {
                     <tr key={idx} className="hover:bg-gray-50">
                       <td className="p-4 sm:p-5 font-semibold text-gray-900">{row.path}</td>
                       <td className="p-4 sm:p-5 text-gray-700">{row.role}</td>
-                      <td className="p-4 sm:p-5 text-[#F26522] font-bold">{row.salary}</td>
+                      <td className="p-4 sm:p-5 text-[#0F766E] font-bold">{row.salary}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -537,7 +537,7 @@ export function BcaArkaJainPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             <div className="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm">
               <h3 className="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
-                <GraduationCap className="w-6 h-6 text-[#F26522]" /> Eligibility Criteria
+                <GraduationCap className="w-6 h-6 text-[#0F766E]" /> Eligibility Criteria
               </h3>
               <p className="text-gray-700 text-sm leading-relaxed">
                 Pass in 10+2 (Higher Secondary) or equivalent from a recognized board. Confirm the minimum percentage required with our counsellor or official prospectus.
@@ -545,7 +545,7 @@ export function BcaArkaJainPage() {
             </div>
             <div className="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm">
               <h3 className="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
-                <FileText className="w-6 h-6 text-[#F26522]" /> Documents Required
+                <FileText className="w-6 h-6 text-[#0F766E]" /> Documents Required
               </h3>
               <ul className="text-sm text-gray-700 space-y-2">
                 <li>• Class 10th & 12th Marksheets / Certificates</li>
@@ -568,7 +568,7 @@ export function BcaArkaJainPage() {
                 { step: '05', title: 'Enrolment', desc: 'Pay fee online & receive LMS credentials' }
               ].map((s, idx) => (
                 <div key={idx} className="bg-gray-50 p-4 rounded-2xl border border-gray-100 text-center">
-                  <div className="text-xs font-bold text-[#F26522] mb-1">Step {s.step}</div>
+                  <div className="text-xs font-bold text-[#0F766E] mb-1">Step {s.step}</div>
                   <h4 className="font-bold text-gray-900 text-sm mb-1">{s.title}</h4>
                   <p className="text-xs text-gray-500">{s.desc}</p>
                 </div>
@@ -581,8 +581,8 @@ export function BcaArkaJainPage() {
       {/* 11. Fees and EMI */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-[#1e1b4b] text-white p-8 sm:p-12 rounded-3xl shadow-xl">
-            <span className="bg-[#F26522] text-white text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+          <div className="bg-gradient-to-br from-teal-950 via-slate-900 to-[#092320] text-white p-8 sm:p-12 rounded-3xl shadow-xl">
+            <span className="bg-[#0F766E] text-white text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
               Affordable Education
             </span>
             <h2 className="text-3xl font-extrabold mt-4 mb-3">Arka Jain Online BCA Fee & EMI</h2>
@@ -592,7 +592,7 @@ export function BcaArkaJainPage() {
             <div className="flex flex-wrap justify-center gap-4">
               <button
                 onClick={() => handleOpenLeadModal('arka_jain_bca_fees_cta', 'Check Semester Fee & EMI')}
-                className="bg-[#F26522] hover:bg-[#d95318] text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-all text-sm"
+                className="bg-[#0F766E] hover:bg-[#115E59] text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-all text-sm"
               >
                 Check Semester Fee & EMI Terms
               </button>
@@ -625,7 +625,7 @@ export function BcaArkaJainPage() {
               </ul>
             </div>
             <div className="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm text-center">
-              <Briefcase className="w-12 h-12 text-[#F26522] mx-auto mb-3" />
+              <Briefcase className="w-12 h-12 text-[#0F766E] mx-auto mb-3" />
               <h4 className="font-bold text-gray-900 text-lg">Industry-Ready Skills</h4>
               <p className="text-xs text-gray-600 mt-2">
                 Equipping graduates with practical coding aptitude, problem-solving skills, and tech interview readiness.
@@ -640,13 +640,13 @@ export function BcaArkaJainPage() {
       <section className="py-16 bg-gray-50 border-t border-gray-200 cv-auto">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+            <div className="inline-block bg-[#0F766E]/10 text-[#0F766E] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
               Verified Student Feedback
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
               What Our Students Say
             </h2>
-            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+            <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
             <p className="text-sm text-gray-600">
               Real experiences from learners who chose Arka Jain University.
             </p>
@@ -673,7 +673,7 @@ export function BcaArkaJainPage() {
                     <h4 className="font-bold text-gray-900 text-sm">{t.name}</h4>
                     <p className="text-xs text-gray-500">{t.program}</p>
                   </div>
-                  <div className="w-8 h-8 rounded-full bg-[#F26522]/10 text-[#F26522] font-bold text-xs flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-[#0F766E]/10 text-[#0F766E] font-bold text-xs flex items-center justify-center shrink-0">
                     {t.name.charAt(0)}
                   </div>
                 </div>

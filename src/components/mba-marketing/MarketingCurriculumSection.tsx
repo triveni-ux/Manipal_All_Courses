@@ -193,10 +193,10 @@ export function MarketingCurriculumSection({
       {!hideCareerOpportunities && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B19] mb-3">
               {careerTitle}
             </h2>
-            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+            <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
             <p className="text-sm sm:text-base text-gray-600">
               {careerSubtitle}
             </p>
@@ -206,19 +206,19 @@ export function MarketingCurriculumSection({
             <table className="min-w-full divide-y divide-gray-200 text-left text-sm">
               <thead className="bg-[#F8F9FA]">
                 <tr>
-                  <th scope="col" className="px-6 py-4 font-bold text-[#1A1A1A] text-xs uppercase tracking-wider">Career Path</th>
-                  <th scope="col" className="px-6 py-4 font-bold text-[#1A1A1A] text-xs uppercase tracking-wider">Example Role</th>
-                  <th scope="col" className="px-6 py-4 font-bold text-[#F26522] text-xs uppercase tracking-wider">Indicative Salary Range (p.a.)</th>
+                  <th scope="col" className="px-6 py-4 font-bold text-[#0B1B19] text-xs uppercase tracking-wider">Career Path</th>
+                  <th scope="col" className="px-6 py-4 font-bold text-[#0B1B19] text-xs uppercase tracking-wider">Example Role</th>
+                  <th scope="col" className="px-6 py-4 font-bold text-[#0F766E] text-xs uppercase tracking-wider">Indicative Salary Range (p.a.)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 bg-white">
                 {careerRoles.map((item, i) => (
-                  <tr key={i} className="hover:bg-orange-50/40 transition-colors">
+                  <tr key={i} className="hover:bg-teal-50/40 transition-colors">
                     <td className="px-6 py-4 font-semibold text-gray-900 flex items-center gap-2">
-                      <ChevronRight size={14} className="text-[#F26522]" /> {item.path}
+                      <ChevronRight size={14} className="text-[#0F766E]" /> {item.path}
                     </td>
                     <td className="px-6 py-4 text-gray-700 font-medium">{item.role}</td>
-                    <td className="px-6 py-4 font-bold text-[#F26522] whitespace-nowrap">{item.salary}</td>
+                    <td className="px-6 py-4 font-bold text-[#0F766E] whitespace-nowrap">{item.salary}</td>
                   </tr>
                 ))}
               </tbody>
@@ -233,7 +233,7 @@ export function MarketingCurriculumSection({
           <div className="mt-8 text-center">
             <button
               onClick={() => onDownloadCurriculum ? onDownloadCurriculum('Career Opportunities Counselling') : undefined}
-              className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+              className="bg-[#0A2623] hover:bg-[#0F3833] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
             >
               <span>Explore High-Growth Roles for Your Profile</span>
               <ChevronRight size={16} />
@@ -246,16 +246,16 @@ export function MarketingCurriculumSection({
       )}
 
       {/* Section 6: Curriculum */}
-      <section className="bg-[#FAFAFA] py-14 border-y border-gray-200 cv-auto">
+      <section className="bg-[#F6FBF9] py-14 border-y border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+            <div className="inline-block bg-[#0F766E]/10 text-[#0F766E] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
               Industry-Aligned Syllabus
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B19] mb-3">
               {effectiveCurriculumTitle}
             </h2>
-            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+            <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
             <p className="text-sm sm:text-base text-gray-600">
               {effectiveCurriculumSubtitle}
             </p>
@@ -269,7 +269,7 @@ export function MarketingCurriculumSection({
                 onClick={() => setActiveSemester(s.sem)}
                 className={`px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${
                   activeSemester === s.sem
-                    ? 'bg-[#F26522] text-white shadow-md'
+                    ? 'bg-[#0F766E] text-white shadow-md'
                     : 'bg-white text-gray-700 border border-gray-200 hover:border-gray-300'
                 }`}
               >
@@ -282,13 +282,13 @@ export function MarketingCurriculumSection({
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm max-w-4xl mx-auto">
             <div className="flex items-center justify-between border-b border-gray-100 pb-4 mb-6">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-[#1A1A1A]">
+                <h3 className="text-lg sm:text-xl font-bold text-[#0B1B19]">
                   {semesterData[activeSemester - 1].title}
                 </h3>
                 <p className="text-xs text-gray-500">6 Modular Courses with Hands-on Evaluations</p>
               </div>
               {semesterData[activeSemester - 1].isSpecialization && (
-                <span className="bg-orange-50 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full border border-orange-200">
+                <span className="bg-teal-50 text-[#0F766E] text-xs font-bold px-3 py-1 rounded-full border border-teal-200">
                   Specialization Track
                 </span>
               )}
@@ -296,8 +296,8 @@ export function MarketingCurriculumSection({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {semesterData[activeSemester - 1].subjects.map((sub, idx) => (
-                <div key={idx} className="flex items-start gap-3 p-3.5 bg-[#FAFAFA] rounded-xl border border-gray-100">
-                  <div className="w-6 h-6 rounded-full bg-[#F26522]/10 text-[#F26522] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                <div key={idx} className="flex items-start gap-3 p-3.5 bg-[#F6FBF9] rounded-xl border border-gray-100">
+                  <div className="w-6 h-6 rounded-full bg-[#0F766E]/10 text-[#0F766E] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                     {idx + 1}
                   </div>
                   <div>
@@ -314,7 +314,7 @@ export function MarketingCurriculumSection({
               </p>
               <button
                 onClick={() => onDownloadCurriculum('All Universities Curriculum')}
-                className="w-full sm:w-auto bg-[#F26522] hover:bg-[#D4551A] text-white px-5 py-2.5 rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-2 shadow-sm"
+                className="w-full sm:w-auto bg-[#0F766E] hover:bg-[#115E59] text-white px-5 py-2.5 rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-2 shadow-sm"
               >
                 <Download size={14} /> Get Full Syllabus PDF
               </button>
@@ -326,13 +326,13 @@ export function MarketingCurriculumSection({
       {/* Section 7: Download Curriculum by University */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+          <div className="inline-block bg-[#0F766E]/10 text-[#0F766E] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
             Compare &amp; Download
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B19] mb-3">
             {downloadTitle}
           </h2>
-          <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+          <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
           <p className="text-sm sm:text-base text-gray-600">
             {downloadSubtitle}
           </p>
@@ -372,7 +372,7 @@ export function MarketingCurriculumSection({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10"></div>
                 
                 {/* Official University Logo Badge */}
-                <div className="absolute top-3 left-3 bg-white rounded-xl px-2.5 py-1.5 shadow-md border border-gray-100 flex items-center justify-center h-10 min-w-[85px] max-w-[130px] group-hover:border-[#F26522] transition-colors z-10">
+                <div className="absolute top-3 left-3 bg-white rounded-xl px-2.5 py-1.5 shadow-md border border-gray-100 flex items-center justify-center h-10 min-w-[85px] max-w-[130px] group-hover:border-[#0F766E] transition-colors z-10">
                   <img 
                     src={univ.logo} 
                     alt={`${univ.name} Logo`} 
@@ -399,8 +399,8 @@ export function MarketingCurriculumSection({
                   <h3 className="text-lg font-bold text-white drop-shadow-sm leading-snug mb-0.5">
                     {univ.name}
                   </h3>
-                  <div className="flex items-center gap-1.5 text-xs text-orange-200 font-medium">
-                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#F26522]"></span>
+                  <div className="flex items-center gap-1.5 text-xs text-teal-200 font-medium">
+                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span>
                     <span>{univ.specialization || specializationName || "MBA in Finance"}</span>
                   </div>
                 </div>
@@ -411,23 +411,23 @@ export function MarketingCurriculumSection({
                 <div className="space-y-2.5 text-xs text-gray-600">
                   <div className="flex items-center justify-between py-1.5 border-b border-gray-100">
                     <span className="flex items-center gap-1.5 text-gray-500">
-                      <Calendar size={13} className="text-[#F26522]" /> Duration:
+                      <Calendar size={13} className="text-[#0F766E]" /> Duration:
                     </span>
                     <span className="font-bold text-gray-900">{univ.duration}</span>
                   </div>
 
                   <div className="flex items-center justify-between py-1.5 border-b border-gray-100">
                     <span className="flex items-center gap-1.5 text-gray-500">
-                      <CreditCard size={13} className="text-[#F26522]" /> EMI Starts With:
+                      <CreditCard size={13} className="text-[#0F766E]" /> EMI Starts With:
                     </span>
-                    <span className="font-bold text-[#F26522]">
+                    <span className="font-bold text-[#0F766E]">
                       {effectiveEmi}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between py-1.5 border-b border-gray-100">
                     <span className="flex items-center gap-1.5 text-gray-500">
-                      <Building2 size={13} className="text-[#F26522]" /> Batch Start Date:
+                      <Building2 size={13} className="text-[#0F766E]" /> Batch Start Date:
                     </span>
                     <span className="font-semibold text-gray-800">
                       {effectiveBatch}
@@ -442,7 +442,7 @@ export function MarketingCurriculumSection({
 
                 <button
                   onClick={() => onDownloadCurriculum(univ.name)}
-                  className="w-full bg-white hover:bg-[#F26522] border-2 border-[#F26522] text-[#F26522] hover:text-white py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 group-hover:shadow-md"
+                  className="w-full bg-white hover:bg-[#0F766E] border-2 border-[#0F766E] text-[#0F766E] hover:text-white py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 group-hover:shadow-md"
                 >
                   <Download size={14} /> Download Curriculum
                   {univ.pdfSize && !univ.pdfSize.includes("Download") && (
@@ -456,8 +456,8 @@ export function MarketingCurriculumSection({
         </div>
 
         {/* Relevant CTA with Microtext after University Curriculum Downloads (Requirement 4) */}
-        <div className="mt-12 bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 border border-orange-200 rounded-2xl p-6 sm:p-8 text-center max-w-4xl mx-auto shadow-xs">
-          <h3 className="text-lg sm:text-xl font-bold text-[#0B1B48] mb-2">
+        <div className="mt-12 bg-gradient-to-r from-teal-50 via-emerald-50/60 to-teal-50 border border-teal-200 rounded-2xl p-6 sm:p-8 text-center max-w-4xl mx-auto shadow-xs">
+          <h3 className="text-lg sm:text-xl font-bold text-[#0A2623] mb-2">
             Need Help Comparing Electives &amp; Exam Patterns Across Universities?
           </h3>
           <p className="text-xs sm:text-sm text-gray-600 mb-4 max-w-2xl mx-auto">
@@ -465,7 +465,7 @@ export function MarketingCurriculumSection({
           </p>
           <button
             onClick={() => onDownloadCurriculum('Compare All University Syllabi')}
-            className="bg-[#F26522] hover:bg-[#D4551A] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+            className="bg-[#0F766E] hover:bg-[#115E59] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
           >
             <Download size={15} /> Request Complete University Syllabus Comparison
           </button>

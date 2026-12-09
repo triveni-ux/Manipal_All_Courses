@@ -67,7 +67,7 @@ export function CourseTabs() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#D44A0B] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E] mb-2">
               Program Directory
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
@@ -79,7 +79,7 @@ export function CourseTabs() {
           </div>
           <Link
             to="/courses"
-            className="text-sm font-semibold text-slate-900 hover:text-[#D44A0B] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+            className="text-sm font-semibold text-slate-900 hover:text-[#0F766E] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
           >
             <span>Open Full Program Directory</span>
             <ArrowRight size={15} />
@@ -153,7 +153,7 @@ export function CourseTabs() {
                 setActiveUniversity('ALL');
                 setShowAllPrograms(false);
               }}
-              className="bg-[#E8530E] hover:bg-[#CC4406] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer"
+              className="bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer"
             >
               Reset Filters
             </button>
@@ -197,7 +197,7 @@ export function CourseTabs() {
 
                     {/* Title & University */}
                     <h3 className="font-display text-base sm:text-lg font-bold text-slate-950 leading-snug mt-4 mb-1">
-                      <Link to={course.slug} className="hover:text-[#D44A0B] transition-colors">
+                      <Link to={course.slug} className="hover:text-[#0F766E] transition-colors">
                         {course.degree}
                       </Link>
                     </h3>
@@ -206,7 +206,7 @@ export function CourseTabs() {
                     {/* Specs & Eligibility */}
                     <div className="space-y-2 text-xs sm:text-[13px] text-slate-600 mb-5">
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 size={15} className="text-[#E8530E] mt-0.5 shrink-0" />
+                        <CheckCircle2 size={15} className="text-[#0F766E] mt-0.5 shrink-0" />
                         <span className="line-clamp-2">{course.eligibility}</span>
                       </div>
                       {specCount > 0 && (
@@ -233,7 +233,7 @@ export function CourseTabs() {
                       </div>
                       <div className="text-right">
                         <span className="text-[11px] text-slate-400 block">Monthly EMI</span>
-                        <span className="font-semibold text-[#D44A0B]">
+                        <span className="font-semibold text-[#0F766E]">
                           {course.emi ? `From ₹${course.emi}/mo` : 'Semester Plans'}
                         </span>
                       </div>
@@ -253,7 +253,7 @@ export function CourseTabs() {
                             page_url: window.location.href,
                           })
                         }
-                        className="flex-1 bg-[#E8530E] hover:bg-[#CC4406] text-white text-xs sm:text-sm font-semibold py-2.5 px-3.5 rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer text-center"
+                        className="flex-1 bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-semibold py-2.5 px-3.5 rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer text-center"
                       >
                         Get Counselling
                       </button>
@@ -283,7 +283,7 @@ export function CourseTabs() {
             </button>
             <Link
               to="/courses"
-              className="text-sm font-semibold text-[#D44A0B] hover:underline inline-flex items-center gap-1"
+              className="text-sm font-semibold text-[#0F766E] hover:underline inline-flex items-center gap-1"
             >
               <span>Filter by UG / PG in Full Directory</span>
               <ArrowRight size={14} />

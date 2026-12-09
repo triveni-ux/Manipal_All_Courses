@@ -220,7 +220,7 @@ export function Navbar() {
   return (
     <div className="fixed top-0 left-0 right-0 z-50">
       {!isNoBannerPage && (
-        <div className="bg-[#1A1A1A] text-white font-medium text-[10px] sm:text-xs py-1.5 px-4 text-center">
+        <div className="bg-[#0B1B19] text-white font-medium text-[10px] sm:text-xs py-1.5 px-4 text-center">
           🚨 Admissions Filling Up Fast! Limited Seats Available for the Upcoming Batch.
         </div>
       )}
@@ -228,15 +228,15 @@ export function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2 mr-4 md:mr-8">
+            <Link to="/" className="flex items-center gap-2 mr-4 md:mr-8 shrink-0">
               <img 
-                src="/images/logo.svg" 
-                alt="Marvell Education" 
-                width="160" 
-                height="40" 
+                src="/images/muj_jaipur_logo.svg" 
+                alt="Manipal University" 
+                width="140" 
+                height="51" 
                 decoding="async" 
-                className="h-6 md:h-10 w-auto object-contain" 
-                onError={(e) => { (e.currentTarget as HTMLImageElement).src = 'https://marvelleducation.com/assets/images/logo.png'; }} 
+                className="h-9 md:h-11 w-auto object-contain" 
+                onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/online-manipal.svg'; }} 
               />
             </Link>
 
@@ -244,16 +244,16 @@ export function Navbar() {
             <div className="hidden md:flex items-center space-x-8">
               {/* Universities Dropdown */}
               <div className="relative group">
-                <span className="text-[#333333] hover:text-[#F26522] font-medium flex items-center gap-1 cursor-pointer">
+                <span className="text-[#333333] hover:text-[#0F766E] font-medium flex items-center gap-1 cursor-pointer">
                   Universities <span className="text-xs">▼</span>
                 </span>
                 <div className="absolute top-full left-0 mt-2 w-64 bg-white shadow-lg rounded-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 border border-gray-100">
-                  <Link to="/university/manipal-university-jaipur-muj" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#F5F5F5] hover:text-[#F26522]">Manipal University Jaipur</Link>
-                  <Link to="/university/sikkim-manipal-university-smu" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#F5F5F5] hover:text-[#F26522]">Sikkim Manipal University</Link>
-                  <Link to="/university/amity-university-online" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#F5F5F5] hover:text-[#F26522]">Amity University Online</Link>
-                  <Link to="/university/lpu-online" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#F5F5F5] hover:text-[#F26522]">LPU Online</Link>
-                  <Link to="/university/gla-university-online" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#F5F5F5] hover:text-[#F26522]">GLA University Online</Link>
-                  <Link to="/university/arka-jain-university" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#F5F5F5] hover:text-[#F26522]">Arka Jain University</Link>
+                  <Link to="/university/manipal-university-jaipur-muj" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#EDF7F4] hover:text-[#0F766E]">Manipal University Jaipur</Link>
+                  <Link to="/university/sikkim-manipal-university-smu" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#EDF7F4] hover:text-[#0F766E]">Sikkim Manipal University</Link>
+                  <Link to="/university/amity-university-online" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#EDF7F4] hover:text-[#0F766E]">Amity University Online</Link>
+                  <Link to="/university/lpu-online" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#EDF7F4] hover:text-[#0F766E]">LPU Online</Link>
+                  <Link to="/university/gla-university-online" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#EDF7F4] hover:text-[#0F766E]">GLA University Online</Link>
+                  <Link to="/university/arka-jain-university" className="block px-4 py-2 text-sm text-[#333333] hover:bg-[#EDF7F4] hover:text-[#0F766E]">Arka Jain University</Link>
                 </div>
               </div>
 
@@ -266,13 +266,13 @@ export function Navbar() {
                 <button
                   ref={programsButtonRef}
                   onClick={() => setIsProgramsOpen(!isProgramsOpen)}
-                  className={`text-[#333333] hover:text-[#F26522] font-medium flex items-center gap-1 cursor-pointer transition-colors ${
-                    isProgramsOpen ? 'text-[#F26522]' : ''
+                  className={`text-[#333333] hover:text-[#0F766E] font-medium flex items-center gap-1 cursor-pointer transition-colors ${
+                    isProgramsOpen ? 'text-[#0F766E]' : ''
                   }`}
                   aria-expanded={isProgramsOpen}
                 >
                   <span>Programs</span>
-                  <ChevronDown size={14} className={`transition-transform duration-200 ${isProgramsOpen ? 'rotate-180 text-[#F26522]' : ''}`} />
+                  <ChevronDown size={14} className={`transition-transform duration-200 ${isProgramsOpen ? 'rotate-180 text-[#0F766E]' : ''}`} />
                 </button>
 
                 {/* Programs Mega Flyout Menu */}
@@ -295,15 +295,15 @@ export function Navbar() {
                             onMouseEnter={() => setActiveProgramTab('MBA')}
                             className={`w-full text-left px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-between transition-all cursor-pointer ${
                               activeProgramTab === 'MBA'
-                                ? 'bg-white text-[#F26522] shadow-sm border border-orange-200'
+                                ? 'bg-white text-[#0F766E] shadow-sm border border-teal-200'
                                 : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
                             }`}
                           >
                             <span className="flex items-center gap-2">
-                              <GraduationCap size={16} className={activeProgramTab === 'MBA' ? 'text-[#F26522]' : 'text-gray-500'} />
+                              <GraduationCap size={16} className={activeProgramTab === 'MBA' ? 'text-[#0F766E]' : 'text-gray-500'} />
                               <span>MBA</span>
                             </span>
-                            <span className="text-[10px] font-semibold bg-orange-100 text-[#F26522] px-1.5 py-0.5 rounded-md">
+                            <span className="text-[10px] font-semibold bg-teal-100 text-[#0F766E] px-1.5 py-0.5 rounded-md">
                               13 Tracks
                             </span>
                           </button>
@@ -315,12 +315,12 @@ export function Navbar() {
                             onMouseEnter={() => setActiveProgramTab('MCA')}
                             className={`w-full text-left px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-between transition-all cursor-pointer ${
                               activeProgramTab === 'MCA'
-                                ? 'bg-white text-[#F26522] shadow-sm border border-orange-200'
+                                ? 'bg-white text-[#0F766E] shadow-sm border border-teal-200'
                                 : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
                             }`}
                           >
                             <span className="flex items-center gap-2">
-                              <Laptop size={16} className={activeProgramTab === 'MCA' ? 'text-[#F26522]' : 'text-gray-500'} />
+                              <Laptop size={16} className={activeProgramTab === 'MCA' ? 'text-[#0F766E]' : 'text-gray-500'} />
                               <span>MCA</span>
                             </span>
                             <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-md">
@@ -335,12 +335,12 @@ export function Navbar() {
                             onMouseEnter={() => setActiveProgramTab('BCA')}
                             className={`w-full text-left px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-between transition-all cursor-pointer ${
                               activeProgramTab === 'BCA'
-                                ? 'bg-white text-[#F26522] shadow-sm border border-orange-200'
+                                ? 'bg-white text-[#0F766E] shadow-sm border border-teal-200'
                                 : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
                             }`}
                           >
                             <span className="flex items-center gap-2">
-                              <Laptop size={16} className={activeProgramTab === 'BCA' ? 'text-[#F26522]' : 'text-gray-500'} />
+                              <Laptop size={16} className={activeProgramTab === 'BCA' ? 'text-[#0F766E]' : 'text-gray-500'} />
                               <span>BCA</span>
                             </span>
                             <span className="text-[10px] text-gray-500">3 Years</span>
@@ -353,12 +353,12 @@ export function Navbar() {
                             onMouseEnter={() => setActiveProgramTab('BBA')}
                             className={`w-full text-left px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-between transition-all cursor-pointer ${
                               activeProgramTab === 'BBA'
-                                ? 'bg-white text-[#F26522] shadow-sm border border-orange-200'
+                                ? 'bg-white text-[#0F766E] shadow-sm border border-teal-200'
                                 : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
                             }`}
                           >
                             <span className="flex items-center gap-2">
-                              <Briefcase size={16} className={activeProgramTab === 'BBA' ? 'text-[#F26522]' : 'text-gray-500'} />
+                              <Briefcase size={16} className={activeProgramTab === 'BBA' ? 'text-[#0F766E]' : 'text-gray-500'} />
                               <span>BBA</span>
                             </span>
                             <span className="text-[10px] text-gray-500">3 Years</span>
@@ -371,12 +371,12 @@ export function Navbar() {
                             onMouseEnter={() => setActiveProgramTab('B.Com')}
                             className={`w-full text-left px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-between transition-all cursor-pointer ${
                               activeProgramTab === 'B.Com'
-                                ? 'bg-white text-[#F26522] shadow-sm border border-orange-200'
+                                ? 'bg-white text-[#0F766E] shadow-sm border border-teal-200'
                                 : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
                             }`}
                           >
                             <span className="flex items-center gap-2">
-                              <FileSpreadsheet size={16} className={activeProgramTab === 'B.Com' ? 'text-[#F26522]' : 'text-gray-500'} />
+                              <FileSpreadsheet size={16} className={activeProgramTab === 'B.Com' ? 'text-[#0F766E]' : 'text-gray-500'} />
                               <span>B.Com</span>
                             </span>
                             <span className="text-[10px] text-gray-500">UG</span>
@@ -389,12 +389,12 @@ export function Navbar() {
                             onMouseEnter={() => setActiveProgramTab('M.Com')}
                             className={`w-full text-left px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-between transition-all cursor-pointer ${
                               activeProgramTab === 'M.Com'
-                                ? 'bg-white text-[#F26522] shadow-sm border border-orange-200'
+                                ? 'bg-white text-[#0F766E] shadow-sm border border-teal-200'
                                 : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
                             }`}
                           >
                             <span className="flex items-center gap-2">
-                              <FileSpreadsheet size={16} className={activeProgramTab === 'M.Com' ? 'text-[#F26522]' : 'text-gray-500'} />
+                              <FileSpreadsheet size={16} className={activeProgramTab === 'M.Com' ? 'text-[#0F766E]' : 'text-gray-500'} />
                               <span>M.Com</span>
                             </span>
                             <span className="text-[10px] text-gray-500">PG</span>
@@ -407,12 +407,12 @@ export function Navbar() {
                             onMouseEnter={() => setActiveProgramTab('BA / MA')}
                             className={`w-full text-left px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-between transition-all cursor-pointer ${
                               activeProgramTab === 'BA / MA'
-                                ? 'bg-white text-[#F26522] shadow-sm border border-orange-200'
+                                ? 'bg-white text-[#0F766E] shadow-sm border border-teal-200'
                                 : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
                             }`}
                           >
                             <span className="flex items-center gap-2">
-                              <BookOpen size={16} className={activeProgramTab === 'BA / MA' ? 'text-[#F26522]' : 'text-gray-500'} />
+                              <BookOpen size={16} className={activeProgramTab === 'BA / MA' ? 'text-[#0F766E]' : 'text-gray-500'} />
                               <span>BA / MA</span>
                             </span>
                             <span className="text-[10px] text-gray-500">Arts</span>
@@ -424,7 +424,7 @@ export function Navbar() {
                         <Link
                           to="/courses"
                           onClick={() => setIsProgramsOpen(false)}
-                          className="flex items-center justify-between px-3 py-2 text-xs font-bold text-[#0B1B48] hover:text-[#F26522] transition-colors"
+                          className="flex items-center justify-between px-3 py-2 text-xs font-bold text-[#0A2623] hover:text-[#0F766E] transition-colors"
                         >
                           <span>All 20+ Programmes</span>
                           <ArrowRight size={13} />
@@ -441,7 +441,7 @@ export function Navbar() {
                             <div>
                               <div className="flex items-center gap-2">
                                 <h4 className="text-sm font-extrabold text-gray-900">Online MBA Specializations</h4>
-                                <span className="bg-orange-100 text-[#F26522] text-[10px] font-bold px-2 py-0.5 rounded-full">
+                                <span className="bg-teal-100 text-[#0F766E] text-[10px] font-bold px-2 py-0.5 rounded-full">
                                   2-Year Degree
                                 </span>
                               </div>
@@ -452,7 +452,7 @@ export function Navbar() {
                             <Link
                               to="/courses?category=Management"
                               onClick={() => setIsProgramsOpen(false)}
-                              className="text-xs font-bold text-[#F26522] hover:underline flex items-center gap-1 shrink-0"
+                              className="text-xs font-bold text-[#0F766E] hover:underline flex items-center gap-1 shrink-0"
                             >
                               <span>View All MBA</span>
                               <ChevronRight size={14} />
@@ -466,10 +466,10 @@ export function Navbar() {
                                 key={spec.slug}
                                 to={spec.slug}
                                 onClick={() => setIsProgramsOpen(false)}
-                                className="group p-2.5 rounded-xl border border-gray-100 hover:border-[#F26522]/60 hover:bg-orange-50/40 transition-all flex items-center justify-between"
+                                className="group p-2.5 rounded-xl border border-gray-100 hover:border-[#0F766E]/60 hover:bg-teal-50/40 transition-all flex items-center justify-between"
                               >
                                 <div>
-                                  <div className="text-xs font-bold text-gray-800 group-hover:text-[#F26522] transition-colors">
+                                  <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F766E] transition-colors">
                                     {spec.name}
                                   </div>
                                   {spec.tag && (
@@ -478,7 +478,7 @@ export function Navbar() {
                                     </span>
                                   )}
                                 </div>
-                                <ChevronRight size={14} className="text-gray-300 group-hover:text-[#F26522] transition-colors" />
+                                <ChevronRight size={14} className="text-gray-300 group-hover:text-[#0F766E] transition-colors" />
                               </Link>
                             ))}
                           </div>
@@ -494,7 +494,7 @@ export function Navbar() {
                                   key={u.slug}
                                   to={u.slug}
                                   onClick={() => setIsProgramsOpen(false)}
-                                  className="text-[11px] font-medium text-gray-600 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2 py-0.5 rounded-md transition-colors"
+                                  className="text-[11px] font-medium text-gray-600 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2 py-0.5 rounded-md transition-colors"
                                 >
                                   {u.name}
                                 </Link>
@@ -522,7 +522,7 @@ export function Navbar() {
                             <Link
                               to="/online-mca/"
                               onClick={() => setIsProgramsOpen(false)}
-                              className="text-xs font-bold text-[#F26522] hover:underline flex items-center gap-1 shrink-0"
+                              className="text-xs font-bold text-[#0F766E] hover:underline flex items-center gap-1 shrink-0"
                             >
                               <span>All MCA</span>
                               <ChevronRight size={14} />
@@ -536,10 +536,10 @@ export function Navbar() {
                                 key={spec.slug}
                                 to={spec.slug}
                                 onClick={() => setIsProgramsOpen(false)}
-                                className="group p-2.5 rounded-xl border border-gray-100 hover:border-[#F26522]/60 hover:bg-blue-50/40 transition-all flex items-center justify-between"
+                                className="group p-2.5 rounded-xl border border-gray-100 hover:border-[#0F766E]/60 hover:bg-blue-50/40 transition-all flex items-center justify-between"
                               >
                                 <div>
-                                  <div className="text-xs font-bold text-gray-800 group-hover:text-[#F26522] transition-colors">
+                                  <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F766E] transition-colors">
                                     {spec.name}
                                   </div>
                                   {spec.tag && (
@@ -548,7 +548,7 @@ export function Navbar() {
                                     </span>
                                   )}
                                 </div>
-                                <ChevronRight size={14} className="text-gray-300 group-hover:text-[#F26522] transition-colors" />
+                                <ChevronRight size={14} className="text-gray-300 group-hover:text-[#0F766E] transition-colors" />
                               </Link>
                             ))}
                           </div>
@@ -567,10 +567,10 @@ export function Navbar() {
 
                           <div className="space-y-3">
                             {BCA_PROGRAMS.map((item) => (
-                              <div key={item.slug} className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all">
+                              <div key={item.slug} className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all">
                                 <div className="flex items-start justify-between mb-2">
                                   <div>
-                                    <span className="text-[10px] font-bold bg-orange-100 text-[#F26522] px-2 py-0.5 rounded-full inline-block mb-1">
+                                    <span className="text-[10px] font-bold bg-teal-100 text-[#0F766E] px-2 py-0.5 rounded-full inline-block mb-1">
                                       Manipal University Jaipur • NAAC A+
                                     </span>
                                     <h5 className="text-sm font-bold text-gray-900">{item.title}</h5>
@@ -584,7 +584,7 @@ export function Navbar() {
                                 <Link
                                   to={item.slug}
                                   onClick={() => setIsProgramsOpen(false)}
-                                  className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#F26522] hover:bg-[#D4551A] px-4 py-2 rounded-lg transition-colors"
+                                  className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#0F766E] hover:bg-[#115E59] px-4 py-2 rounded-lg transition-colors"
                                 >
                                   <span>View BCA Programme Details</span>
                                   <ArrowRight size={13} />
@@ -607,10 +607,10 @@ export function Navbar() {
 
                           <div className="space-y-3">
                             {BBA_PROGRAMS.map((item) => (
-                              <div key={item.slug} className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all">
+                              <div key={item.slug} className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all">
                                 <div className="flex items-start justify-between mb-2">
                                   <div>
-                                    <span className="text-[10px] font-bold bg-orange-100 text-[#F26522] px-2 py-0.5 rounded-full inline-block mb-1">
+                                    <span className="text-[10px] font-bold bg-teal-100 text-[#0F766E] px-2 py-0.5 rounded-full inline-block mb-1">
                                       Manipal University Jaipur • NAAC A+
                                     </span>
                                     <h5 className="text-sm font-bold text-gray-900">{item.title}</h5>
@@ -624,7 +624,7 @@ export function Navbar() {
                                 <Link
                                   to={item.slug}
                                   onClick={() => setIsProgramsOpen(false)}
-                                  className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#F26522] hover:bg-[#D4551A] px-4 py-2 rounded-lg transition-colors"
+                                  className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#0F766E] hover:bg-[#115E59] px-4 py-2 rounded-lg transition-colors"
                                 >
                                   <span>View BBA Programme Details</span>
                                   <ArrowRight size={13} />
@@ -647,7 +647,7 @@ export function Navbar() {
 
                           <div className="grid grid-cols-1 gap-3">
                             {BCOM_PROGRAMS.map((item) => (
-                              <div key={item.slug} className="p-3.5 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+                              <div key={item.slug} className="p-3.5 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
                                 <div>
                                   <h5 className="text-xs font-bold text-gray-900 mb-1">{item.title}</h5>
                                   <p className="text-[11px] text-gray-600 mb-2">{item.desc}</p>
@@ -657,7 +657,7 @@ export function Navbar() {
                                   <Link
                                     to={item.slug}
                                     onClick={() => setIsProgramsOpen(false)}
-                                    className="text-xs font-bold text-[#F26522] hover:underline flex items-center gap-1"
+                                    className="text-xs font-bold text-[#0F766E] hover:underline flex items-center gap-1"
                                   >
                                     <span>Details</span>
                                     <ChevronRight size={13} />
@@ -681,7 +681,7 @@ export function Navbar() {
 
                           <div className="grid grid-cols-1 gap-3">
                             {MCOM_PROGRAMS.map((item) => (
-                              <div key={item.slug} className="p-3.5 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+                              <div key={item.slug} className="p-3.5 rounded-xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
                                 <div>
                                   <h5 className="text-xs font-bold text-gray-900 mb-1">{item.title}</h5>
                                   <p className="text-[11px] text-gray-600 mb-2">{item.desc}</p>
@@ -691,7 +691,7 @@ export function Navbar() {
                                   <Link
                                     to={item.slug}
                                     onClick={() => setIsProgramsOpen(false)}
-                                    className="text-xs font-bold text-[#F26522] hover:underline flex items-center gap-1"
+                                    className="text-xs font-bold text-[#0F766E] hover:underline flex items-center gap-1"
                                   >
                                     <span>Details</span>
                                     <ChevronRight size={13} />
@@ -719,17 +719,17 @@ export function Navbar() {
                                 key={item.slug}
                                 to={item.slug}
                                 onClick={() => setIsProgramsOpen(false)}
-                                className="group p-2.5 rounded-xl border border-gray-100 hover:border-[#F26522]/60 hover:bg-amber-50/40 transition-all flex items-center justify-between"
+                                className="group p-2.5 rounded-xl border border-gray-100 hover:border-[#0F766E]/60 hover:bg-teal-50/40 transition-all flex items-center justify-between"
                               >
                                 <div>
-                                  <div className="text-xs font-bold text-gray-800 group-hover:text-[#F26522] transition-colors">
+                                  <div className="text-xs font-bold text-gray-800 group-hover:text-[#0F766E] transition-colors">
                                     {item.title}
                                   </div>
                                   <span className="text-[10px] text-gray-500">
                                     {item.university} • {item.duration}
                                   </span>
                                 </div>
-                                <ChevronRight size={14} className="text-gray-300 group-hover:text-[#F26522] transition-colors" />
+                                <ChevronRight size={14} className="text-gray-300 group-hover:text-[#0F766E] transition-colors" />
                               </Link>
                             ))}
                           </div>
@@ -740,8 +740,8 @@ export function Navbar() {
                 )}
               </div>
 
-              <Link to="/faqs" className="text-[#333333] hover:text-[#F26522] font-medium">FAQs</Link>
-              <Link to="/contact" className="text-[#333333] hover:text-[#F26522] font-medium">Contact</Link>
+              <Link to="/faqs" className="text-[#333333] hover:text-[#0F766E] font-medium">FAQs</Link>
+              <Link to="/contact" className="text-[#333333] hover:text-[#0F766E] font-medium">Contact</Link>
               
               <div className="flex items-center gap-4">
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#25D366] hover:text-[#128C7E] flex items-center gap-1">
@@ -750,12 +750,12 @@ export function Navbar() {
                   </svg>
                   WhatsApp
                 </a>
-                <a href="tel:+919986893013" className="text-sm font-semibold text-[#666666] hover:text-[#F26522] flex items-center gap-1">
+                <a href="tel:+919986893013" className="text-sm font-semibold text-[#666666] hover:text-[#0F766E] flex items-center gap-1">
                   <Phone size={16} /> +91 99868 93013
                 </a>
                 <button 
                   onClick={handleApplyClick}
-                  className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-2 rounded-lg font-semibold transition-transform hover:scale-105 cursor-pointer"
+                  className="bg-[#0F766E] hover:bg-[#115E59] text-white px-6 py-2 rounded-lg font-semibold transition-transform hover:scale-105 cursor-pointer"
                 >
                   Get Details
                 </button>
@@ -769,12 +769,12 @@ export function Navbar() {
                   <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
                 </svg>
               </a>
-              <a href="tel:+919986893013" className="text-[#F26522] hover:text-[#D4551A]">
+              <a href="tel:+919986893013" className="text-[#0F766E] hover:text-[#115E59]">
                 <Phone size={24} />
               </a>
               <button 
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-[#333333] hover:text-[#F26522] ml-2 cursor-pointer"
+                className="text-[#333333] hover:text-[#0F766E] ml-2 cursor-pointer"
                 aria-label="Toggle Menu"
               >
                 {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
@@ -795,26 +795,26 @@ export function Navbar() {
                   className="w-full flex items-center justify-between py-2 text-base font-bold text-gray-900"
                 >
                   <span>Universities</span>
-                  <ChevronDown size={18} className={`transition-transform ${mobileUniversitiesExpanded ? 'rotate-180 text-[#F26522]' : ''}`} />
+                  <ChevronDown size={18} className={`transition-transform ${mobileUniversitiesExpanded ? 'rotate-180 text-[#0F766E]' : ''}`} />
                 </button>
                 {mobileUniversitiesExpanded && (
-                  <div className="pl-3 py-1 space-y-1.5 border-l-2 border-orange-200 ml-1">
-                    <Link to="/university/manipal-university-jaipur-muj" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#F26522]">
+                  <div className="pl-3 py-1 space-y-1.5 border-l-2 border-teal-200 ml-1">
+                    <Link to="/university/manipal-university-jaipur-muj" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#0F766E]">
                       Manipal University Jaipur
                     </Link>
-                    <Link to="/university/sikkim-manipal-university-smu" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#F26522]">
+                    <Link to="/university/sikkim-manipal-university-smu" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#0F766E]">
                       Sikkim Manipal University
                     </Link>
-                    <Link to="/university/amity-university-online" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#F26522]">
+                    <Link to="/university/amity-university-online" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#0F766E]">
                       Amity University Online
                     </Link>
-                    <Link to="/university/lpu-online" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#F26522]">
+                    <Link to="/university/lpu-online" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#0F766E]">
                       LPU Online
                     </Link>
-                    <Link to="/university/gla-university-online" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#F26522]">
+                    <Link to="/university/gla-university-online" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#0F766E]">
                       GLA University Online
                     </Link>
-                    <Link to="/university/arka-jain-university" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#F26522]">
+                    <Link to="/university/arka-jain-university" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 text-sm text-gray-700 hover:text-[#0F766E]">
                       Arka Jain University
                     </Link>
                   </div>
@@ -830,43 +830,43 @@ export function Navbar() {
                 >
                   <span className="flex items-center gap-1.5">
                     <span>Programs</span>
-                    <span className="text-[10px] bg-orange-100 text-[#F26522] px-1.5 py-0.5 rounded font-semibold">20+ Degrees</span>
+                    <span className="text-[10px] bg-teal-100 text-[#0F766E] px-1.5 py-0.5 rounded font-semibold">20+ Degrees</span>
                   </span>
-                  <ChevronDown size={18} className={`transition-transform ${mobileProgramsExpanded ? 'rotate-180 text-[#F26522]' : ''}`} />
+                  <ChevronDown size={18} className={`transition-transform ${mobileProgramsExpanded ? 'rotate-180 text-[#0F766E]' : ''}`} />
                 </button>
 
                 {mobileProgramsExpanded && (
                   <div className="pl-2 space-y-2 pt-1">
                     {/* MBA Mobile Accordion */}
-                    <div className="bg-orange-50/50 rounded-xl p-2 border border-orange-100">
+                    <div className="bg-teal-50/50 rounded-xl p-2 border border-teal-100">
                       <button
                         type="button"
                         onClick={() => setMobileMbaExpanded(!mobileMbaExpanded)}
                         className="w-full flex items-center justify-between text-sm font-bold text-gray-900"
                       >
                         <span className="flex items-center gap-2">
-                          <GraduationCap size={16} className="text-[#F26522]" />
+                          <GraduationCap size={16} className="text-[#0F766E]" />
                           <span>MBA Specializations</span>
                         </span>
-                        <span className="flex items-center gap-1 text-xs text-[#F26522]">
+                        <span className="flex items-center gap-1 text-xs text-[#0F766E]">
                           <span>13 Tracks</span>
                           <ChevronDown size={14} className={`transition-transform ${mobileMbaExpanded ? 'rotate-180' : ''}`} />
                         </span>
                       </button>
 
                       {mobileMbaExpanded && (
-                        <div className="mt-2.5 pt-2 border-t border-orange-200/60 space-y-1.5 pl-2 max-h-60 overflow-y-auto">
+                        <div className="mt-2.5 pt-2 border-t border-teal-200/60 space-y-1.5 pl-2 max-h-60 overflow-y-auto">
                           {MBA_SPECIALIZATIONS.map((spec) => (
                             <Link
                               key={spec.slug}
                               to={spec.slug}
                               onClick={() => setIsMobileMenuOpen(false)}
-                              className="block py-1 text-xs text-gray-700 hover:text-[#F26522] font-medium"
+                              className="block py-1 text-xs text-gray-700 hover:text-[#0F766E] font-medium"
                             >
                               • {spec.name}
                             </Link>
                           ))}
-                          <div className="pt-2 mt-2 border-t border-orange-200/60">
+                          <div className="pt-2 mt-2 border-t border-teal-200/60">
                             <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 block mb-1">
                               University MBA Pages:
                             </span>
@@ -875,7 +875,7 @@ export function Navbar() {
                                 key={u.slug}
                                 to={u.slug}
                                 onClick={() => setIsMobileMenuOpen(false)}
-                                className="block py-1 text-xs text-gray-700 hover:text-[#F26522] font-medium"
+                                className="block py-1 text-xs text-gray-700 hover:text-[#0F766E] font-medium"
                               >
                                 • {u.name}
                               </Link>
@@ -884,7 +884,7 @@ export function Navbar() {
                           <Link
                             to="/courses?category=Management"
                             onClick={() => setIsMobileMenuOpen(false)}
-                            className="block pt-1.5 text-xs font-bold text-[#F26522]"
+                            className="block pt-1.5 text-xs font-bold text-[#0F766E]"
                           >
                             → View All Online MBA Programmes
                           </Link>
@@ -916,7 +916,7 @@ export function Navbar() {
                               key={spec.slug}
                               to={spec.slug}
                               onClick={() => setIsMobileMenuOpen(false)}
-                              className="block py-1 text-xs text-gray-700 hover:text-[#F26522] font-medium"
+                              className="block py-1 text-xs text-gray-700 hover:text-[#0F766E] font-medium"
                             >
                               • {spec.name}
                             </Link>
@@ -929,7 +929,7 @@ export function Navbar() {
                     <Link
                       to="/it/online-bca-muj"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-800 bg-gray-50 rounded-lg hover:bg-orange-50 hover:text-[#F26522]"
+                      className="flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-800 bg-gray-50 rounded-lg hover:bg-teal-50 hover:text-[#0F766E]"
                     >
                       <span className="flex items-center gap-2">
                         <Laptop size={15} className="text-gray-500" />
@@ -942,7 +942,7 @@ export function Navbar() {
                     <Link
                       to="/management/online-bba-muj"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-800 bg-gray-50 rounded-lg hover:bg-orange-50 hover:text-[#F26522]"
+                      className="flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-800 bg-gray-50 rounded-lg hover:bg-teal-50 hover:text-[#0F766E]"
                     >
                       <span className="flex items-center gap-2">
                         <Briefcase size={15} className="text-gray-500" />
@@ -955,7 +955,7 @@ export function Navbar() {
                     <Link
                       to="/courses?category=Commerce"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-800 bg-gray-50 rounded-lg hover:bg-orange-50 hover:text-[#F26522]"
+                      className="flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-800 bg-gray-50 rounded-lg hover:bg-teal-50 hover:text-[#0F766E]"
                     >
                       <span className="flex items-center gap-2">
                         <FileSpreadsheet size={15} className="text-gray-500" />
@@ -968,7 +968,7 @@ export function Navbar() {
                     <Link
                       to="/courses?category=Commerce"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-800 bg-gray-50 rounded-lg hover:bg-orange-50 hover:text-[#F26522]"
+                      className="flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-800 bg-gray-50 rounded-lg hover:bg-teal-50 hover:text-[#0F766E]"
                     >
                       <span className="flex items-center gap-2">
                         <FileSpreadsheet size={15} className="text-gray-500" />
@@ -981,7 +981,7 @@ export function Navbar() {
                     <Link
                       to="/courses?category=Arts"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-800 bg-gray-50 rounded-lg hover:bg-orange-50 hover:text-[#F26522]"
+                      className="flex items-center justify-between px-3 py-2 text-sm font-semibold text-gray-800 bg-gray-50 rounded-lg hover:bg-teal-50 hover:text-[#0F766E]"
                     >
                       <span className="flex items-center gap-2">
                         <BookOpen size={15} className="text-gray-500" />
@@ -994,7 +994,7 @@ export function Navbar() {
                     <Link
                       to="/courses"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="block text-center py-2 text-xs font-bold text-[#F26522] bg-orange-50 rounded-lg"
+                      className="block text-center py-2 text-xs font-bold text-[#0F766E] bg-teal-50 rounded-lg"
                     >
                       Explore All Degree Programs →
                     </Link>
@@ -1002,10 +1002,10 @@ export function Navbar() {
                 )}
               </div>
 
-              <Link to="/faqs" onClick={() => setIsMobileMenuOpen(false)} className="block px-1 py-2 text-base font-bold text-gray-900 hover:text-[#F26522]">
+              <Link to="/faqs" onClick={() => setIsMobileMenuOpen(false)} className="block px-1 py-2 text-base font-bold text-gray-900 hover:text-[#0F766E]">
                 FAQs
               </Link>
-              <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)} className="block px-1 py-2 text-base font-bold text-gray-900 hover:text-[#F26522]">
+              <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)} className="block px-1 py-2 text-base font-bold text-gray-900 hover:text-[#0F766E]">
                 Contact
               </Link>
 
@@ -1015,7 +1015,7 @@ export function Navbar() {
                     setIsMobileMenuOpen(false);
                     handleApplyClick();
                   }}
-                  className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-3 rounded-xl font-bold text-sm shadow-md"
+                  className="w-full bg-[#0F766E] hover:bg-[#115E59] text-white py-3 rounded-xl font-bold text-sm shadow-md"
                 >
                   Get Programme Details
                 </button>

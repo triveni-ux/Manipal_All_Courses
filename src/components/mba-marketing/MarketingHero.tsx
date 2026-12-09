@@ -262,8 +262,8 @@ export function MarketingHero({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb / Category Tag */}
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="inline-flex items-center gap-1.5 bg-[#F26522]/20 border border-[#F26522]/40 text-[#FF8C5A] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-[#F26522] animate-pulse"></span>
+            <span className="inline-flex items-center gap-1.5 bg-[#0F766E]/20 border border-[#0F766E]/40 text-[#2DD4BF] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+              <span className="w-2 h-2 rounded-full bg-[#0F766E] animate-pulse"></span>
               2026 Admissions Open | 20+ UGC-Entitled Universities
             </span>
           </div>
@@ -273,7 +273,7 @@ export function MarketingHero({
             <div className="lg:col-span-7">
               <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-white leading-tight mb-4">
                 {title} <br className="hidden sm:inline" />
-                <span className="text-[#FF8C5A]">{highlightText}</span>
+                <span className="text-[#2DD4BF]">{highlightText}</span>
               </h1>
 
               <p className="text-base sm:text-lg text-gray-200 leading-relaxed mb-6 max-w-2xl font-normal">
@@ -281,11 +281,11 @@ export function MarketingHero({
               </p>
 
               {/* Key Specs & Trust Highlights */}
-              <div className="py-2.5 px-3.5 sm:px-4 bg-black/35 backdrop-blur-sm border-l-4 border-[#FF8C5A] rounded-r-xl max-w-2xl mb-6 shadow-inner">
+              <div className="py-2.5 px-3.5 sm:px-4 bg-black/35 backdrop-blur-sm border-l-4 border-[#2DD4BF] rounded-r-xl max-w-2xl mb-6 shadow-inner">
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-[13px] font-medium text-gray-200">
                   {specs.map((spec, i) => (
                     <span key={i} className="inline-flex items-center gap-1.5 text-gray-200">
-                      <CheckCircle size={14} className="text-[#FF8C5A] shrink-0" />
+                      <CheckCircle size={14} className="text-[#2DD4BF] shrink-0" />
                       <span className="font-semibold text-white tracking-wide">{spec}</span>
                       {i < specs.length - 1 && <span className="hidden sm:inline text-white/30 ml-2.5">•</span>}
                     </span>
@@ -313,7 +313,7 @@ export function MarketingHero({
                 <div className="flex flex-wrap items-center gap-3 mb-2">
                   <button
                     onClick={() => onOpenLeadModal('marketing_hero_primary_cta')}
-                    className="bg-[#F26522] hover:bg-[#D4551A] text-white px-6 py-3 rounded-lg font-bold text-sm sm:text-base transition-all shadow-lg hover:shadow-xl flex items-center gap-2 hover:-translate-y-0.5 cursor-pointer"
+                    className="bg-[#0F766E] hover:bg-[#115E59] text-white px-6 py-3 rounded-lg font-bold text-sm sm:text-base transition-all shadow-lg hover:shadow-xl flex items-center gap-2 hover:-translate-y-0.5 cursor-pointer"
                   >
                     Get Programme Details <ArrowRight size={18} />
                   </button>
@@ -357,7 +357,7 @@ export function MarketingHero({
               <div className="inline-flex flex-wrap items-center gap-4 bg-black/40 border border-white/10 px-4 py-2.5 rounded-xl backdrop-blur-sm">
                 <div className="hidden sm:flex items-center gap-2 text-xs text-gray-300">
                   <div className="w-16 h-2 bg-white/20 rounded-full overflow-hidden">
-                    <div className="h-full bg-[#FF8C5A] rounded-full" style={{ width: '92%' }}></div>
+                    <div className="h-full bg-[#2DD4BF] rounded-full" style={{ width: '92%' }}></div>
                   </div>
                   <span className="font-bold text-white">92% Seats Reserved</span>
                 </div>
@@ -368,10 +368,10 @@ export function MarketingHero({
             <div className="lg:col-span-5 w-full">
               <div className="bg-white text-gray-900 rounded-2xl p-5 sm:p-6 shadow-2xl border border-gray-100 relative">
                 <div className="border-b border-gray-100 pb-3 mb-4">
-                  <span className="inline-block bg-orange-50 border border-orange-200 text-[#F26522] text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1">
+                  <span className="inline-block bg-teal-50 border border-teal-200 text-[#0F766E] text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1">
                     ⚡ Free Counselling &amp; Fee Details
                   </span>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-[#0B1B48]">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#0A2623]">
                     {formTitle}
                   </h3>
                   <p className="text-xs text-gray-500 mt-1">
@@ -384,7 +384,7 @@ export function MarketingHero({
                     <div className="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto">
                       <CheckCircle size={28} />
                     </div>
-                    <h4 className="text-lg font-bold text-[#0B1B48]">Enquiry Submitted Successfully!</h4>
+                    <h4 className="text-lg font-bold text-[#0A2623]">Enquiry Submitted Successfully!</h4>
                     <p className="text-xs text-gray-600">
                       An academic counsellor will contact you within 24 hours with UGC-DEB validity, fees structure, and admission details.
                     </p>
@@ -405,7 +405,7 @@ export function MarketingHero({
                             required
                             value={heroFullName}
                             onChange={e => setHeroFullName(e.target.value)}
-                            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]"
                             placeholder="Your First & Last Name"
                           />
                         </div>
@@ -422,7 +422,7 @@ export function MarketingHero({
                               pattern="[0-9]{10}"
                               value={heroPhone}
                               onChange={e => setHeroPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                              className="flex-1 border border-gray-300 rounded-r-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                              className="flex-1 border border-gray-300 rounded-r-lg px-3 py-2 text-xs focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]"
                               placeholder="9876543210"
                             />
                           </div>
@@ -435,7 +435,7 @@ export function MarketingHero({
                             required
                             value={heroEmail}
                             onChange={e => setHeroEmail(e.target.value)}
-                            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]"
                             placeholder="name@example.com"
                           />
                         </div>
@@ -453,7 +453,7 @@ export function MarketingHero({
                                   if (val === 'Working Professional' && !heroWorkExpYears) setHeroWorkExpYears('0-2 Yrs');
                                   if (val === 'Student' && !heroStudentStatus) setHeroStudentStatus('Final Yr UG');
                                 }}
-                                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E] bg-white"
                               >
                                 <option value="">Select Student or Working Professional</option>
                                 <option value="Student">Student</option>
@@ -468,7 +468,7 @@ export function MarketingHero({
                                   required
                                   value={heroWorkExpYears}
                                   onChange={e => setHeroWorkExpYears(e.target.value as any)}
-                                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E] bg-white"
                                 >
                                   <option value="">Select experience</option>
                                   <option value="0-2 Yrs">0-2 Yrs</option>
@@ -485,7 +485,7 @@ export function MarketingHero({
                                   required
                                   value={heroStudentStatus}
                                   onChange={e => setHeroStudentStatus(e.target.value as any)}
-                                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E] bg-white"
                                 >
                                   <option value="">Select status</option>
                                   <option value="Undergraduate">Undergraduate</option>
@@ -502,7 +502,7 @@ export function MarketingHero({
                               required
                               value={heroWorkExp}
                               onChange={e => setHeroWorkExp(e.target.value)}
-                              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E] bg-white"
                             >
                               <option value="">Select qualification</option>
                               <option value="12th / Higher Secondary">12th / Higher Secondary</option>
@@ -519,7 +519,7 @@ export function MarketingHero({
                             <select 
                               value={heroSpecialization}
                               onChange={e => setHeroSpecialization(e.target.value)}
-                              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E] bg-white"
                             >
                               {specializationOptions.map((opt, i) => (
                                 <option key={i} value={opt}>{opt}</option>
@@ -531,7 +531,7 @@ export function MarketingHero({
                         <button 
                           type="submit" 
                           disabled={heroSubmitting}
-                          className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-bold py-2.5 rounded-lg text-xs transition-colors cursor-pointer shadow-md mt-2 flex items-center justify-center gap-1.5 disabled:opacity-60"
+                          className="w-full bg-[#0F766E] hover:bg-[#115E59] text-white font-bold py-2.5 rounded-lg text-xs transition-colors cursor-pointer shadow-md mt-2 flex items-center justify-center gap-1.5 disabled:opacity-60"
                         >
                           {heroSubmitting ? 'Submitting...' : formButtonText}
                         </button>
@@ -552,20 +552,20 @@ export function MarketingHero({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center border-b border-gray-100 pb-6 mb-6">
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold text-[#F26522]">20+</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-[#0F766E]">20+</p>
               <p className="text-xs sm:text-sm font-semibold text-gray-700">Partner Universities</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold text-[#F26522]">150+</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-[#0F766E]">150+</p>
               <p className="text-xs sm:text-sm font-semibold text-gray-700">Expert Faculty Across Programmes</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold text-[#F26522]">20,000+</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-[#0F766E]">20,000+</p>
               <p className="text-xs sm:text-sm font-semibold text-gray-700">Active Students Guided</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold text-[#F26522] flex items-center justify-center gap-1">
-                4.8/5 <Star size={18} className="fill-[#F26522] text-[#F26522]" />
+              <p className="text-2xl sm:text-3xl font-extrabold text-[#0F766E] flex items-center justify-center gap-1">
+                4.8/5 <Star size={18} className="fill-[#0F766E] text-[#0F766E]" />
               </p>
               <p className="text-xs sm:text-sm font-semibold text-gray-700">Average Learner Rating</p>
             </div>
@@ -573,7 +573,7 @@ export function MarketingHero({
 
           {/* Section 2 Trust Badges Strip (hidden on university pages where specs already appear in hero banner) */}
           {!isUniversityPage && (
-            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-6 py-3 px-4 bg-orange-50/70 border border-orange-200/80 rounded-xl mb-8 text-xs sm:text-sm font-semibold text-gray-800 shadow-xs">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-6 py-3 px-4 bg-teal-50/70 border border-teal-200/80 rounded-xl mb-8 text-xs sm:text-sm font-semibold text-gray-800 shadow-xs">
               {(trustBadgesBar || [
                 "UGC Entitled Programme",
                 "NAAC A+ Accredited Partner Universities",
@@ -582,7 +582,7 @@ export function MarketingHero({
               ]).map((badge, idx, arr) => (
                 <React.Fragment key={idx}>
                   <span className="flex items-center gap-1.5 text-gray-800">
-                    <CheckCircle size={15} className="text-[#F26522] shrink-0" />
+                    <CheckCircle size={15} className="text-[#0F766E] shrink-0" />
                     <span>{badge}</span>
                   </span>
                   {idx < arr.length - 1 && <span className="hidden sm:inline text-gray-300">•</span>}
@@ -595,10 +595,10 @@ export function MarketingHero({
           {showFeaturedPartners && (
             <div className="pt-2">
             <div className="text-center max-w-3xl mx-auto mb-6">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
                 TRUSTED UNIVERSITY PARTNERS
               </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-2">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] mb-2">
                 Our Featured University Partners
               </h3>
               <p className="text-sm sm:text-base text-gray-600">
@@ -622,7 +622,7 @@ export function MarketingHero({
                 }`}>
                   {partnerLogos.map((partner) => {
                     const cardClass =
-                      "bg-gray-100/90 rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-4 sm:p-6 flex items-center justify-center min-h-[110px] sm:min-h-[135px] max-w-xl group cursor-pointer";
+                      "bg-gray-100/90 rounded-2xl border border-gray-200 shadow-xs hover:border-[#0F766E] hover:shadow-md transition-all p-4 sm:p-6 flex items-center justify-center min-h-[110px] sm:min-h-[135px] max-w-xl group cursor-pointer";
                     const content = (
                       <img 
                         src={partner.logo} 
@@ -664,7 +664,7 @@ export function MarketingHero({
                   <Link 
                     id="partner-card-muj"
                     to="/online-mba/manipal-university-jaipur-online-mba/"
-                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
+                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#0F766E] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
                     title="Manipal University Jaipur Online MBA"
                     aria-label="Manipal University Jaipur Online MBA"
                   >
@@ -683,7 +683,7 @@ export function MarketingHero({
                   <Link 
                     id="partner-card-amity"
                     to="/online-mba/amity-university-online-mba/"
-                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
+                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#0F766E] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
                     title="Amity University Online MBA"
                     aria-label="Amity University Online MBA"
                   >
@@ -702,7 +702,7 @@ export function MarketingHero({
                   <Link 
                     id="partner-card-arkajain"
                     to="/online-mba/arka-jain-university-online-mba/"
-                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
+                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#0F766E] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
                     title="Arka Jain University Online MBA"
                     aria-label="Arka Jain University Online MBA"
                   >
@@ -721,7 +721,7 @@ export function MarketingHero({
                   <Link 
                     id="partner-card-lpu"
                     to="/online-mba/lpu-online-mba/"
-                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
+                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#0F766E] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
                     title="LPU Online MBA"
                     aria-label="LPU Online MBA"
                   >
@@ -740,7 +740,7 @@ export function MarketingHero({
                   <Link 
                     id="partner-card-smu"
                     to="/online-mba/sikkim-manipal-university-online-mba/"
-                    className="bg-white rounded-2xl border border-gray-200 hover:border-[#F26522] shadow-xs hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
+                    className="bg-white rounded-2xl border border-gray-200 hover:border-[#0F766E] shadow-xs hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
                     title="Sikkim Manipal University Online MBA"
                     aria-label="Sikkim Manipal University Online MBA"
                   >
@@ -759,7 +759,7 @@ export function MarketingHero({
                   <Link 
                     id="partner-card-gla"
                     to="/online-mba/gla-university-online-mba/"
-                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#F26522] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
+                    className="bg-white rounded-2xl border border-gray-200 shadow-xs hover:border-[#0F766E] hover:shadow-md transition-all p-3 sm:p-4 flex items-center justify-center min-h-[100px] sm:min-h-[115px] lg:min-h-[120px] group cursor-pointer"
                     title="GLA University Online MBA"
                     aria-label="GLA University Online MBA"
                   >
@@ -791,10 +791,10 @@ export function MarketingHero({
             {/* Accreditations & Recognitions - Horizontal Auto-Scrolling Marquee */}
             <div className="pt-6 pb-2">
               <div className="text-center mb-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
                   Accreditations &amp; Approvals
                 </span>
-                <h4 className="text-lg sm:text-xl font-extrabold text-[#0B1B48]">
+                <h4 className="text-lg sm:text-xl font-extrabold text-[#0A2623]">
                   Recognised &amp; Accredited by Premier Regulatory &amp; Global Bodies
                 </h4>
               </div>
@@ -820,7 +820,7 @@ export function MarketingHero({
                   ].map((item, idx) => (
                     <div
                       key={`accred-${idx}`}
-                      className="bg-white border border-gray-200 rounded-xl px-4 py-2.5 h-16 min-w-[150px] sm:min-w-[170px] shrink-0 flex items-center justify-center gap-3 shadow-xs hover:border-[#F26522] transition-colors"
+                      className="bg-white border border-gray-200 rounded-xl px-4 py-2.5 h-16 min-w-[150px] sm:min-w-[170px] shrink-0 flex items-center justify-center gap-3 shadow-xs hover:border-[#0F766E] transition-colors"
                       title={item.desc}
                     >
                       <img
@@ -833,7 +833,7 @@ export function MarketingHero({
                         referrerPolicy="no-referrer"
                         className="max-h-8 sm:max-h-9 max-w-[48px] w-auto object-contain"
                       />
-                      <span className="text-xs font-bold text-[#0B1B48] whitespace-nowrap">{item.title}</span>
+                      <span className="text-xs font-bold text-[#0A2623] whitespace-nowrap">{item.title}</span>
                     </div>
                   ))}
                 </div>
@@ -844,8 +844,8 @@ export function MarketingHero({
             </div>
 
               {/* Relevant CTA with Microtext after Accreditation Section (Requirement 4) */}
-              <div className="bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 border border-orange-200 rounded-2xl p-6 sm:p-8 text-center max-w-4xl mx-auto shadow-xs">
-                <h4 className="text-lg sm:text-xl font-bold text-[#0B1B48] mb-2">
+              <div className="bg-gradient-to-r from-teal-50 via-emerald-50/60 to-teal-50 border border-teal-200 rounded-2xl p-6 sm:p-8 text-center max-w-4xl mx-auto shadow-xs">
+                <h4 className="text-lg sm:text-xl font-bold text-[#0A2623] mb-2">
                   Want to Compare Eligibility &amp; Accreditation Across Partner Universities?
                 </h4>
                 <p className="text-xs sm:text-sm text-gray-600 mb-4 max-w-2xl mx-auto">
@@ -853,7 +853,7 @@ export function MarketingHero({
                 </p>
                 <button
                   onClick={() => onOpenLeadModal('compare_accreditations_cta')}
-                  className="bg-[#F26522] hover:bg-[#D4551A] text-white px-7 py-3 rounded-lg font-bold text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+                  className="bg-[#0F766E] hover:bg-[#115E59] text-white px-7 py-3 rounded-lg font-bold text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
                 >
                   Check Eligibility &amp; Compare Fees <ArrowRight size={16} />
                 </button>
@@ -865,13 +865,13 @@ export function MarketingHero({
           </section>
 
       {/* Section 3: Key Highlights */}
-      <section className="py-14 bg-[#FAFAFA] cv-auto">
+      <section className="py-14 bg-[#F6FBF9] cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B19] mb-3">
               {highlightsTitle}
             </h2>
-            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+            <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
             <p className="text-sm sm:text-base text-gray-600">
               {highlightsSubtitle}
             </p>
@@ -881,12 +881,12 @@ export function MarketingHero({
             {highlights.map((highlight, index) => (
               <div 
                 key={index}
-                className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition-all hover:border-[#F26522]/50 group"
+                className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition-all hover:border-[#0F766E]/50 group"
               >
-                <div className="w-9 h-9 rounded-lg bg-[#F26522]/10 text-[#F26522] flex items-center justify-center font-bold text-sm mb-3 group-hover:bg-[#F26522] group-hover:text-white transition-colors">
+                <div className="w-9 h-9 rounded-lg bg-[#0F766E]/10 text-[#0F766E] flex items-center justify-center font-bold text-sm mb-3 group-hover:bg-[#0F766E] group-hover:text-white transition-colors">
                   0{index + 1}
                 </div>
-                <h3 className="text-base font-bold text-[#1A1A1A] mb-2">{highlight.title}</h3>
+                <h3 className="text-base font-bold text-[#0B1B19] mb-2">{highlight.title}</h3>
                 <p className="text-xs text-gray-600 leading-relaxed">{highlight.desc}</p>
               </div>
             ))}
@@ -896,7 +896,7 @@ export function MarketingHero({
           <div className="mt-10 text-center">
             <button
               onClick={() => onOpenLeadModal('highlights_advisor_cta')}
-              className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3.5 rounded-lg font-bold text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+              className="bg-[#0A2623] hover:bg-[#0F3833] text-white px-7 py-3.5 rounded-lg font-bold text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
             >
               Talk to an Academic Advisor <ArrowRight size={16} />
             </button>
@@ -912,10 +912,10 @@ export function MarketingHero({
         <section className="py-14 bg-white border-t border-gray-200 cv-auto">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-10">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B19] mb-3">
                 {whyChooseTitle}
               </h2>
-              <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+              <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
               <p className="text-sm sm:text-base text-gray-600">
                 {whyChooseSubtitle}
               </p>
@@ -923,11 +923,11 @@ export function MarketingHero({
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {whyChoose.map((pillar, idx) => (
-                <div key={idx} className="bg-[#FAFAFA] border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all hover:bg-white hover:border-[#F26522]">
-                  <div className="w-10 h-10 rounded-full bg-[#F26522]/15 text-[#F26522] flex items-center justify-center font-extrabold text-sm mb-4">
+                <div key={idx} className="bg-[#F6FBF9] border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all hover:bg-white hover:border-[#0F766E]">
+                  <div className="w-10 h-10 rounded-full bg-[#0F766E]/15 text-[#0F766E] flex items-center justify-center font-extrabold text-sm mb-4">
                     {idx + 1}
                   </div>
-                  <h3 className="text-lg font-bold text-[#1A1A1A] mb-2">{pillar.title}</h3>
+                  <h3 className="text-lg font-bold text-[#0B1B19] mb-2">{pillar.title}</h3>
                   <p className="text-sm text-gray-600 leading-relaxed">{pillar.desc}</p>
                 </div>
               ))}
@@ -937,7 +937,7 @@ export function MarketingHero({
             <div className="mt-10 text-center">
               <button
                 onClick={() => onOpenLeadModal('why_choose_cta')}
-                className="bg-[#F26522] hover:bg-[#D4551A] text-white px-7 py-3.5 rounded-lg font-bold text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+                className="bg-[#0F766E] hover:bg-[#115E59] text-white px-7 py-3.5 rounded-lg font-bold text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
               >
                 Get Free Career Guidance &amp; Curriculum <ArrowRight size={16} />
               </button>

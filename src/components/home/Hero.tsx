@@ -108,7 +108,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative bg-gradient-to-r from-[#F26522] to-[#D4551A] pt-10 pb-12 sm:pt-12 sm:pb-14 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <section className="relative bg-gradient-to-r from-[#0F766E] to-[#115E59] pt-10 pb-12 sm:pt-12 sm:pb-14 px-4 sm:px-6 lg:px-8 overflow-hidden">
       {/* Abstract geometric background shapes */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
         <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full border-[40px] border-white/30"></div>
@@ -144,7 +144,7 @@ export function Hero() {
               <button
                 type="button"
                 onClick={() => openModal({ form_trigger: 'hero_cta', page_url: window.location.href })}
-                className="bg-white text-[#1A1A1A] hover:bg-gray-100 px-7 py-3 rounded-lg font-bold text-sm sm:text-base transition-colors text-center cursor-pointer shadow-sm inline-flex items-center justify-center gap-2"
+                className="bg-white text-[#0B1B19] hover:bg-gray-100 px-7 py-3 rounded-lg font-bold text-sm sm:text-base transition-colors text-center cursor-pointer shadow-sm inline-flex items-center justify-center gap-2"
               >
                 <span>Get Free Counselling</span>
                 <ArrowRight size={16} />
@@ -222,7 +222,7 @@ export function Hero() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
                       <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 flex items-end justify-between gap-3 text-white">
                         <div className="min-w-0">
-                          <span className="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-[#F26522] text-white px-2.5 py-0.5 rounded mb-1.5 shadow-sm">
+                          <span className="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-[#0F766E] text-white px-2.5 py-0.5 rounded mb-1.5 shadow-sm">
                             {uni.accreditation}
                           </span>
                           <h2 className="font-display text-base sm:text-lg font-extrabold leading-snug truncate">
@@ -230,7 +230,7 @@ export function Hero() {
                           </h2>
                           <p className="text-xs text-white/85 truncate">{uni.location}</p>
                         </div>
-                        <span className="shrink-0 inline-flex items-center gap-1 bg-white text-[#1A1A1A] group-hover:bg-[#F26522] group-hover:text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition-colors">
+                        <span className="shrink-0 inline-flex items-center gap-1 bg-white text-[#0B1B19] group-hover:bg-[#0F766E] group-hover:text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition-colors">
                           <span>View</span> <ArrowUpRight size={14} />
                         </span>
                       </div>
@@ -286,7 +286,7 @@ export function Hero() {
                       </div>
                       <div
                         className={`text-[10px] font-bold text-center py-1 px-1 truncate transition-colors ${
-                          isActive ? 'bg-white text-[#D4551A]' : 'text-white'
+                          isActive ? 'bg-white text-[#115E59]' : 'text-white'
                         }`}
                       >
                         {uni.shortName}

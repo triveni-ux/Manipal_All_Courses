@@ -302,7 +302,7 @@ export function McaSmu() {
                 Legal Recognition &amp; Validity
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] mb-3">
               Is SMU&apos;s Online MCA Valid? (UGC-DEB Approval Explained)
             </h2>
             <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-6">
@@ -340,10 +340,10 @@ export function McaSmu() {
       <section className="py-12 bg-gray-50 border-b border-gray-200 cv-auto">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-8">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Format Clarification
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] mb-3">
               Online vs Distance vs Correspondence MCA at SMU
             </h2>
             <p className="text-xs sm:text-sm text-gray-600">
@@ -356,7 +356,7 @@ export function McaSmu() {
               <thead>
                 <tr className="border-b border-gray-200 bg-gray-100/70">
                   <th className="py-3.5 px-4 font-bold text-gray-900 w-1/4">Factor</th>
-                  <th className="py-3.5 px-4 font-bold text-[#F26522] bg-orange-50/60 w-1/3">
+                  <th className="py-3.5 px-4 font-bold text-[#0F766E] bg-teal-50/60 w-1/3">
                     SMU&apos;s Current Online MCA
                   </th>
                   <th className="py-3.5 px-4 font-bold text-gray-700 w-1/4">
@@ -370,7 +370,7 @@ export function McaSmu() {
               <tbody className="divide-y divide-gray-200">
                 <tr>
                   <td className="py-3.5 px-4 font-bold text-gray-900 bg-gray-50/40">Delivery</td>
-                  <td className="py-3.5 px-4 text-gray-900 font-medium bg-orange-50/20">
+                  <td className="py-3.5 px-4 text-gray-900 font-medium bg-teal-50/20">
                     Live online classes, recorded videos, e-books, interactive assessments via a digital learning portal
                   </td>
                   <td className="py-3.5 px-4 text-gray-600">
@@ -382,7 +382,7 @@ export function McaSmu() {
                 </tr>
                 <tr>
                   <td className="py-3.5 px-4 font-bold text-gray-900 bg-gray-50/40">Recognition</td>
-                  <td className="py-3.5 px-4 text-gray-900 font-medium bg-orange-50/20">
+                  <td className="py-3.5 px-4 text-gray-900 font-medium bg-teal-50/20">
                     UGC-DEB entitled, equivalent to on-campus MCA
                   </td>
                   <td className="py-3.5 px-4 text-gray-600">
@@ -394,7 +394,7 @@ export function McaSmu() {
                 </tr>
                 <tr>
                   <td className="py-3.5 px-4 font-bold text-gray-900 bg-gray-50/40">Best Suited For</td>
-                  <td className="py-3.5 px-4 text-gray-900 font-medium bg-orange-50/20">
+                  <td className="py-3.5 px-4 text-gray-900 font-medium bg-teal-50/20">
                     Working professionals wanting structured, interactive learning with placement support at an affordable fee
                   </td>
                   <td className="py-3.5 px-4 text-gray-600">
@@ -423,10 +423,10 @@ export function McaSmu() {
       <section className="py-14 bg-white border-b border-gray-200 cv-auto">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Institutional Strengths
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] mb-3">
               Why Choose SMU for Your Online MCA?
             </h2>
             <p className="text-xs sm:text-sm text-gray-600">
@@ -435,8 +435,8 @@ export function McaSmu() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="p-5 rounded-2xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all shadow-xs">
-              <div className="w-10 h-10 rounded-xl bg-orange-100 text-[#F26522] flex items-center justify-center mb-3">
+            <div className="p-5 rounded-2xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-teal-100 text-[#0F766E] flex items-center justify-center mb-3">
                 <Clock size={20} />
               </div>
               <h3 className="text-base font-bold text-gray-900 mb-2">
@@ -447,7 +447,7 @@ export function McaSmu() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all shadow-xs">
+            <div className="p-5 rounded-2xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all shadow-xs">
               <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3">
                 <DollarSign size={20} />
               </div>
@@ -457,12 +457,12 @@ export function McaSmu() {
               <p className="text-xs text-gray-600 leading-relaxed mb-3">
                 SMU&apos;s Online MCA fee is meaningfully lower than Manipal University Jaipur&apos;s, making it a strong choice for cost-conscious learners who still want Manipal Group recognition.
               </p>
-              <Link to="/online-mca/" className="text-xs font-bold text-[#F26522] hover:underline inline-flex items-center gap-1">
+              <Link to="/online-mca/" className="text-xs font-bold text-[#0F766E] hover:underline inline-flex items-center gap-1">
                 Compare MUJ vs SMU Online MCA →
               </Link>
             </div>
 
-            <div className="p-5 rounded-2xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all shadow-xs">
+            <div className="p-5 rounded-2xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all shadow-xs">
               <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-3">
                 <Building2 size={20} />
               </div>
@@ -474,7 +474,7 @@ export function McaSmu() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all shadow-xs">
+            <div className="p-5 rounded-2xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all shadow-xs">
               <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-3">
                 <Laptop size={20} />
               </div>
@@ -486,7 +486,7 @@ export function McaSmu() {
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl border border-gray-200 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all shadow-xs md:col-span-2 lg:col-span-2">
+            <div className="p-5 rounded-2xl border border-gray-200 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all shadow-xs md:col-span-2 lg:col-span-2">
               <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
                 <Gift size={20} />
               </div>
@@ -507,10 +507,10 @@ export function McaSmu() {
       <section className="py-12 bg-gray-50 border-b border-gray-200 cv-auto">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-8">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Career Tracks
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-2">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] mb-2">
               Specializations Available
             </h2>
             <p className="text-xs sm:text-sm text-gray-600">
@@ -521,7 +521,7 @@ export function McaSmu() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             <Link
               to="/online-mca/artificial-intelligence-machine-learning/"
-              className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#F26522] hover:shadow-md transition-all flex flex-col justify-between"
+              className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#0F766E] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded-full inline-block mb-2">
@@ -532,14 +532,14 @@ export function McaSmu() {
                   Machine learning algorithms, deep learning and natural language processing (NLP).
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#F26522] inline-flex items-center gap-1">
+              <span className="text-xs font-bold text-[#0F766E] inline-flex items-center gap-1">
                 View Specialization Details →
               </span>
             </Link>
 
             <Link
               to="/online-mca/data-science/"
-              className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#F26522] hover:shadow-md transition-all flex flex-col justify-between"
+              className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#0F766E] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full inline-block mb-2">
@@ -550,14 +550,14 @@ export function McaSmu() {
                   Statistical computing, big data analytics, predictive modeling and data visualization.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#F26522] inline-flex items-center gap-1">
+              <span className="text-xs font-bold text-[#0F766E] inline-flex items-center gap-1">
                 View Specialization Details →
               </span>
             </Link>
 
             <Link
               to="/online-mca/cloud-computing/"
-              className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#F26522] hover:shadow-md transition-all flex flex-col justify-between"
+              className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#0F766E] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full inline-block mb-2">
@@ -568,14 +568,14 @@ export function McaSmu() {
                   Cloud architecture, AWS/Azure virtualization, containers and DevOps fundamentals.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#F26522] inline-flex items-center gap-1">
+              <span className="text-xs font-bold text-[#0F766E] inline-flex items-center gap-1">
                 View Specialization Details →
               </span>
             </Link>
 
             <Link
               to="/online-mca/cybersecurity/"
-              className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#F26522] hover:shadow-md transition-all flex flex-col justify-between"
+              className="p-5 rounded-xl border border-gray-200 bg-white hover:border-[#0F766E] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-red-700 bg-red-100 px-2.5 py-0.5 rounded-full inline-block mb-2">
@@ -586,7 +586,7 @@ export function McaSmu() {
                   Ethical hacking, applied cryptography, network security and digital forensics.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#F26522] inline-flex items-center gap-1">
+              <span className="text-xs font-bold text-[#0F766E] inline-flex items-center gap-1">
                 View Specialization Details →
               </span>
             </Link>
@@ -596,12 +596,12 @@ export function McaSmu() {
           </p>
 
           {/* Internal Linking: Compare MUJ vs SMU (Appendix A: CRO Note #13) */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-orange-50 via-white to-orange-50/70 border border-orange-200/90 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
+          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-teal-50 via-white to-teal-50/70 border border-teal-200/90 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
             <div className="text-center sm:text-left">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#F26522] bg-orange-100 px-2.5 py-0.5 rounded-full inline-block mb-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#0F766E] bg-teal-100 px-2.5 py-0.5 rounded-full inline-block mb-1.5">
                 University Comparison Guide
               </span>
-              <p className="text-sm sm:text-base font-bold text-[#0B1B48]">
+              <p className="text-sm sm:text-base font-bold text-[#0A2623]">
                 Comparing Sikkim Manipal University with Manipal University Jaipur?
               </p>
               <p className="text-xs text-gray-600 mt-1 max-w-2xl">
@@ -610,7 +610,7 @@ export function McaSmu() {
             </div>
             <Link
               to="/online-mca/"
-              className="shrink-0 bg-[#F26522] hover:bg-[#D4551A] text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-sm hover:shadow-md inline-flex items-center gap-2 cursor-pointer"
+              className="shrink-0 bg-[#0F766E] hover:bg-[#115E59] text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-sm hover:shadow-md inline-flex items-center gap-2 cursor-pointer"
             >
               Compare MUJ vs SMU <ArrowRight size={15} />
             </Link>
@@ -929,7 +929,7 @@ export function McaSmu() {
             trackConversion('form_submit', { form_trigger: 'mobile_sticky_get_details_smu', course: 'Online MCA', university: 'SMU' });
             handleOpenLeadModal('mobile_sticky_get_details_smu');
           }}
-          className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
+          className="flex-1 bg-[#0F766E] hover:bg-[#115E59] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
         >
           <span>Get Details</span>
         </button>

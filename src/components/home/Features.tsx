@@ -31,7 +31,7 @@ export function Features() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-2xl mb-10">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#D44A0B] mb-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E] mb-2">
             Learning &amp; Admission Model
           </p>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
@@ -83,7 +83,7 @@ export function Features() {
           {/* Contrast Financial & Counselling Card */}
           <div className="lg:col-span-5 bg-slate-950 text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-semibold text-orange-400 uppercase tracking-wider mb-2">
+              <p className="text-xs font-semibold text-teal-400 uppercase tracking-wider mb-2">
                 Transparent Fee Support
               </p>
               <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight mb-3">
@@ -98,7 +98,7 @@ export function Features() {
               <button
                 type="button"
                 onClick={() => openModal({ form_trigger: 'home_bento_emi', page_url: window.location.href })}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-orange-300 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-teal-300 transition-colors cursor-pointer"
               >
                 <span>Check EMI &amp; scholarship options</span>
                 <ArrowRight size={15} />
@@ -115,7 +115,7 @@ export function Features() {
               className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between"
             >
               <div>
-                <div className="font-mono text-sm font-bold text-[#D44A0B] mb-2 tabular-nums">
+                <div className="font-mono text-sm font-bold text-[#0F766E] mb-2 tabular-nums">
                   {step.number}
                 </div>
                 <h3 className="font-display text-lg font-bold text-slate-950 mb-2">
