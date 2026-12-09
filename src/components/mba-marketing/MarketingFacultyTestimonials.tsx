@@ -153,15 +153,15 @@ export function MarketingFacultyTestimonials({
       <MarketingFacultySection title={facultyTitle} subtitle={facultySubtitle} />
 
       {/* Section 9 & 10: Who Should Choose & Learning Experience */}
-      <section className="bg-[#FAFAFA] py-14 border-y border-gray-200 cv-auto">
+      <section className="bg-[#F6FBF9] py-14 border-y border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Section 9: Who Should Choose */}
             <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
-              <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+              <div className="inline-block bg-[#0F766E]/10 text-[#0F766E] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
                 Ideal Profile Match
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#1A1A1A] mb-4">
+              <h3 className="text-xl sm:text-2xl font-bold text-[#0B1B19] mb-4">
                 Who Should Choose This Specialization?
               </h3>
               <p className="text-xs sm:text-sm text-gray-600 mb-6">
@@ -171,7 +171,7 @@ export function MarketingFacultyTestimonials({
               <div className="space-y-4">
                 {whoShouldChooseItems.map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <CheckCircle2 className="text-[#F26522] shrink-0 mt-0.5" size={18} />
+                    <CheckCircle2 className="text-[#0F766E] shrink-0 mt-0.5" size={18} />
                     <p className="text-xs sm:text-sm text-gray-700 font-medium leading-relaxed">{item}</p>
                   </div>
                 ))}
@@ -183,7 +183,7 @@ export function MarketingFacultyTestimonials({
               <div className="inline-block bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
                 Flexible &amp; Interactive
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#1A1A1A] mb-4">
+              <h3 className="text-xl sm:text-2xl font-bold text-[#0B1B19] mb-4">
                 The Online Learning Experience
               </h3>
               <p className="text-xs sm:text-sm text-gray-600 mb-6">
@@ -207,7 +207,7 @@ export function MarketingFacultyTestimonials({
           <div className="mt-10 text-center">
             <button
               onClick={() => openModal('specialization_suitability_check')}
-              className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+              className="bg-[#0A2623] hover:bg-[#0F3833] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
             >
               <span>Check Specialization Suitability &amp; Admission Criteria</span>
               <ArrowRight size={16} />
@@ -229,16 +229,16 @@ export function MarketingFacultyTestimonials({
       )}
 
       {/* Section 14: Placement & Career Support (2x2 Matrix - Requirement 6) */}
-      <section className="bg-[#FAFAFA] py-14 border-y border-gray-200 cv-auto">
+      <section className="bg-[#F6FBF9] py-14 border-y border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+            <div className="inline-block bg-[#0F766E]/10 text-[#0F766E] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
               Career Advancement
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B19] mb-3">
               {placementTitle || "Placement / Career Support"}
             </h2>
-            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+            <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
             <p className="text-sm sm:text-base text-gray-600">
               {placementSubtitle || "End-to-end guidance to bridge your academic learning with top hiring managers."}
             </p>
@@ -249,9 +249,9 @@ export function MarketingFacultyTestimonials({
             {placementPillars.map((pillar, i) => (
               <div 
                 key={i} 
-                className="bg-white p-6 sm:p-7 rounded-xl border border-gray-200 shadow-sm hover:border-[#F26522] transition-colors flex items-start gap-4"
+                className="bg-white p-6 sm:p-7 rounded-xl border border-gray-200 shadow-sm hover:border-[#0F766E] transition-colors flex items-start gap-4"
               >
-                <div className="w-12 h-12 rounded-xl bg-orange-50 text-[#F26522] flex items-center justify-center font-extrabold text-base shrink-0 border border-orange-200">
+                <div className="w-12 h-12 rounded-xl bg-teal-50 text-[#0F766E] flex items-center justify-center font-extrabold text-base shrink-0 border border-teal-200">
                   0{i + 1}
                 </div>
                 <div>
@@ -266,7 +266,7 @@ export function MarketingFacultyTestimonials({
           <div className="mt-10 text-center">
             <button
               onClick={() => openModal('placement_report_request')}
-              className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+              className="bg-[#0A2623] hover:bg-[#0F3833] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
             >
               <span>Download Placement Report &amp; Recruiter Directory</span>
               <ArrowRight size={16} />
@@ -281,10 +281,10 @@ export function MarketingFacultyTestimonials({
       {/* Section 15: Top Hiring Companies (2-Row Auto-Scrolling Marquee - Requirement 7) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
         <div className="text-center max-w-3xl mx-auto mb-8">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B19] mb-3">
             {hiringTitle}
           </h2>
-          <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+          <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
           <p className="text-sm text-gray-600">
             {hiringSubtitle}
           </p>
@@ -297,7 +297,7 @@ export function MarketingFacultyTestimonials({
             {marqueeRow1.map((partner, i) => (
               <div
                 key={`row1-${i}`}
-                className="bg-white border border-gray-200 rounded-xl px-5 py-2.5 h-16 w-36 sm:w-40 shrink-0 flex items-center justify-center shadow-xs hover:border-[#F26522] transition-colors"
+                className="bg-white border border-gray-200 rounded-xl px-5 py-2.5 h-16 w-36 sm:w-40 shrink-0 flex items-center justify-center shadow-xs hover:border-[#0F766E] transition-colors"
                 title={partner.name}
               >
                 <img
@@ -319,7 +319,7 @@ export function MarketingFacultyTestimonials({
             {marqueeRow2.map((partner, i) => (
               <div
                 key={`row2-${i}`}
-                className="bg-white border border-gray-200 rounded-xl px-5 py-2.5 h-16 w-36 sm:w-40 shrink-0 flex items-center justify-center shadow-xs hover:border-[#F26522] transition-colors"
+                className="bg-white border border-gray-200 rounded-xl px-5 py-2.5 h-16 w-36 sm:w-40 shrink-0 flex items-center justify-center shadow-xs hover:border-[#0F766E] transition-colors"
                 title={partner.name}
               >
                 <img
@@ -345,7 +345,7 @@ export function MarketingFacultyTestimonials({
         <div className="text-center">
           <button
             onClick={() => openModal('hiring_partner_referrals')}
-            className="bg-[#F26522] hover:bg-[#d9531e] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+            className="bg-[#0F766E] hover:bg-[#115E59] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
           >
             <span>Check Program Placement Eligibility &amp; Support</span>
             <ArrowRight size={16} />

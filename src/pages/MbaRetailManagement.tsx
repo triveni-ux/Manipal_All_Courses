@@ -471,10 +471,10 @@ export function MbaRetailManagement() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
           <div className="max-w-3xl mb-6">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Explore Universities &amp; Programmes
             </span>
-            <h3 className="text-2xl font-extrabold text-[#1A1A1A] mb-2">
+            <h3 className="text-2xl font-extrabold text-[#0B1B19] mb-2">
               Featured Universities for Online MBA in Retail Management
             </h3>
             <p className="text-xs sm:text-sm text-gray-600">
@@ -484,9 +484,9 @@ export function MbaRetailManagement() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
             {/* Manipal University Jaipur */}
-            <div className="border border-gray-200 rounded-xl p-4 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+            <div className="border border-gray-200 rounded-xl p-4 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-bold bg-orange-100 text-[#F26522] px-2 py-0.5 rounded-full inline-block mb-2">
+                <span className="text-[10px] font-bold bg-teal-100 text-[#0F766E] px-2 py-0.5 rounded-full inline-block mb-2">
                   NAAC A+ Accredited
                 </span>
                 <h4 className="text-sm font-bold text-gray-900 mb-1">Manipal University Jaipur</h4>
@@ -496,7 +496,7 @@ export function MbaRetailManagement() {
               </div>
               <button
                 onClick={() => handleOpenLeadModal('nav_card_muj', 'Manipal University Jaipur')}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#F26522] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0F766E] hover:underline cursor-pointer"
               >
                 <span>View MUJ Details</span>
                 <ArrowRight size={13} />
@@ -504,7 +504,7 @@ export function MbaRetailManagement() {
             </div>
 
             {/* Amity University Online */}
-            <div className="border border-gray-200 rounded-xl p-4 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+            <div className="border border-gray-200 rounded-xl p-4 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
               <div>
                 <span className="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full inline-block mb-2">
                   NAAC A+ Accredited
@@ -516,7 +516,7 @@ export function MbaRetailManagement() {
               </div>
               <button
                 onClick={() => handleOpenLeadModal('nav_card_amity', 'Amity University Online')}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#F26522] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0F766E] hover:underline cursor-pointer"
               >
                 <span>View Amity Details</span>
                 <ArrowRight size={13} />
@@ -524,7 +524,7 @@ export function MbaRetailManagement() {
             </div>
 
             {/* LPU Online */}
-            <div className="border border-gray-200 rounded-xl p-4 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+            <div className="border border-gray-200 rounded-xl p-4 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
               <div>
                 <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full inline-block mb-2">
                   NAAC A++ Accredited
@@ -536,7 +536,7 @@ export function MbaRetailManagement() {
               </div>
               <button
                 onClick={() => handleOpenLeadModal('nav_card_lpu', 'LPU Online')}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#F26522] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0F766E] hover:underline cursor-pointer"
               >
                 <span>View LPU Details</span>
                 <ArrowRight size={13} />
@@ -554,37 +554,37 @@ export function MbaRetailManagement() {
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   to="/courses?category=Management"
-                  className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:bg-orange-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs font-semibold text-[#0A2623] hover:text-[#0F766E] hover:bg-teal-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   All Online MBA Programmes →
                 </Link>
                 <Link
                   to="/mba/operations-supply-chain"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Operations &amp; Supply Chain
                 </Link>
                 <Link
                   to="/mba/marketing"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Marketing
                 </Link>
                 <Link
                   to="/mba/digital-marketing"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Digital Marketing
                 </Link>
                 <Link
                   to="/mba/finance"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Finance
                 </Link>
                 <Link
                   to="/mba/data-science"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Data Science
                 </Link>
@@ -752,7 +752,7 @@ export function MbaRetailManagement() {
             trackConversion('form_submit', { form_trigger: 'mobile_sticky_get_details', course: 'MBA in Retail Management' });
             handleOpenLeadModal('mobile_sticky_get_details');
           }}
-          className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
+          className="flex-1 bg-[#0F766E] hover:bg-[#115E59] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
         >
           <span>Get Details</span>
         </button>

@@ -365,7 +365,7 @@ export function MbaSmuPage() {
   ];
 
   return (
-    <div className="bg-[#FAFAFA] min-h-screen text-[#333333] relative pb-20 md:pb-8">
+    <div className="bg-[#F6FBF9] min-h-screen text-[#333333] relative pb-20 md:pb-8">
 
       {/* ========================================================
           1. Hero Section & 2. Trust Bar & 3. Key Highlights & 6. Why Choose
@@ -494,7 +494,7 @@ export function MbaSmuPage() {
               </span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] mb-4">
               Is SMU Online MBA Valid? (Sikkim Manipal University Degree Recognition)
             </h2>
 
@@ -557,13 +557,13 @@ export function MbaSmuPage() {
       {/* ========================================================
           5. Compare With Other Marvell Partner Universities
          ======================================================== */}
-      <section className="py-12 sm:py-16 bg-[#FAFAFA] border-b border-gray-200 cv-auto">
+      <section className="py-12 sm:py-16 bg-[#F6FBF9] border-b border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-8">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               University Benchmarking
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               Compare SMU With Other Marvell Partner Universities
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-2 italic">
@@ -575,7 +575,7 @@ export function MbaSmuPage() {
           <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-xs bg-white mb-6">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="bg-[#0B1B48] text-white font-bold">
+                <tr className="bg-[#0A2623] text-white font-bold">
                   <th className="p-3.5 sm:p-4">University</th>
                   <th className="p-3.5 sm:p-4">Accreditation</th>
                   <th className="p-3.5 sm:p-4">Indicative Fee &amp; Monthly EMI</th>
@@ -594,7 +594,7 @@ export function MbaSmuPage() {
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_amity', 'Compare Amity Online MBA')}
-                      className="text-[#F26522] hover:underline font-semibold text-xs cursor-pointer"
+                      className="text-[#0F766E] hover:underline font-semibold text-xs cursor-pointer"
                     >
                       Compare
                     </button>
@@ -611,7 +611,7 @@ export function MbaSmuPage() {
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_muj', 'Compare MUJ Online MBA')}
-                      className="text-[#F26522] hover:underline font-semibold text-xs cursor-pointer"
+                      className="text-[#0F766E] hover:underline font-semibold text-xs cursor-pointer"
                     >
                       Compare
                     </button>
@@ -619,20 +619,20 @@ export function MbaSmuPage() {
                 </tr>
 
                 {/* Highlighted SMU Row (This Page) */}
-                <tr className="bg-orange-50/90 border-2 border-[#F26522]">
-                  <td className="p-3.5 sm:p-4 font-extrabold text-[#F26522] flex items-center gap-2">
+                <tr className="bg-teal-50/90 border-2 border-[#0F766E]">
+                  <td className="p-3.5 sm:p-4 font-extrabold text-[#0F766E] flex items-center gap-2">
                     <span>Sikkim Manipal University (this page)</span>
-                    <span className="bg-[#F26522] text-white text-[10px] uppercase font-bold px-2 py-0.5 rounded-sm">Featured</span>
+                    <span className="bg-[#0F766E] text-white text-[10px] uppercase font-bold px-2 py-0.5 rounded-sm">Featured</span>
                   </td>
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">NAAC A+, UGC-entitled</td>
                   <td className="p-3.5 sm:p-4">
-                    <div className="text-xs font-black text-[#F26522]">Zero-Cost EMI from ~₹4,580/month</div>
+                    <div className="text-xs font-black text-[#0F766E]">Zero-Cost EMI from ~₹4,580/month</div>
                   </td>
                   <td className="p-3.5 sm:p-4 font-bold text-gray-900">Dual specialization from 5 tracks</td>
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_smu_row', 'Apply for SMU Online MBA')}
-                      className="bg-[#F26522] text-white px-3.5 py-1.5 rounded-md font-bold text-xs hover:bg-[#d95314] shadow-xs cursor-pointer"
+                      className="bg-[#0F766E] text-white px-3.5 py-1.5 rounded-md font-bold text-xs hover:bg-[#115E59] shadow-xs cursor-pointer"
                     >
                       Apply Now
                     </button>
@@ -649,7 +649,7 @@ export function MbaSmuPage() {
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_arkajain', 'Compare Arka Jain Online MBA')}
-                      className="text-[#F26522] hover:underline font-semibold text-xs cursor-pointer"
+                      className="text-[#0F766E] hover:underline font-semibold text-xs cursor-pointer"
                     >
                       Compare
                     </button>
@@ -666,7 +666,7 @@ export function MbaSmuPage() {
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_lpu', 'Compare LPU Online MBA')}
-                      className="text-[#F26522] hover:underline font-semibold text-xs cursor-pointer"
+                      className="text-[#0F766E] hover:underline font-semibold text-xs cursor-pointer"
                     >
                       Compare
                     </button>
@@ -683,7 +683,7 @@ export function MbaSmuPage() {
                   <td className="p-3.5 sm:p-4 text-center">
                     <button
                       onClick={() => handleOpenLeadModal('compare_gla', 'Compare GLA Online MBA')}
-                      className="text-[#F26522] hover:underline font-semibold text-xs cursor-pointer"
+                      className="text-[#0F766E] hover:underline font-semibold text-xs cursor-pointer"
                     >
                       Compare
                     </button>
@@ -709,10 +709,10 @@ export function MbaSmuPage() {
       <section className="py-12 sm:py-16 bg-white border-b border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Dual Specialization Tracks
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               5 Career Electives with Dual Specialization
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -727,25 +727,25 @@ export function MbaSmuPage() {
                 onClick={() => setSelectedSpec(idx)}
                 className={`p-5 rounded-2xl border transition-all cursor-pointer ${
                   selectedSpec === idx
-                    ? 'border-[#F26522] bg-orange-50/50 shadow-sm'
-                    : 'border-gray-200 bg-[#FAFAFA] hover:border-gray-300 hover:bg-white'
+                    ? 'border-[#0F766E] bg-teal-50/50 shadow-sm'
+                    : 'border-gray-200 bg-[#F6FBF9] hover:border-gray-300 hover:bg-white'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="font-bold text-gray-900 text-base">{spec.name}</h3>
-                  <span className="text-xs font-extrabold text-[#F26522] bg-orange-100 px-2 py-0.5 rounded-md">
+                  <span className="text-xs font-extrabold text-[#0F766E] bg-teal-100 px-2 py-0.5 rounded-md">
                     0{idx + 1}
                   </span>
                 </div>
-                <p className="text-xs font-semibold text-[#0B1B48] mb-1.5">{spec.tagline}</p>
+                <p className="text-xs font-semibold text-[#0A2623] mb-1.5">{spec.tagline}</p>
                 <p className="text-xs text-gray-600 leading-relaxed">{spec.desc}</p>
               </div>
             ))}
 
             {/* Explanatory Dual Track Card */}
-            <div className="p-5 rounded-2xl border border-dashed border-[#F26522] bg-orange-50/30 flex flex-col justify-center">
-              <span className="text-xs font-bold uppercase text-[#F26522] mb-1">Flexible Combination</span>
-              <h4 className="font-bold text-[#0B1B48] text-base mb-1">Pick Any 2 Specializations</h4>
+            <div className="p-5 rounded-2xl border border-dashed border-[#0F766E] bg-teal-50/30 flex flex-col justify-center">
+              <span className="text-xs font-bold uppercase text-[#0F766E] mb-1">Flexible Combination</span>
+              <h4 className="font-bold text-[#0A2623] text-base mb-1">Pick Any 2 Specializations</h4>
               <p className="text-xs text-gray-600 leading-relaxed">
                 Popular combinations include Marketing + Finance, Systems + Operations, and HRM + Marketing. Dual tracks expand your placement eligibility across multiple business verticals.
               </p>
@@ -761,13 +761,13 @@ export function MbaSmuPage() {
       {/* ========================================================
           8. Career Opportunities & Salary Benchmarks
          ======================================================== */}
-      <section className="py-12 sm:py-16 bg-[#FAFAFA] border-b border-gray-200 cv-auto">
+      <section className="py-12 sm:py-16 bg-[#F6FBF9] border-b border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Career Scope
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               Career Opportunities &amp; Indicative Salaries
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -778,7 +778,7 @@ export function MbaSmuPage() {
           <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-xs bg-white mb-4">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="bg-[#0B1B48] text-white font-bold">
+                <tr className="bg-[#0A2623] text-white font-bold">
                   <th className="p-3.5 sm:p-4">Career Path</th>
                   <th className="p-3.5 sm:p-4">Example Role</th>
                   <th className="p-3.5 sm:p-4 text-right">Indicative Salary Range (p.a.)</th>
@@ -831,10 +831,10 @@ export function MbaSmuPage() {
       <section className="py-12 sm:py-16 bg-white border-b border-gray-200 cv-auto">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Syllabus Structure
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               Semester-Wise Curriculum Roadmap
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -847,7 +847,7 @@ export function MbaSmuPage() {
             <button
               onClick={() => setActiveSem(1)}
               className={`flex-1 py-2.5 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer ${
-                activeSem === 1 ? 'bg-[#F26522] text-white shadow-xs' : 'text-gray-700 hover:text-gray-900'
+                activeSem === 1 ? 'bg-[#0F766E] text-white shadow-xs' : 'text-gray-700 hover:text-gray-900'
               }`}
             >
               Semesters 1 &amp; 2
@@ -855,7 +855,7 @@ export function MbaSmuPage() {
             <button
               onClick={() => setActiveSem(3)}
               className={`flex-1 py-2.5 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer ${
-                activeSem === 3 ? 'bg-[#F26522] text-white shadow-xs' : 'text-gray-700 hover:text-gray-900'
+                activeSem === 3 ? 'bg-[#0F766E] text-white shadow-xs' : 'text-gray-700 hover:text-gray-900'
               }`}
             >
               Semester 3
@@ -863,7 +863,7 @@ export function MbaSmuPage() {
             <button
               onClick={() => setActiveSem(4)}
               className={`flex-1 py-2.5 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer ${
-                activeSem === 4 ? 'bg-[#F26522] text-white shadow-xs' : 'text-gray-700 hover:text-gray-900'
+                activeSem === 4 ? 'bg-[#0F766E] text-white shadow-xs' : 'text-gray-700 hover:text-gray-900'
               }`}
             >
               Semester 4
@@ -871,11 +871,11 @@ export function MbaSmuPage() {
           </div>
 
           {/* Curriculum Content */}
-          <div className="bg-[#FAFAFA] rounded-2xl border border-gray-200 p-6 sm:p-8">
+          <div className="bg-[#F6FBF9] rounded-2xl border border-gray-200 p-6 sm:p-8">
             {activeSem === 1 && (
               <div>
                 <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
-                  <BookOpen className="text-[#F26522]" size={20} />
+                  <BookOpen className="text-[#0F766E]" size={20} />
                   <span>Semesters 1 and 2: Core Management Subjects</span>
                 </h3>
                 <p className="text-xs text-gray-600 mb-4">
@@ -894,7 +894,7 @@ export function MbaSmuPage() {
                     "Business Communication & Professional Ethics"
                   ].map((sub, i) => (
                     <div key={i} className="flex items-center gap-2.5 bg-white p-3 rounded-lg border border-gray-200 text-xs sm:text-sm font-medium text-gray-800 shadow-2xs">
-                      <CheckCircle size={15} className="text-[#F26522] shrink-0" />
+                      <CheckCircle size={15} className="text-[#0F766E] shrink-0" />
                       <span>{sub}</span>
                     </div>
                   ))}
@@ -905,7 +905,7 @@ export function MbaSmuPage() {
             {activeSem === 3 && (
               <div>
                 <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
-                  <BookOpen className="text-[#F26522]" size={20} />
+                  <BookOpen className="text-[#0F766E]" size={20} />
                   <span>Semester 3: Two Specializations of Your Choice Begin</span>
                 </h3>
                 <p className="text-xs text-gray-600 mb-4">
@@ -921,7 +921,7 @@ export function MbaSmuPage() {
                     "Specialization Track 2 - Course II"
                   ].map((sub, i) => (
                     <div key={i} className="flex items-center gap-2.5 bg-white p-3 rounded-lg border border-gray-200 text-xs sm:text-sm font-medium text-gray-800 shadow-2xs">
-                      <CheckCircle size={15} className="text-[#F26522] shrink-0" />
+                      <CheckCircle size={15} className="text-[#0F766E] shrink-0" />
                       <span>{sub}</span>
                     </div>
                   ))}
@@ -932,7 +932,7 @@ export function MbaSmuPage() {
             {activeSem === 4 && (
               <div>
                 <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
-                  <BookOpen className="text-[#F26522]" size={20} />
+                  <BookOpen className="text-[#0F766E]" size={20} />
                   <span>Semester 4: Advanced Specializations &amp; Project</span>
                 </h3>
                 <p className="text-xs text-gray-600 mb-4">
@@ -948,7 +948,7 @@ export function MbaSmuPage() {
                     "Viva-Voce & Project Evaluation"
                   ].map((sub, i) => (
                     <div key={i} className="flex items-center gap-2.5 bg-white p-3 rounded-lg border border-gray-200 text-xs sm:text-sm font-medium text-gray-800 shadow-2xs">
-                      <CheckCircle size={15} className="text-[#F26522] shrink-0" />
+                      <CheckCircle size={15} className="text-[#0F766E] shrink-0" />
                       <span>{sub}</span>
                     </div>
                   ))}
@@ -962,7 +962,7 @@ export function MbaSmuPage() {
               </span>
               <button
                 onClick={handleDownloadBrochure}
-                className="bg-[#F26522] hover:bg-[#d95314] text-white px-5 py-2.5 rounded-lg font-bold text-xs flex items-center gap-2 shadow-xs cursor-pointer"
+                className="bg-[#0F766E] hover:bg-[#115E59] text-white px-5 py-2.5 rounded-lg font-bold text-xs flex items-center gap-2 shadow-xs cursor-pointer"
               >
                 <Download size={15} />
                 <span>Download Full Curriculum PDF</span>
@@ -985,10 +985,10 @@ export function MbaSmuPage() {
       <section className="py-12 sm:py-16 bg-white border-b border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Target Candidates
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               Who Should Choose This Programme?
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -1023,10 +1023,10 @@ export function MbaSmuPage() {
                 desc: "Candidates from Sikkim and the North-East looking to claim a 30% tuition scholarship"
               }
             ].map((item, idx) => (
-              <div key={idx} className="bg-[#FAFAFA] p-5 rounded-2xl border border-gray-200 flex flex-col justify-between">
+              <div key={idx} className="bg-[#F6FBF9] p-5 rounded-2xl border border-gray-200 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <CheckCircle className="text-[#F26522] shrink-0" size={18} />
+                    <CheckCircle className="text-[#0F766E] shrink-0" size={18} />
                     <h3 className="font-bold text-gray-900 text-sm sm:text-base">{item.title}</h3>
                   </div>
                   <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -1038,39 +1038,39 @@ export function MbaSmuPage() {
           </div>
 
           {/* 12. Learning Experience */}
-          <div className="bg-gradient-to-br from-[#0B1B48] via-[#10245C] to-[#0B1B48] text-white rounded-2xl p-6 sm:p-10 shadow-lg">
+          <div className="bg-gradient-to-br from-[#0A2623] via-[#0B2B27] to-[#0A2623] text-white rounded-2xl p-6 sm:p-10 shadow-lg">
             <div className="text-center max-w-2xl mx-auto mb-8">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#F26522]">Digital Delivery</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Digital Delivery</span>
               <h3 className="text-xl sm:text-2xl font-bold mt-1">Modern Online Learning Experience</h3>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               <div className="bg-white/10 backdrop-blur-xs p-4 rounded-xl border border-white/10">
-                <Laptop className="text-[#F26522] mb-2" size={24} />
+                <Laptop className="text-[#0F766E] mb-2" size={24} />
                 <h4 className="font-bold text-sm text-white mb-1">Live &amp; Recorded Sessions</h4>
                 <p className="text-xs text-gray-200">Live interactive classes plus recorded sessions for revision anytime.</p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-xs p-4 rounded-xl border border-white/10">
-                <BookOpen className="text-[#F26522] mb-2" size={24} />
+                <BookOpen className="text-[#0F766E] mb-2" size={24} />
                 <h4 className="font-bold text-sm text-white mb-1">Online Learning Platform</h4>
                 <p className="text-xs text-gray-200">Online learning platform with e-resources, assignments and assessments.</p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-xs p-4 rounded-xl border border-white/10">
-                <ShieldCheck className="text-[#F26522] mb-2" size={24} />
+                <ShieldCheck className="text-[#0F766E] mb-2" size={24} />
                 <h4 className="font-bold text-sm text-white mb-1">Online Proctored Exams</h4>
                 <p className="text-xs text-gray-200">Online proctored examinations you can take from home with complete security.</p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-xs p-4 rounded-xl border border-white/10">
-                <Briefcase className="text-[#F26522] mb-2" size={24} />
+                <Briefcase className="text-[#0F766E] mb-2" size={24} />
                 <h4 className="font-bold text-sm text-white mb-1">Project &amp; Capstone Work</h4>
                 <p className="text-xs text-gray-200">Project or capstone work in your chosen specialization addressing real business problems.</p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-xs p-4 rounded-xl border border-white/10">
-                <Users className="text-[#F26522] mb-2" size={24} />
+                <Users className="text-[#0F766E] mb-2" size={24} />
                 <h4 className="font-bold text-sm text-white mb-1">Faculty &amp; Mentor Support</h4>
                 <p className="text-xs text-gray-200">Continuous faculty and mentor support for assignment feedback and doubt resolution.</p>
               </div>
@@ -1078,7 +1078,7 @@ export function MbaSmuPage() {
               <div className="bg-white/10 backdrop-blur-xs p-4 rounded-xl border border-white/10 flex flex-col justify-center text-center">
                 <button
                   onClick={() => handleOpenLeadModal('learning_exp_cta', 'Speak with Admission Counsellor')}
-                  className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold py-2.5 px-4 rounded-lg text-xs cursor-pointer shadow-xs"
+                  className="bg-[#0F766E] hover:bg-[#115E59] text-white font-bold py-2.5 px-4 rounded-lg text-xs cursor-pointer shadow-xs"
                 >
                   Speak with Counsellor
                 </button>
@@ -1091,13 +1091,13 @@ export function MbaSmuPage() {
       {/* ========================================================
           13. Admission & Eligibility & 14. Fees & EMI
          ======================================================== */}
-      <section className="py-12 sm:py-16 bg-[#FAFAFA] border-b border-gray-200 cv-auto">
+      <section className="py-12 sm:py-16 bg-[#F6FBF9] border-b border-gray-200 cv-auto">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Admission Roadmap
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               SMU MBA Fees, Admission Process &amp; Eligibility
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -1108,7 +1108,7 @@ export function MbaSmuPage() {
           {/* Eligibility Box */}
           <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-xs mb-8">
             <h3 className="text-base font-bold text-gray-900 mb-2 flex items-center gap-2">
-              <GraduationCap className="text-[#F26522]" size={22} />
+              <GraduationCap className="text-[#0F766E]" size={22} />
               <span>Eligibility Criteria</span>
             </h3>
             <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
@@ -1126,7 +1126,7 @@ export function MbaSmuPage() {
               { step: "Step 5", title: "Pay the fee online and receive your enrolment details", desc: "Pay semester fee or easy monthly EMI to confirm enrollment and access your student LMS." }
             ].map((item, idx) => (
               <div key={idx} className="flex items-start gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-2xs">
-                <span className="text-xs font-bold bg-[#0B1B48] text-white px-2.5 py-1 rounded-md shrink-0">
+                <span className="text-xs font-bold bg-[#0A2623] text-white px-2.5 py-1 rounded-md shrink-0">
                   {item.step}
                 </span>
                 <div>
@@ -1140,27 +1140,27 @@ export function MbaSmuPage() {
           {/* 14. Fees & EMI Breakdown */}
           <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-xs">
             <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-              <CreditCard className="text-[#F26522]" size={20} />
+              <CreditCard className="text-[#0F766E]" size={20} />
               <span>Zero-Cost EMI &amp; Flexible Payment Options</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-gray-700 mb-4">
-              <div className="bg-orange-50/80 p-4 rounded-xl border border-orange-200">
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-[#F26522] text-white px-2 py-0.5 rounded-full inline-block mb-1">
+              <div className="bg-teal-50/80 p-4 rounded-xl border border-teal-200">
+                <span className="text-[10px] font-bold uppercase tracking-wider bg-[#0F766E] text-white px-2 py-0.5 rounded-full inline-block mb-1">
                   Most Affordable
                 </span>
                 <p className="text-xs text-gray-600">Zero-Cost Monthly EMI</p>
-                <p className="text-xl font-extrabold text-[#F26522] mt-0.5">From ~₹4,580 / mo</p>
+                <p className="text-xl font-extrabold text-[#0F766E] mt-0.5">From ~₹4,580 / mo</p>
                 <p className="text-[11px] text-gray-500 mt-1">Starting at approx. ₹150 / day with 0% interest financing</p>
               </div>
 
-              <div className="bg-[#FAFAFA] p-4 rounded-xl border border-gray-200">
+              <div className="bg-[#F6FBF9] p-4 rounded-xl border border-gray-200">
                 <p className="text-xs text-gray-500">Flexible Tenure Options</p>
                 <p className="text-lg font-extrabold text-gray-900 mt-0.5">6, 12, 18 or 24 Months</p>
                 <p className="text-[11px] text-gray-500 mt-1">Choose a tenure plan that matches your cash flow</p>
               </div>
 
-              <div className="bg-[#FAFAFA] p-4 rounded-xl border border-gray-200">
+              <div className="bg-[#F6FBF9] p-4 rounded-xl border border-gray-200">
                 <p className="text-xs text-gray-500">Semester Payment Flexibility</p>
                 <p className="text-lg font-extrabold text-emerald-700 mt-0.5">Pay-Per-Semester</p>
                 <p className="text-[11px] text-gray-500 mt-1">No heavy upfront commitments required</p>
@@ -1179,7 +1179,7 @@ export function MbaSmuPage() {
               </span>
               <button
                 onClick={() => handleOpenLeadModal('smu_fee_scholarship_cta', 'Get Full Fee Details', 'Our admission counsellor will provide a complete breakdown of EMI options and fee structures.')}
-                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs px-5 py-2.5 rounded-lg cursor-pointer shadow-xs flex items-center gap-2"
+                className="bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-xs px-5 py-2.5 rounded-lg cursor-pointer shadow-xs flex items-center gap-2"
               >
                 <span>Get full fee details</span>
               </button>
@@ -1202,10 +1202,10 @@ export function MbaSmuPage() {
       <section className="py-12 sm:py-16 bg-white border-b border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Career Assistance
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               SMU Online MBA Placements &amp; Career Services
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -1214,32 +1214,32 @@ export function MbaSmuPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-            <div className="bg-[#FAFAFA] p-6 rounded-2xl border border-gray-200">
-              <Briefcase className="text-[#F26522] mb-3" size={24} />
+            <div className="bg-[#F6FBF9] p-6 rounded-2xl border border-gray-200">
+              <Briefcase className="text-[#0F766E] mb-3" size={24} />
               <h3 className="font-bold text-gray-900 text-base mb-1">Placement Support</h3>
               <p className="text-xs sm:text-sm text-gray-600">
                 Placement support delivered online (assistance, not a guaranteed job) to connect you with hiring partners.
               </p>
             </div>
 
-            <div className="bg-[#FAFAFA] p-6 rounded-2xl border border-gray-200">
-              <Users className="text-[#F26522] mb-3" size={24} />
+            <div className="bg-[#F6FBF9] p-6 rounded-2xl border border-gray-200">
+              <Users className="text-[#0F766E] mb-3" size={24} />
               <h3 className="font-bold text-gray-900 text-base mb-1">Manipal Alumni Network</h3>
               <p className="text-xs sm:text-sm text-gray-600">
                 Manipal alumni network access of 1,50,000+ members for professional referrals and mentoring.
               </p>
             </div>
 
-            <div className="bg-[#FAFAFA] p-6 rounded-2xl border border-gray-200">
-              <Award className="text-[#F26522] mb-3" size={24} />
+            <div className="bg-[#F6FBF9] p-6 rounded-2xl border border-gray-200">
+              <Award className="text-[#0F766E] mb-3" size={24} />
               <h3 className="font-bold text-gray-900 text-base mb-1">Dual Specialization Guidance</h3>
               <p className="text-xs sm:text-sm text-gray-600">
                 Dedicated career guidance to help you choose high-demand dual specialization combinations.
               </p>
             </div>
 
-            <div className="bg-[#FAFAFA] p-6 rounded-2xl border border-gray-200">
-              <FileText className="text-[#F26522] mb-3" size={24} />
+            <div className="bg-[#F6FBF9] p-6 rounded-2xl border border-gray-200">
+              <FileText className="text-[#0F766E] mb-3" size={24} />
               <h3 className="font-bold text-gray-900 text-base mb-1">Resume &amp; Interview Prep</h3>
               <p className="text-xs sm:text-sm text-gray-600">
                 Professional resume restructuring, portfolio reviews, and mock interviews for corporate roles.
@@ -1248,12 +1248,12 @@ export function MbaSmuPage() {
           </div>
 
           {/* 16. Top Hiring Companies */}
-          <div className="bg-[#FAFAFA] rounded-2xl border border-gray-200 p-6 sm:p-8">
+          <div className="bg-[#F6FBF9] rounded-2xl border border-gray-200 p-6 sm:p-8">
             <div className="text-center max-w-3xl mx-auto mb-8">
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B19] mb-3">
                 Top Hiring Companies
               </h3>
-              <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+              <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
               <p className="text-xs sm:text-sm text-gray-600">
                 Organisations that commonly hire MBA graduates in India include:
               </p>
@@ -1266,7 +1266,7 @@ export function MbaSmuPage() {
                 {marqueeRow1.map((partner, i) => (
                   <div
                     key={`row1-${i}`}
-                    className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#F26522] hover:shadow-md transition-all group"
+                    className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#0F766E] hover:shadow-md transition-all group"
                     title={partner.name}
                   >
                     <img
@@ -1279,7 +1279,7 @@ export function MbaSmuPage() {
                       referrerPolicy="no-referrer"
                       className="max-h-8 max-w-[110px] w-auto object-contain transition-transform group-hover:scale-105"
                     />
-                    <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#F26522] truncate max-w-full">{partner.name}</span>
+                    <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#0F766E] truncate max-w-full">{partner.name}</span>
                   </div>
                 ))}
               </div>
@@ -1289,7 +1289,7 @@ export function MbaSmuPage() {
                 {marqueeRow2.map((partner, i) => (
                   <div
                     key={`row2-${i}`}
-                    className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#F26522] hover:shadow-md transition-all group"
+                    className="bg-white border border-gray-200 rounded-2xl px-5 py-3 h-20 w-44 sm:w-48 shrink-0 flex flex-col items-center justify-center shadow-2xs hover:border-[#0F766E] hover:shadow-md transition-all group"
                     title={partner.name}
                   >
                     <img
@@ -1302,7 +1302,7 @@ export function MbaSmuPage() {
                       referrerPolicy="no-referrer"
                       className="max-h-8 max-w-[110px] w-auto object-contain transition-transform group-hover:scale-105"
                     />
-                    <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#F26522] truncate max-w-full">{partner.name}</span>
+                    <span className="text-[10px] font-semibold text-gray-500 mt-1 text-center group-hover:text-[#0F766E] truncate max-w-full">{partner.name}</span>
                   </div>
                 ))}
               </div>
@@ -1315,7 +1315,7 @@ export function MbaSmuPage() {
             <div className="text-center">
               <button
                 onClick={() => handleOpenLeadModal('placement_report_cta', 'Get SMU Placement Report')}
-                className="bg-[#F26522] hover:bg-[#d9531e] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+                className="bg-[#0F766E] hover:bg-[#115E59] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Download Placement Report &amp; Recruiter Directory</span>
                 <ArrowRight size={16} />
@@ -1340,10 +1340,10 @@ export function MbaSmuPage() {
       <section className="py-12 sm:py-16 bg-white border-b border-gray-200 cv-auto">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               FAQ Helpdesk
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623]">
               Frequently Asked Questions About SMU Online MBA
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -1355,7 +1355,7 @@ export function MbaSmuPage() {
             {faqsData.map((faq, idx) => {
               const isOpenItem = openFaq === idx;
               return (
-                <div key={idx} className="border border-gray-200 rounded-xl overflow-hidden bg-[#FAFAFA] shadow-2xs">
+                <div key={idx} className="border border-gray-200 rounded-xl overflow-hidden bg-[#F6FBF9] shadow-2xs">
                   <button
                     onClick={() => setOpenFaq(isOpenItem ? null : idx)}
                     className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-gray-100/70 transition-colors cursor-pointer"
@@ -1364,7 +1364,7 @@ export function MbaSmuPage() {
                       {faq.q}
                     </span>
                     {isOpenItem ? (
-                      <ChevronUp className="text-[#F26522] shrink-0" size={18} />
+                      <ChevronUp className="text-[#0F766E] shrink-0" size={18} />
                     ) : (
                       <ChevronDown className="text-gray-400 shrink-0" size={18} />
                     )}
@@ -1385,13 +1385,13 @@ export function MbaSmuPage() {
       {/* ========================================================
           19. Final CTA & Lead Form
          ======================================================== */}
-      <section className="py-14 sm:py-20 bg-gradient-to-br from-[#0B1B48] via-[#10245C] to-[#0B1B48] text-white relative cv-auto">
+      <section className="py-14 sm:py-20 bg-gradient-to-br from-[#0A2623] via-[#0B2B27] to-[#0A2623] text-white relative cv-auto">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             {/* Left Column */}
             <div className="lg:col-span-6">
-              <span className="text-xs font-bold uppercase tracking-wider bg-orange-500/20 text-[#F26522] border border-[#F26522]/30 px-3 py-1 rounded-full">
+              <span className="text-xs font-bold uppercase tracking-wider bg-teal-600/20 text-[#0F766E] border border-[#0F766E]/30 px-3 py-1 rounded-full">
                 Admissions Open
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mt-4 mb-4 leading-tight">
@@ -1411,7 +1411,7 @@ export function MbaSmuPage() {
                   "UGC-DEB Validity Confirmation"
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-2.5">
-                    <CheckCircle className="text-[#F26522] shrink-0" size={16} />
+                    <CheckCircle className="text-[#0F766E] shrink-0" size={16} />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -1421,7 +1421,7 @@ export function MbaSmuPage() {
             {/* Right Column: Lead Capture Form */}
             <div className="lg:col-span-6">
               <div className="bg-white text-gray-900 rounded-2xl p-6 sm:p-8 shadow-2xl border border-gray-100">
-                <h3 className="text-xl font-bold text-[#0B1B48] mb-1">
+                <h3 className="text-xl font-bold text-[#0A2623] mb-1">
                   Get MBA Details
                 </h3>
                 <p className="text-xs text-gray-500 mb-6">
@@ -1438,8 +1438,8 @@ export function MbaSmuPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleFinalSubmit} className="space-y-4">
-                    <div className="bg-orange-50 border border-orange-200/80 rounded-lg p-2.5 text-[11px] sm:text-xs text-[#9A3412] flex items-center gap-1.5 leading-snug">
-                      <span className="font-bold text-[#F26522] shrink-0">Eligibility:</span>
+                    <div className="bg-teal-50 border border-teal-200/80 rounded-lg p-2.5 text-[11px] sm:text-xs text-[#134E4A] flex items-center gap-1.5 leading-snug">
+                      <span className="font-bold text-[#0F766E] shrink-0">Eligibility:</span>
                       <span>3–4 yr UG degree (min. 50%) • Final year students eligible provisionally • Open to freshers & working pros</span>
                     </div>
 
@@ -1457,7 +1457,7 @@ export function MbaSmuPage() {
                         placeholder="e.g. Rahul Sharma"
                         value={finalForm.fullName}
                         onChange={(e) => setFinalForm({ ...finalForm, fullName: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                        className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
                       />
                     </div>
 
@@ -1471,7 +1471,7 @@ export function MbaSmuPage() {
                           placeholder="10-digit number"
                           value={finalForm.phone}
                           onChange={(e) => setFinalForm({ ...finalForm, phone: e.target.value.replace(/\D/g, '') })}
-                          className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                          className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
                         />
                       </div>
                       <div>
@@ -1482,7 +1482,7 @@ export function MbaSmuPage() {
                           placeholder="rahul@example.com"
                           value={finalForm.email}
                           onChange={(e) => setFinalForm({ ...finalForm, email: e.target.value })}
-                          className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F26522]"
+                          className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
                         />
                       </div>
                     </div>
@@ -1493,7 +1493,7 @@ export function MbaSmuPage() {
                         <select
                           value={finalForm.studentOrWorking}
                           onChange={(e) => setFinalForm({ ...finalForm, studentOrWorking: e.target.value })}
-                          className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F26522] bg-white"
+                          className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E] bg-white"
                         >
                           <option value="Working Professional">Working Professional</option>
                           <option value="Student">Student</option>
@@ -1506,7 +1506,7 @@ export function MbaSmuPage() {
                           <select
                             value={finalForm.workExperienceYears}
                             onChange={(e) => setFinalForm({ ...finalForm, workExperienceYears: e.target.value })}
-                            className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F26522] bg-white"
+                            className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E] bg-white"
                           >
                             <option value="0-2 Yrs">0-2 Yrs</option>
                             <option value="2-5 Yrs">2-5 Yrs</option>
@@ -1519,7 +1519,7 @@ export function MbaSmuPage() {
                           <select
                             value={finalForm.studentStatus}
                             onChange={(e) => setFinalForm({ ...finalForm, studentStatus: e.target.value })}
-                            className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F26522] bg-white"
+                            className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E] bg-white"
                           >
                             <option value="Undergraduate">Undergraduate</option>
                             <option value="Postgraduate">Postgraduate</option>
@@ -1534,7 +1534,7 @@ export function MbaSmuPage() {
                         <select
                           value={finalForm.specialization}
                           onChange={(e) => setFinalForm({ ...finalForm, specialization: e.target.value })}
-                          className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F26522] bg-white"
+                          className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E] bg-white"
                         >
                           <option value="Marketing & Finance (Dual Track)">Marketing &amp; Finance (Dual Track)</option>
                           <option value="Finance & HRM (Dual Track)">Finance &amp; HRM (Dual Track)</option>
@@ -1550,7 +1550,7 @@ export function MbaSmuPage() {
                     <button
                       type="submit"
                       disabled={finalSubmitting}
-                      className="w-full bg-[#F26522] hover:bg-[#d9531e] text-white py-3 rounded-lg font-bold text-sm transition-colors shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                      className="w-full bg-[#0F766E] hover:bg-[#115E59] text-white py-3 rounded-lg font-bold text-sm transition-colors shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                     >
                       <span>{finalSubmitting ? 'Submitting...' : 'Get Details'}</span>
                       <ArrowRight size={16} />
@@ -1574,7 +1574,7 @@ export function MbaSmuPage() {
       <section className="py-12 bg-white border-t border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-8">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C87A18] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Internal Navigation
             </span>
             <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
@@ -1587,71 +1587,71 @@ export function MbaSmuPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
             {/* Other 5 Partner Universities */}
-            <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-gray-200">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#0B1B48] mb-3 flex items-center gap-1.5">
-                <Building size={16} className="text-[#F26522]" />
+            <div className="bg-[#F6FBF9] p-5 rounded-2xl border border-gray-200">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#0A2623] mb-3 flex items-center gap-1.5">
+                <Building size={16} className="text-[#0F766E]" />
                 <span>Marvell Partner Universities (Online MBA)</span>
               </h4>
               <div className="flex flex-wrap gap-2 text-xs font-semibold">
-                <a href="/online-mba/manipal-university-jaipur-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/manipal-university-jaipur-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   Manipal University Jaipur (NAAC A+)
                 </a>
-                <a href="/online-mba/gla-university-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/gla-university-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   GLA University Online MBA (NAAC A+)
                 </a>
-                <a href="/online-mba/amity-university-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/amity-university-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   Amity University Online MBA
                 </a>
-                <a href="/online-mba/lpu-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/lpu-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   LPU Online MBA (NAAC A++)
                 </a>
-                <a href="/online-mba/arka-jain-university-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/arka-jain-university-online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   Arka Jain University Online MBA
                 </a>
-                <a href="/online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-[#0B1B48] border border-blue-200 font-bold transition-colors">
+                <a href="/online-mba/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-[#0A2623] border border-blue-200 font-bold transition-colors">
                   Browse All 20+ Universities &rarr;
                 </a>
               </div>
             </div>
 
             {/* Specialization Links */}
-            <div className="bg-[#FAFAFA] p-5 rounded-2xl border border-gray-200">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#0B1B48] mb-3 flex items-center gap-1.5">
-                <Briefcase size={16} className="text-[#F26522]" />
+            <div className="bg-[#F6FBF9] p-5 rounded-2xl border border-gray-200">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#0A2623] mb-3 flex items-center gap-1.5">
+                <Briefcase size={16} className="text-[#0F766E]" />
                 <span>Popular MBA Specializations</span>
               </h4>
               <div className="flex flex-wrap gap-2 text-xs font-semibold">
-                <a href="/online-mba/marketing-management/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/marketing-management/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   Marketing Management
                 </a>
-                <a href="/online-mba/finance/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/finance/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   Finance
                 </a>
-                <a href="/online-mba/data-science/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/data-science/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   Analytics &amp; Data Science
                 </a>
-                <a href="/online-mba/it-fintech/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/it-fintech/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   IT and FinTech
                 </a>
-                <a href="/online-mba/operations-supply-chain/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/operations-supply-chain/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   Operations &amp; Supply Chain
                 </a>
-                <a href="/online-mba/digital-marketing/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/digital-marketing/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   Digital Marketing
                 </a>
-                <a href="/online-mba/international-business/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/international-business/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   International Business
                 </a>
-                <a href="/online-mba/bfsi/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/bfsi/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   BFSI Management
                 </a>
-                <a href="/online-mba/information-systems/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/information-systems/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   Information Systems
                 </a>
-                <a href="/online-mba/retail-management/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/retail-management/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   Retail Management
                 </a>
-                <a href="/online-mba/healthcare-management/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 hover:text-[#F26522] text-gray-700 border border-gray-200 transition-colors">
+                <a href="/online-mba/healthcare-management/" className="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 hover:text-[#0F766E] text-gray-700 border border-gray-200 transition-colors">
                   Healthcare Management
                 </a>
               </div>
@@ -1675,7 +1675,7 @@ export function MbaSmuPage() {
       <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-2.5 z-40 flex items-center gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
         <button
           onClick={() => handleOpenLeadModal('mobile_sticky_smu_details', 'Get MBA Details', 'Our admission counsellor will confirm UGC-DEB approval, current SMU fees and the right specialization for you.', 'Get Details')}
-          className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
+          className="flex-1 bg-[#0F766E] hover:bg-[#115E59] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
         >
           <span>Get Details</span>
           <ArrowRight size={14} />

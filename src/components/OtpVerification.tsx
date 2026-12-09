@@ -6,7 +6,7 @@ export interface OtpVerificationProps {
   phone: string;
   onVerified: (verificationToken: string) => void;
   onCancelChangePhone?: () => void;
-  primaryColor?: string; // Hex color (e.g. '#F26522' or '#E67E22')
+  primaryColor?: string; // Hex color (e.g. '#0F766E' or '#0F766E')
   autoSendOnMount?: boolean;
   className?: string;
 }
@@ -15,7 +15,7 @@ export function OtpVerification({
   phone,
   onVerified,
   onCancelChangePhone,
-  primaryColor = '#F26522',
+  primaryColor = '#0F766E',
   autoSendOnMount = true,
   className = ''
 }: OtpVerificationProps) {

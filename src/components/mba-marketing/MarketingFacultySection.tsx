@@ -541,7 +541,7 @@ function FacultyVideoSlot({
             }}
             aria-label="Open video in theater modal"
             title="Expand Video"
-            className="w-7 h-7 rounded-md bg-black/75 hover:bg-[#F26522] text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-md bg-black/75 hover:bg-[#0F766E] text-white flex items-center justify-center transition-colors cursor-pointer"
           >
             <Maximize2 size={13} />
           </button>
@@ -593,14 +593,14 @@ function FacultyVideoSlot({
 
       {/* Scrim for high contrast badges + play button */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/30 group-hover/video:via-black/15 transition-colors flex items-center justify-center">
-        <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#F26522] text-white flex items-center justify-center shadow-lg ring-4 ring-white/25 group-hover/video:scale-110 transition-transform duration-200">
+        <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#0F766E] text-white flex items-center justify-center shadow-lg ring-4 ring-white/25 group-hover/video:scale-110 transition-transform duration-200">
           <Play size={20} className="fill-white ml-0.5" />
         </div>
       </div>
 
       {/* Top Series Badge */}
       {member.videoBadge && (
-        <span className="absolute top-2.5 left-2.5 bg-[#0B1B48]/90 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider border border-white/15 backdrop-blur-2xs shadow-xs">
+        <span className="absolute top-2.5 left-2.5 bg-[#0A2623]/90 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider border border-white/15 backdrop-blur-2xs shadow-xs">
           {member.videoBadge}
         </span>
       )}
@@ -614,7 +614,7 @@ function FacultyVideoSlot({
         }}
         aria-label={`Open ${member.name} video in theater view`}
         title="Open in Theater View"
-        className="absolute top-2.5 right-2.5 w-7 h-7 rounded-md bg-black/60 hover:bg-[#F26522] text-white flex items-center justify-center border border-white/20 transition-colors cursor-pointer"
+        className="absolute top-2.5 right-2.5 w-7 h-7 rounded-md bg-black/60 hover:bg-[#0F766E] text-white flex items-center justify-center border border-white/20 transition-colors cursor-pointer"
       >
         <Maximize2 size={12} />
       </button>
@@ -622,7 +622,7 @@ function FacultyVideoSlot({
       {/* Bottom Video Caption */}
       <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
         <span className="text-[11px] font-semibold text-white bg-black/70 px-2.5 py-1 rounded-md border border-white/15 backdrop-blur-2xs truncate flex items-center gap-1.5">
-          <Video size={11} className="text-[#FF8C5A] shrink-0" />
+          <Video size={11} className="text-[#2DD4BF] shrink-0" />
           <span className="truncate">{member.videoTitle}</span>
         </span>
       </div>
@@ -689,13 +689,13 @@ export function MarketingFacultySection({ title, subtitle, universityId }: Marke
     <section id="faculty-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
-        <div className="inline-block bg-[#FFF0EA] border border-[#FFC8B3] text-[#F26522] text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2.5 shadow-2xs">
+        <div className="inline-block bg-[#F0FDFA] border border-[#99F6E4] text-[#0F766E] text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2.5 shadow-2xs">
           ACADEMIC LEADERSHIP • FACULTY VIDEOS
         </div>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B1B48] mb-2.5 tracking-tight">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0A2623] mb-2.5 tracking-tight">
           {title || 'Learn From Faculty Who Bring Industry Leadership Into the Classroom'}
         </h2>
-        <div className="w-12 h-1 bg-[#F26522] mx-auto rounded-full mb-3" />
+        <div className="w-12 h-1 bg-[#0F766E] mx-auto rounded-full mb-3" />
         <p className="text-sm sm:text-base text-gray-600 mb-6 sm:mb-8">
           {subtitle ||
             'Watch faculty introductions, masterclasses, and academic walkthroughs directly from PhD professors and university leaders.'}
@@ -704,14 +704,14 @@ export function MarketingFacultySection({ title, subtitle, universityId }: Marke
 
       {/* University Discovery Card (Only shown on generic pages, hidden on university-specific pages) */}
       {!isLocked && (
-        <div className="bg-[#FFF6F2] border-2 border-[#FFC8B3] rounded-2xl p-4 sm:p-6 mb-7 shadow-2xs">
+        <div className="bg-[#F0FDFA] border-2 border-[#99F6E4] rounded-2xl p-4 sm:p-6 mb-7 shadow-2xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#F26522] text-white flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-8 h-8 rounded-full bg-[#0F766E] text-white flex items-center justify-center shrink-0 shadow-xs">
                 <Sparkles size={16} className="fill-white" />
               </div>
               <div>
-                <h3 className="text-base sm:text-lg font-extrabold text-[#0B1B48]">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#0A2623]">
                   Explore Faculty Videos by Partner University
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 mt-0.5">
@@ -719,7 +719,7 @@ export function MarketingFacultySection({ title, subtitle, universityId }: Marke
                 </p>
               </div>
             </div>
-            <span className="text-xs font-bold text-[#F26522] bg-[#FFF0EA] border border-[#FFC8B3] px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-2xs self-start sm:self-auto">
+            <span className="text-xs font-bold text-[#0F766E] bg-[#F0FDFA] border border-[#99F6E4] px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-2xs self-start sm:self-auto">
               {FACULTY_DATA.filter((u) => u.faculty.length > 0).length} Partner Universities Available
             </span>
           </div>
@@ -742,8 +742,8 @@ export function MarketingFacultySection({ title, subtitle, universityId }: Marke
                   onClick={() => setSelectedUnivId(univ.id)}
                   className={`shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 cursor-pointer ${
                     isActive
-                      ? 'bg-[#F26522] text-white font-bold shadow-md scale-[1.01]'
-                      : 'bg-white text-[#1E293B] font-semibold border border-gray-200 hover:border-[#FFC8B3] hover:text-[#F26522] hover:bg-orange-50/50 shadow-2xs'
+                      ? 'bg-[#0F766E] text-white font-bold shadow-md scale-[1.01]'
+                      : 'bg-white text-[#1E293B] font-semibold border border-gray-200 hover:border-[#99F6E4] hover:text-[#0F766E] hover:bg-teal-50/50 shadow-2xs'
                   }`}
                 >
                   <span>{univ.name}</span>
@@ -751,7 +751,7 @@ export function MarketingFacultySection({ title, subtitle, universityId }: Marke
                     <span
                       className={`text-[11px] font-extrabold ${
                         isActive
-                          ? 'bg-white text-[#F26522] w-5 h-5 rounded-full flex items-center justify-center ml-0.5'
+                          ? 'bg-white text-[#0F766E] w-5 h-5 rounded-full flex items-center justify-center ml-0.5'
                           : 'bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full ml-0.5'
                       }`}
                     >
@@ -769,11 +769,11 @@ export function MarketingFacultySection({ title, subtitle, universityId }: Marke
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 mb-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2.5 mb-1">
-            <h3 className="text-base sm:text-lg font-extrabold text-[#0B1B48]">
+            <h3 className="text-base sm:text-lg font-extrabold text-[#0A2623]">
               {currentUniv.name}
             </h3>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-700 bg-gray-50 border border-gray-200 px-3 py-1 rounded-full">
-              <ShieldCheck size={14} className="text-[#F26522]" />
+              <ShieldCheck size={14} className="text-[#0F766E]" />
               {currentUniv.badge}
             </span>
           </div>
@@ -793,17 +793,17 @@ export function MarketingFacultySection({ title, subtitle, universityId }: Marke
       {/* Horizontal Carousel Controls */}
       <div className="flex items-center justify-between text-xs text-gray-500 font-medium px-1 mb-3">
         <span className="flex items-center gap-1.5">
-          <Play size={12} className="text-[#F26522] fill-[#F26522]" />
+          <Play size={12} className="text-[#0F766E] fill-[#0F766E]" />
           <span>Click any card to watch faculty video</span>
           <span className="text-gray-300">•</span>
-          <span className="font-bold text-[#F26522]">{currentUniv.faculty.length} Faculty Videos</span>
+          <span className="font-bold text-[#0F766E]">{currentUniv.faculty.length} Faculty Videos</span>
         </span>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={handleScrollLeft}
             aria-label="Scroll faculty videos left"
-            className="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] hover:bg-orange-50/60 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            className="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-700 hover:border-[#0F766E] hover:text-[#0F766E] hover:bg-teal-50/60 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
           >
             <ChevronLeft size={18} />
           </button>
@@ -811,7 +811,7 @@ export function MarketingFacultySection({ title, subtitle, universityId }: Marke
             type="button"
             onClick={handleScrollRight}
             aria-label="Scroll faculty videos right"
-            className="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-700 hover:border-[#F26522] hover:text-[#F26522] hover:bg-orange-50/60 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+            className="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-700 hover:border-[#0F766E] hover:text-[#0F766E] hover:bg-teal-50/60 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
           >
             <ChevronRight size={18} />
           </button>
@@ -834,8 +834,8 @@ export function MarketingFacultySection({ title, subtitle, universityId }: Marke
                 key={cardKey}
                 className={`group bg-white rounded-2xl overflow-hidden transition-all duration-200 flex flex-col justify-between shrink-0 w-[300px] sm:w-[335px] snap-start ${
                   isHighlighted || isPlaying
-                    ? 'border-2 border-[#F26522] shadow-md'
-                    : 'border border-gray-200 shadow-2xs hover:shadow-md hover:border-[#F26522]/50'
+                    ? 'border-2 border-[#0F766E] shadow-md'
+                    : 'border border-gray-200 shadow-2xs hover:shadow-md hover:border-[#0F766E]/50'
                 }`}
               >
                 <div>
@@ -851,16 +851,16 @@ export function MarketingFacultySection({ title, subtitle, universityId }: Marke
                   />
 
                   <div className="p-4 sm:p-5">
-                    <h4 className="text-base font-extrabold text-[#0B1B48] group-hover:text-[#F26522] transition-colors leading-snug">
+                    <h4 className="text-base font-extrabold text-[#0A2623] group-hover:text-[#0F766E] transition-colors leading-snug">
                       {member.name}
                     </h4>
-                    <p className="text-xs font-bold text-[#F26522] mt-1">
+                    <p className="text-xs font-bold text-[#0F766E] mt-1">
                       {member.designation}
                     </p>
 
                     {member.experience && (
                       <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-gray-600 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md mt-2.5">
-                        <Award size={12} className="text-[#F26522] shrink-0" />
+                        <Award size={12} className="text-[#0F766E] shrink-0" />
                         <span>{member.experience}</span>
                       </div>
                     )}
@@ -875,9 +875,9 @@ export function MarketingFacultySection({ title, subtitle, universityId }: Marke
                   <button
                     type="button"
                     onClick={() => (isPlaying ? setPlayingCardKey(null) : setPlayingCardKey(cardKey))}
-                    className="text-[#F26522] font-bold inline-flex items-center gap-1.5 hover:underline cursor-pointer"
+                    className="text-[#0F766E] font-bold inline-flex items-center gap-1.5 hover:underline cursor-pointer"
                   >
-                    <Play size={12} className="fill-[#F26522]" />
+                    <Play size={12} className="fill-[#0F766E]" />
                     <span>{isPlaying ? 'Stop Video' : 'Watch Video'}</span>
                   </button>
                   <span className="font-medium text-gray-500 text-[11px] truncate max-w-[155px]">
@@ -896,7 +896,7 @@ export function MarketingFacultySection({ title, subtitle, universityId }: Marke
       {/* Faculty Credentials Guarantee Bar */}
       <div className="mt-8 bg-gray-50 border border-gray-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-2xs">
         <div className="flex items-center gap-2.5">
-          <UserCheck size={20} className="text-[#F26522] shrink-0" />
+          <UserCheck size={20} className="text-[#0F766E] shrink-0" />
           <p className="text-xs text-gray-700 font-medium">
             All partner university faculty hold UGC-prescribed qualifications, doctoral degrees, or extensive corporate management leadership.
           </p>
@@ -910,7 +910,7 @@ export function MarketingFacultySection({ title, subtitle, universityId }: Marke
       <div className="mt-8 text-center">
         <button
           onClick={() => openModal('faculty_counselor_guidance')}
-          className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+          className="bg-[#0A2623] hover:bg-[#0F3833] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
         >
           <span>Connect with Academic Advisors &amp; Faculty Mentors</span>
           <ArrowRight size={16} />
@@ -934,10 +934,10 @@ export function MarketingFacultySection({ title, subtitle, universityId }: Marke
           >
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
-                <span className="inline-block text-[11px] font-bold text-[#F26522] uppercase tracking-wider mb-0.5">
+                <span className="inline-block text-[11px] font-bold text-[#0F766E] uppercase tracking-wider mb-0.5">
                   {theaterMember.videoBadge || 'Verified Faculty Video'}
                 </span>
-                <h3 className="text-lg font-bold text-[#0B1B48]">
+                <h3 className="text-lg font-bold text-[#0A2623]">
                   {theaterMember.name} — {theaterMember.designation}
                 </h3>
                 <p className="text-xs text-gray-500 mt-0.5">

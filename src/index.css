@@ -6,6 +6,15 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+:root {
+  --brand-primary: #0F766E;
+  --brand-primary-hover: #115E59;
+  --brand-primary-light: #2DD4BF;
+  --brand-dark: #0A2623;
+  --brand-surface: #F0FDFA;
+  --brand-ink: #0B1B19;
+}
+
 @layer base {
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);

@@ -338,7 +338,7 @@ export function Bca() {
                 Legal Recognition &amp; Validity
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] mb-3">
               Is an Online Bachelor of Computer Applications (BCA) Degree Valid or Not?
             </h2>
             <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-6">
@@ -529,10 +529,10 @@ export function Bca() {
         <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
                 University Comparison
               </span>
-              <h3 className="text-2xl font-extrabold text-[#1A1A1A] mb-2">
+              <h3 className="text-2xl font-extrabold text-[#0B1B19] mb-2">
                 Compare Our Partner Universities for Online BCA
               </h3>
               <p className="text-xs sm:text-sm text-gray-600">
@@ -541,7 +541,7 @@ export function Bca() {
             </div>
             <Link
               to="/courses"
-              className="inline-flex items-center gap-2 self-start sm:self-auto bg-gray-900 hover:bg-[#F26522] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors shadow-xs"
+              className="inline-flex items-center gap-2 self-start sm:self-auto bg-gray-900 hover:bg-[#0F766E] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors shadow-xs"
             >
               <span>Explore All Courses</span>
               <ArrowRight size={14} />
@@ -553,8 +553,8 @@ export function Bca() {
               <thead>
                 <tr className="border-b border-gray-200 bg-gray-50">
                   <th className="py-3.5 px-4 font-bold text-gray-900 w-1/5">Factor</th>
-                  <th className="py-3.5 px-4 font-bold text-[#0B1B48] bg-blue-50/40">Manipal University Jaipur (MUJ)</th>
-                  <th className="py-3.5 px-4 font-bold text-[#F26522] bg-orange-50/40">Amity University Online</th>
+                  <th className="py-3.5 px-4 font-bold text-[#0A2623] bg-blue-50/40">Manipal University Jaipur (MUJ)</th>
+                  <th className="py-3.5 px-4 font-bold text-[#0F766E] bg-teal-50/40">Amity University Online</th>
                   <th className="py-3.5 px-4 font-bold text-slate-800 bg-slate-100/50">LPU / GLA / Arka Jain</th>
                 </tr>
               </thead>
@@ -562,13 +562,13 @@ export function Bca() {
                 <tr>
                   <td className="py-3.5 px-4 font-bold text-gray-900 bg-gray-50/30">Accreditation</td>
                   <td className="py-3.5 px-4 text-gray-800">
-                    <span className="inline-block px-2 py-0.5 rounded-sm bg-orange-100 text-[#F26522] font-bold text-xs mr-1">
+                    <span className="inline-block px-2 py-0.5 rounded-sm bg-teal-100 text-[#0F766E] font-bold text-xs mr-1">
                       NAAC A+
                     </span>
                     UGC-DEB Entitled
                   </td>
                   <td className="py-3.5 px-4 text-gray-800">
-                    <span className="inline-block px-2 py-0.5 rounded-sm bg-orange-100 text-[#F26522] font-bold text-xs mr-1">
+                    <span className="inline-block px-2 py-0.5 rounded-sm bg-teal-100 text-[#0F766E] font-bold text-xs mr-1">
                       NAAC A+
                     </span>
                     UGC-DEB Entitled
@@ -621,7 +621,7 @@ export function Bca() {
                   <td className="py-3.5 px-4">
                     <button
                       onClick={() => handleOpenLeadModal('compare_table_muj', 'Manipal University Jaipur')}
-                      className="inline-flex items-center gap-1.5 bg-[#0B1B48] hover:bg-[#F26522] text-white px-3.5 py-2 rounded-lg font-bold text-xs transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 bg-[#0A2623] hover:bg-[#0F766E] text-white px-3.5 py-2 rounded-lg font-bold text-xs transition-colors cursor-pointer"
                     >
                       <span>Enquire MUJ</span>
                       <ArrowRight size={13} />
@@ -630,7 +630,7 @@ export function Bca() {
                   <td className="py-3.5 px-4">
                     <button
                       onClick={() => handleOpenLeadModal('compare_table_amity', 'Amity University Online')}
-                      className="inline-flex items-center gap-1.5 bg-[#F26522] hover:bg-[#D4551A] text-white px-3.5 py-2 rounded-lg font-bold text-xs transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 bg-[#0F766E] hover:bg-[#115E59] text-white px-3.5 py-2 rounded-lg font-bold text-xs transition-colors cursor-pointer"
                     >
                       <span>Enquire Amity</span>
                       <ArrowRight size={13} />
@@ -639,7 +639,7 @@ export function Bca() {
                   <td className="py-3.5 px-4">
                     <button
                       onClick={() => handleOpenLeadModal('compare_table_budget', 'Affordable University')}
-                      className="inline-flex items-center gap-1.5 bg-gray-800 hover:bg-[#F26522] text-white px-3.5 py-2 rounded-lg font-bold text-xs transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 bg-gray-800 hover:bg-[#0F766E] text-white px-3.5 py-2 rounded-lg font-bold text-xs transition-colors cursor-pointer"
                     >
                       <span>Compare Fees</span>
                       <ArrowRight size={13} />
@@ -656,7 +656,7 @@ export function Bca() {
 
           {/* Specializations Available Direct Navigation */}
           <div className="mt-8 pt-6 border-t border-gray-200">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Choose Your Specialization Track
             </span>
             <h4 className="text-lg font-extrabold text-gray-900 mb-1">
@@ -667,9 +667,9 @@ export function Bca() {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between">
+              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 mb-1.5 text-[#F26522]">
+                  <div className="flex items-center gap-2 mb-1.5 text-[#0F766E]">
                     <Server size={18} />
                     <h5 className="text-sm font-bold text-gray-900">Cloud Computing</h5>
                   </div>
@@ -679,15 +679,15 @@ export function Bca() {
                 </div>
                 <button
                   onClick={() => handleOpenLeadModal('track_cta_cloud', 'Cloud Computing Track')}
-                  className="text-xs font-bold text-[#F26522] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] inline-flex items-center gap-1 cursor-pointer"
                 >
                   Get Track Syllabus →
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between">
+              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 mb-1.5 text-[#F26522]">
+                  <div className="flex items-center gap-2 mb-1.5 text-[#0F766E]">
                     <Database size={18} />
                     <h5 className="text-sm font-bold text-gray-900">Data Science &amp; Analytics</h5>
                   </div>
@@ -697,15 +697,15 @@ export function Bca() {
                 </div>
                 <button
                   onClick={() => handleOpenLeadModal('track_cta_data', 'Data Science Track')}
-                  className="text-xs font-bold text-[#F26522] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] inline-flex items-center gap-1 cursor-pointer"
                 >
                   Get Track Syllabus →
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between">
+              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 mb-1.5 text-[#F26522]">
+                  <div className="flex items-center gap-2 mb-1.5 text-[#0F766E]">
                     <Shield size={18} />
                     <h5 className="text-sm font-bold text-gray-900">Cybersecurity</h5>
                   </div>
@@ -715,15 +715,15 @@ export function Bca() {
                 </div>
                 <button
                   onClick={() => handleOpenLeadModal('track_cta_security', 'Cybersecurity Track')}
-                  className="text-xs font-bold text-[#F26522] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] inline-flex items-center gap-1 cursor-pointer"
                 >
                   Get Track Syllabus →
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between">
+              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 mb-1.5 text-[#F26522]">
+                  <div className="flex items-center gap-2 mb-1.5 text-[#0F766E]">
                     <Code2 size={18} />
                     <h5 className="text-sm font-bold text-gray-900">Software Engineering</h5>
                   </div>
@@ -733,15 +733,15 @@ export function Bca() {
                 </div>
                 <button
                   onClick={() => handleOpenLeadModal('track_cta_software', 'Software Engineering Track')}
-                  className="text-xs font-bold text-[#F26522] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] inline-flex items-center gap-1 cursor-pointer"
                 >
                   Get Track Syllabus →
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between">
+              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 mb-1.5 text-[#F26522]">
+                  <div className="flex items-center gap-2 mb-1.5 text-[#0F766E]">
                     <Cpu size={18} />
                     <h5 className="text-sm font-bold text-gray-900">Data Engineering</h5>
                   </div>
@@ -751,15 +751,15 @@ export function Bca() {
                 </div>
                 <button
                   onClick={() => handleOpenLeadModal('track_cta_dataeng', 'Data Engineering Track')}
-                  className="text-xs font-bold text-[#F26522] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] inline-flex items-center gap-1 cursor-pointer"
                 >
                   Get Track Syllabus →
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between">
+              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 mb-1.5 text-[#F26522]">
+                  <div className="flex items-center gap-2 mb-1.5 text-[#0F766E]">
                     <Sparkles size={18} />
                     <h5 className="text-sm font-bold text-gray-900">Fintech &amp; AI</h5>
                   </div>
@@ -769,7 +769,7 @@ export function Bca() {
                 </div>
                 <button
                   onClick={() => handleOpenLeadModal('track_cta_fintech', 'Fintech & AI Track')}
-                  className="text-xs font-bold text-[#F26522] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] inline-flex items-center gap-1 cursor-pointer"
                 >
                   Get Track Syllabus →
                 </button>
@@ -778,7 +778,7 @@ export function Bca() {
 
             {/* University Level Pages & Progression Internal Links (Appendix A: Note 11) */}
             <div className="mt-8 pt-6 border-t border-gray-200">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
                 Explore Partner Universities & Progression
               </span>
               <h4 className="text-lg font-extrabold text-gray-900 mb-1">
@@ -791,57 +791,57 @@ export function Bca() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 <Link
                   to="/amity-university-online/online-bachelor-of-computer-applications/"
-                  className="p-3.5 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between"
+                  className="p-3.5 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <h5 className="text-xs font-bold text-gray-900 mb-0.5">Amity University Online BCA</h5>
                     <p className="text-[11px] text-gray-600 leading-relaxed mb-2">6 tracks including Fintech, AI, Cloud & Security.</p>
                   </div>
-                  <span className="text-[11px] font-bold text-[#F26522] inline-flex items-center gap-1">Amity BCA Page →</span>
+                  <span className="text-[11px] font-bold text-[#0F766E] inline-flex items-center gap-1">Amity BCA Page →</span>
                 </Link>
 
                 <Link
                   to="/lpu-online/online-bachelor-of-computer-applications/"
-                  className="p-3.5 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between"
+                  className="p-3.5 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <h5 className="text-xs font-bold text-gray-900 mb-0.5">LPU Online BCA</h5>
                     <p className="text-[11px] text-gray-600 leading-relaxed mb-2">NAAC A++ accredited with industry masterclasses.</p>
                   </div>
-                  <span className="text-[11px] font-bold text-[#F26522] inline-flex items-center gap-1">LPU BCA Page →</span>
+                  <span className="text-[11px] font-bold text-[#0F766E] inline-flex items-center gap-1">LPU BCA Page →</span>
                 </Link>
 
                 <Link
                   to="/gla-university-online/online-bachelor-of-computer-applications/"
-                  className="p-3.5 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between"
+                  className="p-3.5 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <h5 className="text-xs font-bold text-gray-900 mb-0.5">GLA University Online BCA</h5>
                     <p className="text-[11px] text-gray-600 leading-relaxed mb-2">Highly affordable ~₹99,500 total fee option.</p>
                   </div>
-                  <span className="text-[11px] font-bold text-[#F26522] inline-flex items-center gap-1">GLA BCA Page →</span>
+                  <span className="text-[11px] font-bold text-[#0F766E] inline-flex items-center gap-1">GLA BCA Page →</span>
                 </Link>
 
                 <Link
                   to="/arka-jain-university/online-bachelor-of-computer-applications/"
-                  className="p-3.5 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between"
+                  className="p-3.5 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <h5 className="text-xs font-bold text-gray-900 mb-0.5">Arka Jain University Online BCA</h5>
                     <p className="text-[11px] text-gray-600 leading-relaxed mb-2">Lowest fee UGC-entitled option starting at ~₹78,500.</p>
                   </div>
-                  <span className="text-[11px] font-bold text-[#F26522] inline-flex items-center gap-1">Arka Jain BCA Page →</span>
+                  <span className="text-[11px] font-bold text-[#0F766E] inline-flex items-center gap-1">Arka Jain BCA Page →</span>
                 </Link>
 
                 <Link
                   to="/online-mca/"
-                  className="p-3.5 rounded-xl border border-blue-200 bg-blue-50/40 hover:border-[#0B1B48] transition-all flex flex-col justify-between"
+                  className="p-3.5 rounded-xl border border-blue-200 bg-blue-50/40 hover:border-[#0A2623] transition-all flex flex-col justify-between"
                 >
                   <div>
-                    <h5 className="text-xs font-bold text-[#0B1B48] mb-0.5">Online MCA Hub (Postgraduate)</h5>
+                    <h5 className="text-xs font-bold text-[#0A2623] mb-0.5">Online MCA Hub (Postgraduate)</h5>
                     <p className="text-[11px] text-gray-600 leading-relaxed mb-2">Direct 2-year postgraduate MCA progression after BCA.</p>
                   </div>
-                  <span className="text-[11px] font-bold text-[#0B1B48] inline-flex items-center gap-1">Explore Online MCA →</span>
+                  <span className="text-[11px] font-bold text-[#0A2623] inline-flex items-center gap-1">Explore Online MCA →</span>
                 </Link>
 
                 <Link
@@ -1076,7 +1076,7 @@ export function Bca() {
             trackConversion('form_submit', { form_trigger: 'mobile_sticky_apply', course: 'Online BCA' });
             handleOpenLeadModal('mobile_sticky_apply');
           }}
-          className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
+          className="flex-1 bg-[#0F766E] hover:bg-[#115E59] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
         >
           <span>Get Details</span>
         </button>

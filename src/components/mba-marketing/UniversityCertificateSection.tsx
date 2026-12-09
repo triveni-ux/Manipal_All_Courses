@@ -71,7 +71,7 @@ const CERTIFICATE_DATA: Record<UniversityCertificateId, CertificateSpec> = {
     sampleSpecialization: 'Finance & Analytics',
     sampleSealGrade: 'NAAC A+',
     sampleRegNo: 'MUJ/MBA/OL/2026-0418',
-    accentHex: '#F26522'
+    accentHex: '#0F766E'
   },
   smu: {
     id: 'smu',
@@ -101,7 +101,7 @@ const CERTIFICATE_DATA: Record<UniversityCertificateId, CertificateSpec> = {
     sampleSpecialization: 'Marketing & Human Resource Management',
     sampleSealGrade: 'NAAC A+',
     sampleRegNo: 'SMU/OL/MBA/2026-1192',
-    accentHex: '#F26522'
+    accentHex: '#0F766E'
   },
   gla: {
     id: 'gla',
@@ -130,7 +130,7 @@ const CERTIFICATE_DATA: Record<UniversityCertificateId, CertificateSpec> = {
     sampleSpecialization: 'Financial Management & Strategy',
     sampleSealGrade: 'NAAC A+',
     sampleRegNo: 'GLA/CDOE/MBA/2026-0842',
-    accentHex: '#0B1B48'
+    accentHex: '#0A2623'
   },
   amity: {
     id: 'amity',
@@ -159,7 +159,7 @@ const CERTIFICATE_DATA: Record<UniversityCertificateId, CertificateSpec> = {
     sampleSpecialization: 'Business Analytics & Leadership',
     sampleSealGrade: 'NAAC A+',
     sampleRegNo: 'AUO/MBA/2026-3094',
-    accentHex: '#102C6D'
+    accentHex: '#0C322D'
   },
   lpu: {
     id: 'lpu',
@@ -188,7 +188,7 @@ const CERTIFICATE_DATA: Record<UniversityCertificateId, CertificateSpec> = {
     sampleSpecialization: 'Operations & International Business',
     sampleSealGrade: 'NAAC A++',
     sampleRegNo: 'LPU/CDOE/MBA/2026-5217',
-    accentHex: '#F26522'
+    accentHex: '#0F766E'
   },
   arkajain: {
     id: 'arkajain',
@@ -217,7 +217,7 @@ const CERTIFICATE_DATA: Record<UniversityCertificateId, CertificateSpec> = {
     sampleSpecialization: 'Data Analytics & Artificial Intelligence',
     sampleSealGrade: 'NAAC A',
     sampleRegNo: 'AJU/OL/MBA/2026-1764',
-    accentHex: '#1E3A8A'
+    accentHex: '#11423B'
   }
 };
 
@@ -232,7 +232,7 @@ function SpecimenCertificateCard({
 
   return (
     <div
-      className={`relative bg-[#FAF7F0] text-[#1A1A1A] rounded-lg border-2 border-[#B8924A] shadow-2xl overflow-hidden select-none ${
+      className={`relative bg-[#FAF7F0] text-[#0B1B19] rounded-lg border-2 border-[#B8924A] shadow-2xl overflow-hidden select-none ${
         expanded ? 'p-6 sm:p-10' : 'p-5 sm:p-7'
       }`}
     >
@@ -268,12 +268,12 @@ function SpecimenCertificateCard({
                 className="h-9 sm:h-11 w-auto max-w-[180px] object-contain"
               />
             ) : (
-              <span className="font-serif font-bold text-base sm:text-lg text-[#0B1B48] tracking-wide">
+              <span className="font-serif font-bold text-base sm:text-lg text-[#0A2623] tracking-wide">
                 {spec.universityName}
               </span>
             )}
           </div>
-          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#0B1B48]">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#0A2623]">
             {spec.universityName}
           </p>
           <p className="text-[10px] sm:text-[11px] text-[#57534E] mt-0.5">
@@ -289,16 +289,16 @@ function SpecimenCertificateCard({
           <p className="text-xs sm:text-sm text-[#44403C] font-serif italic">
             Upon the recommendation of the Academic Council, hereby confers upon
           </p>
-          <p className="text-lg sm:text-2xl font-serif font-bold text-[#0B1B48] tracking-tight">
+          <p className="text-lg sm:text-2xl font-serif font-bold text-[#0A2623] tracking-tight">
             {spec.sampleStudentName}
           </p>
           <p className="text-[11px] sm:text-xs text-[#44403C]">
             the UGC-entitled postgraduate degree of
           </p>
-          <h4 className="text-base sm:text-xl font-extrabold text-[#1A1A1A] tracking-tight uppercase">
+          <h4 className="text-base sm:text-xl font-extrabold text-[#0B1B19] tracking-tight uppercase">
             {spec.sampleDegreeTitle}
           </h4>
-          <p className="text-xs sm:text-sm font-semibold text-[#9A3412]">
+          <p className="text-xs sm:text-sm font-semibold text-[#134E4A]">
             Specialization in {spec.sampleSpecialization}
           </p>
           <p className="text-[10px] sm:text-[11px] text-[#57534E] max-w-md mx-auto leading-relaxed">
@@ -311,7 +311,7 @@ function SpecimenCertificateCard({
         <div className="mt-5 pt-4 border-t border-[#B8924A]/35 grid grid-cols-3 gap-2 items-end text-center">
           {/* Registrar Signature */}
           <div className="flex flex-col items-center">
-            <span className="font-serif italic text-xs sm:text-sm text-[#0B1B48] mb-0.5">
+            <span className="font-serif italic text-xs sm:text-sm text-[#0A2623] mb-0.5">
               Dr. R. K. Verma
             </span>
             <div className="w-20 sm:w-24 h-px bg-[#78716C]/60 mb-1" />
@@ -335,7 +335,7 @@ function SpecimenCertificateCard({
 
           {/* Vice-Chancellor Signature + Verification Micro-Icon */}
           <div className="flex flex-col items-center">
-            <span className="font-serif italic text-xs sm:text-sm text-[#0B1B48] mb-0.5">
+            <span className="font-serif italic text-xs sm:text-sm text-[#0A2623] mb-0.5">
               Prof. S. Krishnan
             </span>
             <div className="w-20 sm:w-24 h-px bg-[#78716C]/60 mb-1" />
@@ -348,10 +348,10 @@ function SpecimenCertificateCard({
         {/* Footer Micro Verification Bar */}
         <div className="mt-3 pt-2 border-t border-[#B8924A]/20 flex items-center justify-between text-[9px] text-[#78716C]">
           <span className="inline-flex items-center gap-1 font-medium">
-            <QrCode className="w-3 h-3 text-[#0B1B48]" />
+            <QrCode className="w-3 h-3 text-[#0A2623]" />
             <span>DigiLocker &amp; University Verification Format</span>
           </span>
-          <span className="font-semibold uppercase tracking-wider text-[#9A3412]">
+          <span className="font-semibold uppercase tracking-wider text-[#134E4A]">
             Sample Format
           </span>
         </div>
@@ -387,13 +387,13 @@ export function UniversityCertificateSection({
   const hasRealImage = Boolean(spec.certificateImage && !imgError);
 
   return (
-    <section className="py-14 sm:py-16 bg-gradient-to-br from-[#0B1B48] via-[#10245C] to-[#0B1B48] text-white relative overflow-hidden cv-auto">
+    <section className="py-14 sm:py-16 bg-gradient-to-br from-[#0A2623] via-[#0B2B27] to-[#0A2623] text-white relative overflow-hidden cv-auto">
       {/* Subtle Architectural Geometry Backdrop */}
       <div
         aria-hidden="true"
         className="absolute inset-0 overflow-hidden pointer-events-none opacity-15"
       >
-        <div className="absolute -top-28 -right-28 w-96 h-96 rounded-full border-[36px] border-[#F26522]" />
+        <div className="absolute -top-28 -right-28 w-96 h-96 rounded-full border-[36px] border-[#0F766E]" />
         <div className="absolute -bottom-32 -left-24 w-80 h-80 rounded-full border-[28px] border-white/20" />
       </div>
 
@@ -401,7 +401,7 @@ export function UniversityCertificateSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Statutory Degree Value & Checklist */}
           <div className="lg:col-span-6">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#F26522] mb-2.5 flex items-center gap-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mb-2.5 flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>{spec.accreditationLine}</span>
             </p>
@@ -424,7 +424,7 @@ export function UniversityCertificateSection({
                     key={idx}
                     className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-100 leading-relaxed"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#F26522] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#0F766E] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -441,7 +441,7 @@ export function UniversityCertificateSection({
                     spec.ctaSubtitle
                   )
                 }
-                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-orange-500/25 inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                className="bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-teal-600/25 inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
               >
                 <span>{spec.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -452,7 +452,7 @@ export function UniversityCertificateSection({
                 onClick={() => setZoomOpen(true)}
                 className="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
               >
-                <Eye className="w-4 h-4 text-[#F26522]" />
+                <Eye className="w-4 h-4 text-[#0F766E]" />
                 <span>Preview Sample Degree</span>
               </button>
             </div>
@@ -463,13 +463,13 @@ export function UniversityCertificateSection({
             <div className="relative group">
               <div
                 aria-hidden="true"
-                className="absolute -inset-2 bg-gradient-to-tr from-[#F26522]/30 via-amber-400/15 to-transparent rounded-2xl blur-md opacity-75 group-hover:opacity-100 transition-opacity"
+                className="absolute -inset-2 bg-gradient-to-tr from-[#0F766E]/30 via-teal-400/20 to-transparent rounded-2xl blur-md opacity-75 group-hover:opacity-100 transition-opacity"
               />
               <button
                 type="button"
                 onClick={() => setZoomOpen(true)}
                 aria-label={`Enlarge ${spec.universityName} sample MBA degree certificate`}
-                className="relative z-10 w-full text-left block rounded-xl overflow-hidden shadow-2xl border border-white/20 bg-white/5 p-2 sm:p-3 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F26522]"
+                className="relative z-10 w-full text-left block rounded-xl overflow-hidden shadow-2xl border border-white/20 bg-white/5 p-2 sm:p-3 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0F766E]"
               >
                 {hasRealImage ? (
                   <img
@@ -504,7 +504,7 @@ export function UniversityCertificateSection({
           aria-label={`${spec.universityName} Sample Degree Preview`}
         >
           <div
-            className="relative w-full max-w-3xl bg-[#0B1B48] border border-white/20 rounded-2xl p-4 sm:p-6 shadow-2xl"
+            className="relative w-full max-w-3xl bg-[#0A2623] border border-white/20 rounded-2xl p-4 sm:p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 mb-4">

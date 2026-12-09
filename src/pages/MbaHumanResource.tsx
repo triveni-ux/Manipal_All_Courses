@@ -609,10 +609,10 @@ export function MbaHumanResource() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
           <div className="max-w-3xl mb-6">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Explore Universities &amp; Programmes
             </span>
-            <h3 className="text-2xl font-extrabold text-[#1A1A1A] mb-2">
+            <h3 className="text-2xl font-extrabold text-[#0B1B19] mb-2">
               Featured Universities for Online MBA in Human Resource Management
             </h3>
             <p className="text-xs sm:text-sm text-gray-600">
@@ -622,9 +622,9 @@ export function MbaHumanResource() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
             {/* Manipal University Jaipur */}
-            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-bold bg-orange-100 text-[#F26522] px-2 py-0.5 rounded-full inline-block mb-2">
+                <span className="text-[10px] font-bold bg-teal-100 text-[#0F766E] px-2 py-0.5 rounded-full inline-block mb-2">
                   NAAC A+ Accredited | UGC-Entitled
                 </span>
                 <h4 className="text-sm font-bold text-gray-900 mb-1">Manipal University Jaipur</h4>
@@ -635,14 +635,14 @@ export function MbaHumanResource() {
               <div className="flex items-center justify-between pt-2 border-t border-gray-100">
                 <Link
                   to="/mba/manipal-university-jaipur-online-mba/"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0B1B48] hover:text-[#F26522] transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0A2623] hover:text-[#0F766E] transition-colors"
                 >
                   <span>MUJ MBA Details</span>
                   <ArrowRight size={13} />
                 </Link>
                 <button
                   onClick={() => handleOpenLeadModal('nav_card_muj', 'Manipal University Jaipur')}
-                  className="text-xs font-bold text-[#F26522] hover:underline cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] hover:underline cursor-pointer"
                 >
                   Enquire Now
                 </button>
@@ -650,7 +650,7 @@ export function MbaHumanResource() {
             </div>
 
             {/* Amity University Online */}
-            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
               <div>
                 <span className="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full inline-block mb-2">
                   NAAC A+ Accredited | WES Recognised
@@ -663,14 +663,14 @@ export function MbaHumanResource() {
               <div className="flex items-center justify-between pt-2 border-t border-gray-100">
                 <Link
                   to="/mba/amity-university-online-mba/"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0B1B48] hover:text-[#F26522] transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0A2623] hover:text-[#0F766E] transition-colors"
                 >
                   <span>Amity MBA Details</span>
                   <ArrowRight size={13} />
                 </Link>
                 <button
                   onClick={() => handleOpenLeadModal('nav_card_amity', 'Amity University Online')}
-                  className="text-xs font-bold text-[#F26522] hover:underline cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] hover:underline cursor-pointer"
                 >
                   Enquire Now
                 </button>
@@ -678,7 +678,7 @@ export function MbaHumanResource() {
             </div>
 
             {/* Arka Jain University */}
-            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
               <div>
                 <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full inline-block mb-2">
                   NAAC 'A' Grade | UGC-Entitled
@@ -691,14 +691,14 @@ export function MbaHumanResource() {
               <div className="flex items-center justify-between pt-2 border-t border-gray-100">
                 <Link
                   to="/mba/arka-jain-university-online-mba/"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0B1B48] hover:text-[#F26522] transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0A2623] hover:text-[#0F766E] transition-colors"
                 >
                   <span>Arka Jain Details</span>
                   <ArrowRight size={13} />
                 </Link>
                 <button
                   onClick={() => handleOpenLeadModal('nav_card_arkajain', 'Arka Jain University')}
-                  className="text-xs font-bold text-[#F26522] hover:underline cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] hover:underline cursor-pointer"
                 >
                   Enquire Now
                 </button>
@@ -706,7 +706,7 @@ export function MbaHumanResource() {
             </div>
 
             {/* LPU Online */}
-            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
               <div>
                 <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full inline-block mb-2">
                   NAAC A++ Accredited | NIRF Top 50
@@ -719,14 +719,14 @@ export function MbaHumanResource() {
               <div className="flex items-center justify-between pt-2 border-t border-gray-100">
                 <Link
                   to="/mba/lpu-online-mba/"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0B1B48] hover:text-[#F26522] transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0A2623] hover:text-[#0F766E] transition-colors"
                 >
                   <span>LPU MBA Details</span>
                   <ArrowRight size={13} />
                 </Link>
                 <button
                   onClick={() => handleOpenLeadModal('nav_card_lpu', 'LPU Online')}
-                  className="text-xs font-bold text-[#F26522] hover:underline cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] hover:underline cursor-pointer"
                 >
                   Enquire Now
                 </button>
@@ -734,7 +734,7 @@ export function MbaHumanResource() {
             </div>
 
             {/* Sikkim Manipal University */}
-            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
               <div>
                 <span className="text-[10px] font-bold bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full inline-block mb-2">
                   NAAC A+ Accredited | 30+ Yrs Legacy
@@ -747,14 +747,14 @@ export function MbaHumanResource() {
               <div className="flex items-center justify-between pt-2 border-t border-gray-100">
                 <Link
                   to="/mba/sikkim-manipal-university-online-mba/"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0B1B48] hover:text-[#F26522] transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0A2623] hover:text-[#0F766E] transition-colors"
                 >
                   <span>SMU MBA Details</span>
                   <ArrowRight size={13} />
                 </Link>
                 <button
                   onClick={() => handleOpenLeadModal('nav_card_smu', 'Sikkim Manipal University')}
-                  className="text-xs font-bold text-[#F26522] hover:underline cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] hover:underline cursor-pointer"
                 >
                   Enquire Now
                 </button>
@@ -772,37 +772,37 @@ export function MbaHumanResource() {
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   to="/courses?category=Management"
-                  className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:bg-orange-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs font-semibold text-[#0A2623] hover:text-[#0F766E] hover:bg-teal-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   All Online MBA Programmes →
                 </Link>
                 <Link
                   to="/mba/marketing"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Marketing
                 </Link>
                 <Link
                   to="/mba/finance"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Finance
                 </Link>
                 <Link
                   to="/mba/operations-supply-chain"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Operations &amp; Supply Chain
                 </Link>
                 <Link
                   to="/mba/retail-management"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Retail Management
                 </Link>
                 <Link
                   to="/mba/data-science"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Data Science
                 </Link>
@@ -969,7 +969,7 @@ export function MbaHumanResource() {
             trackConversion('form_submit', { form_trigger: 'mobile_sticky_get_details', course: 'MBA in Human Resource Management' });
             handleOpenLeadModal('mobile_sticky_get_details');
           }}
-          className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
+          className="flex-1 bg-[#0F766E] hover:bg-[#115E59] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
         >
           <span>Get Details</span>
         </button>

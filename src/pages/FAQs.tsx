@@ -16,9 +16,9 @@ export function FAQs() {
   };
 
   return (
-    <div className="bg-[#F5F5F5] min-h-screen pb-20">
+    <div className="bg-[#EDF7F4] min-h-screen pb-20">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-[#F26522] to-[#D4551A] pt-16 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <section className="bg-gradient-to-r from-[#0F766E] to-[#115E59] pt-16 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
           <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full border-[40px] border-white/30"></div>
         </div>
@@ -27,8 +27,8 @@ export function FAQs() {
           <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-6">Frequently Asked Questions</h1>
           
           {/* Endorsement Strip */}
-          <div className="bg-[#1A1A1A] text-white rounded-lg p-4 max-w-3xl mx-auto flex items-center gap-4 shadow-lg">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#F26522] to-[#D4551A] flex items-center justify-center text-white font-bold text-sm border-2 border-[#F26522] flex-shrink-0 overflow-hidden">
+          <div className="bg-[#0B1B19] text-white rounded-lg p-4 max-w-3xl mx-auto flex items-center gap-4 shadow-lg">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0F766E] to-[#115E59] flex items-center justify-center text-white font-bold text-sm border-2 border-[#0F766E] flex-shrink-0 overflow-hidden">
               <img src={IMAGES.abd} alt="AB de Villiers" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
             </div>
             <p className="text-sm md:text-base italic text-left">
@@ -53,8 +53,8 @@ export function FAQs() {
                 }}
                 className={`whitespace-nowrap px-6 py-3 font-semibold text-sm transition-colors border-b-2 ${
                   activeCategory === cat 
-                    ? 'border-[#F26522] text-[#F26522]' 
-                    : 'border-transparent text-[#666666] hover:text-[#1A1A1A]'
+                    ? 'border-[#0F766E] text-[#0F766E]' 
+                    : 'border-transparent text-[#666666] hover:text-[#0B1B19]'
                 }`}
               >
                 {cat}
@@ -75,9 +75,9 @@ export function FAQs() {
                     className="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none"
                     aria-expanded={openIndex === index}
                   >
-                    <span className="font-semibold text-[#1A1A1A] pr-8">{faq.question}</span>
+                    <span className="font-semibold text-[#0B1B19] pr-8">{faq.question}</span>
                     <ChevronDown 
-                      className={`text-[#F26522] flex-shrink-0 transition-transform duration-300 ${openIndex === index ? 'rotate-180' : ''}`} 
+                      className={`text-[#0F766E] flex-shrink-0 transition-transform duration-300 ${openIndex === index ? 'rotate-180' : ''}`} 
                       size={20} 
                     />
                   </button>

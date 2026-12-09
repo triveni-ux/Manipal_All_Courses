@@ -151,11 +151,11 @@ export function University() {
 
   if (!universityInfo) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F5F5F5]">
+      <div className="min-h-screen flex items-center justify-center bg-[#EDF7F4]">
         <div className="text-center">
-          <h1 className="text-4xl font-bold text-[#1A1A1A] mb-4">University Not Found</h1>
+          <h1 className="text-4xl font-bold text-[#0B1B19] mb-4">University Not Found</h1>
           <p className="text-[#666666] mb-8">The university code "{code}" could not be found.</p>
-          <Link to="/courses" className="text-[#F26522] font-bold hover:underline">
+          <Link to="/courses" className="text-[#0F766E] font-bold hover:underline">
             View All Programs
           </Link>
         </div>
@@ -181,7 +181,7 @@ export function University() {
   };
 
   return (
-    <div key={canonicalSlug} className="bg-white min-h-screen text-[#1A1A1A]">
+    <div key={canonicalSlug} className="bg-white min-h-screen text-[#0B1B19]">
       {/* 1. University Hero Banner + 4-Column Quick Credentials Strip */}
       <section className={`bg-gradient-to-br ${universityInfo.theme} text-white pt-14 pb-12 sm:pt-16 sm:pb-14 px-4 sm:px-6 lg:px-8 relative overflow-hidden`}>
         <div aria-hidden="true" className="absolute inset-0 overflow-hidden opacity-10 pointer-events-none">
@@ -209,10 +209,10 @@ export function University() {
                 <button
                   type="button"
                   onClick={() => handleOpenUniversityModal('university_hero_counselling')}
-                  className="bg-white text-[#1A1A1A] hover:bg-gray-100 font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                  className="bg-white text-[#0B1B19] hover:bg-gray-100 font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
                 >
                   <span>Get Free Counselling</span>
-                  <ArrowRight className="w-4 h-4 text-[#F26522]" />
+                  <ArrowRight className="w-4 h-4 text-[#0F766E]" />
                 </button>
 
                 <a
@@ -226,7 +226,7 @@ export function University() {
 
             {/* Hero Right: University Campus & Official Portal Identity Card */}
             <div className="lg:col-span-5 flex flex-col">
-              <div className="bg-white text-[#1A1A1A] rounded-2xl overflow-hidden shadow-xl border border-white/20 flex flex-col h-full">
+              <div className="bg-white text-[#0B1B19] rounded-2xl overflow-hidden shadow-xl border border-white/20 flex flex-col h-full">
                 <div className="relative h-48 sm:h-56 bg-gradient-to-br from-slate-50 via-white to-slate-100 overflow-hidden flex flex-col items-center justify-center p-6 text-center">
                   <div className="w-20 h-20 rounded-2xl border border-slate-200 bg-white p-3 shadow-md flex items-center justify-center mb-3">
                     {!logoImgError ? (
@@ -238,13 +238,13 @@ export function University() {
                         onError={() => setLogoImgError(true)}
                       />
                     ) : (
-                      <span className="text-sm font-extrabold text-[#0B1B48]">{universityInfo.code}</span>
+                      <span className="text-sm font-extrabold text-[#0A2623]">{universityInfo.code}</span>
                     )}
                   </div>
                   <span className="font-display font-extrabold text-slate-900 text-base sm:text-lg leading-snug">
                     {universityInfo.name}
                   </span>
-                  <span className="text-xs font-semibold text-[#F26522] mt-0.5">
+                  <span className="text-xs font-semibold text-[#0F766E] mt-0.5">
                     Official Program Guide &amp; Admissions
                   </span>
                 </div>
@@ -261,14 +261,14 @@ export function University() {
                           onError={() => setLogoImgError(true)}
                         />
                       ) : (
-                        <span className="text-xs font-extrabold text-[#0B1B48]">{universityInfo.code}</span>
+                        <span className="text-xs font-extrabold text-[#0A2623]">{universityInfo.code}</span>
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[11px] font-semibold text-[#F26522] truncate">
+                      <p className="text-[11px] font-semibold text-[#0F766E] truncate">
                         {universityInfo.portalExperience.portalName}
                       </p>
-                      <p className="text-sm font-bold text-[#0B1B48] truncate">
+                      <p className="text-sm font-bold text-[#0A2623] truncate">
                         {universityInfo.location}
                       </p>
                       <p className="text-xs text-slate-500 truncate mt-0.5">
@@ -299,14 +299,14 @@ export function University() {
       </section>
 
       {/* 2. Online Degree Programmes Offered by University */}
-      <section id="university-programs" className="py-14 sm:py-16 bg-[#FAFAFA] border-b border-gray-200">
+      <section id="university-programs" className="py-14 sm:py-16 bg-[#F6FBF9] border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#F26522] mb-1.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mb-1.5">
                 UGC-Entitled Online Degrees
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] tracking-tight">
                 Programmes Offered by {universityInfo.shortName}
               </h2>
               <p className="text-sm text-gray-600 mt-1.5 max-w-2xl">
@@ -321,8 +321,8 @@ export function University() {
                   onClick={() => setDegreeFilter('all')}
                   className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     degreeFilter === 'all'
-                      ? 'bg-[#0B1B48] text-white'
-                      : 'text-gray-600 hover:text-[#0B1B48]'
+                      ? 'bg-[#0A2623] text-white'
+                      : 'text-gray-600 hover:text-[#0A2623]'
                   }`}
                 >
                   All ({universityCourses.length})
@@ -332,8 +332,8 @@ export function University() {
                   onClick={() => setDegreeFilter('pg')}
                   className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     degreeFilter === 'pg'
-                      ? 'bg-[#0B1B48] text-white'
-                      : 'text-gray-600 hover:text-[#0B1B48]'
+                      ? 'bg-[#0A2623] text-white'
+                      : 'text-gray-600 hover:text-[#0A2623]'
                   }`}
                 >
                   Postgraduate ({pgCourses.length})
@@ -343,8 +343,8 @@ export function University() {
                   onClick={() => setDegreeFilter('ug')}
                   className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     degreeFilter === 'ug'
-                      ? 'bg-[#0B1B48] text-white'
-                      : 'text-gray-600 hover:text-[#0B1B48]'
+                      ? 'bg-[#0A2623] text-white'
+                      : 'text-gray-600 hover:text-[#0A2623]'
                   }`}
                 >
                   Undergraduate ({ugCourses.length})
@@ -369,10 +369,10 @@ export function University() {
       <section className="py-14 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#F26522] mb-1.5">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mb-1.5">
               {universityInfo.portalExperience.portalName}
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] tracking-tight [text-wrap:balance]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] tracking-tight [text-wrap:balance]">
               {universityInfo.portalExperience.portalHeadline}
             </h2>
             <p className="text-sm text-gray-600 mt-2.5 leading-relaxed">
@@ -386,18 +386,18 @@ export function University() {
               {universityInfo.portalExperience.pillars.map((pillar) => (
                 <div
                   key={pillar.number}
-                  className="bg-[#FAFAFA] border border-gray-200 rounded-2xl p-6 hover:border-[#F26522]/60 transition-colors flex flex-col justify-between"
+                  className="bg-[#F6FBF9] border border-gray-200 rounded-2xl p-6 hover:border-[#0F766E]/60 transition-colors flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-sm font-extrabold text-[#F26522] font-mono tabular-nums">
+                      <span className="text-sm font-extrabold text-[#0F766E] font-mono tabular-nums">
                         {pillar.number}.
                       </span>
                       <span className="text-[11px] font-medium text-gray-500">
                         {pillar.subtitle}
                       </span>
                     </div>
-                    <h3 className="text-base font-extrabold text-[#0B1B48] mb-2">
+                    <h3 className="text-base font-extrabold text-[#0A2623] mb-2">
                       {pillar.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -411,35 +411,35 @@ export function University() {
             {/* Right 5 Cols: Academic Format, Eligibility & Documents */}
             <div className="lg:col-span-5 bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-6">
               <div>
-                <h3 className="text-base font-extrabold text-[#0B1B48] mb-3 flex items-center gap-2">
-                  <Laptop className="w-4 h-4 text-[#F26522] shrink-0" />
+                <h3 className="text-base font-extrabold text-[#0A2623] mb-3 flex items-center gap-2">
+                  <Laptop className="w-4 h-4 text-[#0F766E] shrink-0" />
                   <span>Academic Delivery &amp; Exam Format</span>
                 </h3>
                 <dl className="space-y-2.5 text-xs sm:text-sm">
                   <div className="flex flex-col border-b border-slate-200/80 pb-2">
                     <dt className="text-slate-500 font-medium">Learning Format</dt>
-                    <dd className="font-semibold text-[#0B1B48] mt-0.5">{universityInfo.portalExperience.learningMode}</dd>
+                    <dd className="font-semibold text-[#0A2623] mt-0.5">{universityInfo.portalExperience.learningMode}</dd>
                   </div>
                   <div className="flex flex-col border-b border-slate-200/80 pb-2">
                     <dt className="text-slate-500 font-medium">Assessment Pattern</dt>
-                    <dd className="font-semibold text-[#0B1B48] mt-0.5">{universityInfo.portalExperience.evaluationModel}</dd>
+                    <dd className="font-semibold text-[#0A2623] mt-0.5">{universityInfo.portalExperience.evaluationModel}</dd>
                   </div>
                   <div className="flex flex-col">
                     <dt className="text-slate-500 font-medium">Batch Intakes</dt>
-                    <dd className="font-semibold text-[#0B1B48] mt-0.5">{universityInfo.portalExperience.intakeCycles}</dd>
+                    <dd className="font-semibold text-[#0A2623] mt-0.5">{universityInfo.portalExperience.intakeCycles}</dd>
                   </div>
                 </dl>
               </div>
 
               <div className="pt-4 border-t border-slate-200">
-                <h3 className="text-base font-extrabold text-[#0B1B48] mb-3 flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-[#F26522] shrink-0" />
+                <h3 className="text-base font-extrabold text-[#0A2623] mb-3 flex items-center gap-2">
+                  <GraduationCap className="w-4 h-4 text-[#0F766E] shrink-0" />
                   <span>Eligibility Criteria</span>
                 </h3>
                 <div className="space-y-3">
                   {universityInfo.eligibilityList.map((item, idx) => (
                     <div key={idx} className="text-xs sm:text-sm">
-                      <p className="font-bold text-[#0B1B48]">{item.program}</p>
+                      <p className="font-bold text-[#0A2623]">{item.program}</p>
                       <p className="text-slate-600 mt-0.5 leading-relaxed">{item.criteria}</p>
                     </div>
                   ))}
@@ -447,8 +447,8 @@ export function University() {
               </div>
 
               <div className="pt-4 border-t border-slate-200">
-                <h3 className="text-sm font-extrabold text-[#0B1B48] mb-2.5 flex items-center gap-2">
-                  <FileCheck2 className="w-4 h-4 text-[#F26522] shrink-0" />
+                <h3 className="text-sm font-extrabold text-[#0A2623] mb-2.5 flex items-center gap-2">
+                  <FileCheck2 className="w-4 h-4 text-[#0F766E] shrink-0" />
                   <span>Documents Required for Enrolment</span>
                 </h3>
                 <ul className="space-y-1.5 text-xs text-slate-600">
@@ -470,7 +470,7 @@ export function University() {
                     'Get a free eligibility verification and DEB-ID assistance from our academic advisor.'
                   )
                 }
-                className="w-full bg-[#0B1B48] hover:bg-[#162d6e] text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-[#0A2623] hover:bg-[#0E3530] text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Check Eligibility &amp; DEB-ID Support</span>
                 <ArrowRight className="w-4 h-4" />
@@ -481,16 +481,16 @@ export function University() {
       </section>
 
       {/* 5. Tuition Fees, EMI Plans & 5-Step Admission Process */}
-      <section className="py-14 sm:py-16 bg-[#FAFAFA] border-y border-gray-200">
+      <section className="py-14 sm:py-16 bg-[#F6FBF9] border-y border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Fee Overview Table */}
           <div>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#F26522] mb-1.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mb-1.5">
                   Fee Structure &amp; Zero-Cost EMI
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] tracking-tight">
                   {universityInfo.shortName} Programme Fees &amp; Financing
                 </h2>
               </div>
@@ -503,7 +503,7 @@ export function University() {
                     'Explore applicable scholarships, defense/merit grants, and monthly EMI tenures.'
                   )
                 }
-                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-colors inline-flex items-center gap-2 self-start sm:self-auto cursor-pointer whitespace-nowrap"
+                className="bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-colors inline-flex items-center gap-2 self-start sm:self-auto cursor-pointer whitespace-nowrap"
               >
                 <span>Request Official Fee Sheet</span>
                 <ArrowRight className="w-4 h-4" />
@@ -514,7 +514,7 @@ export function University() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-[#0B1B48] text-white text-xs uppercase tracking-wider">
+                    <tr className="bg-[#0A2623] text-white text-xs uppercase tracking-wider">
                       <th className="py-3.5 px-5 font-bold">Programme</th>
                       <th className="py-3.5 px-5 font-bold">Duration</th>
                       <th className="py-3.5 px-5 font-bold">Tuition Summary</th>
@@ -524,8 +524,8 @@ export function University() {
                   </thead>
                   <tbody className="divide-y divide-gray-200 text-xs sm:text-sm">
                     {universityInfo.feeOverview.map((fee, idx) => (
-                      <tr key={idx} className="hover:bg-orange-50/30 transition-colors">
-                        <td className="py-4 px-5 font-bold text-[#0B1B48]">{fee.program}</td>
+                      <tr key={idx} className="hover:bg-teal-50/30 transition-colors">
+                        <td className="py-4 px-5 font-bold text-[#0A2623]">{fee.program}</td>
                         <td className="py-4 px-5 text-gray-600 tabular-nums whitespace-nowrap">{fee.duration}</td>
                         <td className="py-4 px-5 font-semibold text-gray-800 tabular-nums">{fee.feeSummary}</td>
                         <td className="py-4 px-5 text-gray-700 tabular-nums">{fee.emiInfo}</td>
@@ -539,7 +539,7 @@ export function University() {
                                 `${universityInfo.name} · ${fee.feeSummary}`
                               )
                             }
-                            className="text-xs font-bold text-[#F26522] hover:text-[#d95314] hover:underline cursor-pointer whitespace-nowrap"
+                            className="text-xs font-bold text-[#0F766E] hover:text-[#115E59] hover:underline cursor-pointer whitespace-nowrap"
                           >
                             Get EMI Plan
                           </button>
@@ -555,10 +555,10 @@ export function University() {
           {/* 5-Step Admission Process */}
           <div>
             <div className="mb-6">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#F26522] mb-1.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mb-1.5">
                 Online Admission Workflow
               </p>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B1B48]">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-[#0A2623]">
                 How to Apply for {universityInfo.shortName} Online
               </h3>
             </div>
@@ -570,10 +570,10 @@ export function University() {
                   className="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="text-lg font-extrabold text-[#F26522] font-mono tabular-nums mb-2">
+                    <div className="text-lg font-extrabold text-[#0F766E] font-mono tabular-nums mb-2">
                       {st.step}
                     </div>
-                    <h4 className="text-sm font-extrabold text-[#0B1B48] mb-1.5">
+                    <h4 className="text-sm font-extrabold text-[#0A2623] mb-1.5">
                       {st.title}
                     </h4>
                     <p className="text-xs text-gray-600 leading-relaxed">
@@ -598,17 +598,17 @@ export function University() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#F26522] mb-1.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mb-1.5">
                 Placement &amp; Career Support
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] tracking-tight mb-3 [text-wrap:balance]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] tracking-tight mb-3 [text-wrap:balance]">
                 Career Services &amp; Corporate Hiring Network
               </h2>
               <p className="text-sm text-gray-600 leading-relaxed mb-5">
                 {universityInfo.placementSummary}
               </p>
 
-              <p className="text-xs font-bold text-[#0B1B48] mb-3">
+              <p className="text-xs font-bold text-[#0A2623] mb-3">
                 {universityInfo.portalExperience.careerPartnersStat}
               </p>
 
@@ -630,7 +630,7 @@ export function University() {
                     'Explore corporate placement readiness, alumni outcomes, and resume workshops.'
                   )
                 }
-                className="bg-[#0B1B48] hover:bg-[#162d6e] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl transition-colors inline-flex items-center gap-2 cursor-pointer"
+                className="bg-[#0A2623] hover:bg-[#0E3530] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl transition-colors inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Talk to Career Counsellor</span>
                 <ArrowRight className="w-4 h-4" />
@@ -638,9 +638,9 @@ export function University() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="bg-[#FAFAFA] border border-gray-200 rounded-2xl p-5 sm:p-6">
+              <div className="bg-[#F6FBF9] border border-gray-200 rounded-2xl p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="text-xs font-bold text-[#0B1B48]">
+                  <span className="text-xs font-bold text-[#0A2623]">
                     Representative Corporate Recruiters &amp; Alumni Employers
                   </span>
                   <span className="text-[11px] text-gray-500">
@@ -692,10 +692,10 @@ export function University() {
       <section className="py-14 sm:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#F26522] mb-1.5">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mb-1.5">
               Common Questions
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] tracking-tight">
               {universityInfo.shortName} Online Admissions FAQs
             </h2>
           </div>
@@ -706,17 +706,17 @@ export function University() {
               return (
                 <div
                   key={idx}
-                  className="border border-gray-200 rounded-xl bg-[#FAFAFA] overflow-hidden"
+                  className="border border-gray-200 rounded-xl bg-[#F6FBF9] overflow-hidden"
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#0B1B48] hover:text-[#F26522] transition-colors cursor-pointer"
+                    className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#0A2623] hover:text-[#0F766E] transition-colors cursor-pointer"
                   >
                     <span>{faq.question}</span>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#F26522] shrink-0 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-[#0F766E] shrink-0 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -732,9 +732,9 @@ export function University() {
           </div>
 
           {/* Bottom Conversion Strip */}
-          <div className="bg-gradient-to-r from-[#0B1B48] to-[#162d6e] rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
+          <div className="bg-gradient-to-r from-[#0A2623] to-[#0E3530] rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
             <div className="text-center md:text-left">
-              <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-semibold text-orange-300 mb-1.5">
+              <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-semibold text-teal-300 mb-1.5">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Free Official Admission &amp; DEB-ID Counselling</span>
               </div>
@@ -750,7 +750,7 @@ export function University() {
               <button
                 type="button"
                 onClick={() => handleOpenUniversityModal('university_bottom_cta')}
-                className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                className="bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
               >
                 <Phone className="w-4 h-4" />
                 <span>Request Callback</span>

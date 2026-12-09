@@ -219,13 +219,13 @@ export function MarketingComparisonFaq({
       />
 
       {/* Section 17: Comparison Section */}
-      <section className="bg-[#FAFAFA] py-14 border-y border-gray-200 cv-auto">
+      <section className="bg-[#F6FBF9] py-14 border-y border-gray-200 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B19] mb-3">
               {comparisonTitle}
             </h2>
-            <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+            <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
             <p className="text-sm sm:text-base text-gray-600">
               {comparisonSubtitle}
             </p>
@@ -236,7 +236,7 @@ export function MarketingComparisonFaq({
               <thead className="bg-[#F8F9FA]">
                 <tr>
                   <th className="px-5 py-4 font-bold text-gray-900">{comparisonColumns.col1}</th>
-                  <th className="px-5 py-4 font-bold text-[#F26522] bg-orange-50/50">{comparisonColumns.col2}</th>
+                  <th className="px-5 py-4 font-bold text-[#0F766E] bg-teal-50/50">{comparisonColumns.col2}</th>
                   <th className="px-5 py-4 font-bold text-gray-700">{comparisonColumns.col3}</th>
                   {comparisonColumns.col4 && (
                     <th className="px-5 py-4 font-bold text-gray-700">{comparisonColumns.col4}</th>
@@ -247,7 +247,7 @@ export function MarketingComparisonFaq({
                 {comparisonRows.map((row, idx) => (
                   <tr key={idx}>
                     <td className="px-5 py-4 font-bold text-gray-900 align-top">{row.factor}</td>
-                    <td className="px-5 py-4 font-semibold text-[#F26522] bg-orange-50/20 align-top">{row.thisSpec}</td>
+                    <td className="px-5 py-4 font-semibold text-[#0F766E] bg-teal-50/20 align-top">{row.thisSpec}</td>
                     <td className="px-5 py-4 text-gray-600 align-top">{row.alt}</td>
                     {comparisonColumns.col4 && (
                       <td className="px-5 py-4 text-gray-600 align-top">{row.alt2 || '-'}</td>
@@ -262,7 +262,7 @@ export function MarketingComparisonFaq({
           <div className="mt-8 text-center">
             <button
               onClick={() => openModal('compare_universities_consultation')}
-              className="bg-[#0B1B48] hover:bg-[#1a2f6c] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+              className="bg-[#0A2623] hover:bg-[#0F3833] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
             >
               <span>Compare Top Partner Universities &amp; EMI Plans</span>
               <ArrowRight size={16} />
@@ -277,13 +277,13 @@ export function MarketingComparisonFaq({
       {/* Section 18: FAQs */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 cv-auto">
         <div className="text-center mb-10">
-          <div className="inline-block bg-[#F26522]/10 text-[#F26522] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+          <div className="inline-block bg-[#0F766E]/10 text-[#0F766E] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
             Got Questions?
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-3">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B19] mb-3">
             Frequently Asked Questions
           </h2>
-          <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+          <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
           <p className="text-sm text-gray-600">
             Clear answers regarding UGC recognition, online exams, eligibility, and fees.
           </p>
@@ -297,11 +297,11 @@ export function MarketingComparisonFaq({
             >
               <button
                 onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-gray-900 hover:text-[#F26522] transition-colors"
+                className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-gray-900 hover:text-[#0F766E] transition-colors"
               >
                 <span>{index + 1}. {faq.q}</span>
                 {openFaq === index ? (
-                  <ChevronUp size={18} className="text-[#F26522] shrink-0" />
+                  <ChevronUp size={18} className="text-[#0F766E] shrink-0" />
                 ) : (
                   <ChevronDown size={18} className="text-gray-400 shrink-0" />
                 )}
@@ -319,7 +319,7 @@ export function MarketingComparisonFaq({
         <div className="mt-8 text-center">
           <button
             onClick={() => openModal('faq_admission_query')}
-            className="bg-[#F26522] hover:bg-[#d9531e] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
+            className="bg-[#0F766E] hover:bg-[#115E59] text-white px-7 py-3 rounded-lg font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 cursor-pointer"
           >
             <span>Still Have Questions? Talk to an MBA Advisor</span>
             <ArrowRight size={16} />
@@ -331,12 +331,12 @@ export function MarketingComparisonFaq({
       </section>
 
       {/* Section 19: Final CTA Form */}
-      <section className="bg-gradient-to-br from-[#1A1A1A] to-[#2D3748] text-white py-16 rounded-3xl mx-4 sm:mx-6 lg:mx-8 shadow-2xl">
+      <section className="bg-gradient-to-br from-[#0B1B19] to-[#2D3748] text-white py-16 rounded-3xl mx-4 sm:mx-6 lg:mx-8 shadow-2xl">
         <div className="max-w-5xl mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-6">
-              <span className="bg-[#F26522] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">
+              <span className="bg-[#0F766E] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">
                 Admissions Closing Soon
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-4 leading-tight">
@@ -350,7 +350,7 @@ export function MarketingComparisonFaq({
                 <div className="space-y-2.5 mb-6 text-xs sm:text-sm text-gray-200">
                   {ctaChecklist.map((item, i) => (
                     <div key={i} className="flex items-start gap-2.5">
-                      <CheckCircle size={16} className="text-[#FF8C5A] shrink-0 mt-0.5" />
+                      <CheckCircle size={16} className="text-[#2DD4BF] shrink-0 mt-0.5" />
                       <span className="leading-snug">{item}</span>
                     </div>
                   ))}
@@ -358,22 +358,22 @@ export function MarketingComparisonFaq({
               ) : (
                 <div className="grid grid-cols-2 gap-3 mb-6 text-xs sm:text-sm text-gray-200">
                   <div className="flex items-center gap-2">
-                    <CheckCircle size={16} className="text-[#FF8C5A]" /> Eligibility
+                    <CheckCircle size={16} className="text-[#2DD4BF]" /> Eligibility
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle size={16} className="text-[#FF8C5A]" /> Fees &amp; EMI
+                    <CheckCircle size={16} className="text-[#2DD4BF]" /> Fees &amp; EMI
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle size={16} className="text-[#FF8C5A]" /> Curriculum
+                    <CheckCircle size={16} className="text-[#2DD4BF]" /> Curriculum
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle size={16} className="text-[#FF8C5A]" /> Career Opportunities
+                    <CheckCircle size={16} className="text-[#2DD4BF]" /> Career Opportunities
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle size={16} className="text-[#FF8C5A]" /> Admission Process
+                    <CheckCircle size={16} className="text-[#2DD4BF]" /> Admission Process
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle size={16} className="text-[#FF8C5A]" /> Programme Duration
+                    <CheckCircle size={16} className="text-[#2DD4BF]" /> Programme Duration
                   </div>
                 </div>
               )}
@@ -384,7 +384,7 @@ export function MarketingComparisonFaq({
                   onClick={() => {
                     document.getElementById('cta-form-section')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="bg-[#F26522] hover:bg-[#E05A1A] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5"
+                  className="bg-[#0F766E] hover:bg-[#0D9488] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5"
                 >
                   <ArrowRight size={15} /> Get Details
                 </button>
@@ -409,7 +409,7 @@ export function MarketingComparisonFaq({
 
             {/* Right 5-Field Lead Capture Form */}
             <div id="cta-form-section" className="lg:col-span-6 bg-white text-gray-900 rounded-2xl p-6 sm:p-8 shadow-xl">
-              <h3 className="text-xl font-bold text-[#1A1A1A] mb-1">
+              <h3 className="text-xl font-bold text-[#0B1B19] mb-1">
                 {ctaFormTitle || "Get MBA Details"}
               </h3>
               <p className="text-xs text-gray-600 mb-5">
@@ -442,7 +442,7 @@ export function MarketingComparisonFaq({
                       placeholder="e.g. Ananya Roy"
                       value={finalForm.fullName}
                       onChange={(e) => setFinalForm({ ...finalForm, fullName: e.target.value })}
-                      className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none"
+                      className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-2 focus:ring-[#0F766E] outline-none"
                     />
                   </div>
 
@@ -456,7 +456,7 @@ export function MarketingComparisonFaq({
                         placeholder="10-digit number"
                         value={finalForm.phone}
                         onChange={(e) => setFinalForm({ ...finalForm, phone: e.target.value.replace(/\D/g, '') })}
-                        className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none"
+                        className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-2 focus:ring-[#0F766E] outline-none"
                       />
                     </div>
                     <div>
@@ -467,7 +467,7 @@ export function MarketingComparisonFaq({
                         placeholder="ananya@example.com"
                         value={finalForm.email}
                         onChange={(e) => setFinalForm({ ...finalForm, email: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none"
+                        className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900 focus:ring-2 focus:ring-[#0F766E] outline-none"
                       />
                     </div>
                   </div>
@@ -478,7 +478,7 @@ export function MarketingComparisonFaq({
                       <select
                         value={finalForm.qualification}
                         onChange={(e) => setFinalForm({ ...finalForm, qualification: e.target.value })}
-                        className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none bg-white"
+                        className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#0F766E] outline-none bg-white"
                       >
                         <option value="Bachelor's Degree">Bachelor's Degree</option>
                         <option value="BCA / B.Sc (IT/CS)">BCA / B.Sc (IT/CS)</option>
@@ -496,7 +496,7 @@ export function MarketingComparisonFaq({
                         <select
                           value={finalForm.preferredUniversity}
                           onChange={(e) => setFinalForm({ ...finalForm, preferredUniversity: e.target.value })}
-                          className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none bg-white"
+                          className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#0F766E] outline-none bg-white"
                         >
                           {universityOptions.map((opt, i) => (
                             <option key={i} value={opt}>{opt}</option>
@@ -506,7 +506,7 @@ export function MarketingComparisonFaq({
                         <select
                           value={finalForm.preferredSpecialization}
                           onChange={(e) => setFinalForm({ ...finalForm, preferredSpecialization: e.target.value })}
-                          className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#F26522] outline-none bg-white"
+                          className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-900 focus:ring-2 focus:ring-[#0F766E] outline-none bg-white"
                         >
                           {specializationOptions.map((spec, i) => (
                             <option key={i} value={spec}>{spec}</option>
@@ -526,7 +526,7 @@ export function MarketingComparisonFaq({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white py-3 rounded-lg font-bold text-sm transition-colors shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-2 disabled:opacity-75 cursor-pointer"
+                    className="w-full bg-[#0F766E] hover:bg-[#115E59] text-white py-3 rounded-lg font-bold text-sm transition-colors shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-2 disabled:opacity-75 cursor-pointer"
                   >
                     {isSubmitting ? 'Submitting...' : ctaButtonText} <ArrowRight size={16} />
                   </button>

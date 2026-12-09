@@ -439,7 +439,7 @@ const UNIVERSITY_OFFICIAL_DATA: Record<UniversityHighlightsId, UniversityOfficia
 };
 
 function renderIcon(name: OfficialEcosystemCard['icon']) {
-  const cls = 'w-5 h-5 text-[#F26522] shrink-0';
+  const cls = 'w-5 h-5 text-[#0F766E] shrink-0';
   switch (name) {
     case 'award':
       return <Award className={cls} />;
@@ -485,15 +485,15 @@ export function UniversityOfficialHighlightsSection({
   if (!data) return null;
 
   return (
-    <section className="py-14 sm:py-16 bg-[#FAFAFA] border-y border-gray-200 cv-auto">
+    <section className="py-14 sm:py-16 bg-[#F6FBF9] border-y border-gray-200 cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F26522] bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-full mb-3">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0F766E] bg-teal-50 border border-teal-200 px-3.5 py-1 rounded-full mb-3">
             <ShieldCheck className="w-3.5 h-3.5" />
             {data.eyebrow}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] tracking-tight">
             {data.title}
           </h2>
           <p className="text-xs sm:text-sm text-gray-600 mt-2.5 leading-relaxed">
@@ -506,12 +506,12 @@ export function UniversityOfficialHighlightsSection({
           {data.stats.map((stat, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-2xs hover:border-[#F26522]/60 transition-colors"
+              className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-2xs hover:border-[#0F766E]/60 transition-colors"
             >
-              <div className="text-xl sm:text-2xl font-extrabold text-[#0B1B48] tracking-tight">
+              <div className="text-xl sm:text-2xl font-extrabold text-[#0A2623] tracking-tight">
                 {stat.value}
               </div>
-              <div className="text-xs sm:text-sm font-bold text-[#F26522] mt-1">
+              <div className="text-xs sm:text-sm font-bold text-[#0F766E] mt-1">
                 {stat.label}
               </div>
               <div className="text-[11px] text-gray-500 mt-1 leading-snug">
@@ -526,21 +526,21 @@ export function UniversityOfficialHighlightsSection({
           {data.cards.map((card, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-2xl border border-gray-200 p-6 shadow-xs hover:shadow-md hover:border-[#F26522]/40 transition-all flex flex-col justify-between"
+              className="bg-white rounded-2xl border border-gray-200 p-6 shadow-xs hover:shadow-md hover:border-[#0F766E]/40 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center shrink-0">
                       {renderIcon(card.icon)}
                     </div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#F26522]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">
                       {card.tag}
                     </span>
                   </div>
                 </div>
 
-                <h3 className="text-base sm:text-lg font-extrabold text-[#0B1B48] mb-2">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#0A2623] mb-2">
                   {card.title}
                 </h3>
 
@@ -562,7 +562,7 @@ export function UniversityOfficialHighlightsSection({
         </div>
 
         {/* Call to Action Strip */}
-        <div className="bg-gradient-to-r from-[#0B1B48] via-[#10245C] to-[#0B1B48] rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-5 shadow-md">
+        <div className="bg-gradient-to-r from-[#0A2623] via-[#0B2B27] to-[#0A2623] rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-5 shadow-md">
           <div className="text-center md:text-left">
             <h3 className="text-base sm:text-lg font-extrabold text-white">
               Verify Curriculum, Eligibility &amp; Intake Deadlines Directly
@@ -580,7 +580,7 @@ export function UniversityOfficialHighlightsSection({
                 data.ctaSubtext
               )
             }
-            className="bg-[#F26522] hover:bg-[#d95314] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 shrink-0 cursor-pointer"
+            className="bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 shrink-0 cursor-pointer"
           >
             <span>{data.ctaText}</span>
             <ArrowRight className="w-4 h-4" />

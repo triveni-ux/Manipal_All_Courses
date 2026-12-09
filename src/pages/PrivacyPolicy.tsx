@@ -4,17 +4,17 @@ export function PrivacyPolicy() {
   return (
     <div className="bg-white min-h-screen py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-4xl font-extrabold text-[#1A1A1A] mb-8">Privacy Policy</h1>
+        <h1 className="text-4xl font-extrabold text-[#0B1B19] mb-8">Privacy Policy</h1>
         
         <div className="prose prose-lg text-[#666666] max-w-none space-y-8">
           <section>
-            <h2 className="text-2xl font-bold text-[#1A1A1A] mb-4">Introduction</h2>
+            <h2 className="text-2xl font-bold text-[#0B1B19] mb-4">Introduction</h2>
             <p>This Privacy Policy describes how Marvell Education, a brand operated by Marvell Technologies, collects, uses, stores, and protects user information submitted through this website.</p>
             <p>By using this website, you consent to the practices described in this Privacy Policy.</p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-[#1A1A1A] mb-4">Information We Collect</h2>
+            <h2 className="text-2xl font-bold text-[#0B1B19] mb-4">Information We Collect</h2>
             <p>We may collect the following information through inquiry forms, counselling requests, or website interactions:</p>
             <ul className="list-disc pl-6 space-y-1">
               <li>Full name</li>
@@ -35,7 +35,7 @@ export function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-[#1A1A1A] mb-4">Purpose of Data Collection</h2>
+            <h2 className="text-2xl font-bold text-[#0B1B19] mb-4">Purpose of Data Collection</h2>
             <p>User information may be used for:</p>
             <ul className="list-disc pl-6 space-y-1">
               <li>Providing admission guidance and counselling support</li>
@@ -48,7 +48,7 @@ export function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-[#1A1A1A] mb-4">Communication Consent</h2>
+            <h2 className="text-2xl font-bold text-[#0B1B19] mb-4">Communication Consent</h2>
             <p>By submitting forms on this website, users may consent to receive communication through:</p>
             <ul className="list-disc pl-6 space-y-1">
               <li>Phone calls</li>
@@ -67,7 +67,7 @@ export function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-[#1A1A1A] mb-4">Data Sharing</h2>
+            <h2 className="text-2xl font-bold text-[#0B1B19] mb-4">Data Sharing</h2>
             <p>Marvell Education does not sell user personal information.</p>
             <p>User information may be shared only:</p>
             <ul className="list-disc pl-6 space-y-1">
@@ -78,7 +78,7 @@ export function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-[#1A1A1A] mb-4">Cookies</h2>
+            <h2 className="text-2xl font-bold text-[#0B1B19] mb-4">Cookies</h2>
             <p>This website may use cookies and analytics tools to:</p>
             <ul className="list-disc pl-6 space-y-1">
               <li>Improve website functionality</li>
@@ -90,18 +90,18 @@ export function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-[#1A1A1A] mb-4">Data Security</h2>
+            <h2 className="text-2xl font-bold text-[#0B1B19] mb-4">Data Security</h2>
             <p>Reasonable security measures are implemented to protect user information from unauthorized access, misuse, or disclosure.</p>
             <p>However, no digital platform can guarantee complete security of transmitted information.</p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-[#1A1A1A] mb-4">Third-Party Links</h2>
+            <h2 className="text-2xl font-bold text-[#0B1B19] mb-4">Third-Party Links</h2>
             <p>This website may contain links to university websites or third-party resources. Marvell Education is not responsible for the privacy practices or content of external websites.</p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-[#1A1A1A] mb-4">User Rights</h2>
+            <h2 className="text-2xl font-bold text-[#0B1B19] mb-4">User Rights</h2>
             <p>Users may contact us to:</p>
             <ul className="list-disc pl-6 space-y-1">
               <li>Request correction of information</li>
@@ -112,7 +112,7 @@ export function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-[#1A1A1A] mb-4">Policy Updates</h2>
+            <h2 className="text-2xl font-bold text-[#0B1B19] mb-4">Policy Updates</h2>
             <p>This Privacy Policy may be updated periodically without prior notice. Users are encouraged to review this page regularly.</p>
           </section>
         </div>

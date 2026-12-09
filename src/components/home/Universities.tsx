@@ -13,7 +13,7 @@ export function Universities() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-6 border-b border-slate-200">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#D44A0B] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E] mb-2">
               Partner Institutions
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
@@ -25,7 +25,7 @@ export function Universities() {
           </div>
           <Link
             to="/courses"
-            className="text-sm font-semibold text-slate-900 hover:text-[#D44A0B] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+            className="text-sm font-semibold text-slate-900 hover:text-[#0F766E] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
           >
             <span>Compare all programs</span>
             <ArrowRight size={15} />
@@ -79,7 +79,7 @@ export function Universities() {
                 {/* Body */}
                 <div className="p-5 flex-grow flex flex-col">
                   <div className="text-xs font-medium text-slate-500 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mb-2 tabular-nums">
-                    <span className="text-[#D44A0B] font-semibold">{uni.features[0]}</span>
+                    <span className="text-[#0F766E] font-semibold">{uni.features[0]}</span>
                     <span aria-hidden="true">·</span>
                     <span>{uni.location}</span>
                     <span aria-hidden="true">·</span>
@@ -89,7 +89,7 @@ export function Universities() {
                   <h3 className="font-display text-lg font-bold text-slate-950 leading-snug mb-2">
                     <Link
                       to={`/university/${uni.slug}`}
-                      className="hover:text-[#D44A0B] transition-colors"
+                      className="hover:text-[#0F766E] transition-colors"
                     >
                       {uni.name}
                     </Link>
@@ -117,7 +117,7 @@ export function Universities() {
                 <div className="px-5 pb-5 pt-1 flex items-center gap-2.5">
                   <Link
                     to={`/university/${uni.slug}`}
-                    className="flex-1 bg-slate-950 hover:bg-[#E8530E] text-white text-xs sm:text-sm font-semibold py-2.5 px-4 rounded-lg transition-colors duration-150 text-center inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                    className="flex-1 bg-slate-950 hover:bg-[#0F766E] text-white text-xs sm:text-sm font-semibold py-2.5 px-4 rounded-lg transition-colors duration-150 text-center inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                   >
                     <span>View University</span>
                     <ArrowUpRight size={14} />

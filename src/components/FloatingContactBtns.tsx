@@ -24,7 +24,7 @@ export function FloatingContactBtns() {
       
       <a 
         href="tel:+919986893013"
-        className="bg-[#F26522] text-white rounded-full p-2.5 md:px-3.5 md:py-2.5 text-[13px] font-semibold flex items-center justify-center gap-1.5 shadow-[0_4px_12px_rgba(242,101,34,0.4)] hover:scale-105 transition-transform no-underline"
+        className="bg-[#0F766E] text-white rounded-full p-2.5 md:px-3.5 md:py-2.5 text-[13px] font-semibold flex items-center justify-center gap-1.5 shadow-[0_4px_12px_rgba(242,101,34,0.4)] hover:scale-105 transition-transform no-underline"
         aria-label="Call Us"
       >
         <Phone size={20} className="md:w-4 md:h-4" />

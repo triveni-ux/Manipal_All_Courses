@@ -47,9 +47,9 @@ export function Courses() {
   }, [activeCategory, activeLevel, activeUniversity]);
 
   return (
-    <div className="bg-[#F5F5F5] min-h-screen">
+    <div className="bg-[#EDF7F4] min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-[#F26522] to-[#D4551A] pt-16 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <section className="bg-gradient-to-r from-[#0F766E] to-[#115E59] pt-16 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
           <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full border-[40px] border-white/30"></div>
         </div>
@@ -75,8 +75,8 @@ export function Courses() {
                   onClick={() => setActiveCategory(cat)}
                   className={`whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
                     activeCategory === cat 
-                      ? 'bg-[#F26522] text-white' 
-                      : 'bg-white text-[#666666] border border-gray-300 hover:border-[#F26522] hover:text-[#F26522]'
+                      ? 'bg-[#0F766E] text-white' 
+                      : 'bg-white text-[#666666] border border-gray-300 hover:border-[#0F766E] hover:text-[#0F766E]'
                   }`}
                 >
                   {cat}
@@ -93,8 +93,8 @@ export function Courses() {
                     onClick={() => setActiveLevel(level)}
                     className={`px-4 py-1 rounded-full text-sm font-semibold transition-colors ${
                       activeLevel === level 
-                        ? 'bg-white text-[#1A1A1A] shadow-sm' 
-                        : 'text-[#666666] hover:text-[#1A1A1A]'
+                        ? 'bg-white text-[#0B1B19] shadow-sm' 
+                        : 'text-[#666666] hover:text-[#0B1B19]'
                     }`}
                   >
                     {level}
@@ -110,8 +110,8 @@ export function Courses() {
                     onClick={() => setActiveUniversity(uni)}
                     className={`px-4 py-1 rounded-full text-sm font-semibold transition-colors ${
                       activeUniversity === uni 
-                        ? 'bg-white text-[#1A1A1A] shadow-sm' 
-                        : 'text-[#666666] hover:text-[#1A1A1A]'
+                        ? 'bg-white text-[#0B1B19] shadow-sm' 
+                        : 'text-[#666666] hover:text-[#0B1B19]'
                     }`}
                   >
                     {uni}
@@ -129,7 +129,7 @@ export function Courses() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {filteredCourses.length === 0 ? (
             <div className="text-center py-20">
-              <h3 className="text-2xl font-bold text-[#1A1A1A] mb-2">No courses found</h3>
+              <h3 className="text-2xl font-bold text-[#0B1B19] mb-2">No courses found</h3>
               <p className="text-[#666666]">Try adjusting your filters to see more results.</p>
               <button 
                 onClick={() => {
@@ -137,7 +137,7 @@ export function Courses() {
                   setActiveLevel('All');
                   setActiveUniversity('All');
                 }}
-                className="mt-6 text-[#F26522] font-semibold hover:underline"
+                className="mt-6 text-[#0F766E] font-semibold hover:underline"
               >
                 Clear all filters
               </button>

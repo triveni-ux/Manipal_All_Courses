@@ -333,7 +333,7 @@ export function BbaHubPage() {
                 Legal Recognition &amp; Validity
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] mb-3">
               Is an Online Bachelor of Business Administration (BBA) Degree Valid in India?
             </h2>
             <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-6">
@@ -524,10 +524,10 @@ export function BbaHubPage() {
         <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
                 University Comparison
               </span>
-              <h3 className="text-2xl font-extrabold text-[#1A1A1A] mb-2">
+              <h3 className="text-2xl font-extrabold text-[#0B1B19] mb-2">
                 Compare Our Partner Universities for Online BBA
               </h3>
               <p className="text-xs sm:text-sm text-gray-600">
@@ -536,7 +536,7 @@ export function BbaHubPage() {
             </div>
             <Link
               to="/courses"
-              className="inline-flex items-center gap-2 self-start sm:self-auto bg-gray-900 hover:bg-[#F26522] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors shadow-xs"
+              className="inline-flex items-center gap-2 self-start sm:self-auto bg-gray-900 hover:bg-[#0F766E] text-white px-4 py-2.5 rounded-lg text-xs font-bold transition-colors shadow-xs"
             >
               <span>Explore All Courses</span>
               <ArrowRight size={14} />
@@ -548,8 +548,8 @@ export function BbaHubPage() {
               <thead>
                 <tr className="border-b border-gray-200 bg-gray-50">
                   <th className="py-3.5 px-4 font-bold text-gray-900 w-1/5">Factor</th>
-                  <th className="py-3.5 px-4 font-bold text-[#F26522] bg-orange-50/40">Sikkim Manipal University (SMU)</th>
-                  <th className="py-3.5 px-4 font-bold text-[#0B1B48] bg-blue-50/40">Manipal University Jaipur (MUJ)</th>
+                  <th className="py-3.5 px-4 font-bold text-[#0F766E] bg-teal-50/40">Sikkim Manipal University (SMU)</th>
+                  <th className="py-3.5 px-4 font-bold text-[#0A2623] bg-blue-50/40">Manipal University Jaipur (MUJ)</th>
                   <th className="py-3.5 px-4 font-bold text-slate-800 bg-slate-100/50">Amity / LPU / Arka Jain</th>
                 </tr>
               </thead>
@@ -557,13 +557,13 @@ export function BbaHubPage() {
                 <tr>
                   <td className="py-3.5 px-4 font-bold text-gray-900 bg-gray-50/30">Accreditation</td>
                   <td className="py-3.5 px-4 text-gray-800">
-                    <span className="inline-block px-2 py-0.5 rounded-sm bg-orange-100 text-[#F26522] font-bold text-xs mr-1">
+                    <span className="inline-block px-2 py-0.5 rounded-sm bg-teal-100 text-[#0F766E] font-bold text-xs mr-1">
                       NAAC A+
                     </span>
                     UGC-DEB Entitled
                   </td>
                   <td className="py-3.5 px-4 text-gray-800">
-                    <span className="inline-block px-2 py-0.5 rounded-sm bg-orange-100 text-[#F26522] font-bold text-xs mr-1">
+                    <span className="inline-block px-2 py-0.5 rounded-sm bg-teal-100 text-[#0F766E] font-bold text-xs mr-1">
                       NAAC A+
                     </span>
                     UGC-DEB Entitled
@@ -617,14 +617,14 @@ export function BbaHubPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <button
                         onClick={() => handleOpenLeadModal('compare_table_smu', 'Sikkim Manipal University')}
-                        className="inline-flex items-center gap-1.5 bg-[#F26522] hover:bg-[#D4551A] text-white px-3.5 py-2 rounded-lg font-bold text-xs transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 bg-[#0F766E] hover:bg-[#115E59] text-white px-3.5 py-2 rounded-lg font-bold text-xs transition-colors cursor-pointer"
                       >
                         <span>Enquire SMU</span>
                         <ArrowRight size={13} />
                       </button>
                       <Link
                         to="/sikkim-manipal-university/online-bachelor-of-business-administration/"
-                        className="text-xs font-semibold text-[#F26522] hover:underline whitespace-nowrap"
+                        className="text-xs font-semibold text-[#0F766E] hover:underline whitespace-nowrap"
                       >
                         SMU BBA Page →
                       </Link>
@@ -634,14 +634,14 @@ export function BbaHubPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <button
                         onClick={() => handleOpenLeadModal('compare_table_muj', 'Manipal University Jaipur')}
-                        className="inline-flex items-center gap-1.5 bg-[#0B1B48] hover:bg-[#F26522] text-white px-3.5 py-2 rounded-lg font-bold text-xs transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 bg-[#0A2623] hover:bg-[#0F766E] text-white px-3.5 py-2 rounded-lg font-bold text-xs transition-colors cursor-pointer"
                       >
                         <span>Enquire MUJ</span>
                         <ArrowRight size={13} />
                       </button>
                       <Link
                         to="/manipal-university-jaipur/online-bachelor-of-business-administration/"
-                        className="text-xs font-semibold text-[#0B1B48] hover:underline whitespace-nowrap"
+                        className="text-xs font-semibold text-[#0A2623] hover:underline whitespace-nowrap"
                       >
                         MUJ BBA Page →
                       </Link>
@@ -650,7 +650,7 @@ export function BbaHubPage() {
                   <td className="py-3.5 px-4">
                     <button
                       onClick={() => handleOpenLeadModal('compare_table_partners', 'Partner Universities')}
-                      className="inline-flex items-center gap-1.5 bg-gray-800 hover:bg-[#F26522] text-white px-3.5 py-2 rounded-lg font-bold text-xs transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 bg-gray-800 hover:bg-[#0F766E] text-white px-3.5 py-2 rounded-lg font-bold text-xs transition-colors cursor-pointer"
                     >
                       <span>Compare Fees</span>
                       <ArrowRight size={13} />
@@ -667,7 +667,7 @@ export function BbaHubPage() {
 
           {/* Specializations Available Direct Navigation */}
           <div className="mt-8 pt-6 border-t border-gray-200">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Choose Your Specialization Track
             </span>
             <h4 className="text-lg font-extrabold text-gray-900 mb-1">
@@ -678,9 +678,9 @@ export function BbaHubPage() {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between">
+              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 mb-1.5 text-[#F26522]">
+                  <div className="flex items-center gap-2 mb-1.5 text-[#0F766E]">
                     <Target size={18} />
                     <h5 className="text-sm font-bold text-gray-900">Marketing &amp; Digital Marketing</h5>
                   </div>
@@ -690,15 +690,15 @@ export function BbaHubPage() {
                 </div>
                 <button
                   onClick={() => handleOpenLeadModal('spec_marketing', 'Marketing Track')}
-                  className="text-xs font-bold text-[#F26522] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] inline-flex items-center gap-1 cursor-pointer"
                 >
                   Get Elective Details →
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between">
+              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 mb-1.5 text-[#F26522]">
+                  <div className="flex items-center gap-2 mb-1.5 text-[#0F766E]">
                     <PieChart size={18} />
                     <h5 className="text-sm font-bold text-gray-900">Finance &amp; Accounting</h5>
                   </div>
@@ -708,15 +708,15 @@ export function BbaHubPage() {
                 </div>
                 <button
                   onClick={() => handleOpenLeadModal('spec_finance', 'Finance Track')}
-                  className="text-xs font-bold text-[#F26522] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] inline-flex items-center gap-1 cursor-pointer"
                 >
                   Get Elective Details →
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between">
+              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 mb-1.5 text-[#F26522]">
+                  <div className="flex items-center gap-2 mb-1.5 text-[#0F766E]">
                     <Users size={18} />
                     <h5 className="text-sm font-bold text-gray-900">Human Resource Management</h5>
                   </div>
@@ -726,15 +726,15 @@ export function BbaHubPage() {
                 </div>
                 <button
                   onClick={() => handleOpenLeadModal('spec_hr', 'HR Track')}
-                  className="text-xs font-bold text-[#F26522] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] inline-flex items-center gap-1 cursor-pointer"
                 >
                   Get Elective Details →
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between">
+              <div className="p-4 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 mb-1.5 text-[#F26522]">
+                  <div className="flex items-center gap-2 mb-1.5 text-[#0F766E]">
                     <TrendingUp size={18} />
                     <h5 className="text-sm font-bold text-gray-900">Data Analytics &amp; FinTech</h5>
                   </div>
@@ -744,7 +744,7 @@ export function BbaHubPage() {
                 </div>
                 <button
                   onClick={() => handleOpenLeadModal('spec_data', 'Data Analytics Track')}
-                  className="text-xs font-bold text-[#F26522] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#0F766E] inline-flex items-center gap-1 cursor-pointer"
                 >
                   Get Elective Details →
                 </button>
@@ -753,7 +753,7 @@ export function BbaHubPage() {
 
             {/* University Level BBA Pages & Progression Internal Links (Appendix A: Note 11) */}
             <div className="mt-8 pt-6 border-t border-gray-200">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
                 Explore Partner Universities, UG Hubs &amp; Progression
               </span>
               <h4 className="text-lg font-extrabold text-gray-900 mb-1">
@@ -766,35 +766,35 @@ export function BbaHubPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 <Link
                   to="/manipal-university-jaipur/online-bachelor-of-business-administration/"
-                  className="p-3.5 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between"
+                  className="p-3.5 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <h5 className="text-xs font-bold text-gray-900 mb-0.5">Manipal University Jaipur BBA</h5>
                     <p className="text-[11px] text-gray-600 leading-relaxed mb-2">NAAC A+ accredited, 7 electives, Coursera included.</p>
                   </div>
-                  <span className="text-[11px] font-bold text-[#F26522] inline-flex items-center gap-1">MUJ BBA Page →</span>
+                  <span className="text-[11px] font-bold text-[#0F766E] inline-flex items-center gap-1">MUJ BBA Page →</span>
                 </Link>
 
                 <Link
                   to="/sikkim-manipal-university/online-bachelor-of-business-administration/"
-                  className="p-3.5 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between"
+                  className="p-3.5 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <h5 className="text-xs font-bold text-gray-900 mb-0.5">Sikkim Manipal University BBA</h5>
                     <p className="text-[11px] text-gray-600 leading-relaxed mb-2">Lowest fee option at ₹15,000/sem (₹90k total).</p>
                   </div>
-                  <span className="text-[11px] font-bold text-[#F26522] inline-flex items-center gap-1">SMU BBA Page →</span>
+                  <span className="text-[11px] font-bold text-[#0F766E] inline-flex items-center gap-1">SMU BBA Page →</span>
                 </Link>
 
                 <Link
                   to="/online-bachelor-of-computer-applications/"
-                  className="p-3.5 rounded-xl border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/30 transition-all flex flex-col justify-between"
+                  className="p-3.5 rounded-xl border border-gray-200 hover:border-[#0F766E] hover:bg-teal-50/30 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <h5 className="text-xs font-bold text-gray-900 mb-0.5">Online BCA Hub (Undergraduate)</h5>
                     <p className="text-[11px] text-gray-600 leading-relaxed mb-2">UGC-entitled Online BCA with Cloud, Data &amp; Security tracks.</p>
                   </div>
-                  <span className="text-[11px] font-bold text-[#F26522] inline-flex items-center gap-1">Explore Online BCA →</span>
+                  <span className="text-[11px] font-bold text-[#0F766E] inline-flex items-center gap-1">Explore Online BCA →</span>
                 </Link>
 
                 <Link
@@ -810,13 +810,13 @@ export function BbaHubPage() {
 
                 <Link
                   to="/online-mca/"
-                  className="p-3.5 rounded-xl border border-blue-200 bg-blue-50/40 hover:border-[#0B1B48] transition-all flex flex-col justify-between"
+                  className="p-3.5 rounded-xl border border-blue-200 bg-blue-50/40 hover:border-[#0A2623] transition-all flex flex-col justify-between"
                 >
                   <div>
-                    <h5 className="text-xs font-bold text-[#0B1B48] mb-0.5">Online MCA Hub (Postgraduate)</h5>
+                    <h5 className="text-xs font-bold text-[#0A2623] mb-0.5">Online MCA Hub (Postgraduate)</h5>
                     <p className="text-[11px] text-gray-600 leading-relaxed mb-2">2-Year postgraduate MCA for technical leadership.</p>
                   </div>
-                  <span className="text-[11px] font-bold text-[#0B1B48] inline-flex items-center gap-1">Explore Online MCA →</span>
+                  <span className="text-[11px] font-bold text-[#0A2623] inline-flex items-center gap-1">Explore Online MCA →</span>
                 </Link>
               </div>
             </div>
@@ -1040,7 +1040,7 @@ export function BbaHubPage() {
             trackConversion('form_submit', { form_trigger: 'mobile_sticky_apply', course: 'Online BBA' });
             handleOpenLeadModal('mobile_sticky_apply');
           }}
-          className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
+          className="flex-1 bg-[#0F766E] hover:bg-[#115E59] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
         >
           <span>Get Details</span>
         </button>

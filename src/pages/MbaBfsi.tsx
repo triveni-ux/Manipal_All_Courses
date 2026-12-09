@@ -250,7 +250,7 @@ export function MbaBfsi() {
   const whatsappUrl = getWhatsAppURL('/mba/bfsi');
 
   return (
-    <div className="bg-[#FAFAFA] min-h-screen text-[#333333] relative pb-20 md:pb-8">
+    <div className="bg-[#F6FBF9] min-h-screen text-[#333333] relative pb-20 md:pb-8">
       {/* 1. Hero Section & 2. Trust Bar & 3. Key Highlights & 4. Why Choose */}
       <MarketingHero 
         onOpenLeadModal={handleOpenLeadModal}
@@ -538,10 +538,10 @@ export function MbaBfsi() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
           <div className="max-w-3xl mb-8">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F26522] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] block mb-1">
               Explore Universities &amp; Programmes
             </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mb-2">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B19] mb-2">
               Compare Partner Universities for Online MBA in BFSI
             </h3>
             <p className="text-sm text-gray-600">
@@ -551,10 +551,10 @@ export function MbaBfsi() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
             {/* Manipal University Jaipur */}
-            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-bold bg-orange-100 text-[#F26522] px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold bg-teal-100 text-[#0F766E] px-2.5 py-0.5 rounded-full">
                     NAAC A+ Accredited
                   </span>
                   <Building2 size={16} className="text-gray-400" />
@@ -566,7 +566,7 @@ export function MbaBfsi() {
               </div>
               <Link
                 to="/management/online-mba-muj"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F26522] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F766E] hover:underline"
               >
                 <span>View MUJ Online MBA</span>
                 <ArrowRight size={14} />
@@ -574,7 +574,7 @@ export function MbaBfsi() {
             </div>
 
             {/* LPU Online */}
-            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50/50 hover:border-[#F26522] hover:bg-white transition-all flex flex-col justify-between">
+            <div className="border border-gray-200 rounded-xl p-5 bg-gray-50/50 hover:border-[#0F766E] hover:bg-white transition-all flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[11px] font-bold bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">
@@ -589,7 +589,7 @@ export function MbaBfsi() {
               </div>
               <button
                 onClick={() => handleOpenLeadModal('univ_card_lpu', 'LPU Online')}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F26522] hover:underline text-left cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F766E] hover:underline text-left cursor-pointer"
               >
                 <span>Enquire for LPU Online MBA</span>
                 <ArrowRight size={14} />
@@ -607,49 +607,49 @@ export function MbaBfsi() {
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   to="/courses?category=Management"
-                  className="text-xs font-semibold text-[#0B1B48] hover:text-[#F26522] hover:bg-orange-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs font-semibold text-[#0A2623] hover:text-[#0F766E] hover:bg-teal-50 bg-blue-50/60 border border-blue-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   All Online MBA Programmes →
                 </Link>
                 <Link
                   to="/mba/finance"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Finance
                 </Link>
                 <Link
                   to="/mba/data-science"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Data Science
                 </Link>
                 <Link
                   to="/mba/information-systems"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Information Systems
                 </Link>
                 <Link
                   to="/mba/it-fintech"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in IT &amp; FinTech
                 </Link>
                 <Link
                   to="/mba/operations"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Operations
                 </Link>
                 <Link
                   to="/mba/marketing"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in Marketing
                 </Link>
                 <Link
                   to="/mba/international-business"
-                  className="text-xs text-gray-700 hover:text-[#F26522] hover:bg-orange-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-xs text-gray-700 hover:text-[#0F766E] hover:bg-teal-50 bg-gray-50 border border-gray-200 px-2.5 py-1 rounded-md transition-colors"
                 >
                   MBA in International Business
                 </Link>
@@ -817,7 +817,7 @@ export function MbaBfsi() {
             trackConversion('form_submit', { form_trigger: 'mobile_sticky_get_details', course: 'MBA in BFSI' });
             handleOpenLeadModal('mobile_sticky_get_details');
           }}
-          className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
+          className="flex-1 bg-[#0F766E] hover:bg-[#115E59] text-white py-2.5 px-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-sm cursor-pointer"
         >
           <span>Get Details</span>
         </button>

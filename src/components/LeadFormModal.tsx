@@ -438,7 +438,7 @@ export function LeadFormModal() {
       popupWindow = window.open('', '_blank');
       if (popupWindow) {
         try {
-          popupWindow.document.write(`<!DOCTYPE html><html><head><title>Loading Brochure...</title></head><body style="display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-family:sans-serif;color:#333;background:#fafafa;"><div style="text-align:center;"><h3 style="margin-bottom:8px;">Preparing your brochure...</h3><p style="font-size:14px;color:#666;">Please wait a moment while we load your document.</p></div></body></html>`);
+          popupWindow.document.write(`<!DOCTYPE html><html><head><title>Loading Brochure...</title></head><body style="display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-family:sans-serif;color:#333;background:#F6FBF9;"><div style="text-align:center;"><h3 style="margin-bottom:8px;">Preparing your brochure...</h3><p style="font-size:14px;color:#666;">Please wait a moment while we load your document.</p></div></body></html>`);
         } catch {
           // Ignore document write restrictions
         }
@@ -592,12 +592,12 @@ export function LeadFormModal() {
             </button>
             
             <div className="p-6">
-              <h2 className="text-2xl font-bold text-[#1A1A1A] mb-2">{formCopy.title}</h2>
+              <h2 className="text-2xl font-bold text-[#0B1B19] mb-2">{formCopy.title}</h2>
               <p className="text-[#666666] mb-3 text-sm">{formCopy.subtitle}</p>
               
               {isMba && (
-                <div className="mb-4 bg-orange-50 border border-orange-200/80 rounded-lg p-2.5 text-[11px] sm:text-xs text-[#9A3412] flex items-center gap-1.5 leading-snug">
-                  <span className="font-bold text-[#F26522] shrink-0">Eligibility:</span>
+                <div className="mb-4 bg-teal-50 border border-teal-200/80 rounded-lg p-2.5 text-[11px] sm:text-xs text-[#134E4A] flex items-center gap-1.5 leading-snug">
+                  <span className="font-bold text-[#0F766E] shrink-0">Eligibility:</span>
                   <span>3–4 yr UG degree (min. 50%) • Final year students eligible provisionally • Open to freshers & working pros</span>
                 </div>
               )}
@@ -616,7 +616,7 @@ export function LeadFormModal() {
                     required
                     value={fullName}
                     onChange={e => setFullName(e.target.value)}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]"
                     placeholder="First & Last Name"
                   />
                 </div>
@@ -633,7 +633,7 @@ export function LeadFormModal() {
                       pattern="[0-9]{10}"
                       value={phone}
                       onChange={e => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                      className="flex-1 border border-gray-300 rounded-r-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                      className="flex-1 border border-gray-300 rounded-r-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]"
                       placeholder="9876543210"
                     />
                   </div>
@@ -646,7 +646,7 @@ export function LeadFormModal() {
                     required
                     value={email}
                     onChange={e => setEmail(e.target.value)}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]"
                     placeholder="name@example.com"
                   />
                 </div>
@@ -662,7 +662,7 @@ export function LeadFormModal() {
                             setSelectedCourseId(e.target.value);
                             setSpecialization('');
                           }}
-                          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]"
                         >
                           <option value="">Select a course</option>
                           {COURSES.map(c => (
@@ -689,7 +689,7 @@ export function LeadFormModal() {
                                 setStudentStatus('Final Yr UG');
                               }
                             }}
-                            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E] bg-white"
                           >
                             <option value="">Select Student or Working Professional</option>
                             <option value="Student">Student</option>
@@ -705,7 +705,7 @@ export function LeadFormModal() {
                               value={workExperienceYears}
                               aria-label="Work experience"
                               onChange={e => setWorkExperienceYears(e.target.value as any)}
-                              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E] bg-white"
                             >
                               <option value="">Select experience</option>
                               <option value="0-2 Yrs">0-2 Yrs</option>
@@ -723,7 +723,7 @@ export function LeadFormModal() {
                               value={studentStatus}
                               aria-label="Academic status"
                               onChange={e => setStudentStatus(e.target.value as any)}
-                              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522] bg-white"
+                              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E] bg-white"
                             >
                               <option value="">Select status</option>
                               <option value="Undergraduate">Undergraduate</option>
@@ -741,7 +741,7 @@ export function LeadFormModal() {
                           value={workExperience}
                           aria-label="Highest qualification"
                           onChange={e => setWorkExperience(e.target.value)}
-                          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]"
                         >
                           <option value="">Select qualification</option>
                           <option value="Graduation / Bachelor's Degree">Graduation / Bachelor's Degree</option>
@@ -761,7 +761,7 @@ export function LeadFormModal() {
                           aria-label="Select specialization"
                           value={specialization}
                           onChange={e => setSpecialization(e.target.value)}
-                          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#F26522] focus:ring-1 focus:ring-[#F26522]"
+                          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0F766E] focus:ring-1 focus:ring-[#0F766E]"
                         >
                           <option value="">Select specialization</option>
                           {specializations.map(spec => (
@@ -775,7 +775,7 @@ export function LeadFormModal() {
                       <button 
                         type="submit" 
                         disabled={isSubmitting}
-                        className="w-full bg-[#F26522] hover:bg-[#D4551A] text-white font-semibold py-3 rounded-lg transition-colors disabled:opacity-70 cursor-pointer"
+                        className="w-full bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold py-3 rounded-lg transition-colors disabled:opacity-70 cursor-pointer"
                       >
                         {isSubmitting ? 'Submitting...' : formCopy.submitButtonText}
                       </button>

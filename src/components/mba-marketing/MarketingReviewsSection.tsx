@@ -546,7 +546,7 @@ function ReviewAvatar({ src, name, university }: { src?: string; name: string; u
 
   if (!src || failed) {
     return (
-      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-orange-50 border-2 border-[#F26522]/40 text-[#D4551A] flex items-center justify-center font-extrabold text-sm shrink-0 shadow-xs">
+      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-teal-50 border-2 border-[#0F766E]/40 text-[#115E59] flex items-center justify-center font-extrabold text-sm shrink-0 shadow-xs">
         {name
           .split(' ')
           .map((p) => p[0])
@@ -564,7 +564,7 @@ function ReviewAvatar({ src, name, university }: { src?: string; name: string; u
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover object-top border-2 border-[#F26522]/45 bg-orange-50 ring-2 ring-orange-100 shrink-0 shadow-sm"
+      className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover object-top border-2 border-[#0F766E]/45 bg-teal-50 ring-2 ring-teal-100 shrink-0 shadow-sm"
     />
   );
 }
@@ -646,18 +646,18 @@ export function MarketingReviewsSection({
   return (
     <section
       id="student-reviews-section"
-      className="bg-gradient-to-b from-[#F4F7FC] via-[#F8FAFC] to-[#FFF7F3] text-slate-900 py-14 sm:py-16 border-y border-slate-200/80"
+      className="bg-gradient-to-b from-[#F0FDFA] via-[#F8FAFC] to-[#F0FDFA] text-slate-900 py-14 sm:py-16 border-y border-slate-200/80"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-block bg-orange-50 text-[#F26522] text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2.5 border border-orange-200">
+          <div className="inline-block bg-teal-50 text-[#0F766E] text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2.5 border border-teal-200">
             Student &amp; Alumni Testimonials
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B48] mb-3">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2623] mb-3">
             {resolvedTitle}
           </h2>
-          <div className="w-16 h-1 bg-[#F26522] mx-auto rounded-full mb-3"></div>
+          <div className="w-16 h-1 bg-[#0F766E] mx-auto rounded-full mb-3"></div>
           <p className="text-xs sm:text-sm text-slate-600">
             {resolvedSubtitle}
           </p>
@@ -668,11 +668,11 @@ export function MarketingReviewsSection({
           {displayStats.map((st, i) => (
             <div
               key={i}
-              className="bg-white border border-slate-200/90 p-4 rounded-xl text-center shadow-xs hover:border-[#F26522]/60 transition-colors"
+              className="bg-white border border-slate-200/90 p-4 rounded-xl text-center shadow-xs hover:border-[#0F766E]/60 transition-colors"
             >
               <div className="text-xl sm:text-2xl font-extrabold flex items-center justify-center gap-1.5">
                 {st.value.includes('/5') && <Star size={18} className="fill-amber-400 text-amber-500 shrink-0" />}
-                <span className={st.value.includes('/5') ? 'text-[#0B1B48]' : 'text-[#F26522]'}>{st.value}</span>
+                <span className={st.value.includes('/5') ? 'text-[#0A2623]' : 'text-[#0F766E]'}>{st.value}</span>
               </div>
               <div className="text-xs text-slate-600 font-medium mt-1">{st.label}</div>
             </div>
@@ -704,15 +704,15 @@ export function MarketingReviewsSection({
                     onClick={() => setSelectedUnivId(univ.id)}
                     className={`whitespace-nowrap px-4 sm:px-5 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 border-b-2 -mb-[2px] flex items-center gap-2 cursor-pointer ${
                       isActive
-                        ? 'border-[#F26522] text-[#0B1B48] font-bold bg-white shadow-xs rounded-t-lg'
-                        : 'border-transparent text-slate-500 hover:text-[#0B1B48] hover:border-slate-300 rounded-t-lg'
+                        ? 'border-[#0F766E] text-[#0A2623] font-bold bg-white shadow-xs rounded-t-lg'
+                        : 'border-transparent text-slate-500 hover:text-[#0A2623] hover:border-slate-300 rounded-t-lg'
                     }`}
                   >
                     <span>{univ.name}</span>
                     {univ.reviews.length > 0 && (
                       <span
                         className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                          isActive ? 'bg-[#F26522] text-white' : 'bg-slate-200/80 text-slate-600'
+                          isActive ? 'bg-[#0F766E] text-white' : 'bg-slate-200/80 text-slate-600'
                         }`}
                       >
                         {univ.reviews.length}
@@ -730,11 +730,11 @@ export function MarketingReviewsSection({
           <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 mb-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1">
-                <h3 className="text-base sm:text-lg font-bold text-[#0B1B48]">
+                <h3 className="text-base sm:text-lg font-bold text-[#0A2623]">
                   {currentUniv.name}
                 </h3>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-700 bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-200">
-                  <ShieldCheck size={13} className="text-[#F26522]" />
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200">
+                  <ShieldCheck size={13} className="text-[#0F766E]" />
                   {currentUniv.badge}
                 </span>
               </div>
@@ -748,7 +748,7 @@ export function MarketingReviewsSection({
             <div className="flex items-center gap-3 shrink-0">
               <div className="flex items-center gap-1.5 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200">
                 <Star size={14} className="fill-amber-400 text-amber-500" />
-                <span className="text-xs font-bold text-[#0B1B48]">{currentUniv.ratingAverage}</span>
+                <span className="text-xs font-bold text-[#0A2623]">{currentUniv.ratingAverage}</span>
                 <span className="text-[11px] text-slate-600">Average Rating</span>
               </div>
             </div>
@@ -760,14 +760,14 @@ export function MarketingReviewsSection({
           <span className="flex items-center gap-1.5">
             <span>Scroll student reviews</span>
             <span className="text-slate-300">•</span>
-            <span className="font-bold text-[#F26522]">{displayReviews.length} Verified Reviews</span>
+            <span className="font-bold text-[#0F766E]">{displayReviews.length} Verified Reviews</span>
           </span>
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={handleScrollLeft}
               aria-label="Scroll reviews left"
-              className="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#F26522] hover:text-[#F26522] hover:bg-orange-50/70 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#0F766E] hover:text-[#0F766E] hover:bg-teal-50/70 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             >
               <ChevronLeft size={18} />
             </button>
@@ -775,7 +775,7 @@ export function MarketingReviewsSection({
               type="button"
               onClick={handleScrollRight}
               aria-label="Scroll reviews right"
-              className="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#F26522] hover:text-[#F26522] hover:bg-orange-50/70 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#0F766E] hover:text-[#0F766E] hover:bg-teal-50/70 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
             >
               <ChevronRight size={18} />
             </button>
@@ -798,7 +798,7 @@ export function MarketingReviewsSection({
             return (
               <div
                 key={t.id}
-                className="min-w-[290px] w-[85vw] max-w-[360px] sm:w-[375px] shrink-0 snap-start bg-white border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#F26522]/70 transition-all"
+                className="min-w-[290px] w-[85vw] max-w-[360px] sm:w-[375px] shrink-0 snap-start bg-white border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-[#0F766E]/70 transition-all"
               >
                 <div>
                   {/* Stars and Quote */}
@@ -813,7 +813,7 @@ export function MarketingReviewsSection({
                     </span>
                   </div>
 
-                  <Quote size={20} className="text-[#F26522] mb-2 opacity-80" />
+                  <Quote size={20} className="text-[#0F766E] mb-2 opacity-80" />
 
                   <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed italic mb-3">
                     "{displayedText}"
@@ -823,7 +823,7 @@ export function MarketingReviewsSection({
                     <button
                       type="button"
                       onClick={() => setExpandedReviewId(isExpanded ? null : t.id)}
-                      className="text-[11px] text-[#F26522] hover:text-[#D4551A] font-semibold mb-4 underline cursor-pointer"
+                      className="text-[11px] text-[#0F766E] hover:text-[#115E59] font-semibold mb-4 underline cursor-pointer"
                     >
                       {isExpanded ? 'Show Less' : 'Read Full Review'}
                     </button>
@@ -839,10 +839,10 @@ export function MarketingReviewsSection({
                   />
 
                   <div className="min-w-0">
-                    <h4 className="font-bold text-sm text-[#0B1B48] truncate">{t.studentName}</h4>
+                    <h4 className="font-bold text-sm text-[#0A2623] truncate">{t.studentName}</h4>
 
                     {t.placementOrCompany && (
-                      <p className="text-[11px] text-[#D4551A] font-semibold mt-0.5 truncate">
+                      <p className="text-[11px] text-[#115E59] font-semibold mt-0.5 truncate">
                         {t.placementOrCompany}
                       </p>
                     )}

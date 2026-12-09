@@ -29,12 +29,12 @@ const UNIVERSITY_LOGO_MAP: Record<string, string> = {
 };
 
 const UNIVERSITY_BADGE_MAP: Record<string, string> = {
-  MUJ: 'bg-[#F26522] text-white',
-  SMU: 'bg-[#1A1A1A] text-white',
-  AMITY: 'bg-[#0F2A56] text-white',
-  LPU: 'bg-[#C2410C] text-white',
+  MUJ: 'bg-[#0F766E] text-white',
+  SMU: 'bg-[#0B1B19] text-white',
+  AMITY: 'bg-[#0B2E2A] text-white',
+  LPU: 'bg-[#115E59] text-white',
   GLA: 'bg-[#065F46] text-white',
-  AJU: 'bg-[#7C2D12] text-white',
+  AJU: 'bg-[#134E4A] text-white',
 };
 
 export function CourseCard({ course }: CourseCardProps) {
@@ -78,12 +78,12 @@ export function CourseCard({ course }: CourseCardProps) {
       <div className="p-6 flex-grow flex flex-col">
         <div className="flex gap-2 mb-3">
           <span className={`text-[0.75rem] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
-            UNIVERSITY_BADGE_MAP[course.universityCode] || 'bg-[#1A1A1A] text-white'
+            UNIVERSITY_BADGE_MAP[course.universityCode] || 'bg-[#0B1B19] text-white'
           }`}>
             {course.universityCode}
           </span>
           {course.badge && (
-            <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-[#FFC107] text-[#1A1A1A]">
+            <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-[#FFC107] text-[#0B1B19]">
               {course.badge}
             </span>
           )}
@@ -93,7 +93,7 @@ export function CourseCard({ course }: CourseCardProps) {
         </div>
 
         <div className="flex justify-between items-start mb-4">
-          <h3 className="text-[1.125rem] font-semibold text-[#1A1A1A] line-clamp-2 flex-grow pr-4">
+          <h3 className="text-[1.125rem] font-semibold text-[#0B1B19] line-clamp-2 flex-grow pr-4">
             {course.degree}
           </h3>
           <img 
@@ -109,12 +109,12 @@ export function CourseCard({ course }: CourseCardProps) {
 
         <div className="mb-5 space-y-2 flex-grow">
           <div className="flex items-start gap-2 text-sm text-[#444444]">
-            <CheckCircle size={16} className="text-[#F26522] mt-0.5 flex-shrink-0" />
+            <CheckCircle size={16} className="text-[#0F766E] mt-0.5 flex-shrink-0" />
             <span className="line-clamp-2"><strong>Eligibility:</strong> {course.eligibility}</span>
           </div>
           {specializationsCount > 0 && (
             <div className="flex items-start gap-2 text-sm text-[#444444]">
-              <BookOpen size={16} className="text-[#F26522] mt-0.5 flex-shrink-0" />
+              <BookOpen size={16} className="text-[#0F766E] mt-0.5 flex-shrink-0" />
               <span><strong>{specializationsCount}</strong> Specializations Offered</span>
             </div>
           )}
@@ -122,27 +122,27 @@ export function CourseCard({ course }: CourseCardProps) {
 
         <div className="grid grid-cols-2 gap-4 pt-4 border-t border-gray-100">
           <div className="flex items-center gap-2 text-[#333333] text-sm font-medium">
-            <Clock size={16} className="text-[#F26522]" />
+            <Clock size={16} className="text-[#0F766E]" />
             <span>{course.duration}</span>
           </div>
           <div className="flex flex-col justify-center">
             {course.emi ? (
               <div className="flex items-center gap-2 text-[#333333] text-sm font-medium">
-                <IndianRupee size={16} className="text-[#F26522]" />
+                <IndianRupee size={16} className="text-[#0F766E]" />
                 <span>EMI from ₹{course.emi}/month</span>
               </div>
             ) : course.shortName === 'MBA' ? (
               <div 
                 onClick={handleApplyClick}
-                className="flex items-center gap-2 text-[#333333] hover:text-[#F26522] text-sm font-medium cursor-pointer"
+                className="flex items-center gap-2 text-[#333333] hover:text-[#0F766E] text-sm font-medium cursor-pointer"
               >
-                <IndianRupee size={16} className="text-[#F26522]" />
+                <IndianRupee size={16} className="text-[#0F766E]" />
                 <span>Contact for EMI</span>
               </div>
             ) : (
               <div 
                 onClick={handleApplyClick}
-                className="flex items-center gap-2 text-[#F26522] hover:text-[#D4551A] text-sm font-medium cursor-pointer"
+                className="flex items-center gap-2 text-[#0F766E] hover:text-[#115E59] text-sm font-medium cursor-pointer"
               >
                 <IndianRupee size={16} />
                 <span className="underline">Get complete fee details</span>
@@ -155,13 +155,13 @@ export function CourseCard({ course }: CourseCardProps) {
       <div className="p-6 pt-0 mt-auto flex flex-col sm:flex-row gap-3">
         <button 
           onClick={handleApplyClick}
-          className="flex-1 bg-[#F26522] hover:bg-[#D4551A] text-white px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors text-center flex items-center justify-center"
+          className="flex-1 bg-[#0F766E] hover:bg-[#115E59] text-white px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors text-center flex items-center justify-center"
         >
           Get Free Counselling
         </button>
         <Link 
           to={course.slug}
-          className="flex-1 bg-white border-2 border-[#F26522] text-[#F26522] hover:bg-[#F26522] hover:text-white px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors text-center flex items-center justify-center"
+          className="flex-1 bg-white border-2 border-[#0F766E] text-[#0F766E] hover:bg-[#0F766E] hover:text-white px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors text-center flex items-center justify-center"
         >
           Learn more about {course.shortName}
         </Link>
